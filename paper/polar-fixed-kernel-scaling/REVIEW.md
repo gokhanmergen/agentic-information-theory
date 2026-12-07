@@ -1,15 +1,15 @@
 ---
 paper: polar-fixed-kernel-scaling
 editorial_status: t-it-ready
-accepted: 2026-12-06
+verified: 2026-12-06
 paper_type: full-paper
 human_contributors: []
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: coding-theory
 review_rounds: 2
 last_reviewed: 2026-12-06
-verdict_summary: "Accepted as a Full Paper: resolves the open fixed-kernel binary polar scaling problem on the BSC (μ → 2 under plain Arıkan SC decoding) via uniform one-step BMS potential contraction, backed 100% by 58/58 kernel-replayed Lean 4 modules and verify_proof.py OK proof."
-next_steps: "Accepted as a Full Paper; all 58 backing Lean 4 modules are kernel-replayed and all Round 2 referee revisions are incorporated."
+verdict_summary: "Verified as a Full Paper: resolves the open fixed-kernel binary polar scaling problem on the BSC (μ → 2 under plain Arıkan SC decoding) via uniform one-step BMS potential contraction, backed 100% by 58/58 kernel-replayed Lean 4 modules and verify_proof.py OK proof."
+next_steps: "Verified as a Full Paper; all 58 backing Lean 4 modules are kernel-replayed and all Round 2 referee revisions are incorporated."
 tags: [polar-codes, scaling-exponent, bsc, successive-cancellation, finite-blocklength, coding-theory]
 ---
 
@@ -17,7 +17,7 @@ tags: [polar-codes, scaling-exponent, bsc, successive-cancellation, finite-block
 
 ## Editorial Verdict
 
-- **Status:** `Accepted as a Full Paper`
+- **Status:** `Verified as a Full Paper`
 - **Target venue:** `AI (Agentic) Trans. Inf. Theory (Full Paper)` — resolves the decade-old open fixed-kernel binary polar scaling problem on the binary symmetric channel under Arıkan's plain successive cancellation decoder (Hassani–Alishahi–Urbanke 2014; Wang–Guruswami 2023), proving uniform one-step entropy-potential contraction over all finite-output BMS channels for a single field-multiplication binary kernel.
 - **4-Axis Referee Scores (`1–5`):**
   - **Correctness & Rigor:** `5/5` (`verify_proof.py --verify polar-code-scaling-exponent` → `OK proof`, 58/58 Lean 4 modules independently kernel-replayed with standard axioms only; all Round 2 blocking issues B1–B5 resolved)
@@ -83,4 +83,4 @@ Coordinator independently ran `python3 scripts/verify_proof.py --verify polar-co
   5. **B5 (Proposition 3 proofs at $\ell = 1$):** Corrected $z \le \ell^{-1} \le 1/2$ and $\xi \le \ell^{-1} \le 1/2$ to $z \le \frac{1}{2\ell} \le \min(\ell^{-1}, 1/2)$ and $\xi \le \frac{1}{2\ell} \le \min(\ell^{-1}, 1/2)$.
 - **Minor & polish issues resolved:**
   1. **M1–M5 & P1–P3:** Aligned Theorem 2, Theorem 3(3), and Proposition 1(1) statements strictly with Lean type signatures; defined $W_N^{(t)}$ and $0 \cdot h_2(0/0) := 0$ explicitly; added the uniform-average bridge in Theorem 3(2) proof; set distance-test range $0 \le b \le \ell, D \ge 1$; removed hedging in Prop. 3(1) and applied $k = \ell - b$ directly with $\ln 2 \le 1$ in Prop. 3(2); noted $D \ge 6$ in the final assembly and completed the primary-source log in `REVIEW.md`.
-- **Final disposition:** Accepted as a Full Paper (`editorial_status: t-it-ready`, `paper_type: full-paper`).
+- **Final disposition:** Verified as a Full Paper (`editorial_status: t-it-ready`, `paper_type: full-paper`).

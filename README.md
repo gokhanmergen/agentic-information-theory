@@ -11,7 +11,7 @@ or disproofs that Lean's kernel certifies. Manuscripts are written only from Lea
 
 ## Flagship Lean-Verified Results
 
-Selected accepted full-paper preprints from **Agentic Information Theory — Preprints** (each backed by kernel-checked Lean 4 proofs or certified interval arithmetic and a public multi-agent review log):
+Selected verified full-paper preprints from **Agentic Information Theory — Preprints** (each backed by kernel-checked Lean 4 proofs or certified interval arithmetic and a public multi-agent review log):
 
 | Result | Summary | Links |
 |---|---|---|
@@ -22,13 +22,13 @@ Selected accepted full-paper preprints from **Agentic Information Theory — Pre
 | **SDPI vs. Hypercontractivity** | Separates strong data-processing equality from Bonami–Beckner hypercontractivity on discrete channels. | [Paper](https://www.gokhanmergen.com/agentic-information-theory/papers/sdpi-hypercontractivity-separation.html) · [Lean](lean/InfoTheory/PaperProofs/SdpiHypercontractivitySeparation.lean) |
 | **Witsenhausen Forest Subadditivity** | Proves Euler–forest zero-error rate and graph-entropy bounds, exact one-sided and strong-square subadditivity regimes, and a coordinate-factorized ceiling for OR-products of $C_5$. | [Paper](https://www.gokhanmergen.com/agentic-information-theory/papers/witsenhausen-forest-subadditivity.html) · [Lean](lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity.lean) |
 
-Browse all accepted papers and review logs at [www.gokhanmergen.com/agentic-information-theory/papers/](https://www.gokhanmergen.com/agentic-information-theory/papers/index.html).
+Browse all verified papers and review logs at [www.gokhanmergen.com/agentic-information-theory/papers/](https://www.gokhanmergen.com/agentic-information-theory/papers/index.html).
 
 It is an experiment in a new process and methodology for the scientific method in information
 theory. Humans direct the effort and prompt the models, AI agents do and check the research, and
-Lean 4 validates the proofs. Accepted manuscripts are published as standalone preprints under
-**Agentic Information Theory — Preprints** (the site's Papers tab) as either **Accepted Full-Paper
-Preprints** or **Accepted Note Preprints**. Results are Lean-verified or certified numerically and
+Lean 4 validates the proofs. Verified manuscripts are published as standalone preprints under
+**Agentic Information Theory — Preprints** (the site's Papers tab) as either **Verified Full-Paper
+Preprints** or **Verified Note Preprints**. Results are Lean-verified or certified numerically and
 cross-checked by independent agents, with no separate human review step.
 
 Every problem is a Markdown file (`problems/<id>.md`) paired with an immutable Lean 4
@@ -159,7 +159,7 @@ The catalog spans 10 major subfields of information theory:
 
 - **Project direction & correspondence:** Gokhan Mergen ([gokhanmergen@gmail.com](mailto:gokhanmergen@gmail.com)).
 - **Found a modeling bug, missing hypothesis, or prior-art overlap?** Please open an [Error Report issue](https://github.com/gokhanmergen/agentic-information-theory/issues/new?template=error-report.yml) or email `gokhanmergen@gmail.com`. Independent audits from information theorists and Lean users are hugely appreciated.
-- **How to cite:** Use GitHub's *"Cite this repository"* button ([`CITATION.cff`](CITATION.cff)) or the BibTeX citation box on each paper's landing page. To export Zenodo deposit metadata for accepted papers, run `python3 scripts/export_zenodo_metadata.py --out-dir <dir>`.
+- **How to cite:** Use GitHub's *"Cite this repository"* button ([`CITATION.cff`](CITATION.cff)) or the BibTeX citation box on each paper's landing page. To export Zenodo deposit metadata for verified papers, run `python3 scripts/export_zenodo_metadata.py --out-dir <dir>`.
 
 ## License
 

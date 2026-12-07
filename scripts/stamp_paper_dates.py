@@ -2,7 +2,7 @@
 """Stamp each manuscript with a dated line under its author block, and (optionally) recompile.
 
 The line is driven by paper/<slug>/REVIEW.md frontmatter:
-  editorial_status: t-it-ready  -> "<accepted>" (plain preprint date; requires `accepted: YYYY-MM-DD`
+  editorial_status: t-it-ready  -> "<verified>" (plain preprint date; requires `verified: YYYY-MM-DD`
                                    and `paper_type: full-paper | note` in REVIEW.md)
   anything else                 -> "Draft of <last_reviewed>"
 
@@ -49,11 +49,12 @@ def fmt(iso):
 def date_line(meta):
     st = meta.get("editorial_status", "")
     if st == "t-it-ready":
-        if not meta.get("accepted"):
-            raise ValueError("t-it-ready paper without `accepted:` date in REVIEW.md")
+        ver_date = meta.get("verified") or meta.get("accepted")
+        if not ver_date:
+            raise ValueError("t-it-ready paper without `verified:` date in REVIEW.md")
         if meta.get("paper_type", "") not in ("full-paper", "note"):
             raise ValueError("t-it-ready paper without `paper_type: full-paper | note` in REVIEW.md")
-        text = fmt(meta["accepted"])
+        text = fmt(ver_date)
     else:
         text = f"Draft of {fmt(meta.get('last_reviewed', ''))}"
     return "\\\\[0.6ex]{\\normalsize\\upshape " + text + "} " + MARK

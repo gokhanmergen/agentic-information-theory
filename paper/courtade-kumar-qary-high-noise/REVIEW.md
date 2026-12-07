@@ -1,14 +1,14 @@
 ---
 paper: courtade-kumar-qary-high-noise
 editorial_status: t-it-ready
-accepted: 2026-12-06
+verified: 2026-12-06
 paper_type: note
 target_venue: "Note Preprint"
 category: entropy-inequalities
 review_rounds: 2
 last_reviewed: 2026-12-06
 human_contributors: []
-verdict_summary: "Accepted as Note Preprint after Pass-2 fresh-context adversarial referee audit and full coordinator Lean 4 kernel replay (12/12 modules, standard axioms only). Proves the quantitative inverse-alphabet high-noise q-ary Courtade--Kumar inequality and exact dictator equality characterization for all q >= 2, n >= 1 on 0 < rho <= 2^{-17}/q with explicit fiberwise degree->=2 and rare-fiber deficits; both Pass-2 blocking items (removed orphaned q^{-5} abstract claim and fixed Minkowski tensorization display in Lemma 2) and all five polish items resolved."
+verdict_summary: "Verified Note Preprint after Pass-2 fresh-context adversarial referee audit and full coordinator Lean 4 kernel replay (12/12 modules, standard axioms only). Proves the quantitative inverse-alphabet high-noise q-ary Courtade--Kumar inequality and exact dictator equality characterization for all q >= 2, n >= 1 on 0 < rho <= 2^{-17}/q with explicit fiberwise degree->=2 and rare-fiber deficits; both Pass-2 blocking items (removed orphaned q^{-5} abstract claim and fixed Minkowski tensorization display in Lemma 2) and all five polish items resolved."
 next_steps: "Ready for publication; future work may sharpen the numerical constant 2^{-17} and develop non-perturbative methods beyond the O(1/q) Bregman barrier."
 tags: [courtade-kumar, q-ary-symmetric-channel, high-noise, hypercontractivity, noise-stability, fourier-analysis]
 ---
@@ -17,7 +17,7 @@ tags: [courtade-kumar, q-ary-symmetric-channel, high-noise, hypercontractivity, 
 
 ## Editorial Verdict
 
-- **Status:** **Accepted as Note Preprint** (`t-it-ready`, `paper_type: note`, accepted `2026-12-06`).
+- **Status:** **Verified Note Preprint** (`t-it-ready`, `paper_type: note`, verified `2026-12-06`).
 - **Four-Axis *IEEE T-IT* Scores (Post-Pass-2 Revision):**
   - **Correctness & Rigor:** `5 / 5` — Every numbered theorem, proposition, lemma, constant, edge case ($q=2, n=1, p_z=0, p_z=1, \varepsilon=0$), and proof step matches Lean 4 1-to-1; coordinator `lake build` and individual `lake env leanchecker` replays passed on all 12/12 modules (standard axioms `propext`, `Classical.choice`, `Quot.sound` only); both Pass-2 blocking items resolved.
   - **Originality & Technical Novelty:** `4 / 5` — First dimension-independent high-noise optimality, exact equality, and explicit fiberwise quantitative deficit theorem for $q$-ary Courtade--Kumar across all $q \ge 2, n \ge 1$ at the natural inverse-alphabet scale $\rho = O(1/q)$, featuring a self-contained finite first-crossing fourth-moment residual bound (Lemma 1).
@@ -71,7 +71,7 @@ tags: [courtade-kumar, q-ary-symmetric-channel, high-noise, hypercontractivity, 
 
 > The theorem proves dictator optimality only in a narrow, ultra-high-noise perturbative window $0 < \rho \le 2^{-17}/q \approx 7.6 \times 10^{-6}/q$. Because local cubic Bregman expansion around the two-valued comparator $Q = p + \rho(F - p)$ incurs a relative error of order $\rho / p = \Theta(q\rho)$ for typical fibers of mass $p \asymp 1/q$, the proof architecture has a hard structural ceiling at $\rho = O(1/q)$ and does not bridge to intermediate or low noise for $q \ge 3$. The individual building blocks (orthogonal decomposition, $(2 \to 4)$ hypercontractivity, Bregman expansion, concave tangent separation) are classical, the absolute prefactor $2^{-17}$ is unoptimized, and the binary slice $q = 2$ was already resolved across all $0 < \rho < 1$ in 2026.
 
-**Editorial response:** These limitations accurately bound the scope of the result and motivate publishing it as an **Accepted Note Preprint** (`paper_type: note`, Significance `3/5`) rather than a Full Paper. As a Note, it delivers the first dimension-independent $O(1/q)$ high-noise optimality, exact equality characterization, and explicit fiberwise quantitative stability bound for the $q$-ary Courtade--Kumar problem across all $q \ge 2$ and $n \ge 1$—where the 2026 binary proofs genuinely break down—backed by a crisp finite first-crossing residual moment bound and full Lean 4 kernel verification.
+**Editorial response:** These limitations accurately bound the scope of the result and motivate publishing it as an **Verified Note Preprint** (`paper_type: note`, Significance `3/5`) rather than a Full Paper. As a Note, it delivers the first dimension-independent $O(1/q)$ high-noise optimality, exact equality characterization, and explicit fiberwise quantitative stability bound for the $q$-ary Courtade--Kumar problem across all $q \ge 2$ and $n \ge 1$—where the 2026 binary proofs genuinely break down—backed by a crisp finite first-crossing residual moment bound and full Lean 4 kernel verification.
 
 ## Pass-2 Referee Audit & Revision Log (2026-12-06)
 

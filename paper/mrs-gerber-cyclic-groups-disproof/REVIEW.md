@@ -1,14 +1,14 @@
 ---
 paper: mrs-gerber-cyclic-groups-disproof
 editorial_status: t-it-ready
-accepted: 2026-12-02
+verified: 2026-12-02
 paper_type: full-paper
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: entropy-inequalities
 review_rounds: 7
 last_reviewed: 2026-12-02
 verdict_summary: "Sound and new for even and composite orders: an elementary Z/6Z counterexample to Jog-Anantharam's Conjecture 1 (equality-constrained f_G, arXiv:1207.6355v1 p. 3) and the exact subgroup-threshold constant c(d) for every finite abelian group. A fresh-context referee (2026-12-02) unfolded the Lean definitions and matched every stated result (Thms 1-2, Cor 1 and its examples, Prop 1, Lemmas 1-7, Remark 1, printed enclosures and margin) with identical content. The JA encoding is faithful. Contemporaneous unrefereed Z/3 and odd-multiple-of-3 disproofs (MacEachern 2026, Cao 2026) are now cited and do not cover even orders. Lemma 6 is credited to Tao 2010."
-next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: consult the 2014 journal text of Jog-Anantharam and CPC 2010 version of Tao when accessible."
+next_steps: "Verified; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: consult the 2014 journal text of Jog-Anantharam and CPC 2010 version of Tao when accessible."
 tags: [mrs-gerber, cyclic-groups, finite-abelian-groups, entropy-inequalities, polar-codes]
 ---
 

@@ -281,12 +281,12 @@ a.crosslink-card:hover { border-color: var(--accent); box-shadow: var(--shadow-h
   font-size: 0.88rem; line-height: 1.5; color: var(--fg-soft);
 }
 .paper-verdict div + div { margin-top: 0.25rem; }
-.paper-verdict-accepted-full, .paper-verdict-accepted-note { border-left-color: var(--solved-fg); }
+.paper-verdict-verified-full, .paper-verdict-verified-note { border-left-color: var(--solved-fg); }
 .paper-verdict-in-review { border-left-color: #c98200; }
 .paper-verdict-archive-or-delete { border-left-color: #c62828; }
-.badge-paper-accepted-full { background: var(--solved-bg); color: var(--solved-fg); }
+.badge-paper-verified-full { background: var(--solved-bg); color: var(--solved-fg); }
 .badge-paper-in-review { background: #fff1c7; color: #7f5200; }
-.badge-paper-accepted-note { background: var(--accent-soft); color: var(--accent); }
+.badge-paper-verified-note { background: var(--accent-soft); color: var(--accent); }
 .badge-paper-archive-or-delete { background: #fde4e3; color: #a01c1c; }
 .badge-paper-unreviewed { background: var(--surface-2); color: var(--muted); }
 @media (prefers-color-scheme: dark) {

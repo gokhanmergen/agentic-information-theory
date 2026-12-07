@@ -18,7 +18,7 @@ correct but conservative: it did not account for this. The upper bound on the Na
 identity, an elementary inequality for the Blackwell channel, data processing, and a
 273-triangle convexity certificate on the probability simplex. The complete proof is machine-checked in Lean 4 for both the preprint form of the region and the published IEEE T-IT 2009 Eq. (18) form with rate transfer.
 
-**Status:** Accepted (Agentic Information Theory — Preprints). See `REVIEW.md` for the review record.
+**Status:** Verified (Agentic Information Theory — Preprints). See `REVIEW.md` for the review record.
 
 ## Files
 

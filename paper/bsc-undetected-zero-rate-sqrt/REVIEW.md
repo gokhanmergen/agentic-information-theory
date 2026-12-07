@@ -1,14 +1,14 @@
 ---
 paper: bsc-undetected-zero-rate-sqrt
 editorial_status: t-it-ready
-accepted: 2026-12-06
+verified: 2026-12-06
 paper_type: note
 target_venue: "Note Preprint"
 category: channel-capacity
 review_rounds: 2
 last_reviewed: 2026-12-06
 human_contributors: []
-verdict_summary: "Accepted as Note Preprint after Pass-2 fresh-context adversarial referee audit and full coordinator Lean 4 kernel replay (9/9 modules, 107 public theorems, standard axioms only). Establishes the exact zero-rate square-root scaling c_p sqrt(R) <= J/2 - E_u(BSC_p, R) <= C_p sqrt(R) for all 0 < p < 1/2 via a self-contained exponential-weights finite Bernoulli Sudakov minoration; all four Pass-2 blocking items and all seven polish items resolved."
+verdict_summary: "Verified Note Preprint after Pass-2 fresh-context adversarial referee audit and full coordinator Lean 4 kernel replay (9/9 modules, 107 public theorems, standard axioms only). Establishes the exact zero-rate square-root scaling c_p sqrt(R) <= J/2 - E_u(BSC_p, R) <= C_p sqrt(R) for all 0 < p < 1/2 via a self-contained exponential-weights finite Bernoulli Sudakov minoration; all four Pass-2 blocking items and all seven polish items resolved."
 next_steps: "Ready for publication; future work may sharpen the leading constant and extend noise-side minoration to asymmetric DMCs."
 tags: [bsc, undetected-error-exponent, erasure-decoding, zero-rate-asymptotics, sudakov-minoration, gilbert-varshamov]
 ---
@@ -17,7 +17,7 @@ tags: [bsc, undetected-error-exponent, erasure-decoding, zero-rate-asymptotics, 
 
 ## Editorial Verdict
 
-- **Status:** **Accepted as Note Preprint** (`t-it-ready`, `paper_type: note`, accepted `2026-12-06`).
+- **Status:** **Verified Note Preprint** (`t-it-ready`, `paper_type: note`, verified `2026-12-06`).
 - **Four-Axis *IEEE T-IT* Scores (Post-Pass-2 Revision):**
   - **Correctness & Rigor:** `5 / 5` — Every numbered theorem, lemma, definition, constant, and proof step matches the Lean 4 formalization 1-to-1; coordinator `lake build` and individual `lake env leanchecker` replays passed on all 9/9 modules (107 public theorems, standard axioms `propext`, `Classical.choice`, `Quot.sound` only); all Pass-2 blocking items resolved.
   - **Originality & Technical Novelty:** `4 / 5` — Shifts from code-distance packing to noise-side likelihood-ratio concentration to overcome the $\sqrt{R/\log(1/R)}$ LP/packing barrier; the finite exponential-weights Bernoulli Sudakov minoration (Theorem 2) is elementary, self-contained, and reusable.

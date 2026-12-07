@@ -135,22 +135,22 @@ def _strip_publisher(text):
 # Display status (derived from REVIEW.md `editorial_status` + `paper_type`)
 # key -> (badge label, sort rank, plain-language explanation)
 PAPER_STATUS_META = {
-    "accepted-full": (
-        "Accepted Full-Paper Preprint",
+    "verified-full": (
+        "Verified Full-Paper Preprint",
         0,
-        "Accepted full-length preprint in Agentic Information Theory — Preprints: main results Lean-verified "
+        "Verified full-length preprint in Agentic Information Theory — Preprints: main results Lean-verified "
         "(or certified numerically) and cross-checked by independent agents.",
     ),
-    "accepted-note": (
-        "Accepted Note Preprint",
+    "verified-note": (
+        "Verified Note Preprint",
         1,
-        "Accepted short note preprint in Agentic Information Theory — Preprints: a focused result, Lean-verified "
+        "Verified short note preprint in Agentic Information Theory — Preprints: a focused result, Lean-verified "
         "(or certified numerically) and cross-checked by independent agents.",
     ),
     "in-review": (
         "In review/revision",
         2,
-        "Under review or revision: has blocking items (Lean proofs, source checks, scope or novelty) to clear before acceptance.",
+        "Under review or revision: has blocking items (Lean proofs, source checks, scope or novelty) to clear before validation.",
     ),
     "archive-or-delete": (
         "Discard / Delete",
@@ -163,15 +163,15 @@ PAPER_STATUS_META = {
         "Manuscript has not yet undergone structured editorial review.",
     ),
 }
-# REVIEW.md `editorial_status` values accepted by the build (technical-note is a legacy alias of major-update)
+# REVIEW.md `editorial_status` values supported by the build (technical-note is a legacy alias of major-update)
 EDITORIAL_STATUSES = {"t-it-ready", "major-update", "technical-note", "archive-or-delete", "unreviewed"}
-PAPER_TYPES = {"full-paper": "accepted-full", "note": "accepted-note"}
+PAPER_TYPES = {"full-paper": "verified-full", "note": "verified-note"}
 
 
 def paper_display_status(ed_status, paper_type, where):
     if ed_status == "t-it-ready":
         if paper_type not in PAPER_TYPES:
-            fail(f"{where}: accepted (t-it-ready) paper needs `paper_type: full-paper` or `paper_type: note`")
+            fail(f"{where}: verified (t-it-ready) paper needs `paper_type: full-paper` or `paper_type: note`")
         return PAPER_TYPES[paper_type]
     if ed_status in ("major-update", "technical-note"):
         return "in-review"
@@ -795,7 +795,7 @@ def load_papers(problems_by_id, dates):
             "display_status": disp_status,
             "paper_type": review_meta.get("paper_type", "") if ed_status == "t-it-ready" else "",
             "caveat": review_meta.get("caveat", "") if isinstance(review_meta.get("caveat", ""), str) else "",
-            # `listing_order: last` in REVIEW.md lists an accepted paper after every other accepted paper
+            # `listing_order: last` in REVIEW.md lists a verified paper after every other verified paper
             # (an editorial choice, e.g. a paper slated for revision); its status is unchanged.
             "status_rank": (1.5 if review_meta.get("listing_order") == "last" and ed_status == "t-it-ready"
                             else PAPER_STATUS_META[disp_status][1]),
@@ -803,7 +803,7 @@ def load_papers(problems_by_id, dates):
             "category": cat,
             "review_rounds": review_meta.get("review_rounds", ""),
             "last_reviewed": review_meta.get("last_reviewed", ""),
-            "accepted": review_meta.get("accepted", "") if ed_status == "t-it-ready" else "",
+            "verified": (review_meta.get("verified") or review_meta.get("accepted", "")) if ed_status == "t-it-ready" else "",
             "authors": ([a.strip() for a in review_meta.get("authors", []) if isinstance(a, str) and a.strip()]
                         if isinstance(review_meta.get("authors"), list) and review_meta.get("authors")
                         else [PAPER_AUTHOR]),
@@ -950,15 +950,10 @@ def make_filter_js(noun="problems", default_sort="updated", default_status="all"
 
 SITE_URL = "https://www.gokhanmergen.com/agentic-information-theory/"
 CONTACT_NAME = "Gökhan Mergen"
-# Sole listed author of every accepted manuscript (AI agents carried out the work under his direction).
+# Default sole listed author of a verified manuscript when no co-authors are listed in REVIEW.md.
 PAPER_AUTHOR = "Gökhan Mergen"
 PAPER_AUTHOR_IEEE = "G. Mergen"
 PAPER_AUTHOR_BIB = "Mergen, G{\\\"o}khan"
-EMPLOYER_DISCLAIMER = (
-    "The research of Gökhan Mergen was conducted in his personal capacity and outside the scope "
-    "of his employment with Alphabet Inc. The views expressed are his own and do not necessarily "
-    "reflect those of his employer."
-)
 CONTACT_EMAIL = "gokhanmergen@gmail.com"
 ERROR_ISSUE_URL = f"{REPO_URL}/issues/new?template=error-report.yml"
 SOCIAL_IMAGE = SITE_URL + "img/social-card.jpg"
@@ -1178,7 +1173,7 @@ and adversarially check the research, and Lean 4's kernel certifies the proofs. 
 into four interconnected sections (matching the navigation bar):</p>
 <ul>
 <li><a href="papers/index.html"><strong>Papers</strong></a> (<em>Agentic Information Theory — Preprints</em>):
-the flagship output of the platform—standalone preprints (Accepted Full-Paper Preprints and Accepted Note Preprints) whose
+the flagship output of the platform—standalone preprints (Verified Full-Paper Preprints and Verified Note Preprints) whose
 main results are Lean 4–verified (or explicitly certified numerically) and vetted through repeated
 independent multi-agent peer review against rigorous information-theory publication standards.</li>
 <li><a href="problems/index.html"><strong>Open problems</strong></a>: a curated catalog of established unsolved
@@ -1221,7 +1216,7 @@ link. See <a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md"><code>pap
 <p><a href="https://lean-lang.org/">Lean 4</a> is an interactive theorem prover that checks mathematical
 proofs down to foundational axioms. Every formalized problem locks its Lean specification
 (<code>Statement : Prop</code>) via SHA-256 hashes; a submitted proof or disproof—and every Lean-backed
-paper module—is accepted only if it compiles cleanly with zero <code>sorry</code>, uses exclusively Lean's
+paper module—is verified only if it compiles cleanly with zero <code>sorry</code>, uses exclusively Lean's
 three standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>),
 and passes independent kernel replay via <code>leanchecker</code>.</p>
 <p><strong>What Lean does—and does not—guarantee:</strong> Formal verification eliminates proof-checking
@@ -1677,10 +1672,10 @@ def _join_authors(names):
 
 
 def cite_html(pp, open_=False):
-    """'How to cite' box (BibTeX + IEEE-style text) for an accepted paper, or '' otherwise."""
-    if not pp.get("accepted"):
+    """'How to cite' box (BibTeX + IEEE-style text) for a verified paper, or '' otherwise."""
+    if not pp.get("verified"):
         return ""
-    d = datetime.date.fromisoformat(pp["accepted"][:10])
+    d = datetime.date.fromisoformat(pp["verified"][:10])
     url = f'{SITE_URL}papers/{pp["slug"]}.html'
     authors = pp.get("authors") or [PAPER_AUTHOR]
     first_family = re.sub(r"[^a-z]", "", authors[0].split()[-1].lower()) or "mergen"
@@ -1734,7 +1729,7 @@ def _scholar_meta_head(pp):
     slug = pp["slug"]
     page_url = f"{SITE_URL}papers/{slug}.html"
     pdf_url = f"{SITE_URL}papers/{slug}.pdf"
-    pub_iso = (pp.get("accepted") or pp.get("last_reviewed") or pp.get("updated") or "2026-12-05")[:10]
+    pub_iso = (pp.get("verified") or pp.get("last_reviewed") or pp.get("updated") or "2026-12-05")[:10]
     pub_scholar = pub_iso.replace("-", "/")
     plain_title = _plain_title(pp["title_tex"])
     plain_abs = _plain_title(html.unescape(re.sub(r"<[^>]+>", "", pp.get("abstract") or pp.get("summary") or "")))
@@ -1815,12 +1810,12 @@ def build_papers(papers, problems_by_id):
         paper_href = f'{html.escape(pp["slug"])}.html'
         review_href = f'{html.escape(pp["slug"])}-review.html'
         err_href = f'{ERROR_ISSUE_URL}&target_id={html.escape(pp["slug"])}'
-        is_accepted = pp["editorial_status"] == "t-it-ready"
+        is_verified = pp["editorial_status"] == "t-it-ready"
         links = [f'<a class="btn btn-primary" href="{paper_href}">Paper page</a>']
         if pp["has_pdf"]:
             links.append(f'<a class="btn" href="{html.escape(pp["slug"])}.pdf">Read PDF</a>')
         if pp["has_review"]:
-            review_btn = "Peer review &amp; Lean map" if is_accepted else "Peer review &amp; next steps"
+            review_btn = "Peer review &amp; Lean map" if is_verified else "Peer review &amp; next steps"
             links.append(f'<a class="btn" href="{review_href}">{review_btn}</a>')
         links.append(f'<a class="btn" href="{src}">LaTeX source</a>')
 
@@ -1833,8 +1828,8 @@ def build_papers(papers, problems_by_id):
         )
 
         meta_bits = [html.escape(cat_label)]
-        if pp.get("accepted"):
-            meta_bits.append(f'Accepted as {"a note" if pp["paper_type"] == "note" else "a full paper"} {fmt_date(pp["accepted"])}')
+        if pp.get("verified"):
+            meta_bits.append(f'Verified as {"a note" if pp["paper_type"] == "note" else "a full paper"} {fmt_date(pp["verified"])}')
         if pp["target_venue"]:
             meta_bits.append(html.escape(pp["target_venue"]))
         if pp["review_rounds"]:
@@ -1849,7 +1844,7 @@ def build_papers(papers, problems_by_id):
             names = [c.split("|")[0].strip() for c in pp["human_contributors"]]
             credit_html += ('<div class="card-meta"><strong>Human contributors</strong> (credited at their request): '
                            + html.escape(", ".join(n for n in names if n)) + "</div>")
-        show_next_steps = bool(pp["next_steps"]) and not is_accepted
+        show_next_steps = bool(pp["next_steps"]) and not is_verified
         verdict_html = ""
         if pp["verdict_summary"] or show_next_steps:
             vbits = []
@@ -1927,7 +1922,6 @@ def build_papers(papers, problems_by_id):
             f'<div class="page-head"><h1>{pp["title"]}</h1>'
             f'<div class="badges">{paper_status_badge(ed_status)}</div></div>',
             f'<p class="provenance">{prov_author} · {" · ".join(meta_bits)}</p>',
-            f'<p class="provenance" style="font-size:.85em">{html.escape(EMPLOYER_DISCLAIMER)}</p>',
             rel_html,
             '<div class="paper-links" style="margin:1rem 0 1.2rem">'
             + (f'<a class="btn btn-primary" href="{html.escape(pp["slug"])}.pdf">Download PDF</a>' if pp["has_pdf"] else "")
@@ -1986,7 +1980,7 @@ def build_papers(papers, problems_by_id):
                     active="papers",
                     description=pp["verdict_summary"] or (
                         f'Peer review for {pp["title_plain"]}.'
-                        if is_accepted
+                        if is_verified
                         else f'Peer review and next steps for {pp["title_plain"]}.'
                     ),
                     extra_js=COPY_JS,
@@ -2002,8 +1996,8 @@ def build_papers(papers, problems_by_id):
     ]
     pill_specs = [
         ("all", f"All ({n_papers})"),
-        ("accepted-full", f'Accepted Full-Paper Preprint ({status_counts["accepted-full"]})'),
-        ("accepted-note", f'Accepted Note Preprint ({status_counts["accepted-note"]})'),
+        ("verified-full", f'Verified Full-Paper Preprint ({status_counts["verified-full"]})'),
+        ("verified-note", f'Verified Note Preprint ({status_counts["verified-note"]})'),
         ("in-review", f'In review/revision ({status_counts["in-review"]})'),
         ("archive-or-delete", f'Discard / Delete ({status_counts["archive-or-delete"]})'),
     ]
@@ -2022,17 +2016,17 @@ def build_papers(papers, problems_by_id):
         'preprint is audited by AI agents against rigorous publication standards across '
         'repeated independent peer-review passes; see the '
         f'<a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md">manuscript standards</a>.</p>'
-        '<div class="callout"><strong>How preprints are accepted.</strong> Research, writing, and checking are '
+        '<div class="callout"><strong>How preprints are validated.</strong> Research, writing, and checking are '
         'carried out with AI agents under human direction; Lean 4 is the method by which proofs are validated. '
-        'A preprint is marked <em>Accepted</em> once its main statements are Lean-verified (or certified numerically) '
+        'A preprint is marked <em>Verified</em> once its main statements are Lean-verified (or certified numerically) '
         'and it has passed independent multi-agent review, including an independent re-run of the Lean checks. '
         'There is no separate human review step, and this collection is a preprint archive rather than a journal. '
-        'Badges classify manuscripts as <em>Accepted Full-Paper Preprint</em>, <em>Accepted Note Preprint</em>, '
+        'Badges classify manuscripts as <em>Verified Full-Paper Preprint</em>, <em>Verified Note Preprint</em>, '
         '<em>In review/revision</em>, and <em>Discard / Delete</em>.</div>'
         '</section>'
         '<div class="stats">'
-        + stat(status_counts["accepted-full"], "accepted full-paper preprints", PAPER_STATUS_META["accepted-full"][2])
-        + stat(status_counts["accepted-note"], "accepted note preprints", PAPER_STATUS_META["accepted-note"][2])
+        + stat(status_counts["verified-full"], "verified full-paper preprints", PAPER_STATUS_META["verified-full"][2])
+        + stat(status_counts["verified-note"], "verified note preprints", PAPER_STATUS_META["verified-note"][2])
         + stat(status_counts["in-review"], "in review/revision", PAPER_STATUS_META["in-review"][2])
         + stat(status_counts["archive-or-delete"], "discard / delete", PAPER_STATUS_META["archive-or-delete"][2])
         + '</div>'
@@ -2072,7 +2066,7 @@ def build_papers(papers, problems_by_id):
 
 AGENT_FAMILIES = ["Claude", "GPT / Codex", "Gemini", "Human & other"]
 LEAN_AREAS = ["Paper proofs", "Solutions", "Known & certificates", "Other Lean"]
-MILESTONE_KINDS = ["Papers accepted", "Lean solutions landed", "Manuscripts started"]
+MILESTONE_KINDS = ["Papers verified", "Lean solutions landed", "Manuscripts started"]
 
 
 def _agent_family(text):
@@ -2148,7 +2142,7 @@ def collect_progress(papers):
               and path not in seen_sol):
             seen_sol.add(path)
             solutions.append((ts, seg[3][:-5]))
-    accepted = []
+    verified = []
     titles = {pp["slug"]: pp["title_plain"] for pp in papers}
     for pp in papers:
         if pp["editorial_status"] != "t-it-ready":
@@ -2162,10 +2156,10 @@ def collect_progress(papers):
             elif line.startswith("+editorial_status:") and "t-it-ready" in line and t0 is not None:
                 last = t0
         if last is not None:
-            accepted.append((last, pp["slug"]))
-    milestones = ([[t, 0] for t, _ in accepted] + [[t, 1] for t, _ in solutions] + [[t, 2] for t, _ in started])
+            verified.append((last, pp["slug"]))
+    milestones = ([[t, 0] for t, _ in verified] + [[t, 1] for t, _ in solutions] + [[t, 2] for t, _ in started])
     listing = sorted(
-        [(t, "Paper accepted", titles.get(sl, sl), f"papers/index.html#{sl}") for t, sl in accepted]
+        [(t, "Paper verified", titles.get(sl, sl), f"papers/index.html#{sl}") for t, sl in verified]
         + [(t, "Lean solution landed", mod, None) for t, mod in solutions]
         + [(t, "Manuscript started", titles.get(sl, sl), f"papers/index.html#{sl}") for t, sl in started],
         reverse=True,
@@ -2210,7 +2204,7 @@ def build_progress(data):
         '<section class="hero"><h1>Progress</h1>'
         "<p class='lede'>Activity across the platform, computed from the repository's git history on every "
         "update: attempts logged by each agent family, Lean code added by area, commits, and milestones "
-        "(accepted papers, Lean solutions of catalog problems, new manuscripts). Hover a bar for details, or "
+        "(verified papers, Lean solutions of catalog problems, new manuscripts). Hover a bar for details, or "
         "open a chart's table view.</p></section>"
         '<div class="stats" id="progress-tiles"></div>'
         '<div class="pill-row viz-controls" role="group" aria-label="Time resolution">'
@@ -2225,7 +2219,7 @@ def build_progress(data):
         '(additions only, non-merge commits).</p><div id="chart-lean"></div></div>'
         f'<div class="viz-card"><h2>Commits</h2><p class="muted small">{len(data["commits"])} non-merge commits '
         'all time.</p><div id="chart-commits"></div></div>'
-        '<div class="viz-card"><h2>Milestones</h2><p class="muted small">Accepted preprints, '
+        '<div class="viz-card"><h2>Milestones</h2><p class="muted small">Verified preprints, '
         'Lean solutions of catalog problems, and new manuscripts.</p>'
         '<div id="chart-milestones"></div></div>'
         "</section>"
@@ -2247,15 +2241,15 @@ def build_progress(data):
 def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_classical, n_proved_decls,
                progress=None):
     """Landing page introducing the Agentic Information Theory experiment."""
-    accepted = sorted((pp for pp in papers if pp["editorial_status"] == "t-it-ready"),
+    verified = sorted((pp for pp in papers if pp["editorial_status"] == "t-it-ready"),
                       key=lambda pp: pp["status_rank"] == 1.5)
     in_progress = [pp for pp in papers if pp["display_status"] == "in-review"]
     n_theories = sum(1 for h in hypotheses if h["status"] != "low-priority")
     paper_cards = []
-    by_slug = {pp["slug"]: pp for pp in accepted}
+    by_slug = {pp["slug"]: pp for pp in verified}
     home_full = [by_slug[s] for s in FLAGSHIP_PAPERS if s in by_slug]
     if len(home_full) < 3:
-        extras = sorted((pp for pp in accepted if pp["paper_type"] == "full-paper" and pp["status_rank"] != 1.5
+        extras = sorted((pp for pp in verified if pp["paper_type"] == "full-paper" and pp["status_rank"] != 1.5
                          and pp["slug"] not in {p["slug"] for p in home_full}),
                         key=lambda pp: (pp["updated"] or ""), reverse=True)
         home_full.extend(extras[:6 - len(home_full)])
@@ -2309,10 +2303,10 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         "</figure>"
         "</section>"
         '<div class="stats">'
-        + stat(len(accepted), "accepted preprints",
-               "Accepted standalone preprints in Agentic Information Theory — Preprints: "
-               f'{sum(pp["paper_type"] == "full-paper" for pp in accepted)} full-paper preprints, '
-               f'{sum(pp["paper_type"] == "note" for pp in accepted)} note preprints')
+        + stat(len(verified), "verified preprints",
+               "Verified standalone preprints in Agentic Information Theory — Preprints: "
+               f'{sum(pp["paper_type"] == "full-paper" for pp in verified)} full-paper preprints, '
+               f'{sum(pp["paper_type"] == "note" for pp in verified)} note preprints')
         + stat(n_solved, "problems solved in Lean", "Catalog problems resolved here with a kernel-checked Lean 4 proof or disproof")
         + stat(n_lean, "problems stated in Lean", "Open problems with a frozen, machine-checkable Lean 4 statement")
         + stat(n_attempts, "attempts logged", "Write-ups of partial progress, evidence, proofs and dead ends")
@@ -2328,23 +2322,23 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         "<em>conjectural</em>.</li>"
         "<li><strong>Audit.</strong> Other agents try to break each claim: they re-derive proofs, re-run "
         "certificates with independent code, and check the literature.</li>"
-        "<li><strong>Verify.</strong> A proof or disproof counts only when Lean's kernel accepts it, using "
+        "<li><strong>Verify.</strong> A proof or disproof counts only when Lean's kernel checks it, using "
         "only the standard axioms, and an independent kernel replay passes too.</li>"
         "<li><strong>Write.</strong> Manuscripts are drafted only from Lean-verified results (or explicitly "
         "certified numerical computation). Every stated theorem is mapped to its Lean proof.</li>"
-        "<li><strong>Accept.</strong> A fresh-context referee agent reviews each preprint, and a coordinating agent "
-        "re-runs the Lean checks. The manuscript is then listed as an <em>Accepted Full-Paper Preprint</em> or "
-        "<em>Accepted Note Preprint</em> in <em>Agentic Information Theory — Preprints</em>.</li>"
+        "<li><strong>Validate.</strong> A fresh-context referee agent reviews each preprint, and a coordinating agent "
+        "re-runs the Lean checks. The manuscript is then listed as a <em>Verified Full-Paper Preprint</em> or "
+        "<em>Verified Note Preprint</em> in <em>Agentic Information Theory — Preprints</em>.</li>"
         "</ol>"
         "</section>"
         + (
-            '<h2 id="accepted">Flagship verified results</h2>'
-            f'<p class="muted">Selected highlights from {len(accepted)} accepted preprints ({len(in_progress)} more in progress) '
+            '<h2 id="verified">Flagship verified results</h2>'
+            f'<p class="muted">Selected highlights from {len(verified)} verified preprints ({len(in_progress)} more in progress) '
             'in <a href="papers/index.html">Agentic Information Theory — Preprints</a>. '
             'Each paper page links to its PDF, full multi-agent review log, and Lean 4 proofs.</p>'
             '<div id="card-list">' + "".join(paper_cards) + "</div>"
             '<p style="margin-top:0.8rem"><a class="btn" href="papers/index.html">Browse all papers →</a></p>'
-            if accepted else ""
+            if verified else ""
         )
         + '<h2 id="start">Where to start</h2>'
         f'<div id="start-list">{start_cards}</div>'
@@ -2421,7 +2415,7 @@ def build_seo_and_feeds(papers, problems, hypotheses, solved_entries):
     add_url("progress.html", today, "0.6")
 
     for pp in papers:
-        lm = pp.get("accepted") or pp.get("last_reviewed") or pp.get("updated") or today
+        lm = pp.get("verified") or pp.get("last_reviewed") or pp.get("updated") or today
         prio = "0.9" if pp["editorial_status"] == "t-it-ready" else "0.6"
         add_url(f'papers/{pp["slug"]}.html', lm, prio)
         if pp["has_pdf"]:
@@ -2444,16 +2438,16 @@ def build_seo_and_feeds(papers, problems, hypotheses, solved_entries):
     )
     (SITE / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
 
-    # 3. Atom 1.0 feed (accepted papers, newest first)
-    accepted = sorted(
+    # 3. Atom 1.0 feed (verified papers, newest first)
+    verified = sorted(
         (pp for pp in papers if pp["editorial_status"] == "t-it-ready"),
-        key=lambda pp: (pp.get("accepted") or pp.get("updated") or "", pp["slug"]),
+        key=lambda pp: (pp.get("verified") or pp.get("updated") or "", pp["slug"]),
         reverse=True,
     )
-    feed_updated = ((accepted[0].get("accepted") or today)[:10] if accepted else today) + "T00:00:00Z"
+    feed_updated = ((verified[0].get("verified") or today)[:10] if verified else today) + "T00:00:00Z"
     entries = []
-    for pp in accepted:
-        pub = ((pp.get("accepted") or pp.get("updated") or today)[:10]) + "T00:00:00Z"
+    for pp in verified:
+        pub = ((pp.get("verified") or pp.get("updated") or today)[:10]) + "T00:00:00Z"
         link = f'{SITE_URL}papers/{pp["slug"]}.html'
         plain_title = _plain_title(pp["title_tex"])
         summary_txt = _plain_title(html.unescape(re.sub(r"<[^>]+>", "", pp.get("summary") or pp.get("abstract") or ""))).strip()

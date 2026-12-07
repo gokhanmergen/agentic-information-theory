@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generate Zenodo deposit metadata for the repository (.zenodo.json) and accepted papers.
+"""Generate Zenodo deposit metadata for the repository (.zenodo.json) and verified papers.
 
-Zenodo gives each accepted paper (and repository release) a permanent DOI, automatic
+Zenodo gives each verified paper (and repository release) a permanent DOI, automatic
 indexing in Google Scholar, OpenAlex, Semantic Scholar, DataCite, and OpenAIRE, and an
 archival bundle of PDF + LaTeX + Lean 4 verification context.
 
@@ -25,7 +25,7 @@ EMPLOYER_DISCLAIMER = (
     "of his employment with Alphabet Inc. The views expressed are his own and do not necessarily "
     "reflect those of his employer."
 )
-# Accepted manuscripts whose results are neither Lean-verified nor numerically proved
+# Validated manuscripts whose results are neither Lean-verified nor numerically proved
 # (a synthesis of known results; a methodology paper). They are not deposited on Zenodo.
 NOT_VERIFIED_SLUGS = {"bs-zic-capacity", "catalog-methodology"}
 
@@ -168,14 +168,14 @@ def paper_zenodo_metadata(d: pathlib.Path) -> dict | None:
             "title": title,
             "upload_type": "publication",
             "publication_type": "preprint",
-            "publication_date": meta.get("accepted") or meta.get("last_reviewed") or "2026-12-05",
+            "publication_date": meta.get("verified") or meta.get("accepted") or meta.get("last_reviewed") or "2026-12-05",
             "description": abstract,
             "creators": [{"name": AUTHOR_NAME}],
             "keywords": dedup_kw,
             "license": "cc-by-4.0",
             "access_right": "open",
             "notes": (
-                f"Accepted {kind} in Agentic Information Theory — Preprints. "
+                f"Verified {kind} in Agentic Information Theory — Preprints. "
                 "Prepared with the assistance of AI research agents under the author's direction; "
                 "the main results are validated by Lean 4 proofs or certified numerical computation "
                 "and cross-checked by independent agents. No separate human peer review was performed. "
@@ -210,7 +210,7 @@ def main() -> int:
                     json.dumps(payload, indent=2) + "\n", encoding="utf-8"
                 )
                 count += 1
-        print(f"Exported {count} accepted-paper Zenodo metadata files to {args.out_dir}")
+        print(f"Exported {count} verified-paper Zenodo metadata files to {args.out_dir}")
 
     if not args.write_repo_zenodo and not args.out_dir:
         ap.print_help()

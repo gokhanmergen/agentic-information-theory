@@ -1,15 +1,15 @@
 ---
 paper: zero-error-broadcast-c5
 editorial_status: t-it-ready
-accepted: 2026-12-05
+verified: 2026-12-05
 paper_type: note
 target_venue: "AI (Agentic) Trans. Inf. Theory (Note)"
 category: zero-error
 review_rounds: 2
 last_reviewed: 2026-12-05
 human_contributors: []
-verdict_summary: "Accepted as a Note (12 pages) after independent fresh-context adversarial refereeing and coordinator Lean 4 replay: Proposition 1, Lemma 1, and Theorems 1-4 (eq. (14)) match kernel-verified Lean 4 declarations with standard axioms only, settling the pentagon instance rho*(C_5) = 0 of Hu-Shayevitz Problem 2 via a per-codeword P-th moment bound."
-next_steps: "Accepted. Optional non-blocking hygiene: add a trailing run_cmd axiom guard to lean/InfoTheory/Solutions/ZeroErrorBroadcastChannel.lean."
+verdict_summary: "Verified as a Note (12 pages) after independent fresh-context adversarial refereeing and coordinator Lean 4 replay: Proposition 1, Lemma 1, and Theorems 1-4 (eq. (14)) match kernel-verified Lean 4 declarations with standard axioms only, settling the pentagon instance rho*(C_5) = 0 of Hu-Shayevitz Problem 2 via a per-codeword P-th moment bound."
+next_steps: "Verified. Optional non-blocking hygiene: add a trailing run_cmd axiom guard to lean/InfoTheory/Solutions/ZeroErrorBroadcastChannel.lean."
 tags: [zero-error, broadcast-channel, rho-capacity, free-lunch-point, pentagon, lovasz-theta]
 ---
 
@@ -17,7 +17,7 @@ tags: [zero-error, broadcast-channel, rho-capacity, free-lunch-point, pentagon, 
 
 ## Editorial Verdict
 
-- **Status:** `Accepted as a Note` (`t-it-ready`, `paper_type: note`, 12 pages in 12pt single-column `IEEEtran`)
+- **Status:** `Verified as a Note` (`t-it-ready`, `paper_type: note`, 12 pages in 12pt single-column `IEEEtran`)
 - **Target venue:** `AI (Agentic) Trans. Inf. Theory (Note)` — focused 12-page resolution of the pentagon instance $\rho^*(C_5) = 0$ of Hu–Shayevitz (2017) Problem 2
 - **Standalone compliance:** Zero codebase/catalog/agent leakage verified across `main.tex` and `references.bib`; 212-word single-paragraph abstract (0 displayed equations, 0 `\ref`/`\cite`); 6/6 `.bib` entries cited (0 uncited, 0 missing)
 - **Coordinator Lean 4 replay (2026-12-05):** `python3 scripts/verify_proof.py --verify zero-error-broadcast-channel` passed all gates: `VERIFIED zero-error-broadcast-channel: OK disproof of InfoTheory.Problems.ZeroErrorBroadcastChannel.Statement; axioms: #[propext, Quot.sound, Classical.choice] (leanchecker + CheckSolution passed)`. Every declaration cited from `Solutions/ZeroErrorBroadcastChannel.lean` is transitively audited by `CheckSolution` (`trustLevel := 0`), and `Known/Certificates/ZeroErrorBroadcastChannel.lean` is audited by `AuditKnown` + `leanchecker`.
@@ -53,7 +53,7 @@ tags: [zero-error, broadcast-channel, rho-capacity, free-lunch-point, pentagon, 
 
 ### Round 2 (2026-12-05, independent fresh-context adversarial referee pass)
 - Unfolded every Lean definition (`Distinguishable`, `IsPentagonBroadcastCode`, `InPentagonRegion`, `Statement`, `gg`, `uu`, `γ`, `UU`, `Γ`) and re-derived every proof and printed constant (`0.5805`, `0.8090`, `4.045`, `0.5528`, `1.5447`, `-0.3219`). Confirmed faithfulness to Hu–Shayevitz (2017) and novelty.
-- **Issues identified & fixed before acceptance:**
+- **Issues identified & fixed before validation:**
   1. Kept Theorem 4's formal statement strictly to Lean-verified eq. (14) and moved the closedness deduction ($C_\rho(C_5) < \tfrac12\log_2 5$ for $\rho \in (0, \log_2 5]$ and $\rho^*(C_5) = 0$) to explicit 2-line post-proof prose, clarifying the exact boundary in Remark 1.
   2. Restricted Lemma 1(2) and (3e) to $P \ge 1$ (eliminating the $0^0$ convention ambiguity in the $1 + 2g^P$ parenthetical).
   3. Fixed BibTeX author formatting (`Rumsey, Jr., H. C.` and `M. {Le Treust}`) and added complete published IEEE TIT metadata (`vol. 72, no. 3, pp. 1411--1436, Mar. 2026`) for `Charpenay2026`.

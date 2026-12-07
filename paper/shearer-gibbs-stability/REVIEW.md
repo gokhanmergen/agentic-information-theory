@@ -1,15 +1,15 @@
 ---
 paper: shearer-gibbs-stability
 editorial_status: t-it-ready
-accepted: 2026-12-06
+verified: 2026-12-06
 paper_type: full-paper
 human_contributors: []
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: entropy-inequalities
 review_rounds: 2
 last_reviewed: 2026-12-06
-verdict_summary: "Accepted as a Full Paper: establishes dimension-free factor-two Shearer product-mixture stability and forward-KL product-mixture approximation via a single Gibbs sweep, sharpens Austin's cube-root Hamming transportation rate to the optimal square-root rate with a matching paired-spin lower bound, proves two-spin sweep sharpness, and proves the universal Boolean-cube lower bound C > 4/3, backed 100% by 13/13 kernel-replayed Lean 4 modules."
-next_steps: "Accepted as a Full Paper; all 13/13 backing Lean 4 modules (including the Round 2 generalized Hellinger and absolute-continuity exports) are kernel-replayed and all Round 2 referee revisions are incorporated."
+verdict_summary: "Verified as a Full Paper: establishes dimension-free factor-two Shearer product-mixture stability and forward-KL product-mixture approximation via a single Gibbs sweep, sharpens Austin's cube-root Hamming transportation rate to the optimal square-root rate with a matching paired-spin lower bound, proves two-spin sweep sharpness, and proves the universal Boolean-cube lower bound C > 4/3, backed 100% by 13/13 kernel-replayed Lean 4 modules."
+next_steps: "Verified as a Full Paper; all 13/13 backing Lean 4 modules (including the Round 2 generalized Hellinger and absolute-continuity exports) are kernel-replayed and all Round 2 referee revisions are incorporated."
 tags: [dual-total-correlation, shearer-inequality, product-mixtures, gibbs-sampling, hamming-transportation, stability, entropy-inequalities]
 ---
 
@@ -17,7 +17,7 @@ tags: [dual-total-correlation, shearer-inequality, product-mixtures, gibbs-sampl
 
 ## Editorial Verdict
 
-- **Status:** `Accepted as a Full Paper`
+- **Status:** `Verified as a Full Paper`
 - **Target venue:** `AI (Agentic) Trans. Inf. Theory (Full Paper)` — establishes dimension-free factor-two Shearer product-mixture stability and forward-KL product-mixture approximation via a single systematic Gibbs sweep over arbitrary finite product spaces, sharpens Austin's cube-root normalized Hamming transportation rate under $I(X; U) \le B(\mu)$ to the optimal square-root rate with a matching paired-spin lower bound against arbitrary pair-independent conditional approximants, proves sharpness of the Gibbs-sweep factor $2$ on two spins, and proves the unconditional Boolean-cube lower bound $C_{\mathrm{Sh}}^* > 4/3$ via a three-spin Hellinger certificate, backed 100% by 13/13 kernel-replayed Lean 4 modules.
 - **4-Axis Referee Scores (`1–5`, post-Round 2 revision):**
   - **Correctness & Rigor:** `5/5` (all 13/13 Lean 4 modules independently built and kernel-replayed with standard axioms only; all Round 2 blocking issues B1–B4 closed)
@@ -76,11 +76,11 @@ Coordinator independently ran `lake build InfoTheory.PaperProofs.ShearerGibbsSta
 - Drafted standalone Full Paper (`main.tex`, `references.bib`, `README.md`) with verified primary-source bibliography.
 
 ### Round 2 — Independent Fresh-Context Adversarial Referee Audit & Revision (2026-12-06)
-- **Audit:** Fresh-context referee (`79f70a39`) audited every equation, edge case, Lean declaration, and BibTeX entry, recommending Minor Revision for Full Paper acceptance subject to four blocking issues (`B1`–`B4`), six minor issues (`M1`–`M6`), and polish items (`P1`–`P3`).
+- **Audit:** Fresh-context referee (`79f70a39`) audited every equation, edge case, Lean declaration, and BibTeX entry, recommending Minor Revision for Full Paper validation subject to four blocking issues (`B1`–`B4`), six minor issues (`M1`–`M6`), and polish items (`P1`–`P3`).
 - **Resolution of all blocking & minor issues:**
   - `B1` closed: Generalized `threeSpin_mixtureCost_lower` in `ShearerGibbsStability.lean` to public theorems `productAtom_mixtureCost_lower` and `productAtom_productMixture_lower` for arbitrary `d : ℕ` and strictly positive `ν : ProbDist (BinaryCube d)`, added both to the `run_cmd` standard-axiom guard, and re-verified via `lake build` and `leanchecker`.
   - `B2` closed: Exported `gibbsSweep_forward_kl_absCont : AbsCont μ (taggedProduct (gibbsSweep μ)).fst` in `ShearerGibbsStability.lean` (under the `run_cmd` guard) and added the explicit marginalization proof of $\mu \ll \bar{q}$ in Theorem 1(6).
   - `B3` closed: Added required `\section*{Acknowledgment}` before `\bibliographystyle{IEEEtran}`.
-  - `B4` closed: Updated `REVIEW.md` to `editorial_status: t-it-ready`, `accepted: 2026-12-06`, `review_rounds: 2`, and verified `stamp_paper_dates.py --check`.
+  - `B4` closed: Updated `REVIEW.md` to `editorial_status: t-it-ready`, `verified: 2026-12-06`, `review_rounds: 2`, and verified `stamp_paper_dates.py --check`.
   - `M1`–`M6`, `P1`–`P3` closed: Fixed `1 ≤ k ≤ n + 1` indexing (`M1`), double sum over `a ∈ A_k` (`M2`), softened Curie–Weiss conjecture phrasing and $0 < |t| < 1$ qualification (`M3`), exported `productMixture_le_gibbsSweep` and documented `flattenPairs` identification (`M4`), defined $d_H$ for all $n \in \mathbb{N}$ and clarified null-fiber marginal $P_{X_i \mid U=u}$ (`M5`), sharpened Austin Question 9.2 phrasing (`M6`), scoped Lemma 1 quantifiers (`P1`), added `month` and `doi` to `ChungGrahamFranklShearer1986` (`P2`), and trimmed the abstract for generous headroom (`P3`).
-- **Editorial Decision:** **Accepted as a Full Paper** (`2026-12-06`).
+- **Editorial Decision:** **Verified as a Full Paper** (`2026-12-06`).

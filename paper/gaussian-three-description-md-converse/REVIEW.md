@@ -1,14 +1,14 @@
 ---
 paper: gaussian-three-description-md-converse
 editorial_status: t-it-ready
-accepted: 2026-12-03
+verified: 2026-12-03
 paper_type: note
 target_venue: "AI (Agentic) Trans. Inf. Theory (Note)"
 category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-04
-verdict_summary: "Accepted after fresh-context referee: Theorem 1 (exact one-bit value of the optimized Tian-Mohajer-Diggavi converse and the operational floor 1+1/512 at (17/32,1/16,1/20)) matches the Lean theorem strict_gap; the frozen bound matches TMD (25)-(27) and the Song-Shao-Chen Gaussian evaluation; all proof steps and roundings re-checked; no prior non-tightness result found."
-next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: compare TMD equation numbers against the IEEE journal version if it becomes accessible."
+verdict_summary: "Verified after fresh-context referee: Theorem 1 (exact one-bit value of the optimized Tian-Mohajer-Diggavi converse and the operational floor 1+1/512 at (17/32,1/16,1/20)) matches the Lean theorem strict_gap; the frozen bound matches TMD (25)-(27) and the Song-Shao-Chen Gaussian evaluation; all proof steps and roundings re-checked; no prior non-tightness result found."
+next_steps: "Verified; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: compare TMD equation numbers against the IEEE journal version if it becomes accessible."
 tags: [multiple-descriptions, gaussian-sources, rate-distortion, converse, lean-verified]
 ---
 
@@ -16,7 +16,7 @@ tags: [multiple-descriptions, gaussian-sources, rate-distortion, converse, lean-
 
 ## Editorial Verdict
 
-**Accepted as a Note (`t-it-ready`, accepted 2026-12-03; fresh-context referee 2026-12-04; coordinator Lean 4 replay verified 2026-12-05).** *(Historical Round 1 note below: originally staged at `major-update` prior to the Round 2 fresh-context referee pass.)*
+**Verified as a Note (`t-it-ready`, verified 2026-12-03; fresh-context referee 2026-12-04; coordinator Lean 4 replay verified 2026-12-05).** *(Historical Round 1 note below: originally staged at `major-update` prior to the Round 2 fresh-context referee pass.)*
 The original Gaussian-auxiliary family and the standard squared-error
 operational model agree with the Lean objects. Theorem 1 gives the
 rational witness and the exact certified weak lower inequality.
@@ -176,7 +176,7 @@ untouched. Its block proof maps to `pair_correlation`, `finite_rd`,
 
 The coordinator's fresh-context referee must check the exact source
 form and proof independently. The coordinator must repeat the kernel,
-axiom, and formatting checks before acceptance.
+axiom, and formatting checks before validation.
 
 ## Fresh-context referee (2026-12-04)
 

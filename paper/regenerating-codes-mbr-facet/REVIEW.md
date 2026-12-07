@@ -1,14 +1,14 @@
 ---
 paper: regenerating-codes-mbr-facet
 editorial_status: t-it-ready
-accepted: 2026-12-06
+verified: 2026-12-06
 paper_type: full-paper
 target_venue: "Full-Paper Preprint"
 category: network-coding
 review_rounds: 2
 last_reviewed: 2026-12-06
 human_contributors: []
-verdict_summary: "Accepted as Full-Paper Preprint after Pass-2 fresh-context adversarial referee audit and full coordinator Lean 4 kernel replay (8/8 modules, 265 public theorems, standard axioms only). Proves the universal pure-Shannon MBR-adjacent supporting inequality for all 3 <= k <= d < n directly from the original-variable Shannon outer bound, settling exact-repair optimality along the entire MBR-to-Cascade (mode 1 to mode 2) segment; all four Pass-2 blocking items (c_bw(d) sign/term fix, 6-author Sasidharan et al. citation, R_exact definition and Corollary 1 proof/scoping, and ledger completeness) resolved."
+verdict_summary: "Verified Full-Paper Preprint after Pass-2 fresh-context adversarial referee audit and full coordinator Lean 4 kernel replay (8/8 modules, 265 public theorems, standard axioms only). Proves the universal pure-Shannon MBR-adjacent supporting inequality for all 3 <= k <= d < n directly from the original-variable Shannon outer bound, settling exact-repair optimality along the entire MBR-to-Cascade (mode 1 to mode 2) segment; all four Pass-2 blocking items (c_bw(d) sign/term fix, 6-author Sasidharan et al. citation, R_exact definition and Corollary 1 proof/scoping, and ledger completeness) resolved."
 next_steps: "Ready for publication; future work may extend the dual-contraction method to Cascade modes mu >= 2 when d > k."
 tags: [regenerating-codes, exact-repair, distributed-storage, shannon-outer-bound, cascade-codes, polymatroids]
 ---
@@ -17,7 +17,7 @@ tags: [regenerating-codes, exact-repair, distributed-storage, shannon-outer-boun
 
 ## Editorial Verdict
 
-- **Status:** **Accepted as Full-Paper Preprint** (`t-it-ready`, `paper_type: full-paper`, accepted `2026-12-06`).
+- **Status:** **Verified Full-Paper Preprint** (`t-it-ready`, `paper_type: full-paper`, verified `2026-12-06`).
 - **Four-Axis *IEEE T-IT* Scores (Post-Pass-2 Revision):**
   - **Correctness & Rigor:** `5 / 5` — Every numbered theorem, proposition, lemma, definition, algebraic identity, and the $(4, 8)$ quantitative benchmark matches Lean 4 and exact rational arithmetic 1-to-1; coordinator `lake build` and individual `lake env leanchecker` replays passed on all 8/8 modules (265 public theorems, standard axioms `propext`, `Classical.choice`, `Quot.sound` only); all Pass-2 blocking defects resolved.
   - **Originality & Technical Novelty:** `4 / 5` — Clean, genuinely original analytic converse across the entire open two-parameter regime $4 \le k < d < n$, combining local ordered-repair increments, an explicit nonnegative $\ell_\infty$-contraction of modulus $(3t+1)/(3t+3) < 1$, an exact conservation law, and two-profile slope identification with positive determinant $\Delta = (k-1)(k+2t)/2$.

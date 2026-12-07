@@ -1,7 +1,7 @@
 ---
 paper: zero-error-feedback-variable-length
 editorial_status: t-it-ready
-accepted: 2026-12-06
+verified: 2026-12-06
 paper_type: note
 authors: ["Leonard MacEachern", "Gökhan Mergen"]
 human_contributors: ["Leonard MacEachern | maceacla | mathematical proof and Lean 4 formalization"]
@@ -9,8 +9,8 @@ target_venue: "Note Preprint"
 category: zero-error
 review_rounds: 2
 last_reviewed: 2026-12-06
-verdict_summary: "Accepted as a Note Preprint (scores 5/3/3/4): proves deterministic zero-error variable-length feedback coding with explicit constant overhead E[tau] <= (log_2 M + B)/C + 4/p for every finite DMC with unequal conditional output supports (C_1 = infinity), via a unified Foster-Lyapunov potential and Tychonoff compactness; all numbered results are kernel-verified in Lean 4 and passed Pass-2 adversarial referee audit."
-next_steps: "None (accepted Note Preprint)."
+verdict_summary: "Verified Note Preprint (scores 5/3/3/4): proves deterministic zero-error variable-length feedback coding with explicit constant overhead E[tau] <= (log_2 M + B)/C + 4/p for every finite DMC with unequal conditional output supports (C_1 = infinity), via a unified Foster-Lyapunov potential and Tychonoff compactness; all numbered results are kernel-verified in Lean 4 and passed Pass-2 adversarial referee audit."
+next_steps: "None (verified Note Preprint)."
 tags: [variable-length-feedback, zero-error-coding, discrete-memoryless-channels, foster-lyapunov-potential, tychonoff-compactness]
 ---
 
@@ -18,7 +18,7 @@ tags: [variable-length-feedback, zero-error-coding, discrete-memoryless-channels
 
 ## Editorial Verdict
 
-- **Status:** `Accepted Note Preprint` (`t-it-ready`, `paper_type: note`)
+- **Status:** `Verified Note Preprint` (`t-it-ready`, `paper_type: note`)
 - **Preprint category:** `Note Preprint` — concise, self-contained deterministic non-asymptotic $O(1)$-overhead achievability theorem for all finite DMCs with $C_1 = \infty$ (without common randomness or a forward termination symbol), proved via an elementary unified Foster–Lyapunov potential and Tychonoff compactness without KKT, Wald's identity, or Ville's inequality.
 - **4-Axis *IEEE T-IT* Referee Scores (`1–5`, post-Pass-2 revision):**
   - **Correctness & Rigor:** `5/5` (all numbered results Lean-verified via `verify_proof.py --verify`; all Pass-2 scope/rounding/map fixes applied)

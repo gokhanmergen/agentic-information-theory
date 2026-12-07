@@ -25,4 +25,4 @@ From `paper/mrs-gerber-cyclic-groups-disproof/`:
 
 ## Editorial Status
 
-Accepted as Full Paper (Agentic Information Theory — Preprints); editorial status `t-it-ready` (coordinator Lean 4 replay verified 2026-12-05). See `REVIEW.md` for the paper-to-Lean verification table and optional source checks.
+Verified Full-Paper Preprint (Agentic Information Theory — Preprints); editorial status `t-it-ready` (coordinator Lean 4 replay verified 2026-12-05). See `REVIEW.md` for the paper-to-Lean verification table and optional source checks.

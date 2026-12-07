@@ -1,7 +1,7 @@
 ---
 paper: exact-common-information-nonattainment
 editorial_status: t-it-ready
-accepted: 2026-12-03
+verified: 2026-12-03
 paper_type: note
 human_contributors: []
 target_venue: "AI (Agentic) Trans. Inf. Theory (Note)"
@@ -9,7 +9,7 @@ category: source-coding
 review_rounds: 6
 last_reviewed: 2026-12-03
 verdict_summary: "Round 5 (2026-12-03): revised after a fresh-context referee (MAJOR REVISION on significance, no math errors). The main Lean-verified theorem is now the uniform chain bound G1(P^n) >= G1(P) + (n-1)h(3/4) for SBES(3/4); with the Lean-verified one-letter gap G1(P) >= h(3/4) + 1/(512 ln 2), the total excess is >= 0.0028 bits at every n (>= 0.188 with the cited KLE value), bracketed against the O(log n) shell-covering achievability. 12-page note; every numbered result maps to a Lean declaration or a citation."
-next_steps: "None for acceptance. Optional: formalize Wyner tensorization (promoting the general chain inequality of Remark 2) and G_1(SBES(3/4)) = 1."
+next_steps: "None for validation. Optional: formalize Wyner tensorization (promoting the general chain inequality of Remark 2) and G_1(SBES(3/4)) = 1."
 tags: [common-information, exact-common-information, lean4, finite-blocklength, note]
 ---
 
@@ -17,7 +17,7 @@ tags: [common-information, exact-common-information, lean4, finite-blocklength, 
 
 ## Editorial Verdict
 
-**Accepted as a Note (`t-it-ready`, 2026-12-03; see Round 5–6 acceptance log below).** Every numbered theorem, lemma, and corollary matches a kernel-verified Lean 4 declaration (`Solutions/CommonInformationExactVsWyner.lean` and `PaperProofs/ExactCommonInformationNonattainment.lean`).
+**Verified as a Note (`t-it-ready`, 2026-12-03; see Round 5–6 validation log below).** Every numbered theorem, lemma, and corollary matches a kernel-verified Lean 4 declaration (`Solutions/CommonInformationExactVsWyner.lean` and `PaperProofs/ExactCommonInformationNonattainment.lean`).
 
 ### Historical Round 1 Assessment (Superseded by Rounds 2–6)
 
@@ -65,7 +65,7 @@ Policy update (2026-12-02): human sign-off is no longer part of the process (AI 
 
 ## Reclassification (2026-12-03)
 
-Reclassified 2026-12-03 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. Closest to acceptance as a note: its main theorem already has a kernel-verified Lean proof; remove repository references from main.tex and run a fresh referee pass.
+Reclassified 2026-12-03 from the retired technical-note tier to In review/revision. To be verified as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. Closest to validation as a note: its main theorem already has a kernel-verified Lean proof; remove repository references from main.tex and run a fresh referee pass.
 
 ## Round 4 — Note preparation (2026-12-03)
 
@@ -303,9 +303,9 @@ Other checks:
 - The §1.6 gate is unchanged. Every numbered lemma, theorem and corollary is still the $e=3/4$ Lean-backed set. All new general material is in remarks labelled "not formally verified".
 - Lean was not re-run this round.
 
-## Acceptance (2026-12-03)
+## Validation (2026-12-03)
 
-Accepted as a **note** (12 pages) by the coordinator.
+Marked verified as a **note** (12 pages) by the coordinator.
 - **Referee 1** (Round 4): major revision on significance. Addressed in Round 5, where the uniform-in-n chain bound was
   proved in Lean.
 - **Referee 2** (fresh context): minor revision. It found no mathematical errors and confirmed every statement against

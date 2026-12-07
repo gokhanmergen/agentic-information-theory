@@ -1,15 +1,15 @@
 ---
 paper: holder-kl-log-free-risk
 editorial_status: t-it-ready
-accepted: 2026-12-06
+verified: 2026-12-06
 paper_type: note
 human_contributors: []
 target_venue: "AI (Agentic) Trans. Inf. Theory (Note)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-06
-verdict_summary: "Accepted as a Note: resolves the logarithmic gap in forward KL minimax risk for seminorm-only Hölder densities without a density floor across all dimensions, smoothness orders, and radii, backed 100% by 22/22 kernel-replayed Lean 4 modules."
-next_steps: "Accepted as a Note; all 22 backing Lean 4 modules are kernel-replayed and all Round 2 referee revisions are incorporated."
+verdict_summary: "Verified as a Note: resolves the logarithmic gap in forward KL minimax risk for seminorm-only Hölder densities without a density floor across all dimensions, smoothness orders, and radii, backed 100% by 22/22 kernel-replayed Lean 4 modules."
+next_steps: "Verified as a Note; all 22 backing Lean 4 modules are kernel-replayed and all Round 2 referee revisions are incorporated."
 tags: [density-estimation, kl-divergence, minimax-risk, holder-class, metric-entropy, universal-prediction]
 ---
 
@@ -17,7 +17,7 @@ tags: [density-estimation, kl-divergence, minimax-risk, holder-class, metric-ent
 
 ## Editorial Verdict
 
-- **Status:** `Accepted as a Note`
+- **Status:** `Verified as a Note`
 - **Target venue:** `AI (Agentic) Trans. Inf. Theory (Note)` — concise, sharp resolution of the $(\ln n)^{d/(\beta+d)}$ gap in nonparametric forward KL risk across all $(d, \beta, L)$ via one-sided additive normalization of proper uniform covers, together with a self-contained uniform entropy proof and a matching open-zero-cube lower bound. Appropriate as a **Note** rather than a Full Paper because the three ingredients (Kolmogorov–Tikhomirov sup-norm entropy, Bayes predictive averaging, and hypercube bump packing) have classical roots and their synthesis is tight and self-contained.
 - **4-Axis Referee Scores (`1–5`):**
   - **Correctness & Rigor:** `5/5` (all proofs and 22/22 Lean 4 modules independently kernel-replayed; B1–B2 and M1–M6 resolved)
@@ -77,4 +77,4 @@ Coordinator independently ran `lake build InfoTheory.PaperProofs.HolderKlLogFree
   3. **M3 & M4:** Specified the $\ell$-linear operator norm induced by $\|\cdot\|_\infty$ and $\|e_{u_q}\|_\infty = 1$ in Theorem 2's proof, stated the $C^\ell$ extension $g_b$ and vanishing of $D^\ell v_{i,b_i}$ outside $\overline{B}_\infty(z_{i,b_i}, h)$, renamed bumps $u_{i,b_i} \to v_{i,b_i}$ to avoid colliding with multi-index $u$, and distinguished $\{x : \varphi(x) \neq 0\} = B_\infty(0,1)$ from closed support $\supp(\varphi) = \overline{B}_\infty(0,1)$.
   4. **M5 & M6:** Added explicit `"for every n >= 0"` in Lemma 1(2), expanded the Lemma 1(2) Lean map in `REVIEW.md` with the `Predictor.lean` declarations, and standardized author initials across all 7 entries in `references.bib`.
   5. **P1–P4:** Unified `\ln` throughout `main.tex`, renamed segment parameter $\tau$ and cluster $\mathcal{C}_g$ in Proposition 2, clarified strict positivity of $Q_N$ after Theorem 1(2), and specified origin-centered closed balls in Proposition 2 Step 3.
-- **Final disposition:** Accepted as a Note (`editorial_status: t-it-ready`, `paper_type: note`).
+- **Final disposition:** Verified as a Note (`editorial_status: t-it-ready`, `paper_type: note`).

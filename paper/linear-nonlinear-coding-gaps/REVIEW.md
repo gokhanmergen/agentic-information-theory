@@ -1,14 +1,14 @@
 ---
 paper: linear-nonlinear-coding-gaps
 editorial_status: t-it-ready
-accepted: 2026-12-03
+verified: 2026-12-03
 paper_type: note
 target_venue: "AI (Agentic) Trans. Inf. Theory (Note)"
 category: network-coding
 review_rounds: 2
 last_reviewed: 2026-12-04
-verdict_summary: "Accepted: all four numbered results match verified Lean declarations, every printed proof checks, and the paper now states plainly that the near-linear exponent is also reachable from Lubetzky-Stav and Bukh-Cox fits, claiming the uniform complement certificate and first explicit answer to the Blasiak-Kleinberg-Lubetzky question."
-next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05)."
+verdict_summary: "Verified: all four numbered results match verified Lean declarations, every printed proof checks, and the paper now states plainly that the near-linear exponent is also reachable from Lubetzky-Stav and Bukh-Cox fits, claiming the uniform complement certificate and first explicit answer to the Blasiak-Kleinberg-Lubetzky question."
+next_steps: "Verified; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05)."
 tags: [index-coding, network-coding, vector-linear, minrank, finite-fields, zero-error]
 ---
 
@@ -113,7 +113,7 @@ The two new remarks (Remark 1, Remark 2) are labelled "not formally verified" as
 
 The round-1 ledger above already conceded that the exponent follows from earlier tools, but `main.tex` did not say so. Its introduction implied that the two-component construction was needed for the exponent. I checked Bukh–Cox arXiv:1802.00476v2: Prop. 17(1)–(3) (B_n^{p,q} graphs; the root product for characteristic > p), Lemma 18 and Thm. 19. Combining them with LS prime-power fits and Lemma 2 gives n^{1-O(η)} with a number of components that grows as η→0. I re-derived this route: the selected-degree ratio is 1/(P+1) or below 1/Q, and the complement-degree ratio is 1/(P+1) or below 1/P. It is now Remark 2, labelled not formally verified, and the introduction states plainly that the exponent is reachable this way. A demanding referee would also note that Lemma 1 is a binomial-Vandermonde observation: det = (-P)^{d(d+1)/2}. That is now Remark 1, so the paper does not oversell the "affine substitution".
 
-Searches covered vector-linear versus nonlinear index coding at n^{1-ε} over all fields, follow-ups to the BKL question in 2025–26, and minrank, complement and fractional Haemers separation. Results included BKL arXiv:1108.2489, Blasiak et al. arXiv:1004.1379, SAD arXiv:1402.3898, arXiv:2510.18737 and arXiv:2512.13615. None states an n^{1-ε} all-field vector-linear separation. **Assessment.** The theorem settles the exponent in an explicitly published, frequently cited question (BKL 2011), and as far as we can find it has not appeared in print. The proof is short, self-contained and fully formalized, and the framing is now honest about how close the earlier tools come. That is adequate for acceptance as a short regular paper or correspondence. The technique alone would not carry a long paper.
+Searches covered vector-linear versus nonlinear index coding at n^{1-ε} over all fields, follow-ups to the BKL question in 2025–26, and minrank, complement and fractional Haemers separation. Results included BKL arXiv:1108.2489, Blasiak et al. arXiv:1004.1379, SAD arXiv:1402.3898, arXiv:2510.18737 and arXiv:2512.13615. None states an n^{1-ε} all-field vector-linear separation. **Assessment.** The theorem settles the exponent in an explicitly published, frequently cited question (BKL 2011), and as far as we can find it has not appeared in print. The proof is short, self-contained and fully formalized, and the framing is now honest about how close the earlier tools come. That is adequate for validation as a short regular paper or correspondence. The technique alone would not carry a long paper.
 
 ### Standards and compilation
 

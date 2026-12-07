@@ -75,7 +75,7 @@ Information Theory* standards and two-pass peer-review workflow in
    Lean harness scripts, `REVIEW.md`, or internal agent workflows.
 3. Compile cleanly with `tectonic -X compile main.tex` (0 errors, 0 undefined citations/refs,
    0 overfull hboxes).
-4. Record structured editorial metadata (`editorial_status`, `accepted`, `paper_type`,
+4. Record structured editorial metadata (`editorial_status`, `verified`, `paper_type`,
    `human_contributors`, `target_venue`, `category`, `review_rounds`, `last_reviewed`,
    `verdict_summary`, `next_steps`, `tags`) in `paper/<slug>/REVIEW.md` frontmatter and a
    `**Plain-language summary:**` line in `paper/<slug>/README.md`, stamp dates via

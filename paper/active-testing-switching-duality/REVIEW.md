@@ -1,15 +1,15 @@
 ---
 paper: active-testing-switching-duality
 editorial_status: t-it-ready
-accepted: 2026-12-05
+verified: 2026-12-05
 paper_type: full-paper
 human_contributors: []
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: statistical-info-theory
 review_rounds: 3
 last_reviewed: 2026-12-05
-verdict_summary: "Accepted as a Full Paper (35 pages) after independent coordinator Lean 4 replay (261/261 built modules leanchecker-verified, 823-declaration run_cmd standard-axiom guard), exact-rational certification, and fresh-context adversarial refereeing: all seven numbered results match Lean statements (with audited Shevtsova Berry-Esseen premise)."
-next_steps: "Accepted. Zero blocking items remain."
+verdict_summary: "Verified as a Full Paper (35 pages) after independent coordinator Lean 4 replay (261/261 built modules leanchecker-verified, 823-declaration run_cmd standard-axiom guard), exact-rational certification, and fresh-context adversarial refereeing: all seven numbered results match Lean statements (with audited Shevtsova Berry-Esseen premise)."
+next_steps: "Verified. Zero blocking items remain."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -17,7 +17,7 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 
 ## Editorial Verdict
 
-- **Status:** `Accepted as Full Paper` (`t-it-ready`, `paper_type: full-paper`, 35 pages in 12pt single-column `IEEEtran`)
+- **Status:** `Verified as a Full Paper` (`t-it-ready`, `paper_type: full-paper`, 35 pages in 12pt single-column `IEEEtran`)
 - **Target venue:** AI (Agentic) Trans. Inf. Theory (Full Paper)
 - **Standalone compliance:** Zero codebase/catalog/repo/AI-agent leakage verified programmatically across `main.tex` and `references.bib`; 231-word single-paragraph abstract (0 displayed equations, 0 `\ref`/`\cite`), 18/18 `.bib` entries cited (0 uncited, 0 missing), 0 non-ASCII characters; `README.md` reference count synced to 18
 - **Coordinator Lean 4 replay (2026-12-05):** `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality` (8,359 jobs, trailing `run_cmd` axiom guard checking 823 distinct declarations against `{propext, Classical.choice, Quot.sound}` passed) + independent `leanchecker` replay on all **261/261** built modules (`ActiveTestingSwitchingDuality` + 260 Support modules) passed with exit code 0.
@@ -27,11 +27,11 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Round 3 (2026-12-05, independent fresh-context adversarial referee pass + coordinator Lean replay)
 
 - **Lean-to-paper content match (§1.6):** Unfolded definitions across `Tree`, `DwellLP`, `Attainment`, `MacroModel`, `MacroscopicDuality`, `CausalTrace/Likelihood`, `ObservationLaws`, `WeightedDeficit`, `BerryEsseen`, `OneEpochFloor`, `GraphPeeling`, `FixedPrefixDeployment*`, and `FixedPrefixCyclicResult`. Confirmed **7/7 MATCH** (Lemma 1, Theorem 1, Proposition 1 + exact-rational NUMERIC constants, Lemma 2, Lemma 3 with audited `ShevtsovaBerryEsseen`, Theorems 2–3), with Remarks 1–2 explicitly labelled "not formally verified".
-- **Surgical fixes applied before acceptance:**
+- **Surgical fixes applied before validation:**
   1. Added mandatory §1.4 Lean 4 / certified-numerics validation disclosure to `\thanks` (`main.tex:43–46`) and `\section*{Acknowledgment}` (`main.tex:977–980`).
   2. Tightened outward rounding of Monte Carlo standard error upper bound in Section V-B (`\le 0.021` → `\le 0.022`, covering `0.0211` at $L = 10^{64}$).
   3. Updated `README.md` bibliography count from `17` to `18`.
-- **Disposition:** Accepted as `t-it-ready` (`paper_type: full-paper`, 35 pages).
+- **Disposition:** Verified (`t-it-ready`) (`paper_type: full-paper`, 35 pages).
 
 ## Current formal coverage (2026-12-04)
 

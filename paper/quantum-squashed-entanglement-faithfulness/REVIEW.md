@@ -1,7 +1,7 @@
 ---
 paper: quantum-squashed-entanglement-faithfulness
 editorial_status: t-it-ready
-accepted: 2026-12-06
+verified: 2026-12-06
 paper_type: full-paper
 authors: ["Leonard MacEachern", "Gökhan Mergen"]
 human_contributors: ["Leonard MacEachern | maceacla | mathematical proof and Lean 4 formalization"]
@@ -9,8 +9,8 @@ target_venue: "Full-Paper Preprint"
 category: quantum-info
 review_rounds: 2
 last_reviewed: 2026-12-06
-verdict_summary: "Accepted as a Full-Paper Preprint (scores 5/4/4/4): proves the optimal inverse-minimum-dimension faithfulness bound E_sq(rho) >= T(rho, SEP)^2 / (6 min(d_A, d_B) ln 2) via a self-contained 12-atom complex Gaussian quadrature, quadratic score tilt, twice-pinched recovery, potential cancellation, and resolvent-integral Umegaki DPI; all numbered results are kernel-verified in Lean 4 and passed Pass-2 adversarial referee audit."
-next_steps: "None (accepted Full-Paper Preprint)."
+verdict_summary: "Verified Full-Paper Preprint (scores 5/4/4/4): proves the optimal inverse-minimum-dimension faithfulness bound E_sq(rho) >= T(rho, SEP)^2 / (6 min(d_A, d_B) ln 2) via a self-contained 12-atom complex Gaussian quadrature, quadratic score tilt, twice-pinched recovery, potential cancellation, and resolvent-integral Umegaki DPI; all numbered results are kernel-verified in Lean 4 and passed Pass-2 adversarial referee audit."
+next_steps: "None (verified Full-Paper Preprint)."
 tags: [squashed-entanglement, quantum-information, faithfulness, one-way-locc, gaussian-quadrature, spectral-pinching]
 ---
 
@@ -18,7 +18,7 @@ tags: [squashed-entanglement, quantum-information, faithfulness, one-way-locc, g
 
 ## Editorial Verdict
 
-- **Status:** `Accepted Full-Paper Preprint` (`t-it-ready`, `paper_type: full-paper`)
+- **Status:** `Verified Full-Paper Preprint` (`t-it-ready`, `paper_type: full-paper`)
 - **Preprint category:** `Full-Paper Preprint` — settles the sharp inverse-minimum-dimension exponent $\alpha = 1$ for quadratic trace-distance faithfulness of squashed entanglement via a completely self-contained, black-box-free, reusable proof architecture (12-atom complex Gaussian quadrature, quadratic score tilt, Petz-free one-way entropy-gain theorem, and resolvent-integral Umegaki DPI).
 - **4-Axis *IEEE T-IT* Referee Scores (`1–5`, post-Pass-2 revision):**
   - **Correctness & Rigor:** `5/5` (all numbered results Lean-verified via `verify_proof.py --verify`; all Pass-2 mathematical/citation fixes applied)

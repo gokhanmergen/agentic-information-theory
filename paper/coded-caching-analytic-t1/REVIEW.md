@@ -1,14 +1,14 @@
 ---
 paper: coded-caching-analytic-t1
 editorial_status: t-it-ready
-accepted: 2026-12-06
+verified: 2026-12-06
 paper_type: note
 target_venue: "Note Preprint"
 category: network-coding
 review_rounds: 2
 last_reviewed: 2026-12-06
 human_contributors: []
-verdict_summary: "Accepted as Note Preprint after Pass-2 fresh-context adversarial referee audit and full coordinator Lean 4 kernel replay (8/8 modules, standard axioms only). Proves a parameter-uniform analytic coded-placement converse settling R*(N, K, N/K) = (K - 1)/2 for all K >= 7 with ceil((K-1)^2/2) <= N <= C(K, 2), plus (5, 4) and (13, 6), strictly improving YMA (2019) Thm. 2 on floor((K-1)/2) new file counts per K >= 7; all six Pass-2 blocking items (Lemma 3 arithmetic fixes, YMA Thm. 2 slope sign, YMA Thm. 4 second branch, and demoting the unformalized YMA comparison to a labeled Remark) and all five polish items resolved."
+verdict_summary: "Verified Note Preprint after Pass-2 fresh-context adversarial referee audit and full coordinator Lean 4 kernel replay (8/8 modules, standard axioms only). Proves a parameter-uniform analytic coded-placement converse settling R*(N, K, N/K) = (K - 1)/2 for all K >= 7 with ceil((K-1)^2/2) <= N <= C(K, 2), plus (5, 4) and (13, 6), strictly improving YMA (2019) Thm. 2 on floor((K-1)/2) new file counts per K >= 7; all six Pass-2 blocking items (Lemma 3 arithmetic fixes, YMA Thm. 2 slope sign, YMA Thm. 4 second branch, and demoting the unformalized YMA comparison to a labeled Remark) and all five polish items resolved."
 next_steps: "Ready for publication; future work may harness higher-width telescopes G_d (d >= 3) to reach smaller file counts N = o(K^2) and higher memory corners t >= 2."
 tags: [coded-caching, coded-placement, rate-memory-tradeoff, shannon-outer-bound, maddah-ali-niesen, polymatroids]
 ---
@@ -17,7 +17,7 @@ tags: [coded-caching, coded-placement, rate-memory-tradeoff, shannon-outer-bound
 
 ## Editorial Verdict
 
-- **Status:** **Accepted as Note Preprint** (`t-it-ready`, `paper_type: note`, accepted `2026-12-06`).
+- **Status:** **Verified Note Preprint** (`t-it-ready`, `paper_type: note`, verified `2026-12-06`).
 - **Four-Axis *IEEE T-IT* Scores (Post-Pass-2 Revision):**
   - **Correctness & Rigor:** `5 / 5` — Every numbered theorem, proposition, lemma, and definition matches Lean 4 1-to-1; coordinator `lake build` and individual `lake env leanchecker` replays passed on all 8/8 modules (standard axioms `propext`, `Classical.choice`, `Quot.sound` only); all six Pass-2 blocking issues resolved (including all three rational arithmetic fixes in Lemma 3, the YMA Thm. 2 slope sign and YMA Thm. 4 two-branch analysis, and demoting the unformalized YMA comparison to Remark 1 per §1.6).
   - **Originality & Technical Novelty:** `4 / 5` — Clean, genuinely novel proof architecture combining MAN-centered $S_N \times S_K$-symmetrized polymatroids, the width-$d$ geometric concavity telescope $G_d$ from cache--cache submodularity, and closed-form credit elimination.
@@ -71,7 +71,7 @@ tags: [coded-caching, coded-placement, rate-memory-tradeoff, shannon-outer-bound
 
 > YMA (2019) Theorem 2 already proves exact $t = 1$ MAN optimality for all $N \ge \binom{K}{2} = \frac{1}{2} K^2 - \frac{1}{2} K$. Theorem 1 lowers this threshold only to $\lceil (K - 1)^2 / 2 \rceil = \frac{1}{2} K^2 - K + \frac{1}{2}$—an additive reduction of $\lfloor (K - 1)/2 \rfloor$ files that leaves the quadratic scaling $N = \Theta(K^2)$ intact and closes an additive gap of order $O(1/K^2)$ relative to YMA Theorem 2 (e.g., $3/119 \approx 0.025$ at $(18, 7)$). Furthermore, Lemma 2 proves the general width-$d$ telescope $G_d$ for all $d \ge 2$, but the credit elimination uses only $(d, k, r) = (2, 2, 0)$, leaving both linear file counts $N = \Theta(K)$ and higher memory corners $t \ge 2$ open.
 
-**Editorial response:** These limitations accurately bound the paper's scope and directly motivate publishing it as an **Accepted Note Preprint** (`paper_type: note`, Significance `3/5`) rather than a Full Paper. As a Note, it settles a new infinite two-parameter family of exact coded-placement optimality points analytically, isolates cache--cache submodularity (`IZZoo`/`IZZon`) as the exact mechanism strictly beating diagonal-only YMA chains, and provides a 100% Lean 4 kernel-verified operational proof.
+**Editorial response:** These limitations accurately bound the paper's scope and directly motivate publishing it as an **Verified Note Preprint** (`paper_type: note`, Significance `3/5`) rather than a Full Paper. As a Note, it settles a new infinite two-parameter family of exact coded-placement optimality points analytically, isolates cache--cache submodularity (`IZZoo`/`IZZon`) as the exact mechanism strictly beating diagonal-only YMA chains, and provides a 100% Lean 4 kernel-verified operational proof.
 
 ## Pass-2 Referee Audit & Revision Log (2026-12-06)
 

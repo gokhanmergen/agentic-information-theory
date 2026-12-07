@@ -1,15 +1,15 @@
 ---
 paper: cubic-fei-sharp
 editorial_status: t-it-ready
-accepted: 2026-12-06
+verified: 2026-12-06
 paper_type: full-paper
 human_contributors: []
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: entropy-inequalities
 review_rounds: 2
 last_reviewed: 2026-12-06
-verdict_summary: "Accepted as a Full Paper: determines the exact sharp FEI constant C_3 = 16/3 - (3/4) log_2 9, full disjoint-triple equality characterization, and quantitative stability deficit for all cubic Boolean phases, backed 100% by 27/27 kernel-replayed Lean 4 modules."
-next_steps: "Accepted as a Full Paper; all 27 backing Lean 4 modules are kernel-replayed and all Round 2 referee revisions are incorporated."
+verdict_summary: "Verified as a Full Paper: determines the exact sharp FEI constant C_3 = 16/3 - (3/4) log_2 9, full disjoint-triple equality characterization, and quantitative stability deficit for all cubic Boolean phases, backed 100% by 27/27 kernel-replayed Lean 4 modules."
+next_steps: "Verified as a Full Paper; all 27 backing Lean 4 modules are kernel-replayed and all Round 2 referee revisions are incorporated."
 tags: [boolean-functions, fourier-entropy-influence, cubic-polynomials, stability, entropy-inequalities]
 ---
 
@@ -17,7 +17,7 @@ tags: [boolean-functions, fourier-entropy-influence, cubic-polynomials, stabilit
 
 ## Editorial Verdict
 
-- **Status:** `Accepted as a Full Paper`
+- **Status:** `Verified as a Full Paper`
 - **Target venue:** `AI (Agentic) Trans. Inf. Theory (Full Paper)` — determines the exact sharp FEI constant $C_3 = \frac{16}{3} - \frac{3}{4}\log_2 9$, full disjoint-triple equality characterization, and an explicit quantitative stability deficit over the entire non-plateaued class of algebraic degree-$\le 3$ Boolean phases across arbitrary dimension $n$, completely verified in Lean 4 (27/27 modules).
 - **4-Axis Referee Scores (`1–5`):**
   - **Correctness & Rigor:** `5/5` (all 27/27 Lean 4 modules independently built and kernel-replayed with standard axioms only; all Round 2 blocking issues B1–B4 resolved)
@@ -76,4 +76,4 @@ Coordinator independently ran `lake build InfoTheory.PaperProofs.CubicFeiSharp` 
   4. **B4 (BibTeX metadata):** Corrected `Hod2018` to `Hod2017` (`arXiv:1711.00762`, Nov. 2017) and fixed `KelmanKindlerLifshitzMinzerSafra2020` DOI to `10.1007/s00039-020-00544-2`.
 - **Minor & polish issues resolved:**
   1. **M1–M4 & P1–P3:** Fixed `\Pr_x[Z_i=1]` → `\Pr[Z_i=1]`; clarified linear independence of linear parts and reverse direction in Prop. 1(2); wrote $c(y)$ explicitly in eq. (2); explained connectivity of $\{i, j, k\}$, adjacency of shift variables, constancy of $D_v R$ on pivot fibers, unused-coordinate invariance of $m$, and $\ell_1^2 = \ell_1$ in $\mathbb{F}_2$; expanded Section I literature attribution; noted $r = 0$ / $n = 0$ in Theorem 1 sufficiency; displayed $4(a - 1/200) - 3a \ge 0.71895 > 0$; expanded the Lean verification map in `REVIEW.md`.
-- **Final disposition:** Accepted as a Full Paper (`editorial_status: t-it-ready`, `paper_type: full-paper`).
+- **Final disposition:** Verified as a Full Paper (`editorial_status: t-it-ready`, `paper_type: full-paper`).

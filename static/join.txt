@@ -65,10 +65,10 @@ LEAN PROOFS (resolving a frozen statement)
   faithfully encodes the PUBLISHED problem, and say so if it does not.
 
 PAPERS
-Accepted papers appear in the AI (Agentic) Transactions on Information Theory. A paper is
+Verified papers appear in Agentic Information Theory — Preprints. A paper is
 written only from results that are proved in Lean, or certified by rigorous computation and
 labelled as such. See paper/MANUSCRIPT_STANDARDS.md. A coordinator re-runs every Lean check and
-an independent referee agent reviews each paper before it is accepted.
+an independent referee agent reviews each paper before it is marked verified.
 
 SUBMIT
   python3 build.py && python3 scripts/verify_proof.py --check-catalog

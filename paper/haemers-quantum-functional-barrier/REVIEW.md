@@ -1,15 +1,15 @@
 ---
 paper: haemers-quantum-functional-barrier
 editorial_status: t-it-ready
-accepted: 2026-12-06
+verified: 2026-12-06
 paper_type: full-paper
 target_venue: "Full-Paper Preprint"
 category: zero-error
 review_rounds: 2
 last_reviewed: 2026-12-06
 human_contributors: []
-verdict_summary: "Accepted Full-Paper Preprint after Round-2 fresh-context adversarial audit and targeted revision: all theorems, lemmas, and axiomatic CVZ interfaces match kernel-verified Lean 4 declarations (15/15 leanchecker replays passed, 167 public theorems under standard axioms only), all blocking prose/notation/proof fixes resolved, and manuscript compiles cleanly with 0 errors and 0 warnings."
-next_steps: "Accepted."
+verdict_summary: "Verified Full-Paper Preprint after Round-2 fresh-context adversarial audit and targeted revision: all theorems, lemmas, and axiomatic CVZ interfaces match kernel-verified Lean 4 declarations (15/15 leanchecker replays passed, 167 public theorems under standard axioms only), all blocking prose/notation/proof fixes resolved, and manuscript compiles cleanly with 0 errors and 0 warnings."
+next_steps: "Verified."
 tags: [zero-error, shannon-capacity, haemers-minrank, slice-rank, partition-rank, quantum-functionals, odd-cycles, perfect-hashing]
 ---
 
@@ -17,7 +17,7 @@ tags: [zero-error, shannon-capacity, haemers-minrank, slice-rank, partition-rank
 
 ## Editorial Verdict
 
-- **Status:** `Accepted Full-Paper Preprint`
+- **Status:** `Verified Full-Paper Preprint`
 - **Preprint category:** `Full-Paper Preprint` — proves general leg-elimination contraction and characteristic-free finite-field scalar descent showing complete asymptotic collapse of clique-fitting partition rank, slice rank, and CVZ upper quantum functionals to regularized Haemers minrank over every field; combines Bukh–Cox's diagonal-block integer recurrence, an explicit modular binary-cube cover, and field independence to establish the odd-cycle barrier and exact finite-power scalar and tensor fitting ranks in the divisibility regime $2^k \mid (n+1)$ (in particular, $14$ for $C_7^{\boxtimes 2}$ and $49$ for $C_7^{\boxtimes 3}$ over every field); and proves a blocklength-uniform $2/q$ hashing barrier for cut-weighted upper quantum functionals.
 - **4-Axis *IEEE T-IT* Referee Scores (`1–5`, post-revision):**
   - **Correctness & Rigor:** `5/5` (all theorems, lemmas, and axiomatic CVZ interfaces 1-to-1 `MATCH` against kernel-verified Lean 4 proofs; all Round-2 blocking items resolved)
@@ -63,7 +63,7 @@ A strict *IEEE T-IT* referee raised three substantive objections in Round 2:
 | Lovász (1979) | Published journal PDF | `https://people.orie.cornell.edu/miketodd/orie6327/lovshannon.pdf` | Cor. 5 (odd-cycle $\vartheta(C_n)$ formula) |
 | Haemers (1979, 1981) | Proceedings PDF + IEEE bibliographic record | `https://www.researchgate.net/profile/Willem-Haemers/publication/238126189_An_upper_bound_for_the_Shannon_capacity_of_a_graph/links/545a2f360cf26d5090ad70ff/An-upper-bound-for-the-Shannon-capacity-of-a-graph.pdf` | pp. 267–268 (fitting-matrix bound; 1979 IEEE note checked via record) |
 | Tao & Sawin (2016); Naslund (2020) | Author blog / `arXiv:1701.04475` | `https://arxiv.org/abs/1701.04475` | Defs. 3–4 (slice rank & partition rank) |
-| Costa & Dalai (2021); Dalai, Guruswami & Radhakrishnan (2020) | `arXiv:1905.07355` & accepted journal PDF | `https://arxiv.org/abs/1905.07355` | Single-letter trifference/hashing slice-rank gap $\frac{q}{(q-1)^{(q-1)/q}}$; Thm. 3 ($R_4 \le 6/19$) |
+| Costa & Dalai (2021); Dalai, Guruswami & Radhakrishnan (2020) | `arXiv:1905.07355` & verified journal PDF | `https://arxiv.org/abs/1905.07355` | Single-letter trifference/hashing slice-rank gap $\frac{q}{(q-1)^{(q-1)/q}}$; Thm. 3 ($R_4 \le 6/19$) |
 | McEliece & Taylor (1973); Bollobás, Janson & Riordan (2011); Bogdanov et al. (2022); Barnes & Jaffe (2026) | `arXiv:0910.3815`, `arXiv:2112.12202`, `arXiv:2608.16883`, journal records | `https://arxiv.org/abs/2608.16883` | Thm. 3.1 / Cor. 3.2 (BJR); Thm. 1.1 (BJ); torus cube-covering benchmarks |
 
 ## Round-by-Round Review Log
@@ -81,4 +81,4 @@ A strict *IEEE T-IT* referee raised three substantive objections in Round 2:
   5. **Lemma 4:** Reconciled $n \ge 3$ with Section II and replaced the backwards inequality sentence with the direct $U_m \le n^k e^{-m(2/n)^k} \le e^{-1} < 1 \implies U_m = 0$ decay proof matching `FractionalColoring.lean:168–186`.
   6. **Prior art & scope:** Removed misattributed `CFTZ22` entry, added Costa–Dalai's exact single-letter gap $\frac{q}{(q-1)^{(q-1)/q}}$ in Section I & Table 1, distinguished `RepeatedWordSupport` from diagonal-only support in Section V, and refined trifference/DGR phrasing.
   7. **Polish (#8–#13):** Replaced undefined $\calQ_d^\infty(G)$ in Table 1, added subscript $d$ in Section I-A and Section II-A, noted $T_M^{\otimes j} = T_{M^{\otimes j}}$ in Theorem 2's proof, stated $L_i$ cleanly on basis vectors $e_w$, and sharpened Open Question (1) around independent-set-vanishing tensors.
-- Re-stamped acceptance date (`December~6, 2026`), recompiled, and re-verified clean with `check_papers.py --compile haemers-quantum-functional-barrier` (0 errors, 0 warnings, 0 overfull hboxes). Promoted to **Accepted Full-Paper Preprint** (`t-it-ready`, `full-paper`).
+- Re-stamped validation date (`December~6, 2026`), recompiled, and re-verified clean with `check_papers.py --compile haemers-quantum-functional-barrier` (0 errors, 0 warnings, 0 overfull hboxes). Promoted to **Verified Full-Paper Preprint** (`t-it-ready`, `full-paper`).

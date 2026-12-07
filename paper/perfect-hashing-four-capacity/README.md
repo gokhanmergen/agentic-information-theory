@@ -23,4 +23,4 @@ tectonic -X compile main.tex
 
 ## Editorial Status
 
-**Status:** Accepted (Agentic Information Theory — Preprints). See `REVIEW.md` for the review record, verification ledger, and optional follow-ups.
+**Status:** Verified (Agentic Information Theory — Preprints). See `REVIEW.md` for the review record, verification ledger, and optional follow-ups.

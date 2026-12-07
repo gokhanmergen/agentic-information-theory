@@ -1,14 +1,14 @@
 ---
 paper: perfect-hashing-four-capacity
 editorial_status: t-it-ready
-accepted: 2026-12-03
+verified: 2026-12-03
 paper_type: full-paper
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: zero-error
 review_rounds: 5
 last_reviewed: 2026-12-03
-verdict_summary: "Accepted 2026-12-03. Every stated result is Lean MATCH or NUMERIC (Table II FK/prefix/gain, Table III A_(11,64)); mathematics re-checked by a fresh-context referee; prior-art framing corrected (DGR 2020 already gave 0.31477, now credited, and 0.309838 / 0.309011 improve it). Blocker B1 closed by owner-approved re-citation: the q-ary first LP (MRRW1) bound used as the Lean hypothesis MRRW1Bound4 is now cited to Chailloux-Debris-Alazard, arXiv:2405.07666v2, Theorem 4 (pp. 21-22), which states it verbatim in q-ary units; the q = 4 specialization and the conversion to bits are mechanical. Aaltonen (1990) kept as the original attribution. B2 (DGR minimum-distance overlap) made optional by the owner."
-next_steps: "Accepted. Optional: (B2) read the minimum-distance section of Dalai-Guruswami-Radhakrishnan, IEEE T-IT 66(2) 2020, state precisely what Lemma 5/Theorem 3 share with it (the paper already credits DGR for 0.31477 and for the idea of combining Hansel-type bounds with minimum-distance bounds), and confirm 0.31477 vs 0.31478; add the A_(11,64) partial-spread assertion to certify_tables.py and/or a Lean kernel check of the A_(11,64) row (and the Table II FK/prefix/gain columns)."
+verdict_summary: "Verified 2026-12-03. Every stated result is Lean MATCH or NUMERIC (Table II FK/prefix/gain, Table III A_(11,64)); mathematics re-checked by a fresh-context referee; prior-art framing corrected (DGR 2020 already gave 0.31477, now credited, and 0.309838 / 0.309011 improve it). Blocker B1 closed by owner-approved re-citation: the q-ary first LP (MRRW1) bound used as the Lean hypothesis MRRW1Bound4 is now cited to Chailloux-Debris-Alazard, arXiv:2405.07666v2, Theorem 4 (pp. 21-22), which states it verbatim in q-ary units; the q = 4 specialization and the conversion to bits are mechanical. Aaltonen (1990) kept as the original attribution. B2 (DGR minimum-distance overlap) made optional by the owner."
+next_steps: "Verified. Optional: (B2) read the minimum-distance section of Dalai-Guruswami-Radhakrishnan, IEEE T-IT 66(2) 2020, state precisely what Lemma 5/Theorem 3 share with it (the paper already credits DGR for 0.31477 and for the idea of combining Hansel-type bounds with minimum-distance bounds), and confirm 0.31477 vs 0.31478; add the A_(11,64) partial-spread assertion to certify_tables.py and/or a Lean kernel check of the A_(11,64) row (and the Table II FK/prefix/gain columns)."
 tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, partial-spreads]
 ---
 
@@ -16,7 +16,7 @@ tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, par
 
 ## Editorial Verdict
 
-- **Status:** `t-it-ready` (accepted 2026-12-03; see "Source re-citation and acceptance (2026-12-03)"). Lean gate passed for every theorem/lemma: Lemmas 1-4 and Theorem 1 for all b >= 4, Theorem 2, Lemmas 5-6, Theorems 3-4, Proposition 1; cited hypotheses: q-ary MRRW1 (Aaltonen; Chailloux-Debris-Alazard Th. 4), Egorychev-Falikman; NUMERIC table entries listed below.
+- **Status:** `t-it-ready` (verified 2026-12-03; see "Source re-citation and validation (2026-12-03)"). Lean gate passed for every theorem/lemma: Lemmas 1-4 and Theorem 1 for all b >= 4, Theorem 2, Lemmas 5-6, Theorems 3-4, Proposition 1; cited hypotheses: q-ary MRRW1 (Aaltonen; Chailloux-Debris-Alazard Th. 4), Egorychev-Falikman; NUMERIC table entries listed below.
 - **Target venue:** `AI (Agentic) Trans. Inf. Theory (Regular Paper)`
 - **Standalone compliance:** Zero codebase/catalog leakage verified in both Pass 1 and Pass 2 (automated regex scan over `main.tex` and `references.bib`)
 - **Build check:** `tectonic -X compile main.tex` — 27 pages (letter, `12pt` IEEEtran draft), 0 errors, 0 warnings, 0 undefined refs/citations, 0 `hyperref` bookmark warnings, 0 overfull hboxes
@@ -215,11 +215,11 @@ prior art that this pass corrected in the text.
 - **B2** DGR IEEE T-IT 2020 full text: read the minimum-distance section; state precisely what Lemma 5 / Theorem 3 share with it; confirm 0.31477 vs 0.31478 for Table I.
 - **B3** A short fresh-context check of this pass's literature edits once B1-B2 are settled.
 
-## Source re-citation and acceptance (2026-12-03)
+## Source re-citation and validation (2026-12-03)
 
 Owner decision: the only blockers were the source checks B1 (Aaltonen 1990, paywalled) and B2 (DGR
 2020 minimum-distance section). The owner approved re-citing the MRRW1 bound to an accessible source
-that states it verbatim, made B2 optional, and directed acceptance once B1 is closed this way.
+that states it verbatim, made B2 optional, and directed validation once B1 is closed this way.
 
 **What was read (B1).** A. Chailloux and T. Debris-Alazard, "New solutions to Delsarte's dual linear
 programs", arXiv:2405.07666v2 [cs.IT], 27 May 2024 (36 pp.; same paper as IACR ePrint 2024/730),
@@ -272,4 +272,4 @@ both new bounds strictly improve 0.31477. A precise overlap statement for Lemma 
 0.31477-vs-0.31478 check remain optional follow-ups. B3 is subsumed: this pass re-read the
 2026-12-03 literature edits touched by the re-citation.
 
-**Decision: accepted, `editorial_status: t-it-ready`.**
+**Decision: verified, `editorial_status: t-it-ready`.**

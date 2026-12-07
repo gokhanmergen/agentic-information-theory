@@ -1,14 +1,14 @@
 ---
 paper: witsenhausen-forest-subadditivity
 editorial_status: t-it-ready
-accepted: 2026-12-03
+verified: 2026-12-03
 paper_type: full-paper
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: zero-error
 review_rounds: 4
 last_reviewed: 2026-12-03
-verdict_summary: "Fresh-context referee (2026-12-03): every numbered result is Lean-MATCH (with audited published premises) or exact-arithmetic NUMERIC and every prose proof checks; referee fixed a misattributed non-attainment citation, one inward-rounded Table II lower bound, a weakened Hanson-Petridis quotation, a wrong arXiv number, and an incomplete prior-work list. Accepted."
-next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: consult the 2001 CWIT paper of Koulgi et al. to confirm equation numbers (7)-(8) and (12)."
+verdict_summary: "Fresh-context referee (2026-12-03): every numbered result is Lean-MATCH (with audited published premises) or exact-arithmetic NUMERIC and every prose proof checks; referee fixed a misattributed non-attainment citation, one inward-rounded Table II lower bound, a weakened Hanson-Petridis quotation, a wrong arXiv number, and an incomplete prior-work list. Verified."
+next_steps: "Verified; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: consult the 2001 CWIT paper of Koulgi et al. to confirm equation numbers (7)-(8) and (12)."
 tags: [zero-error, witsenhausen-rate, graph-entropy, shannon-capacity, subadditivity]
 compile_status: clean
 ---
@@ -1025,4 +1025,4 @@ certificates honestly. All 31 bibliography entries are cited, none uncited.
 ### Verdict
 
 **t-it-ready**, subject to the coordinator's independent `lake build` / `leanchecker` /
-`#print axioms` replay required by the acceptance rule.
+`#print axioms` replay required by the validation rule.

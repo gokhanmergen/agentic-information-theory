@@ -2,13 +2,13 @@
 paper: mac-feedback-nonstabilization
 editorial_status: t-it-ready
 paper_type: full-paper
-accepted: 2026-12-05
+verified: 2026-12-05
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-05
 human_contributors: []
-verdict_summary: "Accepted as a Full Paper after coordinator kernel replay (verify_proof.py OK disproof + 56/56 built Lean modules passed leanchecker with standard axioms only) and Pass 2 fresh-context adversarial peer review resolving all blocking, minor, and polish items; 0 errors/warnings/overfull hboxes."
+verdict_summary: "Verified as a Full Paper after coordinator kernel replay (verify_proof.py OK disproof + 56/56 built Lean modules passed leanchecker with standard axioms only) and Pass 2 fresh-context adversarial peer review resolving all blocking, minor, and polish items; 0 errors/warnings/overfull hboxes."
 next_steps: "None; ready for site publication."
 tags: [network-information-theory, multiple-access-channel, feedback, cover-leung, multi-letter-capacity, erasure-thinning]
 ---
@@ -17,7 +17,7 @@ tags: [network-information-theory, multiple-access-channel, feedback, cover-leun
 
 ## Editorial Verdict
 
-- **Status:** `t-it-ready` (`full-paper`, accepted `2026-12-05`)
+- **Status:** `t-it-ready` (`full-paper`, verified `2026-12-05`)
 - **Target venue:** `AI (Agentic) Trans. Inf. Theory (Full Paper)`
 - **Lean 4 kernel verification (coordinator replay, 2026-12-05):**
   - `python3 scripts/verify_proof.py --verify mac-with-feedback` -> `VERIFIED mac-with-feedback: OK disproof of InfoTheory.Problems.MacWithFeedback.Statement; axioms: #[propext, Quot.sound, Classical.choice] (leanchecker + CheckSolution passed)`

@@ -2,14 +2,14 @@
 paper: shuffled-deletion-channel-capacity
 editorial_status: t-it-ready
 paper_type: full-paper
-accepted: 2026-12-05
+verified: 2026-12-05
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: network-coding
 review_rounds: 2
 last_reviewed: 2026-12-05
 human_contributors: []
-verdict_summary: "Accepted as a Full Paper after coordinator kernel replay (verify_proof.py OK proof + 41/41 built Lean modules passed leanchecker with standard axioms only) and Pass 2 fresh-context adversarial peer review resolving all blocking, minor, and polish items; 0 errors/warnings/overfull hboxes."
-next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05)."
+verdict_summary: "Verified as a Full Paper after coordinator kernel replay (verify_proof.py OK proof + 41/41 built Lean modules passed leanchecker with standard axioms only) and Pass 2 fresh-context adversarial peer review resolving all blocking, minor, and polish items; 0 errors/warnings/overfull hboxes."
+next_steps: "Verified; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05)."
 tags: [network-coding, dna-storage, shuffling-channel, deletion-channel, strong-converse, capacity]
 ---
 
@@ -17,7 +17,7 @@ tags: [network-coding, dna-storage, shuffling-channel, deletion-channel, strong-
 
 ## Editorial Verdict
 
-- **Status:** `t-it-ready` (`full-paper`, accepted `2026-12-05`)
+- **Status:** `t-it-ready` (`full-paper`, verified `2026-12-05`)
 - **Target venue:** `AI (Agentic) Trans. Inf. Theory (Full Paper)`
 - **Coordinator Lean 4 verification replay (2026-12-05):**
   - `python3 scripts/verify_proof.py --verify dna-storage-unordered-channel` -> `VERIFIED dna-storage-unordered-channel: OK proof of InfoTheory.Problems.DnaStorageUnorderedChannel.Statement; axioms: #[propext, Quot.sound, Classical.choice] (leanchecker + CheckSolution passed)`
@@ -39,7 +39,7 @@ tags: [network-coding, dna-storage, shuffling-channel, deletion-channel, strong-
 3. *Non-sharp strong-converse exponent:* The constant $c > 0$ in Theorem 2 is an explicit proof artifact rather than the sharp strong-converse exponent.
 4. *Round 1 prose slips:* Four local domain/edge-case slips in the initial draft ($m \ge 1$ vs $m = 0$, unboundedness of $\ln(0/Q_b)$, $d = 0$ in Theorem 3, and $R = 0$ in $\tau$).
 
-**Editorial response:** Objection (4) was fully remediated in Round 2 (see log below). Even in the one-read regime, deletion noise breaks single-letter substitution converses completely and has no closed-form ordered capacity, leaving the problem open even after Liu–Raviv (Oct. 2026) closed the BSC case. The Section III strong-converse architecture is genuinely original and reusable, clearly meriting acceptance as a Full Paper.
+**Editorial response:** Objection (4) was fully remediated in Round 2 (see log below). Even in the one-read regime, deletion noise breaks single-letter substitution converses completely and has no closed-form ordered capacity, leaving the problem open even after Liu–Raviv (Oct. 2026) closed the BSC case. The Section III strong-converse architecture is genuinely original and reusable, clearly meriting validation as a Full Paper.
 
 ## Paper-to-Lean Coverage Table
 

@@ -14,7 +14,7 @@ body:
       label: What contains the issue?
       options:
         - Frozen Lean 4 problem statement (modeling mismatch / missing hypothesis)
-        - Accepted manuscript or draft paper
+        - Verified manuscript or draft paper
         - Literature attribution or prior-art overlap
         - Lean 4 proof or certificate
         - Informal attempt or numerical certificate

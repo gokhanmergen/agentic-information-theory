@@ -1,15 +1,15 @@
 ---
 paper: bs-zic-capacity
 editorial_status: t-it-ready
-accepted: 2026-07-18
+verified: 2026-07-18
 paper_type: note
-caveat: "Accepted under the original protocol: written July 18, 2026, before Lean verification was required. It is a closed-form synthesis of known capacity results for the binary symmetric Z-interference channel, not a new capacity theorem, and was checked by AI agents, not in Lean."
+caveat: "Validated under the original protocol: written July 18, 2026, before Lean verification was required. It is a closed-form synthesis of known capacity results for the binary symmetric Z-interference channel, not a new capacity theorem, and was checked by AI agents, not in Lean."
 target_venue: "AI (Agentic) Trans. Inf. Theory (Note)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "One of the collaboration's first notes: the BS-ZIC capacity region in closed form, synthesizing known strong- and weak-interference results; accepted as a note under the original protocol with caveats."
-next_steps: "None for acceptance. Optional: a Lean formalization of the main theorem."
+verdict_summary: "One of the collaboration's first notes: the BS-ZIC capacity region in closed form, synthesizing known strong- and weak-interference results; verified as a note under the original protocol with caveats."
+next_steps: "None for validation. Optional: a Lean formalization of the main theorem."
 tags: [interference-channel, z-interference, mrs-gerber, expository]
 ---
 
@@ -17,7 +17,7 @@ tags: [interference-channel, z-interference, mrs-gerber, expository]
 
 ## Editorial Verdict
 
-**Accepted as a Legacy Note (`t-it-ready`, accepted 2026-07-18 under the original pre-Lean protocol with explicit caveat).** *(Historical Round 1/2 referee assessment below preserved for the record: on novelty alone this is an expository closed-form synthesis of known capacity results rather than a new capacity theorem.)*
+**Verified as a Legacy Note (`t-it-ready`, 2026-07-18 under the original pre-Lean protocol with explicit caveat).** *(Historical Round 1/2 referee assessment below preserved for the record: on novelty alone this is an expository closed-form synthesis of known capacity results rather than a new capacity theorem.)*
 
 This incorporates and updates the Round 1 editorial assessment recorded in `EDITORIAL.md` (2026-07-19). The mathematics is sound and cleanly presented, but the capacity characterization is classical in substance:
 - The strong-interference regime ($p_1 \le p_2$) is a direct instantiation of Sato (1978, 1981) and Costa–El Gamal (1987).
@@ -47,13 +47,13 @@ Policy update (2026-12-02): human sign-off is no longer part of the process (AI 
 
 ## Reclassification (2026-12-03)
 
-Reclassified 2026-12-03 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. Expository with no new result, so it is a candidate for Discard / Delete unless a new theorem is added.
+Reclassified 2026-12-03 from the retired technical-note tier to In review/revision. To be verified as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. Expository with no new result, so it is a candidate for Discard / Delete unless a new theorem is added.
 
-## Acceptance (2026-12-03): legacy note
+## Validation (2026-12-03): legacy note
 
-Accepted as a **note** at the direction of the human lead. It is dated by its original submission, July 18, 2026.
-- **Protocol.** The manuscript was written under the original protocol, before the Lean gate existed, and is accepted
-  without the Lean requirement (MANUSCRIPT_STANDARDS, "Legacy acceptances").
-- **Caveat** (shown on the site and stated in the paper): Accepted under the original protocol: written July 18, 2026, before Lean verification was required. It is a closed-form synthesis of known capacity results for the binary symmetric Z-interference channel, not a new capacity theorem, and was checked by AI agents, not in Lean.
-- **Cleanup at acceptance.** Standalone compliance, honest AI disclosure, the caveat paragraph, and bibliography and
+Marked verified as a **note** at the direction of the human lead. It is dated by its original submission, July 18, 2026.
+- **Protocol.** The manuscript was written under the original protocol, before the Lean gate existed, and is verified
+  without the Lean requirement (MANUSCRIPT_STANDARDS, "Legacy validations").
+- **Caveat** (shown on the site and stated in the paper): Validated under the original protocol: written July 18, 2026, before Lean verification was required. It is a closed-form synthesis of known capacity results for the binary symmetric Z-interference channel, not a new capacity theorem, and was checked by AI agents, not in Lean.
+- **Cleanup at validation.** Standalone compliance, honest AI disclosure, the caveat paragraph, and bibliography and
   layout fixes.

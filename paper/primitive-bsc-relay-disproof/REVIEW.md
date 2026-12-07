@@ -1,15 +1,15 @@
 ---
 paper: primitive-bsc-relay-disproof
 editorial_status: t-it-ready
-accepted: 2026-12-03
+verified: 2026-12-03
 paper_type: full-paper
 human_contributors: []
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: network-info-theory
 review_rounds: 3
 last_reviewed: 2026-12-04
-verdict_summary: "Fresh-context referee (2026-12-04): Lemma 1, Theorems 1-5 and Corollary 1 match their Lean statements after unfolding (Theorem 3 existentially, with the printed explicit constants as the proof witnesses); Kim Allerton 2007 Prop. 3, eq. (6), p. 132 is encoded faithfully; Tables I-II and the witness decimals are reproducible certified numerics; no prior unit-slope or symmetric-BSC CF-suboptimality result was found. Accepted."
-next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05)."
+verdict_summary: "Fresh-context referee (2026-12-04): Lemma 1, Theorems 1-5 and Corollary 1 match their Lean statements after unfolding (Theorem 3 existentially, with the printed explicit constants as the proof witnesses); Kim Allerton 2007 Prop. 3, eq. (6), p. 132 is encoded faithfully; Tables I-II and the witness decimals are reproducible certified numerics; no prior unit-slope or symmetric-BSC CF-suboptimality result was found. Verified."
+next_steps: "Verified; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05)."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
 

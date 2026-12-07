@@ -1,7 +1,7 @@
 ---
 paper: sdpi-hypercontractivity-separation
 editorial_status: t-it-ready
-accepted: 2026-12-03
+verified: 2026-12-03
 paper_type: full-paper
 human_contributors: []
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
@@ -9,7 +9,7 @@ category: statistical-info-theory
 review_rounds: 6
 last_reviewed: 2026-12-03
 verdict_summary: "Fresh-context referee (2026-12-03): Theorems 1-3, Lemmas 1-2 and Proposition 1 match their Lean theorems after unfolding definitions; Corollary 1 is a faithfully restated Gu-Polyanskiy result (zero-diagonal endpoint included) with an independent proof from Theorem 2; Table I is re-certified by exact rational arithmetic; the mathematics is correct and novelty is adequate with continuous-time precedents credited."
-next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: formalize a Lean corollary of third_order_necessary for the Potts channel and consult paywalled Rothaus / Saloff-Coste texts."
+next_steps: "Verified; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: formalize a Lean corollary of third_order_necessary for the Potts channel and consult paywalled Rothaus / Saloff-Coste texts."
 tags: [strong-data-processing, hypercontractivity, bonami-beckner, circulant-channels, spectral-analysis]
 ---
 
@@ -452,4 +452,4 @@ On classification: Corollary 1 is not an explicit hypothesis of any Lean theorem
 3. In §VI, the claim of strict violation on (q₋,q₊) now says that it applies Theorem 3 with the exact constants of Remark 2.
 4. README: refreshed the plain-language status sentence and the status pointer.
 
-**Verdict:** `t-it-ready`. Every stated result is MATCH, NUMERIC, or audited CITED. The mathematics is correct and the novelty is adequate. Acceptance still assumes the coordinator's independent Lean replay.
+**Verdict:** `t-it-ready`. Every stated result is MATCH, NUMERIC, or audited CITED. The mathematics is correct and the novelty is adequate. Validation still assumes the coordinator's independent Lean replay.

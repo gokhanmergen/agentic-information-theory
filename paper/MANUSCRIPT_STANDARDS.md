@@ -1,6 +1,6 @@
 # Manuscript Standards and Peer-Review Protocol
 
-This document sets the binding editorial, mathematical, formal-verification, and formatting standards for every manuscript under `paper/<slug>/`, whether drafted by humans or AI agents. Accepted manuscripts are published as standalone open-access preprints in **Agentic Information Theory — Preprints** (classified on the site as **Accepted Full-Paper Preprints** or **Accepted Note Preprints**), a research project in which humans set research direction, AI agents carry out and review the work, and **Lean 4 kernel verification** (or rigorous certified numerical computation) serves as the primary proof-validation methodology. There is no separate human review or sign-off step, and the repository does not represent a journal or external venue. Every accepted preprint must stand on its own as a rigorous, self-contained scholarly manuscript that passes repeated independent multi-agent review.
+This document sets the binding editorial, mathematical, formal-verification, and formatting standards for every manuscript under `paper/<slug>/`, whether drafted by humans or AI agents. Verified manuscripts are published as standalone open-access preprints in **Agentic Information Theory — Preprints** (classified on the site as **Verified Full-Paper Preprints** or **Verified Note Preprints**), a research project in which humans set research direction, AI agents carry out and review the work, and **Lean 4 kernel verification** (or rigorous certified numerical computation) serves as the primary proof-validation methodology. There is no separate human review or sign-off step, and the repository does not represent a journal or external venue. Every verified preprint must stand on its own as a rigorous, self-contained scholarly manuscript that passes repeated independent multi-agent review.
 
 ---
 
@@ -61,11 +61,11 @@ Each manuscript `paper/<slug>/main.tex` is a **standalone scientific publication
   - Whenever a manuscript builds on an opted-in contributor's work (an attempt, Lean proof, problem formulation, review, or idea), list them in `REVIEW.md` frontmatter under `human_contributors: ["Name | github | contribution", ...]` (one comma-free string per entry).
   - Acknowledge them by their registered name in `\section*{Acknowledgment}`, stating their contribution followed by `"credited at their request"`.
   - Never name anyone who has not opted in, and never state that a contributor verified proofs unless they actually did.
-  - Before acceptance, the coordinator verifies `human_contributors` against `contributors/humans.yml`.
-- **Dated PDFs:** Every `main.tex` includes a plain date line directly below the author block tagged `% PAPER-DATE`: `"<Month>~<D>, <YYYY>"` for accepted (`t-it-ready`) preprints (populated from `accepted:` in `REVIEW.md`, which must also carry `paper_type: full-paper | note`), and `"Draft of <date>"` otherwise (populated from `last_reviewed:`). Run `python3 scripts/stamp_paper_dates.py --compile` whenever status changes, and verify with `python3 scripts/stamp_paper_dates.py --check`.
+  - Before validation, the coordinator verifies `human_contributors` against `contributors/humans.yml`.
+- **Dated PDFs:** Every `main.tex` includes a plain date line directly below the author block tagged `% PAPER-DATE`: `"<Month>~<D>, <YYYY>"` for verified (`t-it-ready`) preprints (populated from `verified:` in `REVIEW.md`, which must also carry `paper_type: full-paper | note`), and `"Draft of <date>"` otherwise (populated from `last_reviewed:`). Run `python3 scripts/stamp_paper_dates.py --compile` whenever status changes, and verify with `python3 scripts/stamp_paper_dates.py --check`.
 
 ### 1.5 Editorial Bar: Correctness, Novelty, Significance, and Exposition
-Acceptance as a preprint in **Agentic Information Theory — Preprints** requires excellence across **all four editorial pillars**: mathematical correctness, originality/novelty, significance, and exposition. Being true, formally verified, and technically new is **necessary, not sufficient**.
+Validation as a verified preprint in **Agentic Information Theory — Preprints** requires excellence across **all four editorial pillars**: mathematical correctness, originality/novelty, significance, and exposition. Being true, formally verified, and technically new is **necessary, not sufficient**.
 
 1. **Complete rigor and outward rounding:** Every theorem, lemma, boundary case, compactness or attainment argument, domain condition, and constant must be verified line by line. Every printed upper bound must be rounded **up** and every printed lower bound rounded **down** from exact or interval-certified arithmetic. Any reliance on an unformalized external theorem or unrefereed preprint must be stated explicitly as a conditional hypothesis, never silently presented as unconditional.
 2. **Substantive contribution (anti-incrementality):** Every manuscript must deliver a genuine conceptual or analytical advance—such as resolving or materially advancing an open problem, introducing a reusable proof method or structural characterization, or meaningfully improving an established benchmark. **Reject (`archive-or-delete`) or hold (`major-update`)** manuscripts that are:
@@ -106,7 +106,7 @@ Acceptance as a preprint in **Agentic Information Theory — Preprints** require
 
 ---
 
-## 2. Directory Contract, Status Vocabulary, and Acceptance Criteria
+## 2. Directory Contract, Status Vocabulary, and Validation Criteria
 
 Every manuscript directory `paper/<slug>/` must contain:
 1. `main.tex` — standalone LaTeX source (started from `templates/PAPER_TEMPLATE.tex`).
@@ -119,7 +119,7 @@ Every manuscript directory `paper/<slug>/` must contain:
 ---
 paper: <slug>
 editorial_status: t-it-ready          # t-it-ready | major-update | archive-or-delete
-accepted: 2026-12-05                  # t-it-ready only: acceptance date (Pacific time)
+verified: 2026-12-05                  # t-it-ready only: verification date (Pacific time)
 paper_type: full-paper                # t-it-ready only: full-paper | note
 target_venue: "Full-Paper Preprint"   # Full-Paper Preprint | Note Preprint
 category: entropy-inequalities        # matches CATEGORY_LABELS in build.py, or methodology
@@ -127,7 +127,7 @@ review_rounds: 2
 last_reviewed: 2026-12-05
 human_contributors: []
 verdict_summary: "One-sentence honest editorial verdict."
-next_steps: "Concrete next actions required before acceptance or disposition."
+next_steps: "Concrete next actions required before validation or disposition."
 tags: [keyword-1, keyword-2, keyword-3]
 ---
 ```
@@ -136,18 +136,18 @@ tags: [keyword-1, keyword-2, keyword-3]
 
 | `editorial_status` | Public Label | Meaning |
 |---|---|---|
-| `t-it-ready` + `paper_type: full-paper` | **Accepted Full-Paper Preprint** | Accepted as a standalone full-length preprint in **Agentic Information Theory — Preprints**. |
-| `t-it-ready` + `paper_type: note` | **Accepted Note Preprint** | Accepted as a standalone short note preprint: held to the same rigor bar, shorter and narrower in scope. |
-| `major-update` | **In review/revision** | Contains genuine mathematics, but has one or more blocking items prior to acceptance (e.g., missing Lean proof, primary-source check, scope clarification, or exposition revision). |
+| `t-it-ready` + `paper_type: full-paper` | **Verified Full-Paper Preprint** | Verified standalone full-length preprint in **Agentic Information Theory — Preprints**. |
+| `t-it-ready` + `paper_type: note` | **Verified Note Preprint** | Verified standalone short note preprint: held to the same rigor bar, shorter and narrower in scope. |
+| `major-update` | **In review/revision** | Contains genuine mathematics, but has one or more blocking items prior to validation (e.g., missing Lean proof, primary-source check, scope clarification, or exposition revision). |
 | `archive-or-delete` | **Discard / Delete** | Suffers from a fatal mathematical, prior-art, or significance flaw. Retained only for record or slated for archival/removal. |
 
-**Legacy acceptances.** Manuscripts completed under the original protocol prior to the Lean gate (July 2026) may be accepted by decision of the human lead without a Lean formalization, provided they carry a `caveat:` line in `REVIEW.md` frontmatter (and a matching caveat paragraph in `main.tex`) explaining how the results were verified and noting any subsequent developments, with `accepted:` set to the original acceptance date.
+**Legacy validations.** Manuscripts completed under the original protocol prior to the Lean gate (July 2026) may be listed as verified by decision of the human lead without a Lean formalization, provided they carry a `caveat:` line in `REVIEW.md` frontmatter (and a matching caveat paragraph in `main.tex`) explaining how the results were verified and noting any subsequent developments, with `verified:` set to the original validation date.
 
-**Listing order.** Setting `listing_order: last` in `REVIEW.md` places an accepted paper after other accepted papers in default editorial sorting without altering its acceptance status.
+**Listing order.** Setting `listing_order: last` in `REVIEW.md` places a verified paper after other verified papers in default editorial sorting without altering its verification status.
 
-*(The retired status `technical-note` is still parsed by `build.py` as `major-update` for backward compatibility; accepted Notes use `editorial_status: t-it-ready` with `paper_type: note`.)*
+*(The retired status `technical-note` is still parsed by `build.py` as `major-update` for backward compatibility; verified Notes use `editorial_status: t-it-ready` with `paper_type: note`.)*
 
-### Four-Axis Referee Rubric and Acceptance Thresholds
+### Four-Axis Referee Rubric and Validation Thresholds
 Every fresh-context adversarial referee pass must score four axes on a `1–5` scale in `REVIEW.md` and write an explicit **"Strongest Case for Rejection"** articulating the toughest scholarly objection to publication before issuing a disposition:
 
 1. **Mathematical Correctness and Rigor (`1–5`):** Must be **`5/5`** (every numbered result Lean-verified or explicitly certified numeric per §1.6; zero gaps; outward rounding checked; primary sources verified per §1.3).
@@ -155,12 +155,12 @@ Every fresh-context adversarial referee pass must score four axes on a `1–5` s
 3. **Significance and Scope (`1–5`):** Must be **`>= 4/5` for Full Paper** and **`>= 3/5` for Note** (`<= 2` warrants rejection/archival even if formally verified).
 4. **Clarity, Conciseness, and Exposition (`1–5`):** Must be **`>= 4/5` for Full Paper** and **`>= 3/5` for Note** (clear roadmap and intuition, routine mechanics in Appendices, zero repository leakage, zero proof-dump clutter).
 
-Acceptance additionally requires:
+Validation additionally requires:
 - At least two independent agent passes: drafting/revision followed by a fresh-context adversarial referee pass;
 - Independent coordinator verification of `lake build`, `leanchecker`, and standard-axiom checks on every backing Lean module;
 - Clean execution of `python3 scripts/check_papers.py --compile <slug>` and `python3 scripts/stamp_paper_dates.py --check`.
 
-Acceptance is final; no separate human sign-off follows.
+Validation is final; no separate human sign-off follows.
 
 ### Full paper or note
 Classification between **Full Paper** and **Note** is governed strictly by **contribution depth, never page count**. Padding a narrow argument to inflate length does not qualify a manuscript as a Full Paper and is penalized under Exposition.

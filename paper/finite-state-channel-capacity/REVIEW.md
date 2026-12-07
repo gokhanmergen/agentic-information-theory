@@ -1,7 +1,7 @@
 ---
 paper: finite-state-channel-capacity
 editorial_status: t-it-ready
-accepted: 2026-12-06
+verified: 2026-12-06
 paper_type: note
 authors: ["Leonard MacEachern", "Gökhan Mergen"]
 human_contributors: ["Leonard MacEachern | maceacla | channel construction, mathematical proof, and Lean 4 formalization"]
@@ -9,8 +9,8 @@ target_venue: "Note Preprint"
 category: channel-capacity
 review_rounds: 2
 last_reviewed: 2026-12-06
-verdict_summary: "Accepted as a Note Preprint (scores 5/4/3/4): constructs an explicit two-state rational one-step indecomposable FSC whose exact renewal capacity strictly exceeds the asymptotic rate of every finite-order Markov input (including non-stationary initializations), resolving the existence remark of Han, Marcus, and Wu (2024, §3); all numbered results are kernel-verified in Lean 4 and passed Pass-2 adversarial referee audit."
-next_steps: "None (accepted Note Preprint)."
+verdict_summary: "Verified Note Preprint (scores 5/4/3/4): constructs an explicit two-state rational one-step indecomposable FSC whose exact renewal capacity strictly exceeds the asymptotic rate of every finite-order Markov input (including non-stationary initializations), resolving the existence remark of Han, Marcus, and Wu (2024, §3); all numbered results are kernel-verified in Lean 4 and passed Pass-2 adversarial referee audit."
+next_steps: "None (verified Note Preprint)."
 tags: [finite-state-channels, indecomposable-channels, channel-capacity, markov-inputs, renewal-processes, linear-recurrence]
 ---
 
@@ -18,7 +18,7 @@ tags: [finite-state-channels, indecomposable-channels, channel-capacity, markov-
 
 ## Editorial Verdict
 
-- **Status:** `Accepted Note Preprint` (`t-it-ready`, `paper_type: note`)
+- **Status:** `Verified Note Preprint` (`t-it-ready`, `paper_type: note`)
 - **Preprint category:** `Note Preprint` — concise, self-contained counterexample resolving the open existence remark of Han, Marcus, and Wu (*Ergodic Theory Dynam. Systems*, 2024, §3) via an explicit two-state rational indecomposable FSC, exact renewal Gibbs variational solution, dyadic-exponent polynomial-root nonrecurrence, and mixture-invariant KL accumulation. Classified as a Note by contribution depth (single engineered counterexample without general-class theory or $M$-dependent convergence rates).
 - **4-Axis *IEEE T-IT* Referee Scores (`1–5`, post-Pass-2 revision):**
   - **Correctness & Rigor:** `5/5` (all numbered results Lean-verified via `verify_proof.py --verify`; all Pass-2 scope/wording fixes applied)

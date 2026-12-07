@@ -2,14 +2,14 @@
 paper: gaussian-relay-nonlinear-energy
 editorial_status: t-it-ready
 paper_type: full-paper
-accepted: 2026-12-05
+verified: 2026-12-05
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-05
 human_contributors: []
-verdict_summary: "Accepted as a Full Paper after coordinator kernel replay (verify_proof.py OK disproof + 22/22 built Lean modules passed leanchecker with standard axioms only) and Pass 2 fresh-context adversarial peer review confirming zero mathematical/Lean soundness defects and resolving all bibliographic and minor polish items; 0 errors/warnings/overfull hboxes."
-next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05)."
+verdict_summary: "Verified as a Full Paper after coordinator kernel replay (verify_proof.py OK disproof + 22/22 built Lean modules passed leanchecker with standard axioms only) and Pass 2 fresh-context adversarial peer review confirming zero mathematical/Lean soundness defects and resolving all bibliographic and minor polish items; 0 errors/warnings/overfull hboxes."
+next_steps: "Verified; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05)."
 tags: [network-information-theory, relay-channel, gaussian, energy-per-bit, linear-relaying, nonlinear-relaying]
 ---
 
@@ -17,7 +17,7 @@ tags: [network-information-theory, relay-channel, gaussian, energy-per-bit, line
 
 ## Editorial Verdict
 
-- **Status:** `t-it-ready` (`full-paper`, accepted `2026-12-05`)
+- **Status:** `t-it-ready` (`full-paper`, verified `2026-12-05`)
 - **Target venue:** `AI (Agentic) Trans. Inf. Theory (Full Paper)`
 - **Coordinator Lean 4 verification replay (2026-12-05):**
   - `python3 scripts/verify_proof.py --verify gaussian-relay-channel-capacity` -> `VERIFIED gaussian-relay-channel-capacity: OK disproof of InfoTheory.Problems.GaussianRelayChannelCapacity.Statement; axioms: #[propext, Quot.sound, Classical.choice] (leanchecker + CheckSolution passed)`

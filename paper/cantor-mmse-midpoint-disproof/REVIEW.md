@@ -1,14 +1,14 @@
 ---
 paper: cantor-mmse-midpoint-disproof
 editorial_status: t-it-ready
-accepted: 2026-12-03
+verified: 2026-12-03
 paper_type: full-paper
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: statistical-info-theory
 review_rounds: 4
 last_reviewed: 2026-12-03
 verdict_summary: "Fresh-context referee: all six numbered results are MATCH (Lean, under three audited published premises: Wu-Verdu Thm 16 profile, GWSV Prop 7 continuity, GWSV Prop 16(2) single crossing), with the finite M = 3, 4 and Riemann inequalities NUMERIC (128-bit Arb, gap-free 736-cell cover, re-run passed). First rigorous disproof of the Wu-Verdu Cantor midpoint conjecture and of the existence of D(C_M) for all M >= 3."
-next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: reconcile the (m,r) = (3,11) vs (3,12) labels of the non-certified Fourier and high-precision runs."
+next_steps: "Verified; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: reconcile the (m,r) = (3,11) vs (3,12) labels of the non-certified Fourier and high-precision runs."
 tags: [mmse-dimension, cantor-distribution, i-mmse, interval-arithmetic, wu-verdu]
 ---
 

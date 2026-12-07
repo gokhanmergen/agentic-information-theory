@@ -1,15 +1,15 @@
 ---
 paper: graph-entropy-subadditivity-disproof
 editorial_status: t-it-ready
-accepted: 2026-12-06
+verified: 2026-12-06
 paper_type: full-paper
 human_contributors: []
 target_venue: "Full-Paper Preprint"
 category: zero-error
 review_rounds: 2
 last_reviewed: 2026-12-06
-verdict_summary: "Accepted as a Full-Paper Preprint (scores 5/5/5/5): disproves edge-union subadditivity for both complementary graph entropy and Witsenhausen's zero-error rate on 125 vertices via an explicit rank-11 circulant fitting matrix over F_16 on C_5^{vee 3}, refutes OR-product supermultiplicativity of Shannon capacity on vertex-transitive graphs, establishes 10 <= Theta(C_5^{vee 3}) <= 11 < 5 sqrt(5) = vartheta(C_5^{vee 3}), proves a cyclotomic Galois-orbit obstruction (rank >= 12) over every Phi_5-irreducible field, and drives both additive violations to +infinity via lexicographic powers; all numbered results are kernel-verified in Lean 4 and passed Pass-2 adversarial referee audit."
-next_steps: "None (accepted Full-Paper Preprint)."
+verdict_summary: "Verified Full-Paper Preprint (scores 5/5/5/5): disproves edge-union subadditivity for both complementary graph entropy and Witsenhausen's zero-error rate on 125 vertices via an explicit rank-11 circulant fitting matrix over F_16 on C_5^{vee 3}, refutes OR-product supermultiplicativity of Shannon capacity on vertex-transitive graphs, establishes 10 <= Theta(C_5^{vee 3}) <= 11 < 5 sqrt(5) = vartheta(C_5^{vee 3}), proves a cyclotomic Galois-orbit obstruction (rank >= 12) over every Phi_5-irreducible field, and drives both additive violations to +infinity via lexicographic powers; all numbered results are kernel-verified in Lean 4 and passed Pass-2 adversarial referee audit."
+next_steps: "None (verified Full-Paper Preprint)."
 tags: [graph-entropy, complementary-graph-entropy, witsenhausen-rate, shannon-capacity, haemers-minrank, lovasz-theta, finite-fields, galois-orbits, lexicographic-powers]
 ---
 
@@ -17,7 +17,7 @@ tags: [graph-entropy, complementary-graph-entropy, witsenhausen-rate, shannon-ca
 
 ## Editorial Verdict
 
-- **Status:** `Accepted Full-Paper Preprint` (`t-it-ready`, `paper_type: full-paper`)
+- **Status:** `Verified Full-Paper Preprint` (`t-it-ready`, `paper_type: full-paper`)
 - **Preprint category:** `Full-Paper Preprint` — resolves the longstanding open edge-union subadditivity questions for both complementary graph entropy $\overline{H}(G, P)$ (Simonyi 2001, §7.4) and Witsenhausen's zero-error rate $R_0(G)$, refutes OR-product supermultiplicativity of Shannon capacity on vertex-transitive graphs, constructs an explicit exact rank-11 circulant fitting matrix over $\mathbb{F}_{16}$ strictly beating $\vartheta(C_5^{\vee 3}) = 5\sqrt{5}$, proves a cyclotomic Galois-orbit obstruction explaining why $\Phi_5$-irreducible fields cannot reach rank $\le 11$, and proves unbounded lexicographic-power amplification of both additive violations to $+\infty$.
 - **4-Axis *IEEE T-IT* Referee Scores (`1–5`, post-Pass-2 revision):**
   - **Correctness & Rigor:** `5/5` (all numbered results Lean-verified via 42-theorem axiom guard + 7 `leanchecker` replays + `verify_proof.py --verify`; all Pass-2 proof/prose/BibTeX defects fixed)

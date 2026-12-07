@@ -1,14 +1,14 @@
 ---
 paper: compound-wiretap-single-letter-disproof
 editorial_status: t-it-ready
-accepted: 2026-12-03
+verified: 2026-12-03
 paper_type: note
 target_venue: "AI (Agentic) Trans. Inf. Theory (Note)"
 category: security-privacy
 review_rounds: 3
 last_reviewed: 2026-12-04
-verdict_summary: "Accepted as a Correspondence: both one-use LKPS rates of the two-bit selector are zero while its regularized secrecy capacity is exactly one half bit per use (Lean), read operationally through the audited Bjelakovic-Boche-Sommerfeld coding theorem; to our literature search, the first explicit gap driven by eavesdropper uncertainty alone, complementing Chia-El Gamal."
-next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: Lean proof of the odd-length padding and of the three-input alternating-slot example."
+verdict_summary: "Verified as a Note: both one-use LKPS rates of the two-bit selector are zero while its regularized secrecy capacity is exactly one half bit per use (Lean), read operationally through the audited Bjelakovic-Boche-Sommerfeld coding theorem; to our literature search, the first explicit gap driven by eavesdropper uncertainty alone, complementing Chia-El Gamal."
+next_steps: "Verified; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: Lean proof of the odd-length padding and of the three-input alternating-slot example."
 tags: [compound-wiretap, strong-secrecy, multiletter, channel-prefixing, verified-counterexample]
 ---
 
@@ -41,7 +41,7 @@ All listed Lean names are in `InfoTheory.PaperProofs.CompoundWiretapSingleLetter
 
 - **Liang, Kramer, Poor, and Shamai:** [published 2009 journal PDF](https://jwcn-eurasipjournals.springeropen.com/counter/pdf/10.1155/2009/142374.pdf), pp. 1–3, Definitions 1–2, (1)–(7), and pp. 9–10, Appendix A, (A.1), (A.4), and the paragraph after (A.11). Equation (6) has one unconditioned auxiliary. The exact objective in the new Lean module uses the same common prefix-and-input law and takes separate minimum and maximum over receiver and eavesdropper marginals. Indexing the family by marginal pairs gives the full model. The witness has one common legitimate marginal. Definition 2 writes the encoder as a map, while the proof explicitly uses randomized prefixing and a uniformly selected private codeword index. The paper uses the resulting standard stochastic-encoder convention. Equation (5) is normalized equivocation, so it is implied by the example's exact leakage of zero.
 - **Bjelaković, Boche, and Sommerfeld:** [published Russian original and bibliographic record](https://www.mathnet.ru/eng/ppi2104) and [English author version v2](https://arxiv.org/pdf/1106.2013v2). No-state-information model in Secs. 2 and 3.3, including Theorem 3.6, Lemma 3.7, Proposition 3.8 and the following remark in the author version. The published proposition concerns the same stochastic-encoder model and fixed-state product. The English author version shows explicitly that the limit exists and equals the supremum in (2), and states the operational equality after product super-channel coding. Sec. 4.2 compares capacities with and without CSI and gives zero no-CSI capacity on its example.
-- **Bloch and Laneman:** [accepted journal manuscript, arXiv v3](https://arxiv.org/pdf/1105.5419v3), Sec. VI-B, Propositions 5–6 and Remark 5. This gives strong-secrecy resolvability methods and a general information-spectrum capacity expression with receiver CSI.
+- **Bloch and Laneman:** [verified journal manuscript, arXiv v3](https://arxiv.org/pdf/1105.5419v3), Sec. VI-B, Propositions 5–6 and Remark 5. This gives strong-secrecy resolvability methods and a general information-spectrum capacity expression with receiver CSI.
 - **Schaefer, Boche, and Poor:** [published 2015 proceedings survey](https://mediatum.ub.tum.de/doc/1289518/document.pdf#page=8), Secs. III-A–C, pp. 1801–1803, Proposition 1 and Theorems 3–6. The surveyed no-CSI one-use and regularized expressions differ from the full-CSIT minimization of known-state capacities. I also checked the [published 2012 conference model of Wyrembelski and Boche](https://mediatum.ub.tum.de/doc/1108252/909649.pdf), Secs. II–IV, which allows a common message in addition to a confidential message, and the [2015 continuity result, arXiv author copy](https://arxiv.org/abs/1409.4752), Sec. III, describing the regularized expression.
 - **Boutros, Dedeoglu, and Bloch:** [published IZS 2014 proceedings](https://doi.org/10.3929/ethz-a-010095293), pp. 116–119, Fig. 1, Sec. IV and Theorem 4. A stochastic split between two parallel BMS links provides zero leakage to an eavesdropper with one full stream. This is a prior secret-splitting mechanism. With independent erasure channels in that model, one parallel channel use has positive probability of observing both bits and the uniform parity already gives a positive one-use secrecy rate. The exclusive selector in (4) eliminates that reception event.
 - **Dedeoglu and Boutros:** Fig. 1 and Secs. II-B and IV of the ICC 2015 paper. The receivers use parallel links, and its diversity-secrecy tradeoff concerns quasi-static fading per link. [Conference author copy](https://www.josephboutros.org/coding/icc2015_final.pdf)

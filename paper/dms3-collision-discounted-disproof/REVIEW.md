@@ -1,14 +1,14 @@
 ---
 paper: dms3-collision-discounted-disproof
 editorial_status: t-it-ready
-accepted: 2026-12-02
+verified: 2026-12-02
 paper_type: full-paper
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "Accepted as a Full Paper after fresh-context referee pass and Lean 4 formalization of both the preprint form (Solutions/DegradedMessageSetsBcThreeReceivers.lean) and the published IEEE T-IT 2009 Eq. (18) rate-transfer form (PaperProofs/Dms3PublishedRegion.lean). All theorems, propositions, and lemmas match kernel-verified Lean declarations; no prior non-tightness proof found."
-next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: consult the Nair-Yazdanpanah ISIT 2017 full text if access becomes available."
+verdict_summary: "Verified as a Full Paper after fresh-context referee pass and Lean 4 formalization of both the preprint form (Solutions/DegradedMessageSetsBcThreeReceivers.lean) and the published IEEE T-IT 2009 Eq. (18) rate-transfer form (PaperProofs/Dms3PublishedRegion.lean). All theorems, propositions, and lemmas match kernel-verified Lean declarations; no prior non-tightness proof found."
+next_steps: "Verified; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: consult the Nair-Yazdanpanah ISIT 2017 full text if access becomes available."
 tags: [broadcast-channel, degraded-message-sets, three-receiver-dmbc, indirect-decoding, marton-coding, formal-verification]
 ---
 
@@ -16,7 +16,7 @@ tags: [broadcast-channel, degraded-message-sets, three-receiver-dmbc, indirect-d
 
 ## Editorial Verdict
 
-- **Status:** `t-it-ready` (**Accepted as Full Paper**, 2026-12-02; coordinator Lean 4 build and `leanchecker` replay verified 2026-12-05). Both the preprint region (`InfoTheory.Solutions.DegradedMessageSetsBcThreeReceivers`) and the published IEEE T-IT 2009 Eq. (18) rate-transfer region (`InfoTheory.PaperProofs.Dms3PublishedRegion`, added after Pass 2 to close the blocking gap logged below) are kernel-verified in Lean 4.
+- **Status:** `t-it-ready` (**Verified as a Full Paper**, 2026-12-02; coordinator Lean 4 build and `leanchecker` replay verified 2026-12-05). Both the preprint region (`InfoTheory.Solutions.DegradedMessageSetsBcThreeReceivers`) and the published IEEE T-IT 2009 Eq. (18) rate-transfer region (`InfoTheory.PaperProofs.Dms3PublishedRegion`, added after Pass 2 to close the blocking gap logged below) are kernel-verified in Lean 4.
 - **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper).
 - **Standalone compliance:** no codebase or catalog leakage. An automated grep of `main.tex`
   and `references.bib` for catalog, frozen-statement, `InfoTheory`, repository paths,
@@ -490,7 +490,7 @@ paper; an ISIT version is also natural.
   - The gain comes from a sharper analysis of the *same* ensemble, not a new scheme.
   - The certified gap is tiny ($4.8\times10^{-4}$ bits).
   - The general collision-discounted region is only conjectured (Open Problem 1).
-- **Expected referee response.** A demanding T-IT referee will likely accept it as a concise
+- **Expected referee response.** A demanding T-IT referee will likely verify it as a concise
   regular paper, or ask for the general region. Proving Open Problem 1, even for
   deterministic $Y_2,Y_3$ and erasure $Y_1$, would make it a clear regular paper. It is not
   archive material.

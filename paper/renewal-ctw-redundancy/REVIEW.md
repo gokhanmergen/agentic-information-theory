@@ -1,15 +1,15 @@
 ---
 paper: renewal-ctw-redundancy
 editorial_status: t-it-ready
-accepted: 2026-12-06
+verified: 2026-12-06
 paper_type: full-paper
 target_venue: "Full-Paper Preprint"
 category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-06
 human_contributors: []
-verdict_summary: "Accepted Full-Paper Preprint after Round-2 fresh-context adversarial audit and targeted revision: all 10 numbered theorems, propositions, and lemmas match kernel-verified Lean 4 declarations (42/42 leanchecker replays passed, standard axioms only), all five bibliography/DOI/prior-art items and all prose/domain/proof fixes resolved, and manuscript compiles cleanly with 0 errors and 0 warnings."
-next_steps: "Accepted."
+verdict_summary: "Verified Full-Paper Preprint after Round-2 fresh-context adversarial audit and targeted revision: all 10 numbered theorems, propositions, and lemmas match kernel-verified Lean 4 declarations (42/42 leanchecker replays passed, standard axioms only), all five bibliography/DOI/prior-art items and all prose/domain/proof fixes resolved, and manuscript compiles cleanly with 0 errors and 0 warnings."
+next_steps: "Verified."
 tags: [universal-compression, renewal-processes, context-tree-weighting, minimax-redundancy, power-law-tail]
 ---
 
@@ -17,7 +17,7 @@ tags: [universal-compression, renewal-processes, context-tree-weighting, minimax
 
 ## Editorial Verdict
 
-- **Status:** `Accepted Full-Paper Preprint`
+- **Status:** `Verified Full-Paper Preprint`
 - **Preprint category:** `Full-Paper Preprint` — determines exact minimax expected redundancy $\Theta(n^{1/(1+\beta)})$ over aggregate power-tail stationary renewal classes via a single normalized, prefix-consistent, parameter-free dyadic Poisson–geometric tilt mixture; proves exact $\Theta(n^{1/(1+\beta)}\log_2 n)$ worst-case expected redundancy of Willems's exact unknown-past KT-CTW via a new uniform full-mixture forced-event inequality; and constructs a single fixed stationary ergodic renewal source exhibiting the separation.
 - **4-Axis *IEEE T-IT* Referee Scores (`1–5`, post-revision):**
   - **Correctness & Rigor:** `5/5` (all 10 numbered results 1-to-1 `MATCH` against kernel-verified Lean 4 proofs; all Round-2 blocking prose, domain, clipping, attainment, and bibliography fixes resolved)
@@ -80,4 +80,4 @@ A strict *IEEE T-IT* referee raised three substantive objections in Round 2:
   4. **B4 (Lemma 1(2) clipping):** Fixed clipping boundary to clip $D_0$ at $n$ and each $T_r$ at $n+1$ (matching `emitGaps_clip`) and unified 0-based indexing $\{0,\dots,n-1\}$.
   5. **B5 (Lean correspondence):** Aligned $H_{N,\beta,C}$ in Proposition 1 and Lemma 3 to $\sum_{j=0}^{N+1}$ (matching Lean's `Fin (N + 2)`); restated Lemma 1(3) cleanly around `ageDelay`, `wordMass_zeros_one`, and `renewal_terminalHits_expectation`; moved *"two-point"* from Theorem 3(2)'s statement into its proof to match `ctw_worst_case_lower`.
   6. **M1–M6:** Added depth-$n$ truncation justification for eq. (9), nats-to-bits conversion note, explicit compatibility definition and negative-covariance justification for $\mathrm{Var}(U) \le L$, periodic ergodicity remark, and corrected support-module count (41 support modules + 1 entrypoint = 42 modules).
-- Re-stamped acceptance date (`December~6, 2026`), recompiled, and re-verified clean with `check_papers.py --compile renewal-ctw-redundancy` (0 errors, 0 warnings, 0 overfull hboxes). Promoted to **Accepted Full-Paper Preprint** (`t-it-ready`, `full-paper`).
+- Re-stamped validation date (`December~6, 2026`), recompiled, and re-verified clean with `check_papers.py --compile renewal-ctw-redundancy` (0 errors, 0 warnings, 0 overfull hboxes). Promoted to **Verified Full-Paper Preprint** (`t-it-ready`, `full-paper`).

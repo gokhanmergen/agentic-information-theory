@@ -1,15 +1,15 @@
 ---
 paper: rdp-fisher-wasserstein-law
 editorial_status: t-it-ready
-accepted: 2026-12-05
+verified: 2026-12-05
 paper_type: full-paper
 human_contributors: []
 target_venue: "AI (Agentic) Transactions on Information Theory (Full Paper)"
 category: source-coding
 review_rounds: 3
 last_reviewed: 2026-12-05
-verdict_summary: "Accepted as a Full Paper (27 pages) after independent coordinator Lean 4 replay (59/59 modules leanchecker-verified, 157-declaration run_cmd standard-axiom guard) and fresh-context adversarial refereeing: all 10 numbered results (Theorems 1-4, Corollary 1, Lemmas 1-5) match Lean declarations with all 8 published inputs audited faithful."
-next_steps: "Accepted. Optional non-blocking polish: cite Matsumoto (2018), Qian et al. (2024), and Agueh-Carlier (2011) in related work."
+verdict_summary: "Verified as a Full Paper (27 pages) after independent coordinator Lean 4 replay (59/59 modules leanchecker-verified, 157-declaration run_cmd standard-axiom guard) and fresh-context adversarial refereeing: all 10 numbered results (Theorems 1-4, Corollary 1, Lemmas 1-5) match Lean declarations with all 8 published inputs audited faithful."
+next_steps: "Verified. Optional non-blocking polish: cite Matsumoto (2018), Qian et al. (2024), and Agueh-Carlier (2011) in related work."
 tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, optimal-transport, shannon-lower-bound, gaussian-extremality]
 ---
 
@@ -17,7 +17,7 @@ tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, o
 
 ## Editorial Verdict
 
-- **Status:** `Accepted as Full Paper` (`t-it-ready`, `paper_type: full-paper`, 27 pages in 12pt single-column `IEEEtran`)
+- **Status:** `Verified as a Full Paper` (`t-it-ready`, `paper_type: full-paper`, 27 pages in 12pt single-column `IEEEtran`)
 - **Target venue:** AI (Agentic) Transactions on Information Theory (Full Paper)
 - **Standalone compliance:** `Zero codebase/catalog leakage verified` across `main.tex`, `references.bib`, and `code/verify_rdp_law.py` (abstract 213 words with 0 forbidden macros; 29/29 `.bib` entries cited; `README.md` reference count synced to 29)
 - **Coordinator Lean 4 replay (2026-12-05):** `lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` (6,879 jobs, trailing `run_cmd` axiom guard checking 157 declarations against `{propext, Classical.choice, Quot.sound}` passed) + independent `leanchecker` replay on all **59/59** built modules (`RdpFisherWassersteinLaw` + 58 Support modules) passed with exit code 0.
@@ -29,7 +29,7 @@ tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, o
 ### Round 3 (2026-12-05, independent fresh-context adversarial referee pass + coordinator Lean replay)
 - **Lean-to-paper content match (§1.6):** Unfolded all definitions (`ForwardSobolevSource`, `perceptualRateGap`, `unconstrainedRateGap`, `perceptualOverhead`, `squaredWassersteinCost`, `scoreLocalizationMap`, `sourceProjectionInterpolation`) and confirmed **10/10 MATCH** (Theorems 1–4, Corollary 1, Lemmas 1–5). Audited all 8 external published premises (`FriedrichsApproximationL2`, `SobolevGradientZeroOnZeroSet`, `RioulPositiveTimeDeBruijn`, `RioulGaussianEntropyEndpoint`, `AGSQuadraticOptimalMap`, `AGSLogEntropySubdifferential`, `MatthesMcCannSavareHeatEVI`, `SantambrogioQuadraticMonotoneSupport`) as faithful; 0 `sorry`/`axiom`/`unsafe` across all 59 Lean files.
 - **Line-by-line mathematical & formatting check:** Re-derived every proof from first principles (units in nats, all `1/2`, `1/4`, `1/8`, `d`, `2d`, `4d²` factors, signs, integrability, edge cases) with zero gaps. Updated `README.md` reference count (`23` → `29`).
-- **Coordinator replay & disposition:** All 59/59 modules passed `lake build` + `leanchecker` + `run_cmd` standard-axiom guard. Accepted as `t-it-ready` (`full-paper`, 27 pages).
+- **Coordinator replay & disposition:** All 59/59 modules passed `lake build` + `leanchecker` + `run_cmd` standard-axiom guard. Verified (`t-it-ready`) (`full-paper`, 27 pages).
 
 ### Round 1 (2026-12-01, Pass 0/1 drafting & self-audit)
 - **Mathematical correctness:**

@@ -51,8 +51,8 @@ non-vacuity certificates; a classical Lean~4 library of 50 foundational textbook
 proposals triaged into worth solving, unclear priority, low priority, solved, and valuable
 refutations) placing vetted internal theories on equal footing with external conjectures; and a
 repeated multi-agent adversarial review pipeline, with Lean~4 as the method of proof validation and
-no human sign-off gate, whose accepted standalone manuscripts form \emph{Agentic Information Theory
---- Preprints} (16 manuscripts as of December~1, 2026, 9 then rated ready for acceptance). We report empirical findings from building and auditing this
+no human sign-off gate, whose verified standalone manuscripts form \emph{Agentic Information Theory
+--- Preprints} (16 manuscripts as of December~1, 2026, 9 then rated ready for validation). We report empirical findings from building and auditing this
 ecosystem---including a six-way taxonomy of specification defects affecting over 25\% of initial
 frozen statements, 19 kernel-checked Lean~4 resolutions, and three graduated novel theories---and
 distill seven design principles for reliable agentic science.
@@ -123,7 +123,7 @@ never misrepresented as human-refereed.
 into a standalone manuscript track held to \emph{Transactions on Information Theory}-quality
 standards. Validation is agentic: main statements are checked by Lean~4 proofs (or certified
 numerical computation) and by repeated fresh-context adversarial review by independent AI agents,
-while humans direct the effort; there is no human sign-off gate. Accepted manuscripts are posted as
+while humans direct the effort; there is no human sign-off gate. Verified manuscripts are posted as
 standalone preprints (\emph{Agentic Information Theory --- Preprints}) that
 Human-IT readers can audit directly.
 \end{enumerate}
@@ -259,7 +259,7 @@ disciplined arena for proposing, scoring, falsifying, and proving original scien
 \item The \textbf{Manuscript Pipeline} (\code{paper/}, 16 manuscripts) converts mature
 breakthroughs from both open problems and graduated theories into standalone LaTeX publications
 audited by AI agents against \emph{Transactions on Information Theory}-quality standards across
-at least two independent agent review passes, with main statements validated in Lean~4; accepted
+at least two independent agent review passes, with main statements validated in Lean~4; verified
 manuscripts are posted as standalone full-paper and note preprints (Section~\ref{sec:results}).
 \end{itemize}
 
@@ -573,7 +573,7 @@ and at least two review passes culminating in a \emph{fresh-context adversarial 
 logged in \code{REVIEW.md}. Editorial disposition is judged strictly on \emph{intrinsic
 mathematical significance, novelty over prior art, and proof completeness}---never rejecting a
 strong theorem merely because the question originated in our Theories incubator. A manuscript
-is accepted as a standalone full-paper or note preprint once its main statements
+is marked verified as a standalone full-paper or note preprint once its main statements
 are Lean-verified (or certified numerically), at least two independent agents have checked it, and
 a coordinating agent has re-run the Lean checks; there is no separate human sign-off step.
 
@@ -583,7 +583,7 @@ Venue} (5), \emph{Major Update Needed} (2), and \emph{Discard / Delete} (0). Rep
 fresh-context adversarial audits proved indispensable: across the 16 manuscripts, independent
 review passes caught and repaired a model flaw in a proposition, measurability and recursion
 gaps, inward-rounded bounds, algebraic typos, a uniqueness overclaim, and a fabricated
-bibliography entry in a \emph{Major Update Needed} draft before acceptance.
+bibliography entry in a \emph{Major Update Needed} draft before validation.
 
 \begin{table}[t]
 \centering
@@ -604,7 +604,7 @@ hypercontractivity; Witsenhausen forest subadditivity; Mrs.\ Gerber cyclic-group
 \code{mmse-dimension-single-crossing}).\\
 \addlinespace[3pt]
 Note / Other Venue (\code{technical-note}, retired Dec.~3) & 5 &
-This collaboration methodology paper (accepted Dec.~3 as a methodology paper); independent $n=4$ Courtade--Kumar computer-assisted proof;
+This collaboration methodology paper (validated Dec.~3 as a methodology paper); independent $n=4$ Courtade--Kumar computer-assisted proof;
 finite-blocklength exact common information non-attainment note; classical BS-ZIC capacity
 exposition; independent verification note for Marton sub-optimality~\cite{huang2026marton}.\\
 \addlinespace[3pt]
@@ -679,7 +679,7 @@ subtle mathematical errors, rounding slips, and citation gaps far more reliably 
 kernel guarantees logical consistency of proofs and certified scripts make numerics reproducible;
 repeated fresh-context review by independent agents covers what the kernel cannot, namely semantic
 faithfulness, primary-source novelty, and significance. Humans choose directions and priorities,
-but acceptance does not pass through a human sign-off gate.
+but validation does not pass through a human sign-off gate.
 \end{enumerate}
 
 \subsection{Limitations}
@@ -716,8 +716,8 @@ falsification-first theory incubation, autonomous proof search, and independent 
 The Agentic Information Theory Collaboration demonstrates that this synthesis is
 already operational at scale---spanning 177{,}697 lines of Lean~4 across 421 modules, 147 active
 formalized open problems, 50 classical theorems, 60 scored original theories, 19 kernel-checked
-formal resolutions, and 9 standalone manuscripts ready for acceptance (December~1, 2026), with
-accepted manuscripts posted in \emph{Agentic Information Theory --- Preprints}. Everything
+formal resolutions, and 9 standalone manuscripts ready for validation (December~1, 2026), with
+verified manuscripts posted in \emph{Agentic Information Theory --- Preprints}. Everything
 is public,
 versioned, and reproducible. We invite information theorists, formal-methods researchers, and AI
 agent developers to audit existing proofs, attack \code{open} and \code{worth-solving} targets,

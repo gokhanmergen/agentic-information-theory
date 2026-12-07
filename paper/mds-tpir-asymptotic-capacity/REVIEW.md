@@ -1,23 +1,23 @@
 ---
 paper: mds-tpir-asymptotic-capacity
 editorial_status: t-it-ready
-accepted: 2026-12-06
+verified: 2026-12-06
 paper_type: full-paper
 target_venue: "Full-Paper Preprint"
 category: network-coding
 review_rounds: 5
 last_reviewed: 2026-12-06
 human_contributors: []
-verdict_summary: "Accepted Full-Paper Preprint (round 5). The round-4 fresh-context referee scored C5/N4/S4/E4 once framing fixes R1-R2 were made; round 5 applied them as wording-only edits (title now says beyond the storage-field linear capacity; abstract and Sec. I state that 8/13 is the capacity with the storage code a design choice, that the prime-field Sun-Jafar code stays open, and give the F2 vector-linear binary-array reading). Every numbered result is a Lean MATCH, and the coordinator replayed lake build, leanchecker and verify_proof on all backing modules."
+verdict_summary: "Verified Full-Paper Preprint (round 5). The round-4 fresh-context referee scored C5/N4/S4/E4 once framing fixes R1-R2 were made; round 5 applied them as wording-only edits (title now says beyond the storage-field linear capacity; abstract and Sec. I state that 8/13 is the capacity with the storage code a design choice, that the prime-field Sun-Jafar code stays open, and give the F2 vector-linear binary-array reading). Every numbered result is a Lean MATCH, and the coordinator replayed lake build, leanchecker and verify_proof on all backing modules."
 next_steps: "Non-blocking follow-ups only: find a conceptual explanation of the privacy permutations pi_P (e.g. a group action on the six flag choices); formalize the scheme-to-subspace reduction of Remark 3; search for a second parameter point or a family of subfield-linear schemes beyond the storage-field linear capacity; determine the capacity for the Sun-Jafar prime-field code."
 tags: [private-information-retrieval, mds-storage, colluding-servers, capacity, converse, subfield-linear-schemes]
 ---
 
 # Peer Review & Editorial Ledger
 
-## Editorial Verdict (round 5, revision and acceptance, 2026-12-06)
+## Editorial Verdict (round 5, revision and validation, 2026-12-06)
 
-- **Status:** `t-it-ready`, `paper_type: full-paper` (**Accepted Full-Paper Preprint**). Acceptance date 2026-12-06.
+- **Status:** `t-it-ready`, `paper_type: full-paper` (**Verified Full-Paper Preprint**). Validation date 2026-12-06.
 - **Basis.** The round-4 fresh-context adversarial referee recommended Full Paper (Correctness 5, Novelty 4, Significance 4, Exposition 4 after R1–R2). It also stated that no further referee round is needed if R1–R2 are limited to wording. Round 5 made wording-only edits (listed below). No theorem, proposition, lemma, remark statement, proof, table entry or constant changed. The coordinator's independent kernel replay (§1.6) is done.
 
 ## Round 5 (2026-12-06, claude-opus-5-5, drafter revision; not an independent referee)
@@ -31,7 +31,7 @@ tags: [private-information-retrieval, mds-storage, colluding-servers, capacity, 
 
 **Non-blocking item addressed.** STXZ is now marked as unrefereed. Contribution 3 attributes the prime-field cap to Sun–Jafar Thm 2 and the every-[4,2]-code cap to "a recent preprint", as a special case of STXZ Thm VI.5. A sentence after the pointer to Table I says that the STXZ entry is from a preprint and that Remark 3 proves the N=4 case independently. The other non-blocking item, a conceptual explanation of the permutations pi_P, remains a follow-up.
 
-**Scope check.** `git diff` shows changes only to the title and `pdftitle`, the abstract, Sec. I contributions 2–3, the sentence after the Table I pointer, and the README. Each new statement repeats a claim already in the round-4 manuscript (Remarks 1, 3, 4 and Sec. VIII) or in the referee report. No mathematical content changed, so the referee's condition for acceptance without another round is met.
+**Scope check.** `git diff` shows changes only to the title and `pdftitle`, the abstract, Sec. I contributions 2–3, the sentence after the Table I pointer, and the README. Each new statement repeats a claim already in the round-4 manuscript (Remarks 1, 3, 4 and Sec. VIII) or in the referee report. No mathematical content changed, so the referee's condition for validation without another round is met.
 
 **Coordinator Lean replay (§1.6, done by the coordinator, independent of drafter and referee).**
 - `lake build` and `lake env leanchecker` returned exit 0 on:
@@ -51,7 +51,7 @@ tags: [private-information-retrieval, mds-storage, colluding-servers, capacity, 
 
 ## Editorial Verdict (round 4, fresh-context adversarial referee, 2026-12-06)
 
-- **Status:** `major-update` (**In review/revision**). **Recommendation: Full Paper**, conditional on the minor framing fixes R1–R2 below and on coordinator replay of the Lean checks. The previous Note acceptance is not restored: on the merits this manuscript exceeds the Note.
+- **Status:** `major-update` (**In review/revision**). **Recommendation: Full Paper**, conditional on the minor framing fixes R1–R2 below and on coordinator replay of the Lean checks. The previous Note validation is not restored: on the merits this manuscript exceeds the Note.
 - **Preprint category:** Full-Paper Preprint. It contains two separate advances on MDS-TPIR, each answering a question stated in the literature. (a) The large-database capacity \(1-(K+T-1)/N\) for arbitrary nonlinear answers in the fixed-download, zero-error model answers the question of Freij-Hollanti et al. (§5). (b) The exact capacity \(C(4,2,2,2)=8/13\) answers the tightness question that Sun–Jafar left open at their own counterexample point (arXiv v2, §4 and §7.5). It uses a scheme whose mechanism, subfield or array linearity, shows that the known linear-capacity results (SJ Thm 2, STXZ Thm VI.5) are specific to the field of linearity. The common theme is that converses for arbitrary answers differ from linear-class converses, and it is real. The classification rests on contribution depth, not page count.
 - **4-Axis Referee Scores (independent, not the drafter's):**
   - **Correctness & Rigor:** `5/5`. I re-derived every numbered proof by hand (details below) and independently recomputed the scheme. Every numbered result is a Lean MATCH. Two explanatory sentences were wrong or inconsistent; I fixed both in this round. Neither was used by any proof.
@@ -63,7 +63,7 @@ tags: [private-information-retrieval, mds-storage, colluding-servers, capacity, 
 
 ## Strongest Case for Rejection (round 4, referee's own)
 
-1. **"Two Notes stapled together."** The asymptotic half was already accepted as a Note. The 8/13 half consists of a 13-bit scheme found by computer search plus a converse that is Sun–Jafar's Theorem 4. The separation is a corollary of that scheme and a known cap. No proof technique is shared between the halves.
+1. **"Two Notes stapled together."** The asymptotic half was already verified as a Note. The 8/13 half consists of a 13-bit scheme found by computer search plus a converse that is Sun–Jafar's Theorem 4. The separation is a corollary of that scheme and a known cap. No proof technique is shared between the halves.
 2. **No construction principle.** Privacy is proved by six group elements and six permutations (Table III). Neither I nor the paper can say why six flag choices suffice, and exhaustive \(N=5\) searches found nothing. A reader cannot generalize the construction.
 3. **Framing overreach.** The title says "Beyond the Linear Capacity", but the scheme is \(\F_2\)-linear, so it exceeds only the *storage-field*-linear capacity. Read in Sun–Jafar's own model (messages i.i.d. over a prime field \(\F_p\)), the scheme is a vector-linear scheme over \(\F_2\) on a binary MDS *array* code. The "separation" can therefore equally be read as array storage beating scalar storage for linear schemes. SJ's §4 open question was posed for their scalar code over \(\F_p\), and for that code the capacity is still open, which the paper concedes only in its last remark.
 
@@ -128,7 +128,7 @@ Remark 1's transfer to SJ's model is valid. The scheme has 8-bit files and 4-bit
 
 ## Editorial Verdict (round 3, drafting pass — awaiting fresh referee)
 
-- **Status:** `major-update` (**In review/revision**). The accepted Note version (accepted 2026-12-03, fresh referee 2026-12-04, last commit `99bcb8b5`) is superseded by this Full-Paper draft, which has **not** yet had a fresh-context adversarial referee pass. If the referee does not support Full-Paper status, the fallback is to restore the Note (git history) and publish the 8/13 result separately as a Note.
+- **Status:** `major-update` (**In review/revision**). The verified Note version (verified 2026-12-03, fresh referee 2026-12-04, last commit `99bcb8b5`) is superseded by this Full-Paper draft, which has **not** yet had a fresh-context adversarial referee pass. If the referee does not support Full-Paper status, the fallback is to restore the Note (git history) and publish the 8/13 result separately as a Note.
 - **Preprint category sought:** Full-Paper Preprint. Contribution-depth justification: (a) settles the information-theoretic capacity at the canonical counterexample point \((4,2,2,2)\), left open by Sun–Jafar (IEEE T-IT 2018, §7.5) for nine years; (b) shows that "linear capacity" in MDS-TPIR depends on the field of linearity (F2-linear on F4 storage beats every F4-linear scheme); (c) the general fixed-download asymptotic capacity from the Note. Unifying theme: converses for arbitrary answers versus linear-class converses.
 - **4-Axis self-scores (drafter, NOT a referee verdict):**
   - **Correctness & Rigor:** `5/5` — every numbered Theorem/Proposition/Lemma is a Lean MATCH (map below); all unformalized statements are Remarks labelled as such; I re-derived every printed step (see round 3 log).
@@ -188,7 +188,7 @@ The paper's model (Sec. II) is the frozen `HasMDSTPIRRate`/`mdsTPirCapacity` mod
 
 ### Round 3 (2026-12-06, claude-opus-5-5, drafting/revision — not an independent referee)
 
-- **Scope change.** Retitled "Private Information Retrieval from MDS-Coded Storage with Colluding Servers: Asymptotic Capacity and Subfield-Linear Schemes Beyond the Linear Capacity". Added Theorem 3, Propositions 1–2, Lemmas 1–3, Remarks 1, 3, 4, Tables I–IV, Appendices A–B. Sections II, IV, V keep the accepted Note's text (light edits: [a] now 1-based; Theorem 3 of the Note is now Proposition 3).
+- **Scope change.** Retitled "Private Information Retrieval from MDS-Coded Storage with Colluding Servers: Asymptotic Capacity and Subfield-Linear Schemes Beyond the Linear Capacity". Added Theorem 3, Propositions 1–2, Lemmas 1–3, Remarks 1, 3, 4, Tables I–IV, Appendices A–B. Sections II, IV, V keep the verified Note's text (light edits: [a] now 1-based; Theorem 3 of the Note is now Proposition 3).
 - **Mathematics re-derived.**
   - Prop. 1: re-derived Lemma 1(i)–(iv) and the four-rotation sum: 2(D−2λ) ≥ 2X̄_b+X̄_k+λ per rotation; summing (1,2,3,4),(2,3,4,1),(3,4,1,2),(4,1,2,3) gives 8(D−2λ) ≥ 3ΣX̄+4λ ≥ 10λ, so D ≥ 13λ/4 and rate 2λ/D ≤ 8/13. Checked against the Lean proof of `rate_le_8_13` (rotations `r0`–`r3`).
   - Prop. 2: re-derived correctness (data-side action ⟨fg, x⟩ = ⟨f, gx⟩, swap symmetry) and privacy (σΦ_{g,h}R^t = Φ_{g*h, g*⁻¹g}R^{πt}; bijection of seeds; random bases independent given subspaces). Lean uses ordered bases randomized by A_n ∈ GL_{d_n}(F2) and explicit change-of-basis matrices; this is the same scheme, presented in the paper as "subspace with a uniformly random ordered basis".
@@ -210,7 +210,7 @@ The paper's model (Sec. II) is the frozen `HasMDSTPIRRate`/`mdsTPirCapacity` mod
 2. Coordinator re-verification of every backing Lean module (`lake build`, `leanchecker`, axiom guards).
 3. Optional: formalize the scheme-to-subspace reduction of Remark 3; find a conceptual privacy proof; search for a second parameter point.
 
-## Paper-to-Lean Map of the accepted Note (rounds 1–2, historical)
+## Paper-to-Lean Map of the verified Note (rounds 1–2, historical)
 
 Declaration prefixes in the table resolve to `InfoTheory.Solutions.PirCodedCollusionCapacity`.
 
@@ -229,14 +229,14 @@ Theorem 1 uses the same infimum over \(M\geq 1\) as `mdsTPirAsympCapacity`. Its 
 - **Mathematics.** Checked the storage budget after conditioning on \(K-1\) servers, the privacy argument at the level of a seed average, the chain-rule inequality over the \(K\) MDS shares, and the three set sizes in the permutation average. No assumption of equal downloads appears in the converse. The achievability argument checks target-server distinctness across each row and column of the query schedule, polynomial degree and interpolation, and the zero-error and exact privacy conditions. Positivity of \(D\) is part of the model. At least one admissible scheme exists for every \(M\) by the star-product construction. The squeeze treats the actual infimum and limit, with no capacity attainment or monotonicity assumption.
 - **Faithfulness.** The frozen statement matches the question following Conjecture 1 in Freij-Hollanti et al., with the fixed field-symbol metric of their Definition 5. The 2019 follow-up explicitly permits arbitrary local functions. The Lean model combines all subqueries into each server's request and permits an unequal answer cost. The converse covers the published fixed common length convention and the attaining code uses a common length. Query laws use a uniform finite independent seed. Any feasible finite-support query law admits rational weights on the same support satisfying exact privacy and normalization, allowing realization by such a seed. The whole coalition view includes stored data and answers, whose laws follow from the joint query privacy condition and deterministic local maps.
 - **Novelty.** The star-product rate was published in 2017. The new contribution is the general fixed-answer-alphabet converse. The finite-file early counterexample, the restricted full support-rank converse, and the 2025–26 works below give different results. See the [adversarial audit](../../attempts/pir-coded-collusion-capacity/2026-12-03-codex-publication-r2-c-audit.md) for search terms and the earlier research attempts.
-- **Verification.** The catalog solution has a reported independent `verify_proof` replay. This paper adds no Lean declarations. A fresh replay for editorial acceptance is pending with the coordinator.
+- **Verification.** The catalog solution has a reported independent `verify_proof` replay. This paper adds no Lean declarations. A fresh replay for editorial validation is pending with the coordinator.
 - **Scope.** A capacity statement for every preassigned MDS generator, a converse for adaptive or variable-download protocols, and the broader secure or faulty-server models are outside the theorem. The fixed-file bound is a converse rather than a finite-file characterization.
 
 ### Primary source versions checked
 
 - Freij-Hollanti, Gnilke, Hollanti and Karpuk, [SIAM version of record archived at Aalto](https://acris.aalto.fi/ws/portalfiles/portal/32110015/16m1102562.pdf). Section 3 Definitions 4–6 and §5 Theorem 10, Conjecture 1 and the paragraph immediately following it on pp. 660–661. Definition 5 uses fixed download, and the post-conjecture question distinguishes the asymptotic problem from the disproved geometric formula.
-- Sun and Jafar, [UC Irvine’s accepted-paper archive](https://escholarship.org/content/qt39b4z1qn/qt39b4z1qn.pdf), also arXiv v2. Sections 2–3, Theorems 1 and 4 for the finite-file counterexample and converse, and equations (13)–(16) for their separate expected-download, vanishing-error model. The counterexample is explicitly zero-error, with a fixed symbol count.
-- Tajeddine, Gnilke, Karpuk, Freij-Hollanti and Hollanti, [latest author version, arXiv v3](https://arxiv.org/pdf/1806.08006v3), linked by the Aalborg research portal. Sections II-A and IV-C, Conjecture 1. The publisher's article and Aalto’s accepted manuscript were inaccessible, so the definition and conjecture were checked in the author version.
+- Sun and Jafar, [UC Irvine’s verified-paper archive](https://escholarship.org/content/qt39b4z1qn/qt39b4z1qn.pdf), also arXiv v2. Sections 2–3, Theorems 1 and 4 for the finite-file counterexample and converse, and equations (13)–(16) for their separate expected-download, vanishing-error model. The counterexample is explicitly zero-error, with a fixed symbol count.
+- Tajeddine, Gnilke, Karpuk, Freij-Hollanti and Hollanti, [latest author version, arXiv v3](https://arxiv.org/pdf/1806.08006v3), linked by the Aalborg research portal. Sections II-A and IV-C, Conjecture 1. The publisher's article and Aalto’s verified manuscript were inaccessible, so the definition and conjecture were checked in the author version.
 - Holzbaur, Freij-Hollanti, Li and Hollanti, [arXiv v7](https://arxiv.org/pdf/1903.12552v7). Full support-rank definition and Theorem 1.
 - Sun and Zhang, [ISIT 2025 publication abstract](https://cris.technion.ac.il/en/publications/mds-tpir-schemes-disguise-and-squeeze/), which is extended by Sun, Tao, Xu and Zhang, [arXiv v1, March 2026](https://arxiv.org/html/2603.10769v1), §§II–III, giving improved achievability for \(M=T=2\) and the linear capacity for \(M=K=T=2\).
 - Sun and Zhang, [arXiv v1, October 2026](https://arxiv.org/html/2610.37412v1), §§I–II and IV, robust and Byzantine generalization with \(N-U-2B\ge KT\) and linearity and full support-rank for \(K,T>1\).

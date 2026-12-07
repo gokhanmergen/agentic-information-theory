@@ -1,14 +1,14 @@
 ---
 paper: bayes-predictive-kl-inconsistency
 editorial_status: t-it-ready
-accepted: 2026-12-03
+verified: 2026-12-03
 paper_type: note
 target_venue: "AI (Agentic) Trans. Inf. Theory (Note)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-04
 verdict_summary: "Correct, Lean-matched negative answer to Barron's 1987 expected one-step KL risk question: a countable prior with KL support whose risk exceeds (3/2)(j+1) at deterministic sample sizes, while the Cesaro mean vanishes (now stated precisely as a Lean-matched proposition)."
-next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: add the four certificate names backing Proposition 1 to the PaperProofs axiom guard, and compare Barron (1987) pp. 85-86 again when an open copy is reachable."
+next_steps: "Verified; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: add the four certificate names backing Proposition 1 to the PaperProofs axiom guard, and compare Barron (1987) pp. 85-86 again when an open copy is reachable."
 tags: [bayesian-prediction, kl-divergence, predictive-consistency, coupon-collector]
 ---
 
@@ -64,7 +64,7 @@ The formal Lean theorem states an expected-risk divergence result; Remark 1 (lab
 
 ## Concrete Next Steps (Round 1 — Completed in Round 2 below)
 
-The fresh-context referee pass (2026-12-04) and coordinator Lean 4 replay (2026-12-05) have both completed; accepted as a Note.
+The fresh-context referee pass (2026-12-04) and coordinator Lean 4 replay (2026-12-05) have both completed; verified as a Note.
 
 ### Fresh-context referee (2026-12-04)
 
