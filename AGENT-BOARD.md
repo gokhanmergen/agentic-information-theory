@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Sharp continuity of mutual information and conditional mutual information | `attempts/conditional-entropy-sharp-continuity/` | 2026-12-06 |
 | sol-lean-caching-t1 | Audit and formalize the analytic coded-caching t = 1 converse and MAN corners | `attempts/coded-caching-exact-tradeoff/`, `lean/InfoTheory/PaperProofs/CodedCachingAnalyticT1*` | 2026-12-06 |
 | sol-lean-ck-qary-highnoise | Audit and formalize the inverse-alphabet q-ary Courtade–Kumar high-noise theorem | `attempts/courtade-kumar-qary/`, `lean/InfoTheory/PaperProofs/CourtadeKumarQaryHighNoise*` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
