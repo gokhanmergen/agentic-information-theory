@@ -1,13 +1,15 @@
 ---
 paper: holder-kl-log-free-risk
-editorial_status: major-update
+editorial_status: t-it-ready
+verified: 2026-12-07
+paper_type: full-paper
 human_contributors: []
 target_venue: "Full-Paper Preprint"
 category: statistical-info-theory
-review_rounds: 3
+review_rounds: 4
 last_reviewed: 2026-12-07
-verdict_summary: "Upgraded from a verified Note to a Full-Paper candidate: log-free O(n^(-beta/(beta+d))) in all dimensions, plus an exact one-dimensional critical Holder radius L0(beta)=Gamma(beta+2)/Gamma(alpha+1) with Theta rates on both sides for beta<=2 (slow side for all beta); every numbered result is mapped to a kernel-checked Lean declaration, but no fresh-context adversarial referee has yet reviewed the expanded manuscript."
-next_steps: "Fresh-context adversarial referee pass on the expanded manuscript (line-by-line proofs, Lean map, novelty vs. Han-Jiao-Weissman-Wu and Ray-Schmidt-Hieber, Full Paper vs. Note decision); coordinator re-run of lake build and leanchecker on the HolderKlRadius*, HolderKlFastRate* and HolderKlLogFreeRisk* modules before any status change."
+verdict_summary: "Accepted as a Verified Full-Paper Preprint after a fresh-context adversarial referee pass (Round 4): every proof step and every numbered result was re-checked against the kernel-verified Lean declarations, L0(beta)=Gamma(beta+2)/Gamma(alpha+1), the extremals, the critical-radius envelopes and the dyadic bookkeeping were confirmed numerically, and the paper delivers a log-free KL upper bound in all dimensions plus an exact one-dimensional radius dichotomy (Theta rates on both sides for beta<=2, slow side for all beta) that also shows the Polyanskiy-Wu (32.56)-(32.57) lower bounds fail for their radius-one class when d=1 and beta<=2; significance is borderline (4/5) because the fast side is limited to d=1 and beta<=2."
+next_steps: "Coordinator: re-run lake build and lake env leanchecker on the HolderKlLogFreeRisk*, HolderKlRadius*, HolderKlCriticalEnvelope and HolderKlFastRate* modules (the Round 4 referee re-ran them with exit 0), then rebuild the site. Optional future work (non-blocking): exact rate for beta>2 at or below L0, the d>=2 threshold, and a formal corollary for the Hellinger risk."
 tags: [density-estimation, kl-divergence, minimax-risk, holder-class, critical-radius, metric-entropy, universal-prediction]
 ---
 
@@ -15,20 +17,38 @@ tags: [density-estimation, kl-divergence, minimax-risk, holder-class, critical-r
 
 ## Editorial Verdict
 
-- **Status:** `In review/revision` (`major-update`). The earlier verified Note (Rounds 1–2, 2026-12-06) has been expanded into a Full-Paper candidate. The expansion awaits a fresh-context adversarial referee, and this drafting agent does not self-accept.
-- **Preprint category requested:** `Full-Paper Preprint`. Contribution-depth justification:
-  - The paper now has two cohesive advances: the log-free upper bound in all dimensions, and an exact radius phase transition in one dimension. The second comes with matching Θ rates on both sides for β ≤ 2, the critical radius included, and with the slow side for every β > 0.
-  - Each advance uses its own reusable ingredients: one-sided additive normalization; the sharp Taylor–mass inequality; the envelope-adapted dyadic cover with an expected-redundancy and chi-square bound; and an affinity hypercube bound for extended-valued KL.
-  - The referee should test whether this depth suffices; see the Strongest Case for Rejection below.
-- **Self-scores (drafting agent; to be replaced by the referee's):**
-  - **Correctness & Rigor:** `5/5` pending referee. Every numbered result maps to a kernel-checked Lean declaration (map below). Proof texts were re-derived during drafting, and several constants were rechecked (boundary-layer slope, middle-region threshold s/(4s+1), affinity arithmetic, dyadic bookkeeping).
-  - **Originality & Technical Novelty:** `4/5`. No source gives the constant L0(β), the KL dichotomy, or the critical-radius rate. Removing the log in (32.57) is new relative to Polyanskiy–Wu, who state that the gap is open. The individual tools (Taylor remainder, Kolmogorov–Tikhomirov entropy, predictive mixtures, Assouad-type bounds) are classical.
-  - **Significance & Scope:** `4/5`, borderline. It settles an explicitly stated open gap in a major reference. It also shows that the radius-one class used there has the fast rate in dimension one for β ≤ 2. But the complete picture is one-dimensional, with β ≤ 2 for the fast side; β > 2 and d ≥ 2 are open.
-  - **Clarity, Conciseness & Exposition:** `4/5`. The paper has a roadmap and a quantitative positioning subsection with a table; routine bookkeeping is in Appendices A–D; there is no repository leakage. The abstract has 246 words, close to the 250 limit.
-- **Standalone compliance:** checked by grep. No `InfoTheory`, catalog, attempts, `REVIEW`, `leanchecker` or repository wording appears in `main.tex`. There is one formal-verification remark (Remark 2), and Remarks 3–4 and Conjecture 1 are explicitly labelled as not formally verified.
-- **Build check:** `python3 scripts/check_papers.py --compile holder-kl-log-free-risk` (see Round 3).
+- **Status:** `Verified Full-Paper Preprint` (`t-it-ready`, `paper_type: full-paper`). This was decided by the Round 4 fresh-context adversarial referee. The drafting self-assessment of Round 3 is retained below the Round 4 entry for the record.
+- **Preprint category:** `Full-Paper Preprint`. Contribution depth:
+  - The paper makes three cohesive advances on one problem: the log-free upper bound in every dimension; an exact critical radius in one dimension, with the slow Θ rate for all β above it; and a matching fast Θ rate for β ≤ 2 at and below that radius, including the critical radius itself.
+  - The fast side at the critical radius needs a new technical device, the envelope-adapted dyadic one-sided cover. A single uniform cover loses a logarithm there.
+  - The results also show that the lower bounds stated in a standard textbook, Polyanskiy–Wu (32.56)–(32.57), fail for the radius-one class in that range.
+- **4-Axis *IEEE T-IT* Referee Scores (Round 4, independent):**
+  - **Correctness & Rigor:** `5/5`. All proofs were re-derived line by line, every numbered result matches a kernel-checked Lean declaration, and the build and leanchecker were re-run with exit 0.
+  - **Originality & Technical Novelty:** `4/5`. The exact constant L0(β), the critical-radius fast rate and the envelope-adapted cover are new. The individual tools are classical.
+  - **Significance & Scope:** `4/5`, borderline. It settles a gap stated as open in a major textbook and corrects that textbook's lower bound for its own class. The complete picture is limited to d = 1 and β ≤ 2.
+  - **Clarity, Conciseness & Exposition:** `4/5`. The paper has a roadmap, a quantitative positioning subsection with a table, and routine mechanics in appendices. It is dense in places, but it is not a proof dump.
+- **Standalone compliance:** zero codebase or catalog leakage, verified by grep. The abstract has 246 words, with no equations, citations or references.
+- **Build check:** `python3 scripts/check_papers.py --compile holder-kl-log-free-risk` reports 0 errors and 0 warnings (45 manuscripts checked). The PDF is 19 pages.
 
 ## Strongest Case for Rejection (Mandatory Adversarial Check)
+
+### Round 4 referee (independent)
+
+1. **The new theory is a one-dimensional, β ≤ 2 case study, and the log-free upper bound uses classical tools.**
+   - The log-free upper bound (Theorem 1) is a shifted proper cover plus a Cesàro predictive mixture, close in spirit to Yang–Barron mixtures and to one-sided "ratio covers". It was already accepted as a Note.
+   - The exact threshold is an elementary Taylor-remainder and unit-mass computation.
+   - The fast lower bound (Theorem 3) is classical in content.
+   - What remains genuinely hard, the fast upper bound at the critical radius, is proved only for d = 1 and β ≤ 2.
+   - On this view, a strict AE would call the paper a long Note.
+2. **Why the objection is not fatal.**
+   - The question is explicitly flagged as open in a major textbook (Polyanskiy–Wu, §32.4, "resolving the logarithmic gap in (32.57) remains open").
+   - The paper answers it in a sharper form than asked. Under forward KL the rate is decided by the radius, through an explicit constant Γ(β+2)/Γ(α+1). Both sides are log-free, and the critical radius itself sits on the fast side.
+   - Reaching the critical radius needs a technique that does not lose a logarithm against an envelope ∝ w^γ, the envelope-adapted dyadic cover. This is a real ingredient, not bookkeeping.
+   - The results show that the textbook's stated lower bounds (32.56)–(32.57) fail for its own radius-one class when d = 1 and β ≤ 2. Its construction places densities of order ε on a sub-cube, which unit mass forbids at radius one. I verified this against the August 2024 author text, where F = F_β(1,1) has the seminorm-only Hölder condition and A = 1 is the cube side.
+   - The β ≤ 2 restriction matches the known Glaeser/Ray–Schmidt-Hieber barrier, and the paper states it candidly, with a conjecture and an explicit obstruction.
+3. **Residual risk.** Significance is the weakest axis (4/5, borderline). The decision would move to Note if the d ≥ 2 or β > 2 regimes were considered essential. I judge that the three cohesive advances, together with the textbook correction, meet the Full-Paper bar.
+
+### Round 3 drafting self-check (retained)
 
 1. **Narrowness of the new part.**
    - The new threshold theory is one-dimensional, and the two-sided fast rate covers only β ≤ 2. For β > 2 below L0 the paper proves only that the rate lies between the two exponents. A strict AE could call this a careful 1-D case study, not a general theory.
@@ -102,11 +122,74 @@ Round 3 sources were read by a literature sub-agent on 2026-12-07 and cross-chec
 | Bilodeau, Foster & Roy (2023) | arXiv:2109.10461v4; *Ann. Statist.* 51(2) | `https://arxiv.org/abs/2109.10461` | Example 3 (conditional Hölder class, KL rate up to logs) |
 | Jia, Rakhlin & Polyanskiy (2025) | COLT 2025, PMLR 291 | `https://proceedings.mlr.press/v291/jia25a.html` | As in Rounds 1–2 |
 | Birgé & Massart (1998); Birgé (1983); Kolmogorov & Tikhomirov (1959) | As in Rounds 1–2 | As in Rounds 1–2 | As in Rounds 1–2 |
-| Glaeser (1963) | Bibliographic record (Ann. Inst. Fourier 13(2), doi 10.5802/aif.146); content via Ray & Schmidt-Hieber (2017), Intro | `https://doi.org/10.5802/aif.146` | Square-root theorem (cited for context only). **Referee: please confirm the page range 203–210 against the Numdam record.** |
+| Glaeser (1963) | Bibliographic record (Ann. Inst. Fourier 13(2), doi 10.5802/aif.146); content via Ray & Schmidt-Hieber (2017), Intro | `https://doi.org/10.5802/aif.146` | Square-root theorem (cited for context only). **Round 4:** page range 203–210 confirmed via the Crossref record for doi 10.5802/aif.146 and the Polyanskiy–Wu bibliography entry [191]. |
 
 Searches for an explicit critical radius, for Γ(β+2), or for KL rates as a function of L found no overlap. Queries are recorded in the attempt file.
 
 ## Round-by-Round Review Log
+
+### Round 4 (2026-12-07, `claude-opus-5-5` — independent fresh-context adversarial referee)
+- **Mathematical correctness (line by line).**
+  - *Upper bounds.*
+    - Lemma 1 (one-sided shift; the Cesàro/Jensen induction), Proposition 1 (δ = ½N^(−1/(1+a)) bookkeeping), Lemma 2 (expected redundancy; chi-square via ln Z ≤ Z−1) and Proposition 3: all re-derived.
+    - In Proposition 3, r_i ≥ max(f, δ_k) on every cell containing x, and r_i ≤ f+2δ_k on the attaining cell.
+  - *Lower bounds.*
+    - Proposition 4: the a ln 2 pairing, and coincidence of the laws on the unseen-cell event.
+    - Proposition 5: the pairing φ(a,q) ≥ (√a−√q)² via 2a(x−1−ln x); the overlap inequality ½(t−2)² ≥ 0; ∫min ≥ (2/3)(2(1−η)^n−1); the averaging gives mΔ(2(1−η)^n−1)/3.
+    - Theorem 3: Δ = A²h^(2β+d)J/32 is conservative (the true value is /16); η = A²h^(2β+d)J dominates 1−∫√(f g); n η ≤ 1/8 for m = ⌈n^(1/(2β+d))⌉ and small A; the final constant is A²J/(128·8^(2β+d)).
+    - Appendix B: the bump geometry is disjoint inside U_i, m^d p = k m^(−β) ≤ ½, and (1−p)^n ≥ ½.
+  - *Threshold.*
+    - Lemma 3, Proposition 6 (∫|x−x0|^β = m_{β+1}(x0)/(β+1); strictness needs L > 0, which follows from L0 > 0), and Theorem 4(1)–(4) were all re-derived.
+    - Cantor–Bendixson: difference quotients along the perfect kernel make every point of P flat.
+    - The g_a derivative constant β(β−1)⋯(β−ℓ+1) = ρ_ℓ(α).
+  - *Envelopes (Proposition 7).*
+    - (1)–(2): concavity of 1−m_{β+1}; Lean's 1−2^(−β) is half the pen-and-paper constant and is correctly printed.
+    - (3): the boundary layer, from (A) and u ≤ 0 ⇒ f′ ≥ 4y−5y² > y on (0,¼]; the middle region, from |f′| ≤ f/s+½, 3/8 ≤ f(1+1/(4s))+1/8 ⇒ f ≥ s/(4s+1).
+    - (4): c = ηx1/4 contradiction in both cases s = x and s = x1.
+  - *Cell entropy (Appendix C).* The rescaled u lies in [1, 2L+1] (or [1, 2E+1]) and has seminorm L/Z ≤ L. The three δ/3 errors were checked, and so was |φ′| ≤ 2B+2E.
+  - *Dyadic cover (Theorem 7, Appendix D).* No hidden logarithm.
+    - The KL term is ∫H = O(δ0²) because 2s−γ > −1.
+    - The entropy main term is δ0^(−1/β)/N = N^(−2β/(2β+1)) because s < β.
+    - The O(log²N)/N remainder is absorbed by (1+ln N)² ≤ (2/ε+1)²N^ε, with ε = 1/(2β+1).
+    - δ_K ≤ δ0/N because Ks ≥ ⌊log2 N⌋+1.
+    - Parameter choices: (γ, s) = (1, β/2) for β ≤ 1 and (2, 1) for 1 < β ≤ 2.
+  - *Other checks.*
+    - β > 2 example: 3(x−x0)²/(x0³+(1−x0)³) integrates to 1, while prefactor 12 integrates to 4. It has zero seminorm for ℓ ≥ 2.
+    - Remark 4: the multi-dimensional normalisation (β+1)/(d(1−a)^(β+1)) gives seminorm L0/(d(1−a)^(β+1)) for ℓ ≥ 1.
+- **Independent numerics** (scratch script, not in the repository):
+  - (β+1)∏(α+k) = Γ(β+2)/Γ(α+1) at 12 values of β, including β = 2.5, 3.7 and 5.5, with special values β+1, β(β+1) and (k+1)!.
+  - Grid sup of the ℓ-th-derivative Hölder ratio of g_a equals L0/(1−a)^(β+1), and the mass is 1, for β ∈ {0.4, 1, 1.6, 2, 2.7, 3, 4.3} and a ∈ {0, 0.3}.
+  - Critical-radius family θg_a+(1−θ)2x: f/w² stays at least 3, above the proof constant; f/w → 0, which confirms that the quadratic order is needed.
+  - Dyadic sums divided by N^(1/(2β+1)) stay bounded up to N = 10^12.
+- **Hölder convention.** Paper and Lean agree: ordered coordinate derivatives of order ℓ, the sup-norm ‖x−y‖∞^α, and derivatives within the closed cube. This is exactly the condition ‖D^(ℓ)f(x)−D^(ℓ)f(y)‖∞ ≤ L‖x−y‖∞^α of Polyanskiy–Wu, Thm. 27.14, with A the cube side and no sup-norm bound.
+- **Lean gate.**
+  - *Definitions unfolded.* `holderClass` / `IsHolderDensity` (`ContDiffOn ℝ ℓ g (cube d)`, `iteratedFDerivWithin` on `Pi.single` directions, the sup norm on `Fin d → ℝ`); `klIntegrand` = φ; `IsEstimator` (joint measurability, density output); `minimaxForwardRisk` (inf over estimators of the sup of `ENNReal` risk); `IsHolderProfile`; `criticalRadius` = (β+1)·`risingFrom α ℓ`.
+  - *Statements compared against the paper's wording.*
+    - `minimax_forwardKL_upper` / `_lower`: the paper's 0 ≤ L′ < L.
+    - `minimax_forwardKL_fast_lower_dim`: L > 0.
+    - Envelopes: the paper's (L ≤ L0), (L ≥ 0), (L ≤ L0) and (0 ≤ L < L0).
+    - `minimax_forwardKL_fast_rate_upto_two`: no lower bound on L.
+    - `minimax_forwardKL_theta_dichotomy_le_two`: 0 < L ≤ L0 and L > L0.
+    - `minimaxRisk_dyadic`: any real γ, so the paper is weaker.
+    - `exists_open_zero_iff`: any real L.
+    - `cellEntropy_order_one`: exponent 1/(α+1) = 1/β.
+    - The remaining map rows were spot-checked.
+  - *Kernel checks.* `lake build` of all seven entry modules succeeded (6367 jobs, exit 0; only linter warnings). `lake env leanchecker` on the seven entry modules and on all 37 `HolderKl*Support/*` modules returned exit 0. All entry modules carry `run_cmd` standard-axiom guards. The overall map verdict is MATCH (Theorem 7 WEAKER). No overclaim was found.
+- **Literature.**
+  - Re-read Polyanskiy–Wu (author version, Aug. 16, 2024): Thm. 27.14 class definition; §32.4 F ≡ F_β(1,1); (32.55)–(32.58); the lower-bound construction "f_i(x) = ε + h_i(2x) on [0,½]^d … extend smoothly"; the "remains open" sentence; footnote 7 citing Glaeser.
+  - Searched for later work on KL density estimation with vanishing densities or radius-dependent rates. No overlap was found. The closest items are Patschkowski–Rohde and Zhao–Lai (kNN KL estimators), and Compton–Lugosi–Mourtada–Qian–Zhivotovskiy, arXiv:2602.16142 (2026). The last proves ratio covers for finite mixtures, a related one-sided-domination idea, but treats no Hölder classes and no radius threshold.
+  - Neither the constant Γ(β+2)/Γ(α+1) nor the radius dichotomy appears in the sources checked. Section I's positioning is fair and quantitative.
+- **Fixes made by the referee** (recompiled; `check_papers` clean):
+  1. Remark 1 claimed that the rate is decided by whether a density can be "fully degenerate". That is false as stated: (β+1)x^β is fully degenerate at the endpoint 0 when L = L0, yet the rate is fast. It now reads "fully degenerate at an interior point", matching the strict inequality of Proposition 6.
+  2. In Section I, the paper now also notes that Polyanskiy–Wu's squared-Hellinger lower bound (32.56), from which (32.57) is derived, needs a radius larger than one in the same range, and why their construction fails. This is stated in prose, using their own "KL dominates squared Hellinger" step; no new numbered claim is made.
+  3. "1 < β < 2" was changed to "1 < β ≤ 2" in the comment after Proposition 7, since the example also works at β = 2.
+  4. `references.bib`: added pages 3156–3167 to Jiao–Gao–Han (NeurIPS 2018), taken from the NeurIPS proceedings metadata.
+- **Required fixes before acceptance:** none outstanding.
+- **Optional (non-blocking) suggestions:**
+  - (a) Cite the 2026 ratio-cover paper as related one-sided-domination work.
+  - (b) A Lean corollary for the Hellinger risk would let the textbook correction be stated as a numbered result.
+  - (c) Remark 4 also implies that, for β ≤ 1, the radius-one class has a floor in every dimension, since 1 < (d+β)/d. This would extend the textbook remark to all d once formalized.
+- **Disposition:** `t-it-ready`, `paper_type: full-paper`, verified 2026-12-07.
 
 ### Round 3 (2026-12-07, `claude-opus-5-5` — drafting/expansion to Full-Paper candidate; NOT an independent referee pass)
 - **Scope of changes.**
