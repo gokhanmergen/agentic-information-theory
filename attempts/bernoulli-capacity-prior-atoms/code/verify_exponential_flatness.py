@@ -8,17 +8,14 @@ Verifies:
        (p / (1 - p))^k * W_{n,p}(s) = (C(n,s) / C(n,s+k)) * W_{n,p}(s+k)
      and the discrete Leibniz identity for forward differences:
        Delta^m (b * h)(0) = sum_{r=0}^m C(m,r) (Delta^{m-r} b)(0) (Delta^r h)(m-r).
-  2. Exact complex-analytic cosh lower bound on |B| <= 1/2, A in R:
+  2. Floating-point samples of the complex cosh lower bound on |B| <= 1/2, A in R:
        |cosh(A + B) / cosh(A)| > 1/3, and |sqrt(cosh(A + B) / cosh(A))| <= 2,
      and the Cauchy contour decay bound on hat{rho}(zeta) for rho(x) = sech(alpha*sqrt(n)*(x-1/2))^{1/2}.
   3. Numerical verification of the Cauchy forward-difference bound on b_{s,k} = c_{s,k} * sqrt(psi(s/n)/psi((s+k)/n)):
        |(Delta^l b_s)(0)| <= C * (C_2 * sqrt(l) / sqrt(n))^l.
-  4. Numerical verification on exact KKT solutions (computed via high-precision Blahut-Arimoto /
-     loaded from small-n KKT priors up to n=75) confirming:
-       - uniform interior ratio bounds c_0 <= a_{n,s}/v_{n,s} <= C_1,
-       - exact weighted KKT inequality sum_s g_s (W_n(psi * delta_n))(s) <= int psi R_n d(nu_n),
-       - rapid decay of the interior flatness E_n(K) = sum_{s/n in K} |Q_n^*(s) - e^{-C_n} v_{n,s}|
-         as n increases.
+  4. Floating-point checks using tabulated small-n supports and Blahut-Arimoto weights.
+     Reports the interior output ratios, the sign of the optimal-prior contribution to
+     the weighted KKT inequality, and the observed interior error.
 """
 
 import cmath
@@ -92,7 +89,7 @@ def test_complex_cosh_and_fourier():
                 max_sqrt = max(max_sqrt, abs(cmath.sqrt(ratio)))
     assert min_ratio > 0.35, f"min_ratio too small: {min_ratio}"
     assert max_sqrt < 1.35, f"max_sqrt too large: {max_sqrt}"
-    print(f"  min |cosh(A+B)/cosh(A)| on |B|<=1/2: {min_ratio:.6f} (> 1/3), max |sqrt(.)|: {max_sqrt:.6f} (< 2)")
+    print(f"  sampled min |cosh(A+B)/cosh(A)| on |B|<=1/2: {min_ratio:.6f} (> 1/3), max |sqrt(.)|: {max_sqrt:.6f} (< 2)")
 
     # Verify Fourier transform decay of rho(x) = sech(kappa * (x - 1/2))^{1/2}
     # Analytic bound: |hat{rho}(zeta)| <= (8 / (pi * kappa)) * exp(-|zeta| / (2 * kappa))
@@ -104,7 +101,7 @@ def test_complex_cosh_and_fourier():
         hat_num = abs(np.sum(rho_vals * np.exp(-1j * zeta * xs)) * dx / (2 * math.pi))
         hat_bnd = (8.0 / (math.pi * kappa)) * math.exp(-abs(zeta) / (2.0 * kappa))
         assert hat_num <= hat_bnd + 1e-12, f"Fourier bound failed at zeta={zeta}: {hat_num} > {hat_bnd}"
-    print("  Fourier contour bound |hat{rho}(zeta)| <= (8/(pi*kappa))*exp(-|zeta|/(2*kappa)) verified.")
+    print("  Five sampled Fourier magnitudes were below the contour bound.")
 
 
 def test_cauchy_diff_bound():
@@ -147,9 +144,9 @@ def harmonic_v(n):
     return np.exp(log_v)
 
 
-def test_weighted_kkt_and_flatness_on_optimal_priors():
-    print("\n=== 4. Exact Weighted KKT & Interior Flatness on Optimal Priors ===")
-    # Read small-n KKT solutions from existing kn_table_n1-75.csv (symmetric atoms <= 1/2)
+def test_weighted_kkt_term_on_tabulated_supports():
+    print("\n=== 4. Floating-Point Checks on Tabulated Supports ===")
+    # Read the tabulated left half of each symmetric support.
     csv_path = "attempts/bernoulli-capacity-prior-atoms/code/kn_table_n1-75.csv"
     rows = {}
     with open(csv_path, "r") as f:
@@ -182,7 +179,7 @@ def test_weighted_kkt_and_flatness_on_optimal_priors():
                 W[i, n] = 1.0
             else:
                 W[i] = np.exp(log_comb + s_idx * math.log(p) + (n - s_idx) * math.log(1.0 - p))
-        # Find exact optimal weights on this support via Blahut-Arimoto
+        # Approximate the optimal weights on this support via Blahut-Arimoto.
         w = np.ones(K) / K
         for _ in range(25000):
             Q = w @ W
@@ -232,7 +229,7 @@ def main():
     test_odds_and_leibniz_identities()
     test_complex_cosh_and_fourier()
     test_cauchy_diff_bound()
-    test_weighted_kkt_and_flatness_on_optimal_priors()
+    test_weighted_kkt_term_on_tabulated_supports()
     print("\nALL BERNOULLI EXPONENTIAL-FLATNESS VERIFICATIONS PASSED.")
 
 
