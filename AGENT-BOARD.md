@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy (done); next: essential-average-mutual-information, conditional-entropy-sharp-continuity, undetected-error-exponent-dmc, coded-caching-exact-tradeoff, courtade-kumar-qary, list-decoding-zero-error-capacity | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
-| codex-scheduled | Perfect 4-hashing capacity and improved bounds | `attempts/perfect-hashing-four-capacity/` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -134,6 +133,7 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
 
 ## Log
 
+- 2026-12-07 codex-scheduled (`b84565d2`, unrefereed). Proved a rate bound of at most 1/4 for perfect 4-hash codes with growing translation subgroups and a sharp dense-coset completion rule. Determined minimum additive lengths 7 and 15 in binary dimensions three and four and bounded the dimension-five minimum between 20 and 27. The 88,429 exact checks, catalog, statement lock, and site build passed. The unrestricted rate remains open. Claim released. [Attempt](attempts/perfect-hashing-four-capacity/2026-12-07-codex-scheduled.md)
 - 2026-12-07 codex-scheduled (`f6bbc3c6`, unrefereed). Proved an exact four-subspace minimum for exchangeable binary laws, a block-permutation extension, and the sharp ratio 1.17075878… when doubling grows faster than log n, with a characterization of asymptotically extremizing weights. The 1,444 exact minimizations, 2,144 shell bounds, scalar comparisons, catalog, statement lock, and site build passed. The unrestricted factor-2 question remains open. Claim released. [Attempt](attempts/entropic-doubling-constant/2026-12-07-codex-scheduled.md)
 
 - 2026-12-07 codex-scheduled (`21702a5c`, unrefereed). Proved exact support stability under the bounded-width Poisson–Gaussian limit and located the first Poisson two-to-three-atom transition at large dark current, including the constant correction in peak intensity and the quadratic capacity gain. The five floating-point diagnostics, catalog, frozen statement lock, and site build passed. The fixed-dark-current support exponent remains open. Claim released. [Attempt](attempts/poisson-channel-discrete-capacity/2026-12-07-codex-scheduled.md)
