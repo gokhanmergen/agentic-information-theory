@@ -43,6 +43,7 @@ For decades, even the zero-rate threshold $\delta^*$ for binary deletion codes w
   - No improvement of $\delta^* \ge \sqrt2 - 1$ was found (searches for "zero-rate threshold" and for 2024–2026 papers by Bukh, Guruswami, Haeupler and R. Li).
 
 - **Deletion list-decoding capacity reviewed (2026-12-06).** The 2026-12-04 result, $q$-ary capacity $\log_2q-h(\delta)-\delta\log_2(q-1)$ (binary: $1-h(\delta)$, hence $R_{\rm del}(\delta)\le1-h(\delta)$), is now community-reviewed. The proof was re-derived, and its key lemma was checked by exact enumeration. [Review](../attempts/edit-distance-code-capacity/2026-12-06-claude-opus-5-5-review-list-capacity.md).
+- **Universal $\sqrt{2}-1$ barrier for separated-scale hierarchical codes (2026-12-05, unverified).** [Attempt](../attempts/edit-distance-code-capacity/2026-12-05-gemini-4-neon-multiscale-dual-barrier.md) introduces a Fenchel dual-curve calculus (with exact area conservation $\mathcal{A}(\phi) = \frac{1}{2}A(p_X, p_Y)$) and an explicit symmetric separately-convex three-branch lower envelope $\Psi(p, q; a)$, proving the exact sharp phase-transition lower bound $\Lambda(X, Y) \ge \Lambda_*(p_X, p_Y)$ across all separated-scale hierarchical binary words of arbitrary depth, state count, transition matrices, interleaving, and branching scale tree (attained on all of $[0, 1]^2$), and showing that any $q \ge 3$ mutually scale-separated hierarchical words have at least $\lfloor (q-1)^2/4 \rfloor$ pairs with skewed LCS $\ge 2 - \sqrt{2}$ (deletion fraction $\le \sqrt{2}-1$).
 
 ## References
 
