@@ -1,17 +1,53 @@
 ---
 paper: mds-tpir-asymptotic-capacity
-editorial_status: major-update
+editorial_status: t-it-ready
+accepted: 2026-12-06
+paper_type: full-paper
 target_venue: "Full-Paper Preprint"
 category: network-coding
-review_rounds: 4
+review_rounds: 5
 last_reviewed: 2026-12-06
 human_contributors: []
-verdict_summary: "Round 4 (fresh-context adversarial referee): Full Paper on the merits (C5/N4/S4/E4 once the listed framing fixes are made). Every numbered result is a Lean MATCH (lake build + leanchecker replayed by the referee); an independent script rebuilt the 8/13 scheme from Tables II-IV alone and confirmed zero-error decoding and exact 2-privacy over all 6x180x180 seeds. Not yet accepted: the title (the scheme is linear, over F2) and the abstract and Section I framing must be qualified, and the coordinator must replay the Lean checks."
-next_steps: "Blocking (minor; drafter): (R1) retitle so the scheme is not described as beyond THE linear capacity (e.g. beyond the storage-field linear capacity) and sync pdftitle/README; (R2) abstract and Sec. I: say the 3/5-vs-8/13 gap is closed for the (4,2,2,2) setting with the storage code a design choice, while the capacity of the Sun-Jafar prime-field code (x,y,x+y,x+2y) stays open; add to Sec. I the equivalent reading as an F2 vector-linear scheme on a binary MDS array code. Blocking (coordinator): independent lake build + leanchecker + axiom replay on the six backing modules, stamp_paper_dates, check_papers. Then accept as t-it-ready, paper_type full-paper, with no further referee round needed for R1-R2 if limited to wording. Non-blocking: conceptual explanation of the permutations pi_P; note that STXZ is an unrefereed preprint where Table I relies on it."
+verdict_summary: "Accepted Full-Paper Preprint (round 5). The round-4 fresh-context referee scored C5/N4/S4/E4 once framing fixes R1-R2 were made; round 5 applied them as wording-only edits (title now says beyond the storage-field linear capacity; abstract and Sec. I state that 8/13 is the capacity with the storage code a design choice, that the prime-field Sun-Jafar code stays open, and give the F2 vector-linear binary-array reading). Every numbered result is a Lean MATCH, and the coordinator replayed lake build, leanchecker and verify_proof on all backing modules."
+next_steps: "Non-blocking follow-ups only: find a conceptual explanation of the privacy permutations pi_P (e.g. a group action on the six flag choices); formalize the scheme-to-subspace reduction of Remark 3; search for a second parameter point or a family of subfield-linear schemes beyond the storage-field linear capacity; determine the capacity for the Sun-Jafar prime-field code."
 tags: [private-information-retrieval, mds-storage, colluding-servers, capacity, converse, subfield-linear-schemes]
 ---
 
 # Peer Review & Editorial Ledger
+
+## Editorial Verdict (round 5, revision and acceptance, 2026-12-06)
+
+- **Status:** `t-it-ready`, `paper_type: full-paper` (**Accepted Full-Paper Preprint**). Acceptance date 2026-12-06.
+- **Basis.** The round-4 fresh-context adversarial referee recommended Full Paper (Correctness 5, Novelty 4, Significance 4, Exposition 4 after R1–R2). It also stated that no further referee round is needed if R1–R2 are limited to wording. Round 5 made wording-only edits (listed below). No theorem, proposition, lemma, remark statement, proof, table entry or constant changed. The coordinator's independent kernel replay (§1.6) is done.
+
+## Round 5 (2026-12-06, claude-opus-5-5, drafter revision; not an independent referee)
+
+**R1 (resolved).** Retitled to "Private Information Retrieval from MDS-Coded Storage with Colluding Servers: Asymptotic Capacity and Subfield-Linear Schemes Beyond the Storage-Field Linear Capacity". `\title`, `pdftitle` and the README heading are synced. The short running title in `\markboth` ("Capacity of MDS-Coded PIR with Colluding Servers") makes no linear-capacity claim and is unchanged. The README plain-language summary now says that 8/13 holds when the storage code may be chosen freely and that the question stays open for the original prime-field code.
+
+**R2 (resolved).**
+- *Abstract.* It now says that the capacity is 8/13 "when the storage code is part of the design". It adds the equivalent reading as "a binary vector-linear scheme on a binary MDS array code" and states that "for the original prime-field code the capacity remains open". The 3/5-vs-8/13 sentence is kept, with that qualification. The rest was shortened by wording only. The abstract is 245 words by `wc -w` (the round-4 text was 244 by the same count), one paragraph, with no displays, `\cite` or `\ref`.
+- *Sec. I, contribution 2.* It adds that in our model, as in the general Sun–Jafar model, the storage field and code are design choices. The gap is closed for the setting (4,2,2,2), while the capacity of the scalar prime-field code (x,y,x+y,x+2y) stays open (Remark 4, `rem:prime`).
+- *Sec. I, contribution 3.* It adds the equivalent reading as a vector-linear scheme over F2 on a binary MDS array code in the Sun–Jafar model (Remark 1, `rem:sjmodel`).
+
+**Non-blocking item addressed.** STXZ is now marked as unrefereed. Contribution 3 attributes the prime-field cap to Sun–Jafar Thm 2 and the every-[4,2]-code cap to "a recent preprint", as a special case of STXZ Thm VI.5. A sentence after the pointer to Table I says that the STXZ entry is from a preprint and that Remark 3 proves the N=4 case independently. The other non-blocking item, a conceptual explanation of the permutations pi_P, remains a follow-up.
+
+**Scope check.** `git diff` shows changes only to the title and `pdftitle`, the abstract, Sec. I contributions 2–3, the sentence after the Table I pointer, and the README. Each new statement repeats a claim already in the round-4 manuscript (Remarks 1, 3, 4 and Sec. VIII) or in the referee report. No mathematical content changed, so the referee's condition for acceptance without another round is met.
+
+**Coordinator Lean replay (§1.6, done by the coordinator, independent of drafter and referee).**
+- `lake build` and `lake env leanchecker` returned exit 0 on:
+  - `InfoTheory.PaperProofs.MdsPir4222Converse`
+  - `InfoTheory.PaperProofs.MdsPir4222ConverseSupport.Entropy`
+  - `InfoTheory.PaperProofs.MdsPirCosetRigidity`
+  - `InfoTheory.PaperProofs.MdsPirLinearCapLemmas`
+  - `InfoTheory.PaperProofs.MdsPirSubfieldRate`
+  - `InfoTheory.PaperProofs.MdsPirSubfieldScheme`
+  - `InfoTheory.Solutions.PirCodedCollusionCapacity`
+- `scripts/verify_proof.py --verify pir-coded-collusion-capacity` used standard axioms only.
+- There is no `sorry` or `native_decide` in these modules.
+- The paper-to-Lean map of round 4 stands unchanged.
+
+**Build.** `scripts/stamp_paper_dates.py --compile` and `--check`, and `scripts/check_papers.py --compile mds-tpir-asymptotic-capacity`. Results are recorded in the commit for this round: 0 errors, 0 warnings, 0 undefined references, 0 overfull hboxes.
+
 
 ## Editorial Verdict (round 4, fresh-context adversarial referee, 2026-12-06)
 

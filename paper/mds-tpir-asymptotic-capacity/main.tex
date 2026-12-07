@@ -10,7 +10,7 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 \hypersetup{
-  pdftitle={Private Information Retrieval from MDS-Coded Storage with Colluding Servers: Asymptotic Capacity and Subfield-Linear Schemes Beyond the Linear Capacity},
+  pdftitle={Private Information Retrieval from MDS-Coded Storage with Colluding Servers: Asymptotic Capacity and Subfield-Linear Schemes Beyond the Storage-Field Linear Capacity},
   pdfauthor={G\"okhan Mergen},
   pdfsubject={Information Theory Preprint},
   pdfkeywords={Private information retrieval, coded storage, colluding servers, MDS codes, capacity, converse, subfield-linear schemes}
@@ -30,14 +30,14 @@
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\GL}{\mathrm{GL}}
 
-\title{Private Information Retrieval from MDS-Coded Storage with Colluding Servers: Asymptotic Capacity and Subfield-Linear Schemes Beyond the Linear Capacity}
+\title{Private Information Retrieval from MDS-Coded Storage with Colluding Servers: Asymptotic Capacity and Subfield-Linear Schemes Beyond the Storage-Field Linear Capacity}
 
 \author{G\"okhan Mergen%
 \thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
 Prepared with the assistance of AI research agents; the main results are validated by Lean~4
 proofs and cross-checked by independent agents.
 Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/mds-tpir-asymptotic-capacity.html};
-source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape Draft of December~6, 2026} % PAPER-DATE
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
 }
 
 \markboth{Capacity of MDS-Coded PIR with Colluding Servers}{Capacity of MDS-Coded PIR with Colluding Servers}
@@ -50,22 +50,22 @@ source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-
 Private information retrieval from maximum distance separable (MDS) coded storage hides
 the requested file index from every coalition of up to \(T\) servers. For zero-error,
 one-round retrieval with fixed answer alphabets and row-wise linear storage, we prove two
-capacity results that hold for arbitrary, possibly nonlinear, server answers. First, with
+capacity results valid for arbitrary, possibly nonlinear, server answers. First, with
 \(N\) servers, storage dimension \(K\) and \(M\) files, every scheme has rate at most
-\(1-(K+T-1)/N+KT/(NM)\). Together with the Reed--Solomon star-product construction, this
-determines the large-database capacity \(1-(K+T-1)/N\) whenever \(K+T-1<N\). Second, for
-four servers, \(K=T=2\) and two files, the setting in which Sun and Jafar disproved the
-conjecture of Freij-Hollanti et al., we show that the capacity equals \(8/13\). The converse
-matches the bound of Sun and Jafar and is reproved by a short entropy argument valid for every
-field and MDS generator. Achievability stores the files
-with the code \((a,b,a+b,a+\omega b)\) over the field with four elements and uses queries and
-answers that are linear over the binary subfield but not over the storage field. Schemes linear
-over the storage field cannot exceed \(3/5\) here, so the gap between \(3/5\) and \(8/13\),
-open since 2017, is closed by subfield-linear coding, and the linear capacity depends on the
-field of linearity. Privacy rests on a disguise:
-every pair of desired-file query planes is mapped onto the corresponding pair of interference
-planes by one common change of basis, while the interference planes of all four servers satisfy
-three linear relations that no colluding pair can observe.
+\(1-(K+T-1)/N+KT/(NM)\). With the Reed--Solomon star-product construction, this determines
+the large-database capacity \(1-(K+T-1)/N\) whenever \(K+T-1<N\). Second, for four servers,
+\(K=T=2\) and two files, where Sun and Jafar disproved the conjecture of Freij-Hollanti et
+al., the capacity is \(8/13\) when the storage code is part of the design. The converse, the
+Sun--Jafar bound, is reproved by a short entropy argument for every field and MDS generator.
+Achievability uses the storage code \((a,b,a+b,a+\omega b)\) over the four-element field, with
+queries and answers linear over the binary subfield but not over the storage field;
+equivalently, a binary vector-linear scheme on a binary MDS array code. Schemes linear over
+the storage field cannot exceed \(3/5\) here, so subfield-linear coding closes the gap between
+\(3/5\) and \(8/13\) open since 2017, and the linear capacity depends on the field of
+linearity. For the original prime-field code the capacity remains open. Privacy rests on a
+disguise: each pair of desired-file query planes is mapped onto the corresponding pair of
+interference planes by one common change of basis, while the four interference planes satisfy
+three linear relations invisible to every colluding pair.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -120,15 +120,24 @@ the linear converses of~\cite{Holzbaur22,SunZhang26}.
 (Theorem~\ref{thm:4222}). The converse holds for every field, every MDS generator and arbitrary
 answers (Proposition~\ref{prop:conv4222}). It matches the bound of~\cite[Thm.~4]{SunJafar18},
 which we reprove by a short argument in our model. The achievability is new
-(Proposition~\ref{prop:ach4222}).
+(Proposition~\ref{prop:ach4222}). In our model, as in the general model of~\cite{SunJafar18},
+the storage field and code are design choices, so this closes the gap between \(3/5\) and \(8/13\) for the setting
+\((4,2,2,2)\). For the scalar prime-field code \((x,y,x+y,x+2y)\) of~\cite{SunJafar18} the
+capacity remains open (Remark~\ref{rem:prime}).
 \item \emph{Field dependence of linear capacity.} The scheme of
-Proposition~\ref{prop:ach4222} is \(\F_2\)-linear on \(\F_4\)-linear storage. Schemes that are
-linear over the storage field are limited to \(3/5\) at this point~\cite{SunJafar18,SunTaoXuZhang26}.
+Proposition~\ref{prop:ach4222} is \(\F_2\)-linear on \(\F_4\)-linear storage. Equivalently, in
+the model of~\cite{SunJafar18}, it is a vector-linear scheme over \(\F_2\) on a binary MDS array
+code (Remark~\ref{rem:sjmodel}). Schemes that are linear over the storage field are limited to
+\(3/5\) at this point. Sun and Jafar proved this for their prime-field code~\cite{SunJafar18},
+and a recent preprint proves it for every \([4,2]\) code over every field, as a special case of
+its \([N,2]\) result~\cite[Thm.~VI.5]{SunTaoXuZhang26}.
 Remark~\ref{rem:fqcap} and Appendix~\ref{app:fqcap} give a short self-contained proof of this
 limit for every \([4,2]\) code over every field. Its two linear-algebra inequalities, which
 are exactly the steps that fail over a subfield, are proved as Lemma~\ref{lem:subspace}.
 \end{enumerate}
-Table~\ref{tab:prior} compares the results with prior work.
+Table~\ref{tab:prior} compares the results with prior work. The storage-field-linear cap
+of~\cite{SunTaoXuZhang26} listed there is from a preprint; Remark~\ref{rem:fqcap} proves the
+case \(N=4\) used in this paper independently.
 
 \begin{table}[t]
 \centering
