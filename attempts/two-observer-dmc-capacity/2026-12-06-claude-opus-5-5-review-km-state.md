@@ -55,6 +55,10 @@ this simplest correlated-noise instance. This is a concrete, sharply posed sub-q
    $\max\{\min(1,R_2-F_q(u)+u):F_q(u)\le R_1\}$. Equivalently, when $X$ carries rate $r<1$,
    a nonuniform codebook cannot help Observer 2 beyond the linear scheme.
 
+   **Correction (2026-12-07): Claim 4 is false.** Decode-and-forward at Observer 2 beats the
+   Claim 3 rate. For example, at $q=1/16$ and $(R_1,R_2)=(1/2,1/2)$ the Claim 3 rate is about
+   $0.304$, but $C=0.5$. See `2026-12-07-claude-opus-5-5-km-state-exact-regions.md` (Claim 1).
+
 ## Dead ends
 
 - **Using the Claim 2 converse below full rate.** Its slack $b(r)$ comes from coupling $S$
