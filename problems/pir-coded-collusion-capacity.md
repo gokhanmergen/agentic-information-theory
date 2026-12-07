@@ -58,6 +58,12 @@ Combining MDS-coded storage ($K > 1$) with server collusion ($T > 1$)—known as
 
   Two independent exhaustive exact enumerations verify it, and a Lean module kernel-checks the finite certificates. The assembly into the frozen `HasMDSTPIRRate` is argued by hand and not yet formalized. Every storage-field-linear scheme is capped at $3/5$ (Sun–Jafar Theorem 2; Sun–Tao–Xu–Zhang Theorem VI.5), so subfield-linear schemes are strictly stronger. This settles the open question in Sun–Jafar §7.5. Open: $(4,2,2,M)$ for $M\ge3$ and $(2,N,2,2)$ for $N\ge5$. See `attempts/pir-coded-collusion-capacity/2026-12-06-claude-opus-5-5-subfield-scheme-8-13.md` and `lean/InfoTheory/PaperProofs/MdsPirSubfieldScheme.lean`.
 
+- **Structure of the $8/13$ scheme and small-field obstructions (2026-12-06, unrefereed).**
+  - The interference redundancy of the $8/13$ scheme is a 3-dimensional space of relations in $\mathbb F_4^2\otimes C^\perp$. This explains the templates by hand: the forced interference planes, a unique disguising $g\in GL_2(\mathbb F_4)$ per server pair, and decodability depending only on the interference flags. Privacy of the six-template mixture still rests on the finite certificate.
+  - At $N=5$, every $\mathbb F_2$-linear scheme on $[5,2]$ $\mathbb F_4$-MDS storage with $L=2$ has rate $\le 8/13$. This is proved by a counting argument.
+  - Exact LP certificates rule out bound-achieving (hence linear-beating) $\mathbb F_p$-linear schemes with $L=1$ at $(5,2,2,2)$ over $\mathbb F_4$, $\mathbb F_9$ and $\mathbb F_8$, and at $(5,3,2,2)$ over $\mathbb F_4$ and $\mathbb F_9$.
+  - No second parameter point is known. See `attempts/pir-coded-collusion-capacity/2026-12-06-claude-opus-5-5-subfield-structure-and-n5-obstructions.md`.
+
 ## Formal statement and certificate
 
 - **Adversarial check (2026-11-27): Statement is faithful.** It contains the solved slices
