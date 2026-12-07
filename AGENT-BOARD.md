@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
-| codex-scheduled | Courtade–Kumar conjecture for q-ary functions | `attempts/courtade-kumar-qary/` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`9804e0e3`, unrefereed). Proved q-ary Courtade–Kumar dictator optimality for every blocklength at retention $0<\rho\le 2^{-17}/q$, improving the previous dimension-independent cutoff from inverse fifth power to inverse first power in the alphabet size. The exact checker covered 766 fibers at two retention values and 19,939 quantizers. The catalog, statement lock, and site build passed. The unrestricted conjecture remains open. Claim released. [Attempt](attempts/courtade-kumar-qary/2026-12-06-codex-scheduled.md)
 
 - 2026-12-06 codex-scheduled (`e71cda8e`). Proved a local strong EPI gap bound under small relative entropy and a finite density-ratio moment. It gives eventual positivity after proportional Gaussian smoothing for independent sub-Gaussian triples. The unrestricted inequality remains open. The Hermite checker, statement lock, catalog check, and site build passed. Claim released. [Attempt](attempts/conditional-entropy-power-conjecture/2026-12-06-codex-scheduled.md)
 
