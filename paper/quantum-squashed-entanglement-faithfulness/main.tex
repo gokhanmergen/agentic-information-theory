@@ -1,0 +1,533 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Sharp Inverse-Minimum-Dimension Faithfulness of Squashed Entanglement},
+  pdfauthor={Leonard MacEachern, G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Squashed entanglement, faithfulness, trace distance, separability, one-way LOCC, Gaussian quadrature, spectral pinching, Lean 4}
+}
+
+% IEEEtran native theorem environments (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ReTr}{\operatorname{Re}\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\Esq}{E_{\mathrm{sq}}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calE}{\mathcal{E}}
+
+\title{Sharp Inverse-Minimum-Dimension Faithfulness of Squashed Entanglement}
+
+\author{Leonard MacEachern and G\"okhan Mergen%
+\thanks{Leonard MacEachern is with the Department of Electronics, Carleton University, Ottawa, Canada (e-mail: \href{mailto:Leonard.Maceachern@carleton.ca}{Leonard.Maceachern@carleton.ca}; ORCID: 0009-0006-4396-520X). G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). The mathematical proof and its Lean~4 formalization were contributed by Leonard MacEachern (proof archive: \url{https://doi.org/10.5281/zenodo.24618305}); this standalone manuscript was prepared and cross-checked with the assistance of AI research agents under human direction, with all main results validated by machine-checked Lean~4 proofs. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/quantum-squashed-entanglement-faithfulness.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
+}
+
+\markboth{Sharp Faithfulness of Squashed Entanglement}{Sharp Faithfulness of Squashed Entanglement}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Squashed entanglement is a foundational additive bipartite entanglement measure, and its quantitative faithfulness---lower-bounding squashed entanglement in terms of trace distance to the set of separable states---is central to quantum information theory. Prior lower bounds incurred either a product-of-dimensions denominator $d_A d_B$ or a quartic loss in trace distance with denominator $\min(d_A,d_B)^4$, whereas the antisymmetric state shows that a quadratic trace-distance lower bound cannot scale better than $1/\min(d_A,d_B)$. We prove that for every finite-dimensional bipartite state $\rho$ on $\mathbb{C}^{d_A}\otimes\mathbb{C}^{d_B}$ of arbitrary rank, there exists a separable state $\sigma$ such that $E_{\mathrm{sq}}(\rho) \ge T(\rho,\sigma)^2 / (6\min(d_A,d_B)\ln 2)$ bits, where $T(\rho,\sigma) = \frac{1}{2}\|\rho-\sigma\|_1$. This settles the exact dimension-scaling exponent $\alpha=1$ for quadratic trace-distance faithfulness. Our proof is completely self-contained and avoids external recovery-map or data-hiding black boxes. First, Sion's minimax theorem produces a single Hermitian contraction separating $\rho$ uniformly from all separable states by $2T(\rho,\mathrm{SEP})$. Second, a twelve-atom single-coordinate complex Gaussian quadrature constructs a finite one-way measurement protocol on the smaller subsystem whose unbiased operator score has second moment at most $(2\min(d_A,d_B)+1)I$. Third, a strictly positive quadratic score tilt converts this moment bound into a logarithmic entropy gain. Fourth, a self-contained one-way entropy-gain theorem proved via resolvent-integral data processing, twice-pinched local recovery, potential cancellation, and $n$-copy spectral pinching bounds the gain by conditional mutual information, and depolarization extends the bound to singular states. All numbered results are machine-checked in Lean~4.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Squashed entanglement, faithfulness, trace distance, separable states, one-way local measurements, complex Gaussian quadrature, spectral pinching, formal verification.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\IEEEPARstart{S}{quashed} entanglement, introduced by Tucci~\cite{Tucci2002} and established as an additive entanglement monotone by Christandl and Winter~\cite{ChristandlWinter2004}, is defined for a finite-dimensional bipartite density matrix $\rho_{AB} \in \calD(\mathbb{C}^{d_A}\otimes\mathbb{C}^{d_B})$ as
+\begin{equation}\label{eq:esq-def}
+  \Esq(\rho_{AB}) \coloneqq \frac{1}{2} \inf \bigl\{ I(A;B|E)_\tau : d_E \ge 1,\; \tau_{ABE} \in \calD(\mathbb{C}^{d_A}\otimes\mathbb{C}^{d_B}\otimes\mathbb{C}^{d_E}),\; \Tr_E \tau_{ABE} = \rho_{AB} \bigr\},
+\end{equation}
+where $I(A;B|E)_\tau = S(\tau_{AE}) + S(\tau_{BE}) - S(\tau_{ABE}) - S(\tau_E)$ is the quantum conditional mutual information measured in bits. Squashed entanglement enjoys virtually every desirable axiomatic property of an entanglement measure: convexity, LOCC monotonicity, additivity on tensor products, monogamy, and asymptotic continuity.
+
+A landmark theorem of Brand\~ao, Christandl, and Yard (BCY)~\cite{BrandaoChristandlYard2011} proved that squashed entanglement is \emph{faithful}: $\Esq(\rho_{AB}) = 0$ if and only if $\rho_{AB}$ is separable. Quantitatively, writing $T(\rho,\SEP) \coloneqq \inf_{\sigma\in\SEP}\frac{1}{2}\|\rho-\sigma\|_1$ for the half trace-norm distance to the compact set $\SEP$ of separable states, BCY proved $\Esq(\rho_{AB}) \ge \frac{1}{16\ln 2}\inf_{\sigma\in\SEP}\|\rho_{AB}-\sigma\|_{\mathrm{LOCC}^\to}^2$ (bits). Combining this with $\|X\|_{\mathrm{LOCC}^\to} \ge \|X\|_2/\sqrt{153}$~\cite{MatthewsWehnerWinter2009} and the Hilbert--Schmidt comparison $\|X\|_2 \ge \|X\|_1/\sqrt{d_A d_B} = 2T/\sqrt{d_A d_B}$ yields
+\begin{equation}\label{eq:bcy-bound}
+  \Esq(\rho_{AB}) \ge \frac{1}{612\ln 2}\,\frac{T(\rho_{AB},\SEP)^2}{d_A d_B} \qquad \text{(in bits)},
+\end{equation}
+which pays the \emph{product} of both local dimensions $d_A d_B$.
+
+Subsequent breakthroughs sharpened the dependence on dimension or on conditional mutual information, yet left open the sharp dimension exponent for quadratic trace-distance faithfulness:
+\begin{itemize}
+  \item Li and Winter~\cite{LiWinter2014} proved that squashed entanglement dominates half the one-way LOCC measured relative entropy of entanglement, $\Esq(\rho_{AB}) \ge \frac{1}{2} E_{r,\mathrm{LOCC}^\to}(\rho_{AB})$, which improves the universal constant in~\eqref{eq:bcy-bound} via Pinsker's inequality while retaining the one-way LOCC norm step.
+  \item Fawzi and Renner~\cite{FawziRenner2015} (see also Li and Winter~\cite{LiWinter2018}) proved a universal recovery bound for conditional mutual information, yielding $T(\rho_{AB},\SEP) \le 2\min(d_A,d_B)(2\ln 2\cdot \Esq(\rho_{AB}))^{1/4}$, i.e., $\Esq(\rho_{AB}) \ge c\, T(\rho_{AB},\SEP)^4/\min(d_A,d_B)^4$. This depends only on $\min(d_A,d_B)$, but suffers a quartic loss in both the distance and the smaller local dimension.
+  \item On the converse side, Christandl, Schuch, and Winter~\cite{ChristandlSchuchWinter2012} analyzed the $d\times d$ antisymmetric state $\alpha_d$, which satisfies $T(\alpha_d,\SEP) = 1/2$ while $\Esq(\alpha_d) \le \frac{2\log_2 e}{d-1}$ (already noted in BCY~\cite{BrandaoChristandlYard2011} and Fawzi--Renner~\cite{FawziRenner2015}). Consequently, any universal bound of the form $\Esq(\rho_{AB}) \ge c\,\min(d_A,d_B)^{-\alpha}\,T(\rho_{AB},\SEP)^2$ must satisfy $\alpha \ge 1$.
+\end{itemize}
+Table~\ref{tab:comparison} summarizes how prior faithfulness bounds compare with the result proved here.
+
+\begin{table}[!t]
+\centering
+\caption{Quantitative Faithfulness Bounds for Squashed Entanglement ($d = \min(d_A,d_B)$, $T = T(\rho,\SEP)$, Bits)}
+\label{tab:comparison}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Reference & Lower Bound on $\Esq(\rho_{AB})$ & Distance Order & Dimension Factor \\
+\midrule
+Brand\~ao--Christandl--Yard (2011)~\cite{BrandaoChristandlYard2011} & $\Omega(T^2 / (d_A d_B))$ & $T^2$ & $(d_A d_B)^{-1}$ \\
+Fawzi--Renner (2015)~\cite{FawziRenner2015} & $\Omega(T^4 / d^4)$ & $T^4$ & $d^{-4}$ \\
+\textbf{Theorem~\ref{thm:main} (this work)} & $\boldsymbol{T^2 / (6 d \ln 2)}$ & $\boldsymbol{T^2}$ & $\boldsymbol{d^{-1}}$ \textbf{(optimal)} \\
+\midrule
+Antisymmetric obstruction~\cite{ChristandlSchuchWinter2012} & $\Esq(\alpha_d) \le 2\log_2 e/(d-1)$, $T = \tfrac{1}{2}$ & --- & $O(d^{-1})$ upper bound \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Technical Barrier and New Ingredients}
+
+Why did earlier quadratic bounds incur $d_A d_B$ (or $d^2$ via worst-case one-way LOCC data-hiding norms)? Passing from the trace norm to the one-way LOCC norm via $\ell_1$-to-$\ell_2$ Cauchy--Schwarz sacrifices $\sqrt{d_A d_B}$ before squaring, yielding $1/(d_A d_B)$. Even optimal one-way LOCC data-hiding ratios scale as $\Theta(\min(d_A,d_B))$~\cite{Li2026}, so applying Pinsker's inequality directly to a single binary one-way distinguisher whose total-variation bias is $\Omega(T/d)$ would square the bias and lose $1/d^2$ rather than $1/d$.
+
+The key observation overcoming this $1/d^2$ barrier is to work directly with a \emph{multi-outcome score} whose \emph{mean gap} is $\Delta \ge 2T$ (with zero dimension loss!) and whose \emph{second moment} is $O(d)$, rather than compressing to a bounded $[-1,1]$ binary test first. Specifically, our proof combines four self-contained ingredients:
+\begin{enumerate}
+  \item \textbf{Uniform separating contraction:} Compactness of $\SEP$ and Sion's minimax theorem produce a single Hermitian contraction $H$ obeying $\ReTr(H(\rho-\sigma)) \ge 2T(\rho,\SEP)$ for every $\sigma\in\SEP$.
+  \item \textbf{Twelve-atom complex Gaussian quadrature:} Instead of integrating over the continuous complex Gaussian ensemble on $\mathbb{C}^d$ (as in~\cite{Li2026}), we build an explicit 12-atom single-coordinate measure on $\mathbb{C}$ (radii $\{0,1,2\}$ with weights $\{\tfrac{1}{4},\tfrac{2}{3},\tfrac{1}{12}\}$ and fourth roots of unity) matching all complex Gaussian moments $\mathbb{E}[z^p \bar{z}^q] = \delta_{p,q} p!$ through $p,q \le 3$. Its $d$-fold product yields a finite one-way Alice-to-Bob protocol on the smaller subsystem $A$ whose unbiased operator score equals $H$ and whose operator second moment is at most $(2d+1)I$ via exact centered Wick contractions and a swapped-Gram inequality.
+  \item \textbf{Positive-definite quadratic score tilt:} For any score with gap $\Delta = 2T$ and second moment $M = 2d+1$, the strictly positive quadratic tilt $G_i = I + \theta B_i + \frac{1}{2}(\theta B_i)^2 \succ 0$ at $\theta = \Delta/(2M)$ satisfies $\ln(1+x+x^2/2) \ge x - x^2/2$ and converts the variance bound into the logarithmic gain $\ReTr(\rho\sum_i F_i\otimes\ln G_i) - \ln k \ge \Delta^2/(4M) = T^2/(2d+1)$ nats, avoiding both Hellinger distortion and unbounded exponential tilts.
+  \item \textbf{Self-contained one-way entropy-gain theorem:} Without appealing to external measured-relative-entropy monogamy or universal recovery results~\cite{LiWinter2014,SutterTomamichelHarrow2016,BertaTomamichel2024}, we prove directly that $\ReTr(\tau_{AB}\sum_i F_i\otimes\ln G_i) - \ln k \le I(A;B|E)_\tau\ln 2$ for every full-rank extension $\tau_{ABE}\succ 0$. The proof chains a resolvent-integral derivation of Umegaki data processing, a twice-pinched local recovery map on $E\to AE$, a local spectral tilt on $B$, potential cancellation on $D(\tau_{BE}\|W)$, and $n$-copy tensor powers where polynomial eigenvalue growth $(n+1)^{|I|b}$ eliminates all spectral-pinching overheads. Depolarization then extends the bound to arbitrary singular states and extensions.
+\end{enumerate}
+
+\subsection{Main Contributions and Organization}
+
+Our primary theorem is the following sharp inverse-minimum-dimension faithfulness bound.
+
+\begin{theorem}[Sharp Inverse-Minimum-Dimension Faithfulness]\label{thm:main}
+For every pair of positive integers $d_A, d_B \ge 1$ and every bipartite density matrix $\rho \in \calD(\mathbb{C}^{d_A}\otimes\mathbb{C}^{d_B})$ of arbitrary rank, there exists a separable density matrix $\sigma \in \SEP(\mathbb{C}^{d_A}\otimes\mathbb{C}^{d_B})$ such that
+\begin{equation}\label{eq:main-bound}
+  \Esq(\rho) \ge \frac{1}{6\min(d_A,d_B)\ln 2}\, T(\rho,\sigma)^2 \qquad \text{(in bits)},
+\end{equation}
+where $T(\rho,\sigma) = \frac{1}{2}\|\rho-\sigma\|_1$ and $\Esq(\rho)$ is defined in~\eqref{eq:esq-def} with base-$2$ logarithms.
+\end{theorem}
+
+Combining Theorem~\ref{thm:main} with the antisymmetric-state upper bound of Christandl, Schuch, and Winter~\cite{ChristandlSchuchWinter2012} fixes the exact dimension exponent $\alpha = 1$ for quadratic trace-distance faithfulness of squashed entanglement (Remark~\ref{rem:exponent}).
+
+The remainder of the paper is organized as follows. Section~\ref{sec:prelim} sets notation and proves the elementary reductions (compactness of $\SEP$, $d=1$ edge case, party symmetry, and singular-state depolarization). Section~\ref{sec:quadrature} constructs the separating contraction, the 12-atom complex Gaussian quadrature protocol, and the quadratic score tilt. Section~\ref{sec:entropy-gain} establishes the self-contained one-way entropy-gain theorem (Theorem~\ref{thm:entropy-gain}) via twice-pinched recovery, Umegaki data processing, and $n$-copy pinching, and completes the proof of Theorem~\ref{thm:main}. Section~\ref{sec:discussion} discusses exponent optimality, tighter multiplicative constants, and formal verification. Routine matrix-calculus details for the self-contained data-processing inequality are placed in Appendix~\ref{app:dpi}.
+
+\section{Preliminaries and Reductions}\label{sec:prelim}
+
+For a positive integer $d$, let $M_d(\mathbb{C})$ denote the algebra of $d\times d$ complex matrices, and let $\calD(\mathbb{C}^d) \coloneqq \{\rho \in M_d(\mathbb{C}) : \rho \succeq 0,\; \Tr(\rho) = 1\}$ be the set of density matrices. We write $A \succ 0$ when $A$ is strictly positive definite and $A \succeq 0$ when $A$ is positive semidefinite (in particular Hermitian). For any Hermitian matrix $X \in M_d(\mathbb{C})$ with real eigenvalues $\{\lambda_i(X)\}_{i=1}^d$ and any function $f : \mathbb{R}\to\mathbb{R}$ defined on $\spec(X)$, $f(X)$ denotes the standard Hermitian functional calculus.
+
+We measure von Neumann entropy in bits, $S(\rho) \coloneqq -\sum_{i=1}^d \lambda_i(\rho)\log_2\lambda_i(\rho)$ (with $0\log_2 0 = 0$), and work in nats inside the recovery proof via
+\begin{equation*}
+  S_{\mathrm{nat}}(\rho) \coloneqq S(\rho)\ln 2 = -\ReTr(\rho\ln\rho) \quad (\rho\succ 0), \qquad
+  D(A\|B) \coloneqq \ReTr\bigl(A(\ln A - \ln B)\bigr)
+\end{equation*}
+for $A,B \succ 0$ (not necessarily trace-normalized), with $S_{\mathrm{nat}}$ extended continuously by $0\ln 0 = 0$ to $\rho\succeq 0$. Thus $I_{\mathrm{nat}}(A;B|E)_\tau \coloneqq I(A;B|E)_\tau\ln 2$.
+
+A bipartite density matrix $\sigma \in \calD(\mathbb{C}^{d_A}\otimes\mathbb{C}^{d_B})$ is \emph{separable} ($\sigma\in\SEP$) if $\sigma = \sum_{k=1}^m p_k (\sigma_A^{(k)}\otimes\sigma_B^{(k)})$ for some finite probability vector $(p_k)$ and local density matrices $\sigma_A^{(k)}\in\calD(\mathbb{C}^{d_A})$, $\sigma_B^{(k)}\in\calD(\mathbb{C}^{d_B})$. The trace distance between density matrices $\rho,\sigma$ is $T(\rho,\sigma) \coloneqq \frac{1}{2}\|\rho-\sigma\|_1 = \frac{1}{2}\sum_i |\lambda_i(\rho-\sigma)| \in [0,1]$, and $T(\rho,\SEP) \coloneqq \inf_{\sigma\in\SEP} T(\rho,\sigma)$.
+
+For positive semidefinite cones on a bipartition $X\otimes Y$, let $\operatorname{sepCone}(X,Y)$ denote the additive cone generated by all elementary tensors $P\otimes Q$ with $P \in M_{|X|}(\mathbb{C})$, $Q \in M_{|Y|}(\mathbb{C})$, $P\succeq 0$, $Q\succeq 0$.
+
+\begin{lemma}[Compactness, Symmetry, $d=1$, and Full-Rank Regularization]\label{lem:reductions}
+Let $d_A, d_B \ge 1$.
+\begin{enumerate}
+  \item \emph{Attainment:} The set $\SEP(\mathbb{C}^{d_A}\otimes\mathbb{C}^{d_B})$ is nonempty and compact, and for every $\rho\in\calD(\mathbb{C}^{d_A}\otimes\mathbb{C}^{d_B})$ there exists $\sigma^*\in\SEP$ with $T(\rho,\sigma^*) = T(\rho,\SEP)$.
+  \item \emph{Reduction to full-rank extensions with $1 < a \le b$:} Let $c > 0$. Suppose that for all integers $1 < a \le b$, all $e \ge 1$, and all strictly positive-definite extensions $\tau \in \calD(\mathbb{C}^{a}\otimes\mathbb{C}^{b}\otimes\mathbb{C}^{e})$ ($\tau \succ 0$),
+  \begin{equation}\label{eq:fullrank-target}
+    \frac{2c}{a}\, T(\Tr_E \tau, \SEP)^2 \le I(A;B|E)_\tau.
+  \end{equation}
+  Then for all $d_A, d_B \ge 1$ and all $\rho \in \calD(\mathbb{C}^{d_A}\otimes\mathbb{C}^{d_B})$ (of arbitrary rank), there exists $\sigma\in\SEP$ with $(c/\min(d_A,d_B))\,T(\rho,\sigma)^2 \le \Esq(\rho)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+For (1), $\calD(\mathbb{C}^d)$ is closed and bounded (every matrix entry satisfies $|\rho_{ij}|\le 1$ by spectral decomposition), hence compact in $M_d(\mathbb{C})$. The continuous image $\mathrm{PROD} = \{\sigma_A\otimes\sigma_B\}$ of $\calD(\mathbb{C}^{d_A})\times\calD(\mathbb{C}^{d_B})$ is compact and nonempty. By Carath\'eodory's theorem in finite dimensions, $\SEP = \operatorname{conv}(\mathrm{PROD})$ is the continuous image of a compact simplex times a finite power of $\mathrm{PROD}$, hence compact. Since $\sigma \mapsto T(\rho,\sigma) = \frac{1}{2}\ReTr|\rho-\sigma|$ is continuous on Hermitian matrices, the infimum $T(\rho,\SEP)$ is attained at some $\sigma^*\in\SEP$.
+
+For (2), swapping the $A$ and $B$ registers preserves separability, trace distance, conditional mutual information of every extension, and hence $\Esq$, so we may assume $1 \le a \le b$ with $\min(a,b) = a$. If $a = 1$, every density matrix $\rho \in \calD(\mathbb{C}^1\otimes\mathbb{C}^b)$ is a product state $1\otimes\rho_B \in \SEP$, and every finite extension $\tau_{ABE}$ satisfies $\tau_{AE}\cong\tau_E$ and $\tau_{ABE}\cong\tau_{BE}$, so $I(A;B|E)_\tau = 0$ identically; since the extension set is nonempty (via $d_E=1$), $\Esq(\rho) = 0$, and choosing $\sigma = \rho$ gives $T(\rho,\sigma) = 0$ and $(c/1)\,0^2 \le 0$ for any $c$.
+
+Assume now $1 < a \le b$ and fix arbitrary $\rho \in \calD(\mathbb{C}^{a}\otimes\mathbb{C}^{b})$ and any finite extension $\tau \in \calD(\mathbb{C}^{a}\otimes\mathbb{C}^{b}\otimes\mathbb{C}^{e})$ with $\Tr_E\tau = \rho$. Define the depolarized sequence
+\begin{equation*}
+  \tau_n \coloneqq \Bigl(1 - \frac{1}{n+1}\Bigr)\tau + \frac{1}{n+1}\frac{I_{abe}}{abe}, \qquad n \ge 0.
+\end{equation*}
+Each $\tau_n$ is a strictly positive-definite density matrix ($\tau_n \succ 0$) and $\tau_n \to \tau$ as $n\to\infty$. Applying~\eqref{eq:fullrank-target} to each $\tau_n$ yields $\frac{2c}{a} T(\Tr_E \tau_n, \SEP)^2 \le I(A;B|E)_{\tau_n}$. By continuity of the partial trace, of $X \mapsto T(X,\SEP)$ (using compactness of $\SEP$), and of von Neumann entropy (hence of $I(A;B|E)_\tau$), letting $n\to\infty$ gives $\frac{2c}{a} T(\rho,\SEP)^2 \le I(A;B|E)_\tau$. Choosing a minimizer $\sigma^*\in\SEP$ from (1), taking the infimum over all finite extensions $\tau$ of $\rho$ (the set is nonempty via $d_E=1$), and dividing by $2$ yields $(c/a)\,T(\rho,\sigma^*)^2 \le \Esq(\rho)$.
+\end{IEEEproof}
+
+\section{Separating Witness, Finite Gaussian Quadrature, and Quadratic Tilt}\label{sec:quadrature}
+
+Throughout this section we fix integers $1 < a \le b$ and a state $\rho \in \calD(\mathbb{C}^a\otimes\mathbb{C}^b)$.
+
+\begin{lemma}[Uniform Separating Contraction]\label{lem:witness}
+There exist a nearest separable state $\sigma^*\in\SEP$ (attaining $T(\rho,\sigma^*) = T(\rho,\SEP)$) and a Hermitian contraction $H \in M_{ab}(\mathbb{C})$ ($H = H^\dagger$, $H^\dagger H \preceq I$) such that
+\begin{equation}\label{eq:sep-witness}
+  \ReTr\bigl(H(\rho - \sigma)\bigr) \ge 2 T(\rho,\sigma^*) \qquad \text{for all } \sigma \in \SEP.
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Let $\mathcal{B}_{\mathrm{Herm}} \coloneqq \{H \in M_{ab}(\mathbb{C}) : H = H^\dagger,\; H^\dagger H \preceq I\}$. Both $\SEP$ and $\mathcal{B}_{\mathrm{Herm}}$ are nonempty, compact, and convex sets, and the bilinear payoff $\Phi(\sigma, H) \coloneqq \ReTr(H(\rho-\sigma))$ is continuous and affine in each argument. By Sion's minimax theorem, $\Phi$ admits a saddle point $(\sigma^*, H) \in \SEP\times\mathcal{B}_{\mathrm{Herm}}$ satisfying
+\begin{equation*}
+  \max_{H'\in\mathcal{B}_{\mathrm{Herm}}} \Phi(\sigma^*, H') = \Phi(\sigma^*, H) = \min_{\sigma\in\SEP} \Phi(\sigma, H).
+\end{equation*}
+For any $\sigma\in\SEP$, choosing $H'$ to be the Hermitian spectral sign of $\rho-\sigma$ (eigenvalues $\pm 1$, $+1$ on the kernel) gives $H' \in \mathcal{B}_{\mathrm{Herm}}$ and $\Phi(\sigma, H') = \ReTr|\rho-\sigma| = 2T(\rho,\sigma)$, while conversely $\Phi(\sigma, H'') \le \|\rho-\sigma\|_1 = 2T(\rho,\sigma)$ for every $H''\in\mathcal{B}_{\mathrm{Herm}}$. Thus $\max_{H'} \Phi(\sigma, H') = 2T(\rho,\sigma)$ for all $\sigma\in\SEP$. Therefore $\sigma^*$ minimizes $T(\rho,\cdot)$ over $\SEP$, and for every $\sigma\in\SEP$, $\ReTr(H(\rho-\sigma)) = \Phi(\sigma, H) \ge \Phi(\sigma^*, H) = 2T(\rho,\sigma^*)$.
+\end{IEEEproof}
+
+We now construct a finite one-way Alice-to-Bob measurement protocol realizing $H$ as its first moment with second moment bounded by $(2a+1)I$.
+
+\begin{definition}[One-Way Readout Protocol]\label{def:protocol}
+A finite one-way measurement protocol $P = (\iota, \{F_i\}_{i\in\iota}, \{B_i\}_{i\in\iota})$ on $\mathbb{C}^a\otimes\mathbb{C}^b$ consists of a finite index set $\iota$, positive semidefinite operators $F_i \in M_a(\mathbb{C})$ with $\sum_{i\in\iota} F_i = I_A$, and Hermitian operators $B_i \in M_b(\mathbb{C})$. Alice performs the POVM $\{F_i\}$ and sends outcome $i$ to Bob, who measures the eigenbasis of $B_i$ and outputs its eigenvalue. For any state $\tau\in\calD(\mathbb{C}^a\otimes\mathbb{C}^b)$ and any $g:\mathbb{R}\to\mathbb{R}$, the induced score distribution $P(\tau)$ has expectation $\mathbb{E}_{P(\tau)}[g(X)] = \ReTr\bigl(\tau\sum_{i\in\iota} F_i\otimes g(B_i)\bigr)$.
+\end{definition}
+
+\begin{proposition}[Twelve-Atom Gaussian Quadrature Protocol]\label{prop:quadrature}
+For every Hermitian contraction $H \in M_{ab}(\mathbb{C})$ ($H = H^\dagger$, $H^\dagger H \preceq I$), there exists a finite one-way readout protocol $P = (\iota, \{F_v\}_{v\in\iota}, \{B_v\}_{v\in\iota})$ with $|\iota| = 12^a$ such that
+\begin{align}
+  \sum_{v\in\iota} F_v \otimes B_v &= H, \label{eq:prot-first} \\
+  \sum_{v\in\iota} F_v \otimes B_v^2 &\preceq (2a+1)\,I_{ab}. \label{eq:prot-second}
+\end{align}
+\end{proposition}
+
+\begin{IEEEproof}
+Define a 12-atom probability measure $\nu$ on $\mathbb{C}$ indexed by $\mathcal{A} = \{0,1,2\}\times\{0,1,2,3\}$: for $(r,k)\in\mathcal{A}$, set radius $\rho_r \in \{0,1,2\}$ with radial weight $w_r \in \{\frac{1}{4}, \frac{2}{3}, \frac{1}{12}\}$, fourth root of unity $\zeta_k = i^k \in \{1,i,-1,-i\}$, point $z(r,k) = \rho_r \zeta_k$, and probability mass $\nu(r,k) = w_r/4$. Clearly $\sum_{u\in\mathcal{A}}\nu(u) = \frac{1}{4} + \frac{2}{3} + \frac{1}{12} = 1$. For every $0 \le p, q \le 3$,
+\begin{equation*}
+  \sum_{u\in\mathcal{A}} \nu(u)\, z(u)^p \overline{z(u)}^q
+  = \Bigl(\sum_{r=0}^2 w_r \rho_r^{p+q}\Bigr) \Bigl(\frac{1}{4}\sum_{k=0}^3 i^{k(p-q)}\Bigr)
+  = \delta_{p,q}\Bigl(\frac{1}{4}\cdot 0^{2p} + \frac{2}{3}\cdot 1^{2p} + \frac{1}{12}\cdot 2^{2p}\Bigr)
+  = \delta_{p,q}\, p!,
+\end{equation*}
+because $p-q \in \{-3,\dots,3\}$ is a multiple of $4$ iff $p=q$, and (with $0^0 = 1$) the radial moments at $p=0,1,2,3$ evaluate to $1, 1, 2, 6 = p!$, matching a standard complex Gaussian $\mathcal{CN}(0,1)$.
+
+Let $\iota = \mathcal{A}^a$ carry the product measure $w(v) = \prod_{j=1}^a \nu(v_j)$, and associate to each $v\in\iota$ the vector $z_v = (z(v_1),\dots,z(v_a))^{\mathsf{T}} \in \mathbb{C}^a$. Because every mixed monomial of degree at most $(3,3)$ in each coordinate matches the i.i.d.\ standard complex Gaussian $\mathcal{CN}(0,I_a)$, exact Wick contractions hold for all degrees $(1,1)$, $(2,2)$, and $(3,3)$. In particular:
+\begin{enumerate}
+  \item $\sum_{v\in\iota} w(v)\, |z_v\rangle\langle z_v| = I_A$, so $F_v \coloneqq w(v)\,|z_v\rangle\langle z_v| \succeq 0$ forms a finite POVM on $A$.
+  \item Write $H = \sum_{i,j=1}^a |i\rangle\langle j| \otimes H_{ij}$ in an orthonormal basis of $A$ (so $H_{ij} = H_{ji}^\dagger$), and define Bob's centered Hermitian score operator
+  \begin{equation*}
+    B_v \coloneqq (\langle z_v|\otimes I_B) H (|z_v\rangle\otimes I_B) - \Tr_A H
+    = \sum_{i,j=1}^a \bigl(\overline{z_{v,i}} z_{v,j} - \delta_{ij}\bigr) H_{ij}.
+  \end{equation*}
+  \item By the degree-$(2,2)$ centered Wick identity $\mathbb{E}[z_\alpha \bar{z}_\beta (\bar{z}_i z_j - \delta_{ij})] = \delta_{\alpha i}\delta_{j\beta}$, the $(\alpha,\beta)$-block of $\sum_v F_v\otimes B_v$ equals $\sum_{i,j} \delta_{\alpha i}\delta_{j\beta} H_{ij} = H_{\alpha\beta}$, proving~\eqref{eq:prot-first}.
+  \item By the degree-$(3,3)$ centered Wick identity
+  \begin{equation*}
+    \mathbb{E}\bigl[z_\alpha \bar{z}_\beta (\bar{z}_i z_j - \delta_{ij})(\bar{z}_k z_\ell - \delta_{k\ell})\bigr]
+    = \delta_{\alpha\beta}\delta_{jk}\delta_{\ell i} + \delta_{\alpha i}\delta_{jk}\delta_{\ell\beta} + \delta_{\alpha k}\delta_{j\beta}\delta_{\ell i},
+  \end{equation*}
+  we obtain the exact operator identity
+  \begin{equation}\label{eq:wick-second}
+    \sum_{v\in\iota} F_v \otimes B_v^2 = D + H^2 + C,
+  \end{equation}
+  where $D \coloneqq I_A \otimes \sum_{i,j} H_{ij} H_{ji} = I_A \otimes \Tr_A(H^2)$ and $C_{\alpha\beta} \coloneqq \sum_i H_{i\beta} H_{\alpha i}$.
+\end{enumerate}
+We bound each of the three terms in~\eqref{eq:wick-second}. Since $H^\dagger H = H^2 \preceq I_{ab}$, each diagonal block satisfies $(H^2)_{ii} \preceq I_B$, so $\Tr_A(H^2) = \sum_{i=1}^a (H^2)_{ii} \preceq a I_B$ and thus $D \preceq a I_{ab}$. To bound $C$, write any vector $\psi \in \mathbb{C}^a\otimes\mathbb{C}^b$ in blocks $\psi_i \coloneqq (\langle i|\otimes I_B)\psi \in \mathbb{C}^b$. Using $H_{jk}^\dagger = H_{kj}$, expanding the nonnegative swapped-Gram sum gives
+\begin{equation*}
+  0 \le \frac{1}{2}\sum_{i,j,k=1}^a \bigl\|H_{jk}\psi_i - H_{ik}\psi_j\bigr\|^2
+  = \sum_{i,j,k=1}^a \langle\psi_i, H_{kj}H_{jk}\psi_i\rangle
+    - \sum_{i,j,k=1}^a \langle\psi_i, H_{kj}H_{ik}\psi_j\rangle
+  = \langle\psi, (D - C)\psi\rangle,
+\end{equation*}
+so $C \preceq D \preceq a I_{ab}$. Combining $D \preceq a I$, $C \preceq a I$, and $H^2 \preceq I$ in~\eqref{eq:wick-second} yields~\eqref{eq:prot-second}.
+\end{IEEEproof}
+
+Next, we turn the first- and second-moment bounds into a strictly positive operator tilt on Bob's subsystem.
+
+\begin{lemma}[Quadratic Score Tilt]\label{lem:tilt}
+Let $P = (\iota, \{F_i\}, \{B_i\})$ be a finite one-way protocol, $\rho \in \calD(\mathbb{C}^a\otimes\mathbb{C}^b)$, $\Delta \ge 0$, and $M > 0$. Suppose that for every $\sigma \in \SEP$,
+\begin{equation*}
+  \mathbb{E}_{P(\rho)}[X] - \mathbb{E}_{P(\sigma)}[X] \ge \Delta, \qquad
+  \mathbb{E}_{P(\rho)}[X^2] \le M, \qquad
+  \mathbb{E}_{P(\sigma)}[X^2] \le M.
+\end{equation*}
+Set $\theta \coloneqq \Delta / (2M) \ge 0$, define the strictly positive-definite Bob operators
+\begin{equation*}
+  G_i \coloneqq I_B + \theta B_i + \frac{1}{2}(\theta B_i)^2 \succ 0 \qquad (i \in \iota),
+\end{equation*}
+and let $k \coloneqq \sup_{\sigma\in\SEP} \ReTr\bigl(\sigma\sum_{i\in\iota} F_i\otimes G_i\bigr)$. Then $k \ge 1/2 > 0$ and
+\begin{equation}\label{eq:tilt-gain}
+  \ReTr\Bigl(\rho \sum_{i\in\iota} F_i\otimes \ln G_i\Bigr) - \ln k \ge \frac{\Delta^2}{4M} \qquad \text{(in nats)}.
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+For every real $x$, $1 + x + x^2/2 = \frac{1}{2} + \frac{1}{2}(x+1)^2 \ge \frac{1}{2} > 0$, so $G_i \succeq \frac{1}{2}I_B \succ 0$ and $k \ge \frac{1}{2} > 0$. Moreover,
+\begin{equation*}
+  \Bigl(1 + x + \frac{x^2}{2}\Bigr)\Bigl(1 - x + \frac{x^2}{2}\Bigr) = 1 + \frac{x^4}{4} \ge 1,
+\end{equation*}
+which implies $\bigl(1 + x + \frac{x^2}{2}\bigr)^{-1} \le 1 - x + \frac{x^2}{2}$. Applying $1 - u \le e^{-u}$ with $u = \ln(1 + x + x^2/2)$ yields the pointwise lower bound
+\begin{equation}\label{eq:log-quad-lb}
+  \ln\Bigl(1 + x + \frac{x^2}{2}\Bigr) \ge x - \frac{x^2}{2} \qquad \text{for all } x \in \mathbb{R}.
+\end{equation}
+Put $\mu \coloneqq \mathbb{E}_{P(\rho)}[X] - \Delta$, so $\mathbb{E}_{P(\rho)}[X] = \mu + \Delta$ and $\mathbb{E}_{P(\sigma)}[X] \le \mu$ for all $\sigma\in\SEP$. For every $\sigma\in\SEP$,
+\begin{equation*}
+  \ReTr\Bigl(\sigma\sum_{i\in\iota} F_i\otimes G_i\Bigr)
+  = 1 + \theta\,\mathbb{E}_{P(\sigma)}[X] + \frac{\theta^2}{2}\,\mathbb{E}_{P(\sigma)}[X^2]
+  \le 1 + \theta\mu + \frac{\theta^2}{2}M,
+\end{equation*}
+so $k \le 1 + \theta\mu + \frac{\theta^2}{2}M$, and $\ln k \le k - 1 \le \theta\mu + \frac{\theta^2}{2}M$. Meanwhile, by~\eqref{eq:log-quad-lb} and functional calculus on $B_i$,
+\begin{equation*}
+  \ReTr\Bigl(\rho\sum_{i\in\iota} F_i\otimes \ln G_i\Bigr)
+  = \mathbb{E}_{P(\rho)}\!\left[\ln\Bigl(1 + \theta X + \frac{\theta^2 X^2}{2}\Bigr)\right]
+  \ge \theta(\mu + \Delta) - \frac{\theta^2}{2} M.
+\end{equation*}
+Subtracting the two bounds gives
+\begin{equation*}
+  \ReTr\Bigl(\rho\sum_{i\in\iota} F_i\otimes \ln G_i\Bigr) - \ln k
+  \ge \theta\Delta - \theta^2 M
+  = \frac{\Delta^2}{2M} - \frac{\Delta^2}{4M}
+  = \frac{\Delta^2}{4M},
+\end{equation*}
+as claimed.
+\end{IEEEproof}
+
+\section{Self-Contained Entropy-Gain Theorem and Proof of Theorem~\ref{thm:main}}\label{sec:entropy-gain}
+
+The core analytical engine of our proof is the following one-way entropy-gain inequality for full-rank tripartite extensions.
+
+\begin{theorem}[One-Way Entropy-Gain Bound]\label{thm:entropy-gain}
+Let $1 < a \le b$ and $e \ge 1$, and let $\tau \in \calD(\mathbb{C}^a\otimes\mathbb{C}^b\otimes\mathbb{C}^e)$ be strictly positive definite ($\tau \succ 0$) with marginal $\rho = \Tr_E \tau$. Let $I$ be a finite nonempty index set, $\{F_i\}_{i\in I}$ be a POVM on $\mathbb{C}^a$ with $F_i \succeq 0$, $F_i \neq 0$, and $\sum_{i\in I} F_i = I_A$, and let $\{G_i\}_{i\in I}$ be strictly positive-definite matrices on $\mathbb{C}^b$. If $k > 0$ satisfies
+\begin{equation}\label{eq:sep-cap}
+  \ReTr\Bigl(\sigma \sum_{i\in I} F_i \otimes G_i\Bigr) \le k \qquad \text{for all } \sigma \in \SEP(\mathbb{C}^a\otimes\mathbb{C}^b),
+\end{equation}
+then
+\begin{equation}\label{eq:entropy-gain}
+  \ReTr\Bigl(\rho \sum_{i\in I} F_i \otimes \ln G_i\Bigr) - \ln k \le I(A;B|E)_\tau \ln 2.
+\end{equation}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:entropy-gain} uses two self-contained quantum information-theoretic ingredients: spectral pinching for non-commuting operator logarithms, and Umegaki data processing for quantum instruments.
+
+\subsection{Spectral Pinching and Twice-Pinched Local Recovery}
+
+For any Hermitian matrix $A \in M_d(\mathbb{C})$, let $\spec(A) \subset \mathbb{R}$ denote its set of distinct eigenvalues and $\{P_\lambda\}_{\lambda\in\spec(A)}$ its orthogonal spectral projectors. The \emph{spectral pinching map} associated with $A$ is
+\begin{equation*}
+  \calP_A(X) \coloneqq \sum_{\lambda\in\spec(A)} P_\lambda X P_\lambda.
+\end{equation*}
+Since $\sum_{\lambda,\mu}(P_\lambda - P_\mu) X (P_\lambda - P_\mu) \succeq 0$ for every $X \succeq 0$, we have the pinching inequality $X \preceq |\spec(A)|\,\calP_A(X)$. By operator monotonicity of the matrix logarithm, for any $X \succ 0$,
+\begin{equation}\label{eq:pinch-log}
+  \ln X \preceq \ln \calP_A(X) + (\ln |\spec(A)|)\, I.
+\end{equation}
+Moreover, $\calP_A(X)$ commutes with $A$, is strictly positive definite when $X\succ 0$, and preserves traces against functions of $A$: $\Tr(f(A)\calP_A(X)) = \Tr(f(A)X)$.
+
+For any $G \succ 0$ and $X \succ 0$, define the \emph{pinched spectral tilt}
+\begin{equation*}
+  \mathcal{T}_G(X) \coloneqq G\,\calP_G(X) = G^{1/2}\calP_G(X)G^{1/2} \succ 0.
+\end{equation*}
+Because $G$ and $\calP_G(X)$ commute, $\ln \mathcal{T}_G(X) = \ln G + \ln\calP_G(X)$, $\Tr(\mathcal{T}_G(X)) = \Tr(GX)$, and~\eqref{eq:pinch-log} gives
+\begin{equation}\label{eq:tilt-log}
+  \ln G + \ln X \preceq \ln\mathcal{T}_G(X) + (\ln|\spec(G)|)\,I.
+\end{equation}
+Applying this construction twice yields a completely elementary, Petz-free local recovery map: for $B, C, W \succ 0$, set
+\begin{equation*}
+  \mathcal{Q}(B, C, W) \coloneqq \mathcal{T}_B\bigl(C^{-1}\calP_C(W)\bigr) \succ 0.
+\end{equation*}
+Note that $C^{-1}$ and $\calP_C(W)$ commute, so $\ln(C^{-1}\calP_C(W)) = \ln\calP_C(W) - \ln C$. Applying~\eqref{eq:pinch-log} and~\eqref{eq:tilt-log} gives the operator inequality
+\begin{equation}\label{eq:twice-pinched-log}
+  \ln B + \ln W - \ln C \preceq \ln\mathcal{Q}(B, C, W) + \bigl(\ln|\spec(C)| + \ln|\spec(B)|\bigr)I.
+\end{equation}
+
+For any full-rank tripartite density matrix $R \in \calD(\mathcal{H}_B\otimes\mathcal{H}_A\otimes\mathcal{H}_E)$ (reordered as $B\otimes(A\otimes E)$ to isolate Bob on the left) and any $W \succ 0$ on $B\otimes E$, define the \emph{twice-pinched comparison state}
+\begin{equation}\label{eq:comparison-def}
+  \calR_R(W) \coloneqq \mathcal{Q}\bigl(I_B\otimes R_{AE},\; I_{BA}\otimes R_E,\; W\otimes I_A\bigr) \succ 0
+\end{equation}
+(where $W\otimes I_A$ denotes inserting $I_A$ in the $A$-slot between $B$ and $E$).
+
+\begin{lemma}[Twice-Pinched Recovery and Instrument Data Processing]\label{lem:recovery-dpi}
+Let $R \in \calD(\mathcal{H}_B\otimes\mathcal{H}_A\otimes\mathcal{H}_E)$ be strictly positive definite, and let $W \in \calD(\mathcal{H}_B\otimes\mathcal{H}_E)$ satisfy $W \succ 0$ and $W \in \operatorname{sepCone}(B,E)$.
+\begin{enumerate}
+  \item \emph{Locality, trace preservation, and separability:} $\calR_R(W) \succ 0$, $\Tr(\calR_R(W)) = \Tr(W) = 1$, and $\calR_R(W) \in \operatorname{sepCone}(B, AE)$.
+  \item \emph{CMI recovery inequality:}
+  \begin{equation}\label{eq:recovery-cmi}
+    D\bigl(R \,\big\|\, \calR_R(W)\bigr) \le I_{\mathrm{nat}}(A;B|E)_R + D(R_{BE} \| W) + \ln|\spec(R_E)| + \ln|\spec(R_{AE})|.
+  \end{equation}
+  \item \emph{Umegaki DPI and quantum instruments:} For any CPTP Kraus map $\Phi(X) = \sum_\alpha K_\alpha X K_\alpha^\dagger$ and $X,Y \succ 0$ with $\Phi(X),\Phi(Y) \succ 0$, we have $D(\Phi(X)\|\Phi(Y)) \le D(X\|Y)$. Consequently, for every nonempty finite family $(A_i, B_i)_{i\in I}$ with $A_i, B_i \succ 0$ and every quantum instrument $\{\calE_i\}_{i\in I}$ whose sum is CPTP (with $\calE_i(X), \calE_i(Y) \succ 0$),
+  \begin{equation*}
+    D\Bigl(\sum_{i\in I} A_i \,\Big\|\, \sum_{i\in I} B_i\Bigr) \le \sum_{i\in I} D(A_i \| B_i), \qquad
+    \sum_{i\in I} D\bigl(\calE_i(X)\,\big\|\,\calE_i(Y)\bigr) \le D(X\|Y).
+  \end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+For (1), note that $\mathcal{Q}(B, C, W) = B^{1/2}\calP_B(C^{-1/2}\calP_C(W)C^{-1/2})B^{1/2}$ extends linearly to all $W$ and preserves positive semidefiniteness for $W \succeq 0$. Because $I_B\otimes R_{AE}$ and $I_{BA}\otimes R_E$ act as the identity on $B$, both spectral pinchings act purely on $E \to AE$: on any product operator $P_B \otimes Q_E \in \operatorname{sepCone}(B,E)$,
+\begin{equation*}
+  \calR_R(P_B\otimes Q_E) = P_B \otimes \mathcal{Q}(R_{AE}, I_A\otimes R_E, I_A\otimes Q_E).
+\end{equation*}
+Since $\mathcal{Q}(R_{AE}, I_A\otimes R_E, I_A\otimes Q_E) \succeq 0$ whenever $Q_E \succeq 0$, linearity preserves $\operatorname{sepCone}(B,AE)$. Taking the trace over $A$ first uses $\Tr_A R_{AE} = R_E$ and yields
+\begin{align*}
+  \Tr\bigl(\mathcal{Q}(R_{AE}, I_A\otimes R_E, I_A\otimes Q_E)\bigr)
+  &= \Tr_{AE}\bigl(R_{AE}(I_A\otimes R_E^{-1}\calP_{R_E}(Q_E))\bigr) \\
+  &= \Tr_E\bigl(R_E R_E^{-1}\calP_{R_E}(Q_E)\bigr) = \Tr_E(Q_E),
+\end{align*}
+so $\Tr(\calR_R(W)) = \Tr(W) = 1$.
+
+For (2), applying~\eqref{eq:twice-pinched-log} with $B = I_B\otimes R_{AE}$, $C = I_{BA}\otimes R_E$, and $W\otimes I_A$ (noting that tensoring with an identity does not enlarge the spectrum), multiplying by $R\succeq 0$, and taking $\ReTr$ yields
+\begin{align*}
+  D(R\|\calR_R(W))
+  &= \ReTr\bigl(R\ln R - R\ln\calR_R(W)\bigr) \\
+  &\le \ReTr\bigl(R(\ln R - I_B\otimes\ln R_{AE} + I_{BA}\otimes\ln R_E - \ln W\otimes I_A)\bigr) \\
+  &\quad + \ln|\spec(R_E)| + \ln|\spec(R_{AE})|.
+\end{align*}
+Adding and subtracting $\ReTr(R_{BE}\ln R_{BE})$ turns the trace term into
+\begin{align*}
+  &\ReTr(R\ln R) - \ReTr(R_{AE}\ln R_{AE}) - \ReTr(R_{BE}\ln R_{BE}) + \ReTr(R_E\ln R_E) + D(R_{BE}\|W) \\
+  &\qquad = I_{\mathrm{nat}}(A;B|E)_R + D(R_{BE}\|W),
+\end{align*}
+which is~\eqref{eq:recovery-cmi}.
+
+Part (3) is proved from first principles in Appendix~\ref{app:dpi} via the resolvent-integral representation of $D(A\|B) - \Tr(A) + \Tr(B)$ and the Kadison--Schwarz inequality; the instrument inequality follows by applying DPI to the classical-quantum flag embedding $X \mapsto \bigoplus_{i\in I} \calE_i(X)$ and noting $D(\bigoplus_i A_i \| \bigoplus_i B_i) = \sum_i D(A_i\|B_i)$, while joint convexity $D(\sum_i A_i \| \sum_i B_i) \le \sum_i D(A_i\|B_i)$ follows by tracing out the classical flag.
+\end{IEEEproof}
+
+\subsection{Single-Step Potential Cancellation and \texorpdfstring{$n$}{n}-Copy Tensor Powers}
+
+\begin{lemma}[Single-Copy Master Inequality, Tensor Multiplicativity, and Limit]\label{lem:master-step}
+Let $R \in \calD(\mathcal{H}_B\otimes\mathcal{H}_A\otimes\mathcal{H}_E)$ be strictly positive definite, $\{F_i\}_{i\in I}$ be a finite nonzero POVM on $A$, $\{G_i\}_{i\in I}$ be strictly positive definite on $B$, $L \ge \max_{i\in I}\ln|\spec(G_i)|$, and $K > 0$.
+\begin{enumerate}
+  \item \emph{Potential-cancelled master step:} If every $S \in \operatorname{sepCone}(B,AE)$ satisfies
+  \begin{equation}\label{eq:cone-cap}
+    \ReTr\Bigl(S\sum_{i\in I} G_i\otimes F_i\otimes I_E\Bigr) \le K\,\ReTr(S),
+  \end{equation}
+  then
+  \begin{equation}\label{eq:single-step-master}
+    \ReTr\Bigl(R\sum_{i\in I} (\ln G_i)\otimes F_i\otimes I_E\Bigr) - \ln K
+    \le I_{\mathrm{nat}}(A;B|E)_R + \ln|\spec(R_E)| + \ln|\spec(R_{AE})| + L.
+  \end{equation}
+  \item \emph{Multiplicativity on separable cones:} If $\ReTr(\sigma\sum_{i\in I} F_i\otimes G_i) \le k$ for all $\sigma\in\SEP(\mathbb{C}^a\otimes\mathbb{C}^b)$, then for every $n \ge 1$ the $n$-fold word operators $F_w = \bigotimes_{j=1}^n F_{w_j}$ and $G_w = \bigotimes_{j=1}^n G_{w_j}$ ($w \in I^n$) satisfy~\eqref{eq:cone-cap} on $\operatorname{sepCone}(B^n, A^n E^n)$ with constant $K = k^n$.
+  \item \emph{Polynomial spectral count:} For every $n \ge 1$ and every $w \in I^n$, $|\spec(G_w)| \le (n+1)^{|I|\cdot b}$, and for any Hermitian $M \in M_d(\mathbb{C})$, $|\spec(M^{\otimes n})| \le (n+1)^d$.
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+For (1), let $\mathcal{W} \coloneqq \{W \in \calD(\mathcal{H}_B\otimes\mathcal{H}_E) : W \succ 0,\; W \in \operatorname{sepCone}(B,E)\}$. Note that $\mathcal{W}$ is nonempty (it contains $I_{BE}/(|B||E|)$), and by Klein's inequality (Appendix~\ref{app:dpi}), $F(W) \coloneqq D(R_{BE}\|W) \ge 0$ is bounded below on $\mathcal{W}$. Fix any $W \in \mathcal{W}$ and form $Y \coloneqq \calR_R(W) \in \operatorname{sepCone}(B,AE)$ ($\Tr Y = 1$, $Y\succ 0$).
+
+Consider Alice's measurement instrument tracing out $A$: for each $i\in I$, set $C_i \coloneqq F_i^{1/2}$ ($C_i \neq 0$) and $\calE_i(X) \coloneqq \Tr_A\bigl((I_B\otimes C_i\otimes I_E) X (I_B\otimes C_i^\dagger\otimes I_E)\bigr)$. Because $\sum_i C_i^\dagger C_i = \sum_i F_i = I_A$, the sum $\sum_i \calE_i = \Tr_A$ is CPTP; on full-rank inputs $R, Y \succ 0$ each branch $r_i \coloneqq \calE_i(R)$ and $s_i \coloneqq \calE_i(Y)$ is strictly positive definite, $\sum_i r_i = R_{BE}$, and $s_i \in \operatorname{sepCone}(B,E)$.
+
+Now tilt each $s_i$ locally on $B$ by $\widetilde{G}_i \coloneqq G_i\otimes I_E \succ 0$: define $z_i \coloneqq \mathcal{T}_{\widetilde{G}_i}(s_i) \in \operatorname{sepCone}(B,E)$ (preserving $\operatorname{sepCone}$ because $\widetilde{G}_i$ acts only on $B$) and $Z \coloneqq \sum_{i\in I} z_i \succ 0$. Its trace satisfies
+\begin{equation*}
+  \Tr(Z) = \sum_{i\in I} \ReTr\bigl(\widetilde{G}_i s_i\bigr)
+  = \ReTr\Bigl(Y \sum_{i\in I} G_i\otimes F_i\otimes I_E\Bigr)
+  \le K\,\Tr(Y) = K
+\end{equation*}
+by~\eqref{eq:cone-cap}. Define the normalized state $W' \coloneqq (\Tr Z)^{-1} Z \in \mathcal{W}$. Using~\eqref{eq:tilt-log}, for each $i\in I$,
+\begin{equation*}
+  D(r_i \| z_i) + \ReTr(r_i \ln \widetilde{G}_i) \le D(r_i \| s_i) + (\ln|\spec(G_i)|)\Tr(r_i)
+  \le D(r_i \| s_i) + L\,\Tr(r_i).
+\end{equation*}
+Summing over $i\in I$, applying joint convexity $D(R_{BE}\|Z) = D(\sum_i r_i \| \sum_i z_i) \le \sum_i D(r_i\|z_i)$ and $D(R_{BE}\|W') = D(R_{BE}\|Z) + \ln\Tr(Z) \le D(R_{BE}\|Z) + \ln K$, and invoking Lemma~\ref{lem:recovery-dpi}(3) ($\sum_i D(r_i\|s_i) \le D(R\|Y)$) and Lemma~\ref{lem:recovery-dpi}(2) yields
+\begin{align*}
+  &F(W') + \underbrace{\ReTr\Bigl(R\sum_{i\in I}(\ln G_i)\otimes F_i\otimes I_E\Bigr) - \ln K}_{\mathrm{gain}} \\
+  &\qquad \le F(W) + \underbrace{I_{\mathrm{nat}}(A;B|E)_R + \ln|\spec(R_E)| + \ln|\spec(R_{AE})| + L}_{\mathrm{cost}}.
+\end{align*}
+Crucially, this holds for \emph{every} $W \in \mathcal{W}$ (producing some $W'\in\mathcal{W}$). Iterating $W_0 \mapsto W_1 \mapsto \dots \mapsto W_m$ gives $m(\mathrm{gain}-\mathrm{cost}) \le F(W_0) - F(W_m) \le F(W_0)$ for all $m \ge 1$; dividing by $m\to\infty$ cancels the potential without requiring an infimum to be attained and yields $\mathrm{gain} \le \mathrm{cost}$, proving~\eqref{eq:single-step-master}.
+
+For (2), first notice that~\eqref{eq:sep-cap} implies $\sum_i \ReTr(F_i S)\ReTr(G_i T) \le k\,\Tr(S)\Tr(T)$ for all $S\succeq 0$ on $A$ and $T\succeq 0$ on $B$ (by normalizing nonzero $S, T$ into a product state). We claim this bilinear bound is \emph{multiplicative under tensor products}: if $(A_i, B_i)$ has cap $K_1$ and $(C_j, D_j)$ has cap $K_2 \ge 0$, then for any positive semidefinite operators $U$ on $A_1\otimes A_2$ and $V$ on $B_1\otimes B_2$ (possibly entangled across copies!), writing $A_i = a_i^\dagger a_i$, $B_i = b_i^\dagger b_i$, and conditioning the second copy via $U_i \coloneqq \Tr_1((a_i\otimes I) U (a_i^\dagger\otimes I)) \succeq 0$ and $V_i \coloneqq \Tr_1((b_i\otimes I) V (b_i^\dagger\otimes I)) \succeq 0$ gives
+\begin{align*}
+  \sum_{i,j} \ReTr\bigl((A_i\otimes C_j) U\bigr)\ReTr\bigl((B_i\otimes D_j) V\bigr)
+  &= \sum_i \sum_j \ReTr(C_j U_i)\ReTr(D_j V_i) \\
+  &\le K_2 \sum_i \Tr(U_i)\Tr(V_i) \\
+  &= K_2 \sum_i \ReTr\bigl(A_i \Tr_2 U\bigr)\ReTr\bigl(B_i \Tr_2 V\bigr) \\
+  &\le K_1 K_2\,\Tr(U)\Tr(V).
+\end{align*}
+By induction on $n$, $(F_w, G_w)_{w\in I^n}$ has bilinear cap $k^n$. Since $\Tr_{E^n}$ maps any $Q \succeq 0$ on $A^n E^n$ to a positive semidefinite operator on $A^n$ with the same trace, every elementary tensor $P\otimes Q \in \operatorname{sepCone}(B^n, A^n E^n)$ satisfies
+\begin{equation*}
+  \sum_{w\in I^n} \ReTr\bigl((G_w\otimes F_w\otimes I_{E^n})(P\otimes Q)\bigr)
+  = \sum_{w\in I^n} \ReTr(G_w P)\ReTr(F_w \Tr_{E^n} Q)
+  \le k^n \Tr(P)\Tr(Q),
+\end{equation*}
+and linearity extends this to all $S\in\operatorname{sepCone}(B^n, A^n E^n)$.
+
+For (3), every eigenvalue of $G_w = \bigotimes_{j=1}^n G_{w_j}$ is a product of $n$ eigenvalues drawn from the multiset $\bigsqcup_{i\in I} \spec(G_i)$ of size at most $|I|b$, so it depends only on the empirical count vector in $\{0,1,\dots,n\}^{|I|b}$; hence $|\spec(G_w)| \le (n+1)^{|I|b}$. Setting $|I|=1$ gives $|\spec(M^{\otimes n})| \le (n+1)^d$.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:entropy-gain}]
+Let $R$ be $\tau$ reordered to $\mathcal{H}_B\otimes\mathcal{H}_A\otimes\mathcal{H}_E$. For every $n \ge 1$, apply Lemma~\ref{lem:master-step}(1) to the $n$-copy full-rank state $R^{\otimes n}$, word POVM $\{F_w\}_{w\in I^n}$ (each $F_w \neq 0$ since $F_i \neq 0$), word tilts $\{G_w\}_{w\in I^n}$, and cap $K = k^n$ (valid by Lemma~\ref{lem:master-step}(2)). On $R^{\otimes n}$:
+\begin{itemize}
+  \item $\ln G_w = \sum_{j=1}^n I^{\otimes (j-1)}\otimes \ln G_{w_j}\otimes I^{\otimes (n-j)}$, so $\ReTr\bigl(R^{\otimes n}\sum_w (\ln G_w)\otimes F_w\otimes I_{E^n}\bigr) = n\,\ReTr\bigl(\rho\sum_i F_i\otimes\ln G_i\bigr)$;
+  \item $I_{\mathrm{nat}}(A^n;B^n|E^n)_{R^{\otimes n}} = n\, I_{\mathrm{nat}}(A;B|E)_R = n\, I(A;B|E)_\tau\ln 2$;
+  \item By Lemma~\ref{lem:master-step}(3), $\ln|\spec(R_E^{\otimes n})| + \ln|\spec(R_{AE}^{\otimes n})| + \max_w \ln|\spec(G_w)| \le (e + ae + |I|b)\ln(n+1)$.
+\end{itemize}
+Hence for every $n \ge 1$,
+\begin{equation*}
+  n\Bigl[\ReTr\Bigl(\rho\sum_{i\in I} F_i\otimes\ln G_i\Bigr) - \ln k\Bigr]
+  \le n\,I(A;B|E)_\tau\ln 2 + (e + ae + |I|b)\ln(n+1).
+\end{equation*}
+Dividing by $n$ and letting $n\to\infty$ eliminates the $O(\frac{\ln(n+1)}{n})$ term and yields~\eqref{eq:entropy-gain}.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:reductions}(2) with $c = \frac{1}{6\ln 2}$, it suffices to fix $1 < a \le b$, $e \ge 1$, and a full-rank extension $\tau \in \calD(\mathbb{C}^a\otimes\mathbb{C}^b\otimes\mathbb{C}^e)$ ($\tau\succ 0$), put $\rho = \Tr_E\tau$, and prove $\frac{1}{3a\ln 2}\,T(\rho,\SEP)^2 \le I(A;B|E)_\tau$.
+
+By Lemma~\ref{lem:witness}, there exist a minimizer $\sigma^*\in\SEP$ with $T \coloneqq T(\rho,\sigma^*) = T(\rho,\SEP)$ and a Hermitian contraction $H$ with $\ReTr(H(\rho-\sigma)) \ge 2T$ for all $\sigma\in\SEP$. By Proposition~\ref{prop:quadrature}, there is a finite one-way protocol $P = (\iota, \{F_v\}, \{B_v\})$ satisfying $\sum_v F_v\otimes B_v = H$ and $\sum_v F_v\otimes B_v^2 \preceq (2a+1)I_{ab}$. Therefore, for every $\sigma\in\SEP$, $\mathbb{E}_{P(\rho)}[X] - \mathbb{E}_{P(\sigma)}[X] = \ReTr(H(\rho-\sigma)) \ge 2T$, while both second moments are at most $M \coloneqq 2a+1$.
+
+Applying Lemma~\ref{lem:tilt} with $\Delta = 2T$ and $M = 2a+1$ produces strictly positive-definite Bob tilts $G_v \succ 0$ and a separable cap $k > 0$ such that
+\begin{equation*}
+  \frac{T^2}{2a+1} = \frac{(2T)^2}{4(2a+1)} \le \ReTr\Bigl(\rho\sum_{v\in\iota} F_v\otimes\ln G_v\Bigr) - \ln k.
+\end{equation*}
+Restricting the sum to the nonempty subset $I \coloneqq \{v\in\iota : F_v \neq 0\}$ (nonempty since $\sum_{v\in\iota} F_v = I_a \neq 0$) leaves both $\sum F_v\otimes G_v$ and $\sum F_v\otimes\ln G_v$ unchanged, so Theorem~\ref{thm:entropy-gain} gives
+\begin{equation}\label{eq:exact-cmi-lb}
+  \frac{T^2}{2a+1} \le I(A;B|E)_\tau \ln 2.
+\end{equation}
+Since $a \ge 1$, we have $2a + 1 \le 3a$, whence $\frac{T^2}{3a\ln 2} \le \frac{T^2}{(2a+1)\ln 2} \le I(A;B|E)_\tau$. Applying Lemma~\ref{lem:reductions}(2) completes the proof of Theorem~\ref{thm:main}.
+\end{IEEEproof}
+
+\section{Discussion}\label{sec:discussion}
+
+\begin{remark}[Optimality of the Dimension Exponent $\alpha = 1$]\label{rem:exponent}
+For $d \ge 2$, the normalized projector onto the antisymmetric subspace of $\mathbb{C}^d\otimes\mathbb{C}^d$, $\alpha_d = \frac{2}{d(d-1)}P_{\mathrm{anti}}$, has trace distance $T(\alpha_d,\SEP) = 1/2$ and satisfies $\Esq(\alpha_d) \le \frac{2\log_2 e}{d-1}$~\cite{ChristandlSchuchWinter2012,BrandaoChristandlYard2011} (not formalized in Lean~4). Comparing with Theorem~\ref{thm:main}, which gives $\Esq(\alpha_d) \ge \frac{1}{24 d \ln 2}$ bits, shows that no universal quadratic trace-distance bound can scale better than $O(1/\min(d_A,d_B))$: the dimension exponent $\alpha = 1$ is sharp.
+\end{remark}
+
+\begin{remark}[Sharpening the Multiplicative Constant]\label{rem:constants}
+The intermediate bound~\eqref{eq:exact-cmi-lb} already yields $I(A;B|E)_\tau \ge \frac{T^2}{(2d+1)\ln 2}$, so halving without relaxing $2d+1 \le 3d$ directly gives $\Esq(\rho) \ge \frac{T^2}{2(2d+1)\ln 2}$ for all $d \ge 1$. Because $d=1$ implies $T = 0$ and $2(2d+1) \le 5d$ for all $d \ge 2$, the same argument immediately gives the uniform constant $c = \frac{1}{5\ln 2}$ (while the Lean~4 formalization certifies $c = \frac{1}{6\ln 2}$; the tightenings in this remark are not formally verified in Lean~4). Analytically, replacing the Gaussian score by its conditional expectation on the complex unit sphere (implemented via a finite projective $3$-design) lowers the uniform second-moment cap from $2d+1$ to $M_d = 2d - 1 + \frac{2(d-1)}{d(d+2)}$, and integrating the mixture-Hessian curvature of relative entropy in place of the quadratic tilt improves the denominator by another factor of $2$ via Li--Winter~\cite{LiWinter2014}, yielding $\Esq(\rho) \ge \frac{T^2}{2d\ln 2}$. Determining the exact optimal universal constant $c_* = \inf_{d,\rho} d\,\Esq(\rho)/T(\rho,\SEP)^2$ remains an open problem.
+\end{remark}
+
+\begin{remark}[Formal Verification in Lean~4]\label{rem:lean}
+Theorem~\ref{thm:main}, Theorem~\ref{thm:entropy-gain}, Proposition~\ref{prop:quadrature}, and Lemmas~\ref{lem:reductions}--\ref{lem:master-step} (together with the self-contained resolvent-integral proof of Umegaki DPI in Appendix~\ref{app:dpi}) have been completely formalized and kernel-verified in Lean~4 using only standard axioms, without importing external recovery-map, monogamy, or data-hiding theorems. The formalization and verification scripts are publicly archived at \url{https://github.com/gokhanmergen/agentic-information-theory} and \url{https://doi.org/10.5281/zenodo.24618305}.
+\end{remark}
+
+\appendices
+
+\section{Self-Contained Proof of Umegaki Data Processing and Klein's Inequality}\label{app:dpi}
+
+For completeness, we summarize the elementary resolvent-integral proof of Lemma~\ref{lem:recovery-dpi}(3) and Klein's inequality used in Section~\ref{sec:entropy-gain}.
+
+Let $A, B \in M_d(\mathbb{C})$ satisfy $A, B \succ 0$ with spectral decompositions $A = U\operatorname{diag}(a_1,\dots,a_d)U^\dagger$ and $B = V\operatorname{diag}(b_1,\dots,b_d)V^\dagger$, and put $W = V^\dagger U$. For every $a, b > 0$, the explicit antiderivative $F(t) = a\ln(ta+(1-t)b) - t(a-b)$ gives
+\begin{equation}\label{eq:scalar-resolvent}
+  \int_0^1 (1-t)\,\frac{(a-b)^2}{ta + (1-t)b}\,dt = a(\ln a - \ln b) - a + b.
+\end{equation}
+Summing~\eqref{eq:scalar-resolvent} with weights $|W_{ji}|^2$ (using $\sum_j |W_{ji}|^2 = \sum_i |W_{ji}|^2 = 1$) gives
+\begin{equation}\label{eq:corrected-relnat}
+  D(A\|B) - \Tr(A) + \Tr(B)
+  = \int_0^1 (1-t)\,K(A, B; t)\,dt,
+\end{equation}
+where $K(A, B; t) \coloneqq \sum_{i,j} |W_{ji}|^2 \frac{(a_i - b_j)^2}{t a_i + (1-t) b_j} \ge 0$. In particular, $K \ge 0$ immediately yields Klein's inequality $D(A\|B) \ge \Tr(A) - \Tr(B)$, hence $D(A\|B) \ge 0$ whenever $\Tr(A) = \Tr(B)$.
+
+Next, for $t \in [0,1]$ and any matrix $X \in M_d(\mathbb{C})$, consider the quadratic variational objective
+\begin{equation*}
+  J_t(A, B; X) \coloneqq 2\ReTr\bigl((A-B)X\bigr) - t\ReTr(A X^\dagger X) - (1-t)\ReTr(B X X^\dagger).
+\end{equation*}
+Writing $Y = V^\dagger X U$ expands $J_t(A,B;X) = \sum_{i,j}\bigl(2\operatorname{Re}(\overline{W_{ji}} Y_{ji})(a_i-b_j) - (ta_i + (1-t)b_j)|Y_{ji}|^2\bigr)$, which by completing the square entrywise is maximized over all $X$ at $Y_{ji} = \frac{a_i-b_j}{ta_i+(1-t)b_j} W_{ji}$, with exact maximum value
+\begin{equation}\label{eq:var-kernel}
+  \max_{X\in M_d(\mathbb{C})} J_t(A, B; X) = K(A, B; t).
+\end{equation}
+
+Now let $\Phi : M_d(\mathbb{C}) \to M_{d'}(\mathbb{C})$, $\Phi(M) = \sum_\alpha K_\alpha M K_\alpha^\dagger$ be any CPTP map with Kraus operators $K_\alpha \in \mathbb{C}^{d'\times d}$ ($\sum_\alpha K_\alpha^\dagger K_\alpha = I_d$) and unital adjoint $\Phi^\dagger(X) = \sum_\alpha K_\alpha^\dagger X K_\alpha$ ($X \in M_{d'}(\mathbb{C})$), and suppose $\Phi(A),\Phi(B) \succ 0$. Setting $T = \Phi^\dagger(X)$, the positive semidefinite sum of squares
+\begin{equation*}
+  0 \preceq \sum_\alpha (X K_\alpha - K_\alpha T)^\dagger (X K_\alpha - K_\alpha T)
+  = \Phi^\dagger(X^\dagger X) - T^\dagger T
+\end{equation*}
+proves the Kadison--Schwarz inequality $\Phi^\dagger(X)^\dagger \Phi^\dagger(X) \preceq \Phi^\dagger(X^\dagger X)$; replacing $X$ by $X^\dagger$ similarly yields $\Phi^\dagger(X)\Phi^\dagger(X)^\dagger \preceq \Phi^\dagger(X X^\dagger)$. By trace duality and $A, B \succ 0$, for every $t\in[0,1]$ and every $X \in M_{d'}(\mathbb{C})$,
+\begin{equation*}
+  J_t(\Phi(A), \Phi(B); X) \le J_t\bigl(A, B; \Phi^\dagger(X)\bigr) \le K(A, B; t).
+\end{equation*}
+Taking the maximum over $X \in M_{d'}(\mathbb{C})$ via~\eqref{eq:var-kernel} gives $K(\Phi(A),\Phi(B); t) \le K(A,B; t)$ pointwise for all $t\in[0,1]$. Integrating against $(1-t)\,dt$ in~\eqref{eq:corrected-relnat} and using trace preservation $\Tr(\Phi(A)) = \Tr(A)$, $\Tr(\Phi(B)) = \Tr(B)$ yields $D(\Phi(A)\|\Phi(B)) \le D(A\|B)$.
+
+\section*{Acknowledgment}
+
+Leonard MacEachern (Department of Electronics, Carleton University, Ottawa, Canada) contributed the mathematical proof and Lean~4 formalization on which this paper is based. This standalone manuscript was prepared and cross-checked with the assistance of AI agents under human direction; all main results were validated by machine-checked Lean~4 proofs and cross-checked by independent AI referee agents, and no separate human peer review was performed. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

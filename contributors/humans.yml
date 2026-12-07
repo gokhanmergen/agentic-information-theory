@@ -16,4 +16,10 @@
 #   credit: acknowledge
 #   since: 2026-12-04
 
-contributors: []
+contributors:
+- github: maceacla
+  name: "Leonard MacEachern"
+  affiliation: "Department of Electronics, Carleton University, Ottawa, Canada"
+  orcid: "0009-0006-4396-520X"
+  credit: acknowledge
+  since: 2026-12-06

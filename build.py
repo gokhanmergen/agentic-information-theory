@@ -626,6 +626,7 @@ PAPER_PROBLEMS = {
     "dms3-collision-discounted-disproof": ["degraded-message-sets-bc-three-receivers"],
     "exact-common-information-nonattainment": ["common-information-exact-vs-wyner"],
     "fifo-service-shift": ["timing-channel-general-queue"],
+    "finite-state-channel-capacity": ["finite-state-channel-capacity"],
     "gaussian-relay-nonlinear-energy": ["gaussian-relay-channel-capacity"],
     "gaussian-three-description-md-converse": ["gaussian-multiple-descriptions-3"],
     "haemers-quantum-functional-barrier": ["shannon-capacity-c7", "shannon-capacity-computability", "perfect-hashing-four-capacity"],
@@ -641,6 +642,7 @@ PAPER_PROBLEMS = {
     "polar-fixed-kernel-scaling": ["polar-code-scaling-exponent"],
     "primitive-bsc-relay-disproof": ["primitive-relay-channel-bsc"],
     "qsc-two-valued-hypercontractivity": ["hypercontractivity-ribbon-discrete"],
+    "quantum-squashed-entanglement-faithfulness": ["quantum-squashed-entanglement-faithfulness"],
     "rdp-fisher-wasserstein-law": ["non-asymptotic-lossy-dispersion", "variable-length-rd-infinite-dmax", "channel-simulation-permutation-invariant"],
     "regenerating-codes-mbr-facet": ["regenerating-codes-exact-repair"],
     "renewal-ctw-redundancy": ["universal-lossy-redundancy", "fix-free-codes-three-quarters", "lossless-source-coding-two-helpers"],
@@ -649,6 +651,7 @@ PAPER_PROBLEMS = {
     "shuffled-deletion-channel-capacity": ["dna-storage-unordered-channel"],
     "witsenhausen-forest-subadditivity": ["graph-entropy-subadditivity"],
     "zero-error-broadcast-c5": ["zero-error-broadcast-channel"],
+    "zero-error-feedback-variable-length": ["zero-error-feedback-variable-length"],
 }
 
 _TEX_ACCENTS = {
@@ -800,6 +803,9 @@ def load_papers(problems_by_id, dates):
             "review_rounds": review_meta.get("review_rounds", ""),
             "last_reviewed": review_meta.get("last_reviewed", ""),
             "accepted": review_meta.get("accepted", "") if ed_status == "t-it-ready" else "",
+            "authors": ([a.strip() for a in review_meta.get("authors", []) if isinstance(a, str) and a.strip()]
+                        if isinstance(review_meta.get("authors"), list) and review_meta.get("authors")
+                        else [PAPER_AUTHOR]),
             "human_contributors": [c for c in (review_meta.get("human_contributors") or []) if isinstance(c, str) and c.strip()]
             if isinstance(review_meta.get("human_contributors"), list) else [],
             "verdict_summary": _strip_publisher(review_meta.get("verdict_summary", "")),
@@ -1645,21 +1651,49 @@ def _plain_title(tex_title):
     return " ".join(t.split())
 
 
+def _fmt_author_ieee(name):
+    parts = name.split()
+    if len(parts) < 2:
+        return name
+    return " ".join(f"{p[0]}." for p in parts[:-1]) + " " + parts[-1]
+
+
+def _fmt_author_bib(name):
+    parts = name.split()
+    if len(parts) < 2:
+        return name
+    given = " ".join(parts[:-1]).replace("ö", '{\\"o}').replace("Ö", '{\\"O}')
+    family = parts[-1].replace("ö", '{\\"o}').replace("Ö", '{\\"O}')
+    return f"{family}, {given}"
+
+
+def _join_authors(names):
+    if len(names) <= 1:
+        return names[0] if names else PAPER_AUTHOR
+    if len(names) == 2:
+        return f"{names[0]} and {names[1]}"
+    return ", ".join(names[:-1]) + f", and {names[-1]}"
+
+
 def cite_html(pp, open_=False):
     """'How to cite' box (BibTeX + IEEE-style text) for an accepted paper, or '' otherwise."""
     if not pp.get("accepted"):
         return ""
     d = datetime.date.fromisoformat(pp["accepted"][:10])
     url = f'{SITE_URL}papers/{pp["slug"]}.html'
-    key = "mergen" + str(d.year) + "-" + pp["slug"]
+    authors = pp.get("authors") or [PAPER_AUTHOR]
+    first_family = re.sub(r"[^a-z]", "", authors[0].split()[-1].lower()) or "mergen"
+    key = first_family + str(d.year) + "-" + pp["slug"]
     plain = _plain_title(pp["title_tex"])
     kind = "Note preprint" if pp.get("paper_type") == "note" else "Full-paper preprint"
     has_lean = bool(_paper_lean_modules(pp.get("review_body", "")))
     note_suffix = "; results verified in Lean~4" if has_lean else ""
-    text = (f'{PAPER_AUTHOR_IEEE}, “{plain},” {VENUE_ABBR}, '
+    authors_ieee = _join_authors([_fmt_author_ieee(a) for a in authors])
+    authors_bib = " and ".join(_fmt_author_bib(a) for a in authors)
+    text = (f'{authors_ieee}, “{plain},” {VENUE_ABBR}, '
             f'{_MON_ABBR[d.month - 1]} {d.day}, {d.year}. [Online]. Available: {url}')
     bib = (f"@misc{{{key},\n"
-           f"  author       = {{{PAPER_AUTHOR_BIB}}},\n"
+           f"  author       = {{{authors_bib}}},\n"
            f"  title        = {{{{{pp['title_tex']}}}}},\n"
            f"  howpublished = {{{VENUE_ABBR}}},\n"
            f"  year         = {{{d.year}}},\n"
@@ -1706,9 +1740,10 @@ def _scholar_meta_head(pp):
     plain_kw = _plain_title(html.unescape(re.sub(r"<[^>]+>", "", pp.get("keywords") or ""))).rstrip(".")
     kw_list = [k.strip() for k in plain_kw.split(",") if k.strip()] if plain_kw else list(pp.get("tags", []))
 
+    authors = pp.get("authors") or [PAPER_AUTHOR]
     meta_lines = [
         f'<meta name="citation_title" content="{html.escape(plain_title)}">',
-        f'<meta name="citation_author" content="{html.escape(PAPER_AUTHOR)}">',
+        *[f'<meta name="citation_author" content="{html.escape(a)}">' for a in authors],
         f'<meta name="citation_publication_date" content="{html.escape(pub_scholar)}">',
         '<meta name="citation_technical_report_institution" content="Agentic Information Theory">',
         f'<meta name="citation_abstract_html_url" content="{html.escape(page_url)}">',
@@ -1719,15 +1754,23 @@ def _scholar_meta_head(pp):
     if plain_kw:
         meta_lines.append(f'<meta name="citation_keywords" content="{html.escape(plain_kw)}">')
 
+    if len(authors) == 1 and authors[0] == PAPER_AUTHOR:
+        jsonld_author = {
+            "@type": "Person",
+            "name": PAPER_AUTHOR,
+            "email": f"mailto:{CONTACT_EMAIL}",
+        }
+    else:
+        jsonld_author = [
+            ({"@type": "Person", "name": a, "email": f"mailto:{CONTACT_EMAIL}"}
+             if a == PAPER_AUTHOR else {"@type": "Person", "name": a})
+            for a in authors
+        ]
     jsonld = {
         "@context": "https://schema.org",
         "@type": "ScholarlyArticle",
         "headline": plain_title,
-        "author": {
-            "@type": "Person",
-            "name": PAPER_AUTHOR,
-            "email": f"mailto:{CONTACT_EMAIL}",
-        },
+        "author": jsonld_author,
         "isPartOf": {
             "@type": "Collection",
             "name": VENUE_FULL,
@@ -1823,6 +1866,8 @@ def build_papers(papers, problems_by_id):
         related_titles = " ".join(problems_by_id[pid][0]["title"] for pid in pp["related"])
         search_blob = " ".join([
             pp["slug"], pp["title_plain"], pp["summary"],
+            " ".join(pp.get("authors") or []),
+            " ".join(pp.get("human_contributors") or []),
             html.unescape(re.sub(r"<[^>]+>", "", pp["abstract"])),
             html.unescape(re.sub(r"<[^>]+>", "", pp["keywords"])),
             cat, cat_label, ed_status, PAPER_STATUS_META[ed_status][0],
@@ -1868,12 +1913,19 @@ def build_papers(papers, problems_by_id):
                 f'<ul>{mod_items}</ul>'
                 '</section>'
             )
+        authors = pp.get("authors") or [PAPER_AUTHOR]
+        if len(authors) == 1 and authors[0] == PAPER_AUTHOR:
+            prov_author = (f'{html.escape(PAPER_AUTHOR)} (<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>); '
+                           'research carried out by AI agents under his direction')
+        else:
+            prov_author = (f'{html.escape(_join_authors(authors))} '
+                           f'(correspondence: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>); '
+                           'standalone manuscript prepared with AI research agents under human direction')
         p_parts = [
             '<p class="breadcrumb"><a href="index.html">← All papers</a></p>',
             f'<div class="page-head"><h1>{pp["title"]}</h1>'
             f'<div class="badges">{paper_status_badge(ed_status)}</div></div>',
-            f'<p class="provenance">{html.escape(PAPER_AUTHOR)} (<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>); '
-            f'research carried out by AI agents under his direction · {" · ".join(meta_bits)}</p>',
+            f'<p class="provenance">{prov_author} · {" · ".join(meta_bits)}</p>',
             f'<p class="provenance" style="font-size:.85em">{html.escape(EMPLOYER_DISCLAIMER)}</p>',
             rel_html,
             '<div class="paper-links" style="margin:1rem 0 1.2rem">'

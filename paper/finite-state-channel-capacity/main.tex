@@ -1,0 +1,413 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={An Indecomposable Finite-State Channel Whose Capacity Cannot Be Achieved by Any Finite-Order Markov Input},
+  pdfauthor={Leonard MacEachern, G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Finite-state channels, indecomposable channels, channel capacity, Markov inputs, renewal processes, linear recurrence, Lean 4}
+}
+
+% IEEEtran native theorem environments (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\calY}{\mathcal{Y}}
+\newcommand{\calS}{\mathcal{S}}
+
+\title{An Indecomposable Finite-State Channel Whose Capacity Cannot Be Achieved by Any Finite-Order Markov Input}
+
+\author{Leonard MacEachern and G\"okhan Mergen%
+\thanks{Leonard MacEachern is with the Department of Electronics, Carleton University, Ottawa, Canada (e-mail: \href{mailto:Leonard.Maceachern@carleton.ca}{Leonard.Maceachern@carleton.ca}; ORCID: 0009-0006-4396-520X). G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). The mathematical construction, proof, and Lean~4 formalization were contributed by Leonard MacEachern (proof archive: \url{https://doi.org/10.5281/zenodo.24618290}); this standalone manuscript was prepared and cross-checked with the assistance of AI research agents under human direction, with all main results validated by machine-checked Lean~4 proofs. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/finite-state-channel-capacity.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
+}
+
+\markboth{Finite-Order Markov Nonattainment on an Indecomposable FSC}{Finite-Order Markov Nonattainment on an Indecomposable FSC}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Although stationary finite-order Markov input processes asymptotically achieve the non-feedback capacity of indecomposable finite-state channels as the Markov order grows without bound, it has long been open whether any unconstrained noisy indecomposable finite-state channel strictly defeats every finite Markov order. We resolve this existence question by constructing an explicit two-state, four-input, six-output rational indecomposable finite-state channel (a reset/erasure channel with one-step indecomposability) whose non-feedback capacity cannot be achieved by any finite-order Markov input of any order $M \ge 0$, even when arbitrary non-stationary initial window distributions are permitted. The proof proceeds in four self-contained steps. First, decomposing each input into a control bit and a payload bit reduces the block mutual information to a Gibbs free-energy functional over control sequences alone, attained simultaneously from both initial states by independent fair payloads. Second, a bounded renewal potential $V(x)$ solves the exact Bellman equation and identifies the optimal control law as a renewal process whose return-word probabilities $q_k$ contain the double-exponential factor $\exp(-(\ln 2)\cdot 2^{-(k+1)})$. Third, an elementary polynomial-root argument shows that the sequence $(q_k)$ satisfies no nontrivial finite linear recurrence. Fourth, because every order-$M$ Markov input induces a finite-dimensional linear recurrence on return-word probabilities that survives arbitrary window-posterior mixtures, Pinsker's inequality and the relative-entropy chain rule enforce a linearly growing divergence deficit and a strictly positive asymptotic rate loss. Every numbered result is kernel-verified in Lean~4.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Finite-state channels, indecomposable channels, non-feedback capacity, finite-order Markov inputs, renewal processes, linear recurrence, formal verification.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\IEEEPARstart{A}{fundamental} problem in Shannon theory is computing the non-feedback capacity of finite-state channels (FSCs) with memory. For an indecomposable FSC $W(y_t, s_t \mid x_t, s_{t-1})$, Blackwell, Breiman, and Thomasian~\cite{BlackwellBreimanThomasian1958} and Gallager~\cite{Gallager1968} proved that the non-feedback capacity is independent of the initial state and equals the multi-letter limit
+\begin{equation}\label{eq:fsc-cap}
+  C(W) = \lim_{n\to\infty} \frac{1}{n} \sup_{P_{X^n}} \min_{s_0 \in \calS} I(X^n; Y^n \mid S_0 = s_0).
+\end{equation}
+Unlike memoryless channels, however, no general single-letter characterization of $C(W)$ is known, even for classical two-state channels such as the Ising or trapdoor channels~\cite{PermuterWeissmanGoldsmith2009}.
+
+In practice and in theory, finite-order Markov input processes provide the standard approximation hierarchy for~\eqref{eq:fsc-cap}. Chen and Siegel~\cite{ChenSiegel2008} proved that the supremum of information rates achievable by stationary order-$M$ Markov inputs converges to capacity as $M \to \infty$ for finite-state intersymbol interference channels (and generalized Blahut--Arimoto algorithms optimize over fixed-order Markov inputs). A natural structural question is whether this approximation ever terminates at a finite order: does every indecomposable FSC admit an optimal finite-order Markov input, or does there exist an unconstrained, noisy, indecomposable FSC whose capacity strictly exceeds the rate of \emph{every} finite-order Markov input?
+
+In the deterministic \emph{input-constrained} noiseless setting (factor codes of shifts of finite type), Marcus, Petersen, and Williams~\cite{MarcusPetersenWilliams1984} constructed a celebrated example whose capacity is not achieved by any finite-order Markov measure. In the unconstrained noisy FSC setting, however, Han, Marcus, and Wu~\cite{HanMarcusWu2024} explicitly remarked in Section~3:
+\begin{quote}
+\emph{``for channels with memory, even just one step of memory, except in certain cases such as input-constrained noiseless channels below, it is believed that $\mathrm{Cap}_k \neq \mathrm{Cap}$ for all $k$. However, we are not aware of any such result.''}
+\end{quote}
+
+\subsection{Main Contributions and Technical Idea}
+
+We answer the existence question posed by this gap by constructing a concrete, elementary, two-state rational indecomposable FSC $W$---with $|\calX|=4$, $|\calY|=6$, $|\calS|=2$, rational transition probabilities with denominators in $\{1,2,4\}$, and one-step indecomposability---and proving that its non-feedback capacity strictly exceeds the asymptotic rate of every finite-order Markov input $Q$ of every order $M \ge 0$ and every (possibly non-stationary) initial window distribution.
+
+The technical barrier in proving strict finite-order suboptimality on noisy FSCs is that exact block-optimal input distributions are rarely tractable, and even when an optimal process is known, bounding the asymptotic rate loss uniformly over \emph{all} non-stationary Markov initializations and hidden state posteriors is delicate. Our channel overcomes both obstacles cleanly:
+\begin{enumerate}
+  \item \textbf{Control/payload decoupling:} Each input is a pair $(a,d) \in \{0,1\}^2$ consisting of a control bit $a$ (echoed noiselessly in the output) and a payload bit $d$ (either revealed noiselessly or erased, with reveal probability depending solely on the state). The state transitions depend only on $a$: sending $a=1$ deterministically resets the state to $s'=1$ (always revealing $d$), whereas sending $a=0$ lets the state decay geometrically from $1$ to $0$ at rate $1/2$ (erasing $d$ with probability $1/2$ in state $0$). This decoupling turns $I(X^n; Y^n \mid s_0)$ into an exact Gibbs free-energy functional $H(A^n) + \mathbb{E}[\mathcal{R}_n(\mathbf{1}_{s_0=1}, A^n)]$ over control sequences alone, attained simultaneously for both initial states by independent fair payloads.
+  \item \textbf{Exact renewal solution with dyadic decay:} Because the posterior probability $x_t = \mathbb{P}(S_t = 1 \mid A^t)$ resets to $1$ on $a_t=1$ and halves on $a_t=0$, the optimal control process is an explicit renewal process with bounded potential $V(x)$ and exact capacity $\lambda = \frac{1}{2} - \log_2 a \approx 1.849803$ bits/use, where $a \in (0,3/4]$ solves the renewal equation $2^{1/2} a \sum_{j=0}^\infty a^j 2^{(1-2^{-j})/2} = 1$. Its inter-renewal probabilities $q_k = (be^c) a^k \exp(-c\cdot 2^{-k})$ (with $c = \frac{\ln 2}{2}$) inherit the double-exponential factor $\exp(-c\cdot 2^{-k})$.
+  \item \textbf{Elementary polynomial-root nonrecurrence:} Rather than invoking Hankel-rank machinery, any $m$-term linear recurrence $\sum_{i=0}^{m-1} u_i q_{n+i} = 0$ ($n \ge N$) transforms into a real polynomial $p(X) = \sum_{i=0}^{m-1} (u_i a^i) X^{2^{m-i}}$ vanishing at infinitely many distinct points $t_k = \exp(-c\cdot 2^{-(N+k+m)})$, forcing $u \equiv 0$.
+  \item \textbf{Mixture-invariant KL accumulation:} Every order-$M$ Markov input $Q$ satisfies a single window-independent linear recurrence of order at most $4^M+1$ on return words $1\,0^k\,1$, which survives arbitrary conditioning on past prefixes. Pinsker's inequality converts this uniform total-variation discrepancy into a uniform per-block relative-entropy gap $\delta > 0$, and the chain rule accumulates a linear deficit $j\delta$ across blocks of length $L$, forcing $R(W,Q) \le \lambda - \delta/L < \lambda$.
+\end{enumerate}
+
+\subsection{Organization}
+
+Section~\ref{sec:model} defines the FSC model, the concrete reset/erasure channel $W$, and states our main result (Theorem~\ref{thm:main}). Section~\ref{sec:renewal} proves the control/payload mutual-information reduction and solves the Gibbs variational problem via the renewal potential $V(x)$. Section~\ref{sec:nonrecurrence} proves the dyadic nonrecurrence lemma, derives the uniform per-block relative-entropy gap for arbitrary order-$M$ Markov inputs, and completes the proof of Theorem~\ref{thm:main}. Section~\ref{sec:discussion} gives numerical illustrations, open questions, and a formal-verification remark.
+
+\section{Channel Model, Counterexample, and Main Theorem}\label{sec:model}
+
+All logarithms $\log_2$ and all entropies $H(\cdot)$, mutual informations $I(\cdot;\cdot)$, and Kullback--Leibler divergences $D(\cdot\|\cdot)$ are measured in \emph{bits}, except where natural logarithms $\ln$ are written explicitly.
+
+\begin{definition}[Indecomposable FSC, Capacity, and Markov Rate]\label{def:fsc}
+A discrete \emph{finite-state channel} $W$ over finite nonempty alphabets $\calX, \calY, \calS$ is a transition kernel $W(y, s' \mid x, s)$ specifying the joint distribution of $(Y_t, S_t)$ given $(X_t, S_{t-1})$. For any blocklength $n \ge 1$, input sequence $x^n \in \calX^n$, output sequence $y^n \in \calY^n$, and initial state $s_0 \in \calS$, the induced block transition law $P(y^n \mid x^n, s_0)$ and state reachability law $P(s_n = s^* \mid x^n, s_0)$ are obtained by multiplying $W(y_t, s_t \mid x_t, s_{t-1})$ and summing out intermediate states.
+\begin{enumerate}
+  \item Following Gallager~\cite[Thm.~4.6.3]{Gallager1968}, $W$ is \emph{indecomposable} if there exists $N \ge 1$ such that for every $x^N \in \calX^N$ there exists a state $s^* \in \calS$ satisfying $P(s_N = s^* \mid x^N, s_0) > 0$ for all $s_0 \in \calS$.
+  \item The \emph{non-feedback capacity} of $W$ is
+  \begin{equation*}
+    C(W) \coloneqq \liminf_{n\to\infty} \frac{1}{n} \sup_{P \in \Delta(\calX^n)} \min_{s_0 \in \calS} I_P(X^n; Y^n \mid S_0 = s_0).
+  \end{equation*}
+  \item An \emph{order-$M$ Markov input} ($M \ge 0$) is a pair $Q = (\mu_0, K)$ consisting of an arbitrary (not necessarily stationary) initial window distribution $\mu_0 \in \Delta(\calX^M)$ and a time-homogeneous transition kernel $K : \calX^M \to \Delta(\calX)$, inducing for every $n \ge M$ the block law
+  \begin{equation*}
+    Q_n(x_0, \dots, x_{n-1}) = \mu_0(x_0^{M-1}) \prod_{t=0}^{n-M-1} K\bigl(x_{t+M} \mid x_t^{t+M-1}\bigr).
+  \end{equation*}
+  (When $M=0$, $\calX^0$ is a singleton and $Q$ is an i.i.d.\ input source.) Its \emph{asymptotic rate} is
+  \begin{equation*}
+    R(W, Q) \coloneqq \liminf_{n\to\infty} \min_{s_0 \in \calS} \frac{1}{n} I_{Q_n}(X^n; Y^n \mid S_0 = s_0).
+  \end{equation*}
+\end{enumerate}
+\end{definition}
+
+Note that allowing arbitrary non-stationary initializations $\mu_0$ makes our nonattainment theorem strictly stronger than restricting to stationary Markov sources. Moreover, our rate-loss proof holds at the explicit initial state $s_0 = 0$ (and in fact at both initial states, since initial-state dependence is $O(1)$ across all blocklengths).
+
+\subsection{The Two-State Reset/Erasure Channel}
+
+Define the FSC $W^*$ with input alphabet $\calX = \{0,1\}\times\{0,1\}$ (size $4$), output alphabet $\calY = \{0,1\}\times\{\bot,0,1\}$ (size $6$), and state space $\calS = \{0,1\}$ (size $2$). Write each input symbol as $x = (a,d)$, where $a \in \{0,1\}$ is the \emph{control bit} and $d \in \{0,1\}$ is the \emph{payload bit}. Given current input $(a,d)$ and previous state $s \in \{0,1\}$:
+\begin{enumerate}
+  \item \emph{State transition (depends only on $a$ and $s$):}
+  \begin{itemize}
+    \item If $a = 1$ (reset): $S' = 1$ with probability $1$ from either $s \in \{0,1\}$.
+    \item If $a = 0$ (decay): from $s = 0$, $S' = 0$ with probability $1$; from $s = 1$, $S' = 0$ or $S' = 1$ each with probability $1/2$.
+  \end{itemize}
+  \item \emph{Reveal indicator $E \in \{0,1\}$ (depends only on $S'$):} If $S' = 1$, $E = 1$ with probability $1$; if $S' = 0$, $E \sim \mathrm{Bern}(1/2)$.
+  \item \emph{Emission:} The output always echoes $a$, reveals $d$ if $E=1$, and outputs the erasure symbol $\bot$ if $E=0$:
+  \begin{equation*}
+    Y = \begin{cases} (a, d) & \text{if } E = 1, \\ (a, \bot) & \text{if } E = 0. \end{cases}
+  \end{equation*}
+\end{enumerate}
+The complete nonzero transition table of $W^*$ is listed in Table~\ref{tab:channel}.
+
+\begin{table}[!t]
+\centering
+\caption{Nonzero Transition Probabilities $W^*(y, s' \mid (a,d), s)$ of the Two-State Reset/Erasure Channel}
+\label{tab:channel}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Control $a$ & Prev.\ state $s$ & Next state $s'$ & Reveal $e$ & Output $y$ & $W^*(y, s' \mid (a,d), s)$ \\
+\midrule
+$1$ & $0$ or $1$ & $1$ & $1$ & $(1, d)$ & $1$ \\
+$0$ & $0$ & $0$ & $1$ & $(0, d)$ & $1/2$ \\
+$0$ & $0$ & $0$ & $0$ & $(0, \bot)$ & $1/2$ \\
+$0$ & $1$ & $1$ & $1$ & $(0, d)$ & $1/2$ \\
+$0$ & $1$ & $0$ & $1$ & $(0, d)$ & $1/4$ \\
+$0$ & $1$ & $0$ & $0$ & $(0, \bot)$ & $1/4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+It is immediate that $W^*$ is indecomposable with horizon $N = 1$: for any single input $(a,d)$, if $a=1$ then $s^*=1$ is reached with probability $1$ from both $s_0\in\{0,1\}$, and if $a=0$ then $s^*=0$ is reached with probability $1$ from $s_0=0$ and probability $1/2$ from $s_0=1$.
+
+\begin{theorem}[Exact Capacity and Finite-Order Markov Nonattainment]\label{thm:main}
+Let $W^*$ be the two-state indecomposable finite-state channel defined in Table~\ref{tab:channel}, and let $a \in (0, 3/4]$ be the positive solution of the renewal equation
+\begin{equation}\label{eq:renewal-root}
+  \sqrt{2}\, a \sum_{j=0}^{\infty} a^j\, 2^{(1 - 2^{-j})/2} = 1.
+\end{equation}
+Then:
+\begin{enumerate}
+  \item The non-feedback capacity of $W^*$ is exactly
+  \begin{equation}\label{eq:exact-cap}
+    C(W^*) = \lambda \coloneqq \frac{1}{2} - \log_2 a \qquad \text{(bits per channel use)}.
+  \end{equation}
+  \item For every integer $M \ge 0$ and every order-$M$ Markov input $Q = (\mu_0, K)$ on $\calX$ (with arbitrary initial window distribution $\mu_0$),
+  \begin{equation}\label{eq:strict-loss}
+    R(W^*, Q) < C(W^*).
+  \end{equation}
+  In particular, no finite-order Markov input achieves the capacity of $W^*$.
+\end{enumerate}
+\end{theorem}
+
+\section{Control--Payload Reduction and Renewal Capacity}\label{sec:renewal}
+
+For any belief $x \in [0,1]$ (representing $\mathbb{P}(S_t = 1 \mid A^t)$) and control bit $u \in \{0,1\}$, define the posterior update and expected one-step payload reveal reward:
+\begin{equation}\label{eq:next-reward}
+  \phi(x, u) \coloneqq \begin{cases} 1 & \text{if } u = 1, \\ x/2 & \text{if } u = 0, \end{cases}
+  \qquad
+  r(x, u) \coloneqq \begin{cases} 1 & \text{if } u = 1, \\ \frac{1}{2} + \frac{x}{4} & \text{if } u = 0. \end{cases}
+\end{equation}
+Indeed, if $\mathbb{P}(S=1) = x$, then after $u=1$ we have $S'=1$ deterministically (reveal probability $1$); after $u=0$ we have $\mathbb{P}(S'=1) = x/2$, so the reveal probability is $(x/2)\cdot 1 + (1-x/2)\cdot\frac{1}{2} = \frac{1}{2} + \frac{x}{4}$. For a block control word $a^n = (a_0,\dots,a_{n-1}) \in \{0,1\}^n$, recursively define the cumulative reward
+\begin{equation*}
+  \mathcal{R}_n(x, a^n) \coloneqq \sum_{t=0}^{n-1} r(x_t, a_t), \qquad x_0 = x,\quad x_{t+1} = \phi(x_t, a_t).
+\end{equation*}
+
+\begin{lemma}[Control--Payload Mutual Information Identity and Upper Bound]\label{lem:block-mi}
+Fix $n \ge 1$ and initial state $s_0 \in \{0,1\}$, and set $x_0 = \mathbf{1}_{s_0 = 1}$. For any input distribution $P \in \Delta(\calX^n)$ with control marginal $P_A \in \Delta(\{0,1\}^n)$,
+\begin{equation}\label{eq:mi-upper}
+  I_P(X^n; Y^n \mid S_0 = s_0) \le H(P_A) + \sum_{a^n \in \{0,1\}^n} P_A(a^n)\,\mathcal{R}_n(x_0, a^n).
+\end{equation}
+Moreover, for every control law $A \in \Delta(\{0,1\}^n)$, pairing $A$ with independent uniform $\mathrm{Bern}(1/2)$ payloads $D^n$ (denoted $\mathrm{fair}(A) \in \Delta(\calX^n)$) attains equality in~\eqref{eq:mi-upper} simultaneously for both $s_0 \in \{0,1\}$:
+\begin{equation}\label{eq:mi-fair}
+  I_{\mathrm{fair}(A)}(X^n; Y^n \mid S_0 = s_0) = H(A) + \sum_{a^n \in \{0,1\}^n} A(a^n)\,\mathcal{R}_n(\mathbf{1}_{s_0=1}, a^n).
+\end{equation}
+Finally, for all $0 \le x \le y \le 1$ and every $a^n \in \{0,1\}^n$, $0 \le \mathcal{R}_n(y, a^n) - \mathcal{R}_n(x, a^n) \le (y-x)/2$.
+\end{lemma}
+
+\begin{IEEEproof}
+Because every output symbol $y_t = (a_t, z_t)$ deterministically reveals the control bit $a_t$ and the reveal indicator $e_t = \mathbf{1}_{z_t \neq \bot}$, the output sequence $y^n$ is in bijection with the triple $(a^n, e^n, v)$, where $v = d^n|_{e^n} \in \{0,1\}^{|e^n|}$ records the payload bits at the revealed positions $\{t : e_t = 1\}$. By Table~\ref{tab:channel}, the block transition law factors as
+\begin{equation*}
+  P(a^n, e^n, v \mid (a'^n, d^n), s_0) = \mathbf{1}_{a'^n = a^n}\,\mathbf{1}_{d^n|_{e^n} = v}\,M_n(e^n \mid a^n, s_0),
+\end{equation*}
+where the reveal-mask distribution $M_n(e^n \mid a^n, s_0)$ depends \emph{only} on $(a^n, s_0)$ and not on $d^n$. Consequently, the conditional entropy $H(Y^n \mid X^n = (a^n, d^n), s_0)$ equals $H(E^n \mid A^n = a^n, s_0)$, while the marginal output probability is $P_Y(a^n, e^n, v \mid s_0) = M_n(e^n \mid a^n, s_0)\, q(a^n, e^n, v)$ where $q(a^n, e^n, v) \coloneqq P(A^n = a^n, D^n|_{e^n} = v)$ satisfies $\sum_v q(a^n, e^n, v) = P_A(a^n)$. Expanding $H(Y^n \mid s_0) - H(Y^n \mid X^n, s_0)$ cancels the mask-entropy term $H(E^n \mid A^n, s_0)$ identically and leaves
+\begin{equation}\label{eq:mi-disclosed}
+  I_P(X^n; Y^n \mid S_0 = s_0) = \sum_{a^n, e^n} M_n(e^n \mid a^n, s_0) \sum_{v \in \{0,1\}^{|e^n|}} \eta\bigl(q(a^n, e^n, v)\bigr),
+\end{equation}
+where $\eta(p) = -p\log_2 p$ ($\eta(0)=0$). For fixed $(a^n, e^n)$, concavity of $\eta$ over the $2^{|e^n|}$ values of $v$ gives
+\begin{equation}\label{eq:slice-bound}
+  \sum_{v \in \{0,1\}^{|e^n|}} \eta\bigl(q(a^n, e^n, v)\bigr) \le \eta\bigl(P_A(a^n)\bigr) + P_A(a^n)\,|e^n|,
+\end{equation}
+with equality when $q(a^n, e^n, v) = P_A(a^n)\,2^{-|e^n|}$ is uniform in $v$---which holds for every $(a^n, e^n)$ under $P = \mathrm{fair}(A)$. Substituting~\eqref{eq:slice-bound} into~\eqref{eq:mi-disclosed} and using $\sum_{e^n} M_n(e^n \mid a^n, s_0) = 1$ yields
+\begin{equation*}
+  I_P(X^n; Y^n \mid S_0 = s_0) \le H(P_A) + \sum_{a^n} P_A(a^n)\,\mathbb{E}\bigl[|E^n| \mid A^n = a^n, S_0 = s_0\bigr].
+\end{equation*}
+An immediate induction on $n$ shows $(1-x)\,\mathbb{E}[|E^n| \mid a^n, s_0=0] + x\,\mathbb{E}[|E^n| \mid a^n, s_0=1] = \mathcal{R}_n(x, a^n)$ for all $x\in[0,1]$; specializing to $x = \mathbf{1}_{s_0=1}$ proves~\eqref{eq:mi-upper} and~\eqref{eq:mi-fair}. For the monotonicity bound, induction on $n$ gives $\mathcal{R}_n(y, a^n) - \mathcal{R}_n(x, a^n) = 0$ if $a_0=1$, and $(y-x)/4 + (\mathcal{R}_{n-1}(y/2, a_1^{n-1}) - \mathcal{R}_{n-1}(x/2, a_1^{n-1})) \le (y-x)/4 + (y-x)/4 = (y-x)/2$ if $a_0=0$.
+\end{IEEEproof}
+
+We now solve the Gibbs variational problem $\sup_P \bigl[H(P) + \mathbb{E}_P[\mathcal{R}_n(x, A^n)]\bigr]$ exactly via a bounded renewal potential. Set $c \coloneqq \frac{\ln 2}{2} > 0$, so $e^c = \sqrt{2}$.
+
+\begin{proposition}[Renewal Potential, Optimal Control Law, and Exact Gibbs Deficit]\label{prop:renewal}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Renewal root and potential:} The continuous function $Z(t) \coloneqq e^c t \sum_{j=0}^\infty t^j \exp(c(1 - 2^{-j}))$ on $[0, 3/4]$ satisfies $Z(0) = 0$ and $Z(3/4) \ge 3 > 1$, so there exists $a \in (0, 3/4]$ with $Z(a) = 1$, solving~\eqref{eq:renewal-root}. Set $b \coloneqq e^c a > 0$, $\lambda \coloneqq \frac{1}{2} - \log_2 a = (c - \ln a)/\ln 2 > 0$, $B \coloneqq -\log_2 b = \lambda - 1 \ge 0$, and define on $[0,1]$
+  \begin{equation}\label{eq:potential-def}
+    V(x) \coloneqq b \sum_{j=0}^{\infty} a^j \exp\!\bigl(c x (1 - 2^{-j})\bigr).
+  \end{equation}
+  Then $0 < b \le V(x) \le V(1) = 1$ (so $-B \le \log_2 V(x) \le 0$) for all $x \in [0,1]$, and $V$ satisfies the Bellman equation
+  \begin{equation}\label{eq:bellman}
+    V(x) = b + a e^{cx/2} V(x/2) \qquad \text{for all } x \in [0,1].
+  \end{equation}
+  \item \emph{Optimal control process:} Define the one-step transition kernel on $[0,1]$ by
+  \begin{equation}\label{eq:opt-kernel}
+    p^*(1 \mid x) \coloneqq \frac{b}{V(x)} \ge b > 0, \qquad
+    p^*(0 \mid x) \coloneqq \frac{a e^{cx/2} V(x/2)}{V(x)} > 0,
+  \end{equation}
+  and let $P^*_{n,x} \in \Delta(\{0,1\}^n)$ be the strictly positive sequential block law generated by $p^*(\cdot \mid x_t)$ with $x_0 = x$ and $x_{t+1} = \phi(x_t, a_t)$. Then for every $n \ge 1$, every $x \in [0,1]$, and every $P \in \Delta(\{0,1\}^n)$,
+  \begin{equation}\label{eq:gibbs-exact}
+    H(P) + \mathbb{E}_P\bigl[\mathcal{R}_n(x, A^n)\bigr]
+    = n\lambda + \log_2 V(x) - \mathbb{E}_P\bigl[\log_2 V(x_n(A^n))\bigr] - D\bigl(P \,\big\|\, P^*_{n,x}\bigr).
+  \end{equation}
+  Consequently,
+  \begin{align}
+    H(P) + \mathbb{E}_P\bigl[\mathcal{R}_n(x, A^n)\bigr] &\le n\lambda + B - D\bigl(P \,\big\|\, P^*_{n,x}\bigr), \nonumber \\
+    H(P^*_{n,x}) + \mathbb{E}_{P^*_{n,x}}\bigl[\mathcal{R}_n(x, A^n)\bigr] &\ge n\lambda - B. \label{eq:gibbs-bounds}
+  \end{align}
+  \item \emph{Inter-renewal return probabilities:} Starting from $x=1$, the probability under $P^*$ of observing $k$ consecutive zeros followed by a reset is
+  \begin{equation}\label{eq:return-probs}
+    q_k \coloneqq \Bigl(\prod_{i=0}^{k-1} p^*(0 \mid 2^{-i})\Bigr)\, p^*(1 \mid 2^{-k})
+    = (b e^c)\, a^k \exp\!\bigl(-c \cdot 2^{-k}\bigr)
+    = 2^{R_k - (k+1)\lambda}, \qquad k \ge 0,
+  \end{equation}
+  where $R_k = 1 + \frac{k}{2} + \frac{1 - 2^{-k}}{2}$, and $\sum_{k=0}^\infty q_k = 1$. For any $x \in [0,1]$ and any $L \ge k + 2$, the cylinder probability of the return word $1\,0^k\,1$ under $P^*_{L,x}$ is
+  \begin{equation}\label{eq:prefix-return}
+    P^*_{L,x}\bigl(\text{prefix } 1\,0^k\,1\bigr) = p^*(1 \mid x)\, q_k.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+For (1), on $t \in [0, 3/4]$ and $x \in [0,1]$ each summand is dominated by $(3/4)^j e^c$, so $Z$ is continuous by uniform convergence, with $Z(0) = 0$ and $Z(3/4) \ge \frac{3}{4}\sum_{j=0}^\infty (3/4)^j = 3 > 1$. The intermediate value theorem yields a root $a \in (0, 3/4]$ with $Z(a) = 1$, which is~\eqref{eq:renewal-root}; moreover $a$ is unique because $Z(t)$ is strictly increasing on $[0, 3/4]$. Since $Z(a) = V(1) = 1$ and the $j=0$ term of $V(x)$ is $b$, monotonicity in $x$ gives $0 < b \le V(x) \le V(1) = 1$, hence $b \le 1$, $B = -\log_2 b \ge 0$, and $\lambda = \frac{1}{2} - \log_2 a = 1 - \log_2 b = 1 + B > 0$. Splitting off $j=0$ in~\eqref{eq:potential-def} and shifting $j \mapsto j+1$ gives
+\begin{align*}
+  V(x)
+  &= b + b \sum_{j=0}^\infty a^{j+1} \exp\!\bigl(c x (1 - 2^{-(j+1)})\bigr) \\
+  &= b + a e^{cx/2}\cdot b\sum_{j=0}^\infty a^j \exp\!\bigl(c(x/2)(1 - 2^{-j})\bigr)
+  = b + a e^{cx/2} V(x/2),
+\end{align*}
+proving~\eqref{eq:bellman}.
+
+For (2),~\eqref{eq:bellman} ensures $p^*(1 \mid x) + p^*(0 \mid x) = 1$ with both terms strictly positive. Using $b = e^c a$, $\ln 2 = 2c$, and $\lambda\ln 2 = c - \ln a$, we verify directly for both $u \in \{0,1\}$ that
+\begin{equation*}
+  \ln p^*(u \mid x) = (\ln 2)\, r(x, u) - \lambda\ln 2 + \ln V(\phi(x, u)) - \ln V(x).
+\end{equation*}
+Dividing by $\ln 2$ and summing along $t = 0,\dots,n-1$ telescopes the intermediate $\log_2 V(x_t)$ terms and gives
+\begin{equation*}
+  \log_2 P^*_{n,x}(a^n) = \mathcal{R}_n(x, a^n) - n\lambda + \log_2 V(x_n(a^n)) - \log_2 V(x).
+\end{equation*}
+Since $P^*_{n,x}$ has strictly positive mass on every word, $P \ll P^*_{n,x}$ for all $P \in \Delta(\{0,1\}^n)$, so $D(P \| P^*_{n,x}) = \mathbb{E}_P[-\log_2 P^*_{n,x}(A^n)] - H(P)$ rearranges immediately to~\eqref{eq:gibbs-exact}. Because $-B \le \log_2 V(\cdot) \le 0$, we have $\log_2 V(x) - \log_2 V(x_n) \in [-B, B]$, giving~\eqref{eq:gibbs-bounds}.
+
+For (3), multiplying~\eqref{eq:opt-kernel} along $x_i = 2^{-i}$ telescopes $V(2^{-1}), \dots, V(2^{-k})$ and uses $V(1) = 1$ and $\sum_{i=0}^{k-1} 2^{-(i+1)} = 1 - 2^{-k}$:
+\begin{equation*}
+  q_k = \frac{a^k \exp(c(1-2^{-k}))\, b}{V(1)} = (be^c)\, a^k \exp(-c\cdot 2^{-k}).
+\end{equation*}
+Taking $\log_2$ recovers $q_k = 2^{R_k - (k+1)\lambda}$, and $\sum_{k=0}^\infty q_k = V(1) = 1$. Finally,~\eqref{eq:prefix-return} follows from consistency of $P^*_{L,x}$ because the initial $1$ moves any belief $x$ to $\phi(x,1) = 1$.
+\end{IEEEproof}
+
+\section{Dyadic Nonrecurrence and Rate Loss for All Markov Orders}\label{sec:nonrecurrence}
+
+We now show that the double-exponential factor $\exp(-c\cdot 2^{-k})$ in~\eqref{eq:return-probs} obstructs every finite linear recurrence.
+
+\begin{lemma}[Dyadic Nonrecurrence]\label{lem:nonrecurrence}
+Let $K, a, c > 0$, $m \ge 1$, $N \in \mathbb{N}$, and $u = (u_0,\dots,u_{m-1}) \in \mathbb{R}^m$. If
+\begin{equation}\label{eq:recurrence-hyp}
+  \sum_{i=0}^{m-1} u_i\, K a^{n+i} \exp\!\bigl(-c \cdot 2^{-(n+i)}\bigr) = 0 \qquad \text{for all } n \ge N,
+\end{equation}
+then $u_i = 0$ for all $0 \le i < m$.
+\end{lemma}
+
+\begin{IEEEproof}
+Define the real polynomial
+\begin{equation*}
+  p(X) \coloneqq \sum_{i=0}^{m-1} (u_i a^i)\, X^{2^{m-i}} \in \mathbb{R}[X].
+\end{equation*}
+For each integer $k \ge 0$, set $t_k \coloneqq \exp(-c\cdot 2^{-(N+k+m)})$. Because $c > 0$, $2^{-(N+k+m)}$ is strictly decreasing in $k$, so $(t_k)_{k\ge 0}$ is strictly increasing and therefore takes infinitely many distinct real values. For every $0 \le i < m$, $t_k^{2^{m-i}} = \exp(-c\cdot 2^{-(N+k+i)})$. Factoring out $K a^{N+k} > 0$ from~\eqref{eq:recurrence-hyp} at $n = N + k$ gives
+\begin{equation*}
+  0 = K a^{N+k} \sum_{i=0}^{m-1} (u_i a^i)\, t_k^{2^{m-i}} = K a^{N+k}\, p(t_k) \qquad \text{for all } k \ge 0.
+\end{equation*}
+Thus $p$ has infinitely many distinct real roots, so $p$ is the zero polynomial. Since the exponents $2^{m-i}$ ($0 \le i < m$) are pairwise distinct, every coefficient $u_i a^i$ vanishes. Because $a > 0$, $u_i = 0$ for all $0 \le i < m$.
+\end{IEEEproof}
+
+\begin{lemma}[Uniform Per-Block KL Gap for Arbitrary Markov Inputs]\label{lem:block-gap}
+Fix any integer $M \ge 0$ and any order-$M$ Markov input $Q = (\mu_0, K)$ on $\calX = \{0,1\}^2$. For each $w \in \calX^M$ and control word $\beta \in \{0,1\}^\ell$, let $F_{Q,\ell}(w; \beta)$ denote the probability that the next $\ell$ projected control bits equal $\beta$ given the current input window $w$. Then there exist an integer $L \ge 1$ and a constant $\delta > 0$ (depending on $Q$) such that for every window mixture distribution $\rho \in \Delta(\calX^M)$ and every belief $x \in [0,1]$,
+\begin{equation}\label{eq:block-kl-gap}
+  D\Bigl(\sum_{w\in\calX^M} \rho(w)\, F_{Q,L}(w; \cdot) \,\Big\|\, P^*_{L,x}\Bigr) \ge \delta.
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Let $\mathcal{V} \coloneqq \mathbb{R}^{\calX^M}$, which has finite dimension $d = 4^M$, and put $m \coloneqq d + 1$. For each control bit $\alpha \in \{0,1\}$, define the linear operator $T_\alpha : \mathcal{V} \to \mathcal{V}$ by
+\begin{equation*}
+  (T_\alpha v)(w) \coloneqq \sum_{\substack{x \in \calX \\ \mathrm{control}(x) = \alpha}} K(x \mid w)\, v\bigl(\mathrm{shift}(w, x)\bigr),
+\end{equation*}
+where $\mathrm{shift}(w,x) \in \calX^M$ drops the oldest symbol of $w$ and appends $x$ (trivially the unique element of $\calX^0$ when $M=0$). By induction on word length, $F_{Q,\ell}(w; \alpha_1\cdots\alpha_\ell) = (T_{\alpha_1}\cdots T_{\alpha_\ell}\mathbf{1})(w)$ for every $w \in \calX^M$.
+
+Define the vectors $g_k \coloneqq T_0^k T_1 \mathbf{1} \in \mathcal{V}$ ($k \ge 0$). Since $m = \dim(\mathcal{V}) + 1$, the $m$ vectors $g_0, \dots, g_{m-1}$ are linearly dependent: there exists a nonzero vector $u = (u_0,\dots,u_{m-1}) \in \mathbb{R}^m \setminus \{0\}$ such that $\sum_{i=0}^{m-1} u_i g_i = 0$. Applying $T_1 T_0^n$ to both sides yields a \emph{window-independent} linear relation for every $n \ge 0$ and every $w \in \calX^M$:
+\begin{equation}\label{eq:markov-annihilator}
+  \sum_{i=0}^{m-1} u_i\, F_{Q, n+i+2}\bigl(w;\, 1\,0^{n+i}\,1\bigr)
+  = \Bigl(T_1 T_0^n \sum_{i=0}^{m-1} u_i g_i\Bigr)(w) = 0.
+\end{equation}
+On the other hand, applying Lemma~\ref{lem:nonrecurrence} with $K = be^c$, $a$, $c = \frac{\ln 2}{2}$, and $N = 0$ to the return probabilities $q_k$ in~\eqref{eq:return-probs} guarantees an integer $n_0 \ge 0$ such that
+\begin{equation*}
+  s \coloneqq \sum_{i=0}^{m-1} u_i q_{n_0 + i} \neq 0.
+\end{equation*}
+Set $L \coloneqq n_0 + m + 2 \ge 1$ and let $E_i \subset \{0,1\}^L$ ($0 \le i < m$) be the cylinder event of words starting with the return word $1\,0^{n_0+i}\,1$ (well-defined since $n_0 + i + 2 \le n_0 + m + 1 < L$). Fix any window mixture $\rho \in \Delta(\calX^M)$ and write $P_\rho(\cdot) \coloneqq \sum_{w\in\calX^M} \rho(w)\, F_{Q,L}(w; \cdot) \in \Delta(\{0,1\}^L)$. By~\eqref{eq:markov-annihilator} and linearity in $\rho$, $\sum_{i=0}^{m-1} u_i P_\rho(E_i) = 0$. By~\eqref{eq:prefix-return}, for every $x \in [0,1]$,
+\begin{equation*}
+  \sum_{i=0}^{m-1} u_i P^*_{L,x}(E_i) = p^*(1 \mid x)\, s, \qquad \text{with } p^*(1 \mid x) \ge b > 0.
+\end{equation*}
+Define the total-variation distance $\TV(P, R) \coloneqq \frac{1}{2}\sum_\omega |P(\omega) - R(\omega)|$. For any event $E$, $|P^*_{L,x}(E) - P_\rho(E)| \le \TV(P_\rho, P^*_{L,x}) \le 2\TV(P_\rho, P^*_{L,x})$. Hence
+\begin{align*}
+  b |s| &\le \Bigl|\sum_{i=0}^{m-1} u_i \bigl(P^*_{L,x}(E_i) - P_\rho(E_i)\bigr)\Bigr| \\
+  &\le \Bigl(\sum_{i=0}^{m-1} |u_i|\Bigr)\cdot 2\TV(P_\rho, P^*_{L,x})
+  \le \Bigl(1 + \sum_{i=0}^{m-1} |u_i|\Bigr)\cdot 2\TV(P_\rho, P^*_{L,x}),
+\end{align*}
+so $\TV(P_\rho, P^*_{L,x}) \ge \eta_0 \coloneqq \frac{b|s|}{2(1 + \sum_{i=0}^{m-1}|u_i|)} > 0$. By Pinsker's inequality ($D(P\|R) \ge \frac{2}{\ln 2}\TV(P,R)^2$ bits, valid since $P_\rho \ll P^*_{L,x}$), setting $\delta \coloneqq \frac{2\eta_0^2}{\ln 2} > 0$ yields~\eqref{eq:block-kl-gap} uniformly over all $\rho$ and $x$.
+\end{IEEEproof}
+
+\begin{proposition}[Linear KL Accumulation and Asymptotic Rate Loss]\label{prop:linear-kl}
+For every $M \ge 0$ and every order-$M$ Markov input $Q$ on $\calX$, let $P_{A,n} \in \Delta(\{0,1\}^n)$ denote the control marginal of $Q_n$ ($n \ge M$), and let $(L,\delta)$ be given by Lemma~\ref{lem:block-gap}. Then for every $x \in [0,1]$ and every integer $j \ge 0$,
+\begin{equation}\label{eq:linear-kl}
+  D\bigl(P_{A, M+jL} \,\big\|\, P^*_{M+jL, x}\bigr) \ge j\delta.
+\end{equation}
+\end{proposition}
+
+\begin{IEEEproof}
+We induct on $j \ge 0$. The base case $j = 0$ holds by nonnegativity of KL divergence. For the inductive step, set $n = M + jL \ge M$. Under $Q_{n+L}$, the Markov property yields the exact factorization $Q_{n+L}(z \cdot y) = Q_n(z)\, \mathbb{P}_Q(Y^L = y \mid \mathrm{tail}_M(z))$ for every $z \in \calX^n$ and $y \in \calX^L$. Marginalizing over payloads, for every control prefix $\alpha \in \{0,1\}^n$ there is a conditional window posterior $\rho_\alpha \in \Delta(\calX^M)$ (the posterior law of $\mathrm{tail}_M(Z^n)$ given $\mathrm{control}(Z^n)=\alpha$, or $\mu_0$ if $P_{A,n}(\alpha)=0$) such that
+\begin{equation*}
+  P_{A, n+L}(\alpha \cdot \beta) = P_{A,n}(\alpha) \sum_{w\in\calX^M} \rho_\alpha(w)\, F_{Q,L}(w; \beta) \qquad (\beta \in \{0,1\}^L).
+\end{equation*}
+Meanwhile, $P^*_{n+L,x}(\alpha \cdot \beta) = P^*_{n,x}(\alpha)\, P^*_{L, x(\alpha)}(\beta)$, where $x(\alpha) \in [0,1]$ is the belief reached after $\alpha$. Applying the chain rule for KL divergence and Lemma~\ref{lem:block-gap} to every positive-mass prefix $\alpha$ gives
+\begin{align*}
+  D\bigl(P_{A, n+L} \,\big\|\, P^*_{n+L, x}\bigr)
+  &= D\bigl(P_{A,n} \,\big\|\, P^*_{n,x}\bigr)
+   + \sum_{\alpha : P_{A,n}(\alpha) > 0} P_{A,n}(\alpha)\, D\Bigl(\sum_w \rho_\alpha(w)\, F_{Q,L}(w;\cdot) \,\Big\|\, P^*_{L, x(\alpha)}\Bigr) \\
+  &\ge j\delta + \delta = (j+1)\delta,
+\end{align*}
+completing the induction.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:main}]
+For (1), we prove matching $O(1)$ block bounds around $n\lambda$ with $B = \lambda - 1 \ge 0$ from Proposition~\ref{prop:renewal}.
+\begin{itemize}
+  \item \emph{Lower bound (common input for both initial states):} For each $n \ge 1$, take $P_n \coloneqq \mathrm{fair}(P^*_{n,0})$. By Lemma~\ref{lem:block-mi} (exact equality~\eqref{eq:mi-fair} and monotonicity $\mathcal{R}_n(\mathbf{1}_{s_0=1}, a^n) \ge \mathcal{R}_n(0, a^n)$) and Proposition~\ref{prop:renewal}~\eqref{eq:gibbs-bounds}, for \emph{both} $s_0 \in \{0,1\}$,
+  \begin{equation*}
+    I_{P_n}(X^n; Y^n \mid S_0 = s_0)
+    \ge H(P^*_{n,0}) + \mathbb{E}_{P^*_{n,0}}[\mathcal{R}_n(0, A^n)]
+    \ge n\lambda - B.
+  \end{equation*}
+  Hence $\frac{1}{n}\sup_P \min_{s_0} I_P(X^n; Y^n \mid s_0) \ge \lambda - B/n$, so $C(W^*) \ge \lambda$.
+  \item \emph{Upper bound (at $s_0 = 0$):} For any $n \ge 1$ and any $P \in \Delta(\calX^n)$, Lemma~\ref{lem:block-mi}~\eqref{eq:mi-upper}, Proposition~\ref{prop:renewal}~\eqref{eq:gibbs-bounds}, and nonnegativity of KL divergence yield
+  \begin{equation*}
+    \min_{s_0\in\{0,1\}} I_P(X^n; Y^n \mid S_0 = s_0)
+    \le I_P(X^n; Y^n \mid S_0 = 0)
+    \le n\lambda + B - D(P_A \| P^*_{n,0})
+    \le n\lambda + B.
+  \end{equation*}
+  Dividing by $n$ and taking $n\to\infty$ gives $C(W^*) \le \lambda$. Thus $C(W^*) = \lambda$.
+\end{itemize}
+
+For (2), fix any $M \ge 0$ and any order-$M$ Markov input $Q$, and let $(L,\delta)$ be given by Lemma~\ref{lem:block-gap} ($L \ge 1$, $\delta > 0$). Along the arithmetic subsequence $n_j \coloneqq M + jL$ ($j \ge 1$, so $n_j > 0$), combining Lemma~\ref{lem:block-mi}~\eqref{eq:mi-upper} at $s_0 = 0$, Proposition~\ref{prop:renewal}~\eqref{eq:gibbs-bounds}, and Proposition~\ref{prop:linear-kl} yields
+\begin{align*}
+  \min_{s_0\in\{0,1\}} I_{Q_{n_j}}(X^{n_j}; Y^{n_j} \mid S_0 = s_0)
+  &\le I_{Q_{n_j}}(X^{n_j}; Y^{n_j} \mid S_0 = 0) \\
+  &\le n_j \lambda + B - j\delta
+  = n_j\Bigl(\lambda - \frac{\delta}{L}\Bigr) + \Bigl(B + \frac{M\delta}{L}\Bigr).
+\end{align*}
+Dividing by $n_j$ and letting $j \to \infty$ shows that every real number $r$ achievable in the $\liminf$ definition of $R(W^*, Q)$ satisfies $r \le \lambda - \delta/L$, whence
+\begin{equation*}
+  R(W^*, Q) \le \lambda - \frac{\delta}{L} < \lambda = C(W^*),
+\end{equation*}
+completing the proof.
+\end{IEEEproof}
+
+\section{Discussion and Remarks}\label{sec:discussion}
+
+\begin{remark}[Numerical Capacity and Order-$1$ Markov Loss]\label{rem:numerics}
+Evaluating~\eqref{eq:renewal-root} numerically by bisection (outside Lean~4) yields $a \approx 0.3923456324$, $b = \sqrt{2}\,a \approx 0.5548605144$, exact capacity $\lambda = \frac{1}{2} - \log_2 a \approx 1.8498029548$ bits/use (out of the $\log_2 4 = 2$ bit input ceiling), and boundary constant $B = \lambda - 1 \approx 0.8498029548$ bits. Even at Markov order $M = 1$, optimizing stationary order-$1$ Markov control laws with fair payloads yields $\approx 1.849709$ bits/use (at $p(1\mid 0)\approx 0.5885$, $p(1\mid 1)\approx 0.5549$), already within $\approx 9.42\times 10^{-5}$ bits/use of $\lambda$. That such a tiny numerical gap can still be separated rigorously across \emph{all} orders $M \ge 0$ highlights the strength of the algebraic nonrecurrence obstruction in Lemma~\ref{lem:nonrecurrence}.
+\end{remark}
+
+\begin{remark}[Scope and Open Problems]\label{rem:open}
+Theorem~\ref{thm:main} resolves the existence question noted by Han, Marcus, and Wu~\cite{HanMarcusWu2024} for unconstrained noisy indecomposable FSCs, showing that the capacity of $W^*$ is not attained by any finite-order Markov input (in contrast to the asymptotic sufficiency $\lim_{M\to\infty}\mathrm{Cap}_M = C$ of Chen and Siegel~\cite{ChenSiegel2008}). By compactness of the order-$M$ Markov kernel simplex $\Delta(\calX)^{\calX^M}$ and continuity of finite-block distributions, the same obstruction also implies the uniform-supremum separation $\mathrm{Cap}_M \coloneqq \sup_{Q} R(W^*, Q) < C(W^*)$ for every $M \ge 0$ (this compactness step is not formally verified in Lean~4). Two central questions remain open: (i) whether classical channels such as the Ising channel, trapdoor channel, and noisy intersymbol interference channels also strictly defeat all finite Markov orders; and (ii) quantifying how rapidly $\mathrm{Cap}_M$ approaches $C(W^*)$ as $M \to \infty$ (the optimal control law $P^*$ is a countable-state renewal process whose belief $2^{-k}$ decays exponentially in the run of zeros, suggesting exponential convergence in $M$).
+\end{remark}
+
+\begin{remark}[Formal Verification in Lean~4]\label{rem:lean}
+Theorem~\ref{thm:main}, Propositions~\ref{prop:renewal} and~\ref{prop:linear-kl}, and Lemmas~\ref{lem:block-mi}--\ref{lem:block-gap} (including the one-step indecomposability of $W^*$ and the full negation of finite-order Markov capacity attainment across all indecomposable FSCs) have been completely formalized and kernel-verified in Lean~4 using only standard axioms. The formalization and verification scripts are publicly archived at \url{https://github.com/gokhanmergen/agentic-information-theory} and \url{https://doi.org/10.5281/zenodo.24618290}.
+\end{remark}
+
+\section*{Acknowledgment}
+
+Leonard MacEachern (Department of Electronics, Carleton University, Ottawa, Canada) contributed the channel construction, mathematical proof, and Lean~4 formalization on which this note is based. This standalone manuscript was prepared and cross-checked with the assistance of AI agents under human direction; all main results were validated by machine-checked Lean~4 proofs and cross-checked by independent AI referee agents, and no separate human peer review was performed. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,293 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Deterministic Zero-Error Variable-Length Feedback Coding With Constant Overhead via a Unified Lyapunov Potential},
+  pdfauthor={Leonard MacEachern, G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Variable-length feedback coding, zero-error coding, discrete memoryless channels, Foster-Lyapunov drift, Tychonoff compactness, Lean 4}
+}
+
+% IEEEtran native theorem environments (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\calY}{\mathcal{Y}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\title{Deterministic Zero-Error Variable-Length Feedback Coding With Constant Overhead via a Unified Lyapunov Potential}
+
+\author{Leonard MacEachern and G\"okhan Mergen%
+\thanks{Leonard MacEachern is with the Department of Electronics, Carleton University, Ottawa, Canada (e-mail: \href{mailto:Leonard.Maceachern@carleton.ca}{Leonard.Maceachern@carleton.ca}; ORCID: 0009-0006-4396-520X). G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). The mathematical proof and Lean~4 formalization were contributed by Leonard MacEachern (proof archive: \url{https://doi.org/10.5281/zenodo.24618303}); this standalone manuscript was prepared and cross-checked with the assistance of AI research agents under human direction, with all main results validated by machine-checked Lean~4 proofs. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/zero-error-feedback-variable-length.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
+}
+
+\markboth{Zero-Error Variable-Length Feedback Coding With Constant Overhead}{Zero-Error Variable-Length Feedback Coding With Constant Overhead}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+For variable-length coding over a discrete memoryless channel (DMC) with noiseless causal output feedback and no special termination symbol, Polyanskiy, Poor, and Verd\'u proved that zero-error transmission of $M \ge 2$ messages is possible if and only if the channel has unequal conditional output supports ($C_1 = \infty$), established constant-overhead achievability for the binary erasure channel, and noted that the classical general zero-error bound incurs an $O(\sqrt{\ell\log\ell})$ sublinear penalty. We prove an explicit, non-asymptotic, constant-overhead achievability theorem for \emph{every} finite DMC with positive capacity $C > 0$ and a distinguishing transition $W(y_* \mid x_+) = p > 0$, $W(y_* \mid x_0) = 0$: for every $M \ge 2$, there exists a \emph{deterministic} zero-error variable-length feedback code (requiring neither common randomness nor a forward termination symbol) whose average stopping time satisfies $\mathbb{E}[\tau] \le (\log_2 M + B)/C + 4/p$, where $B \ge 0$ is any finite upper bound on the one-use information density of a capacity-achieving input law. Rather than combining Wald's identity, Karush--Kuhn--Tucker conditions, and Ville's maximal inequality separately, the proof introduces a single elementary nonnegative Foster--Lyapunov potential whose one-step drift is at most $-1$ across both likelihood-ratio data steps and two-slot alternating confirmation steps. Finite-horizon averaging and Tychonoff compactness on the infinite codebook space then extract a single deterministic codebook, and monotone convergence completes the argument. All numbered results are kernel-verified in Lean~4.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Variable-length feedback codes, zero-error communication, discrete memoryless channels, Foster--Lyapunov potential, Tychonoff compactness, formal verification.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\IEEEPARstart{I}{n} the non-asymptotic study of variable-length feedback (VLF) codes over a discrete memoryless channel (DMC) $W(y\mid x)$, Polyanskiy, Poor, and Verd\'u (PPV)~\cite{PolyanskiyPoorVerdu2011} showed that noiseless causal feedback dramatically simplifies finite-blocklength coding: for nonzero target error $\varepsilon > 0$, the maximum number of messages scales as $\log_2 M_f^*(\ell,\varepsilon) = \frac{\ell C}{1-\varepsilon} - O(\log \ell)$ with zero channel dispersion. In the strict \emph{zero-error} regime ($\varepsilon = 0$), however, the absence of a noiseless forward termination signal (i.e., VLF rather than VLFT) creates a sharper distinction:
+\begin{itemize}
+  \item By PPV~\cite[Thm.~9]{PolyanskiyPoorVerdu2011}, zero-error VLF transmission of $M \ge 2$ messages is possible only if the channel has unequal conditional output supports, i.e., there exist inputs $x_+, x_0 \in \calX$ and an output $y_* \in \calY$ with $W(y_* \mid x_+) > 0$ and $W(y_* \mid x_0) = 0$ (equivalently, $C_1(W) \coloneqq \max_{x,x'} D(W(\cdot\mid x)\|W(\cdot\mid x')) = \infty$).
+  \item For the binary erasure channel, PPV~\cite[Thm.~8]{PolyanskiyPoorVerdu2011} (and later Devassy \emph{et al.}~\cite{DevassyDurisiLindqvistYangDalai2016} exactly) achieved $O(1)$ expected-length overhead. For general channels with a noiseless termination symbol (VLFT), PPV~\cite[Thms.~10--11]{PolyanskiyPoorVerdu2011} obtained constant $O(1)$ overhead.
+  \item For general zero-error VLF \emph{without} a termination symbol, PPV~\cite[eq.~(133)]{PolyanskiyPoorVerdu2011} quoted Burnashev's~\cite{Burnashev1976} achievability bound $\log M_f^*(\ell,0) \ge \ell C - a\sqrt{\ell\log\ell} + O(\log\ell)$ and remarked that the $\sqrt{\ell\log\ell}$ penalty is ``rather loose.'' Subsequent work characterized first-order zero-error VLF capacity for state-dependent channels~\cite{KovacevicWangTan2019}, asymptotic zero-error streaming with common randomness and block confirmation~\cite{GuoKostina2023}, and second-order VLF coding at positive target error~\cite{YavasTan2025}.
+\end{itemize}
+
+In this note, we give a short, completely self-contained proof that \emph{every} finite DMC satisfying the necessary unequal-support condition admits \emph{deterministic} zero-error VLF codes with universal $O(1)$ overhead:
+\begin{equation}\label{eq:intro-bound}
+  \mathbb{E}[\tau] \le \frac{\log_2 M + B}{C} + \frac{4}{p} \qquad \text{for every } M \ge 2.
+\end{equation}
+Inverting~\eqref{eq:intro-bound} at expected length $\ell$ immediately gives $\log_2 M_f^*(\ell,0) \ge \ell C - (B + 4C/p) - 1$, sharpening the $O(\sqrt{\ell\log\ell})$ penalty in~\cite[eq.~(133)]{PolyanskiyPoorVerdu2011} to an explicit channel-dependent constant without common randomness or a termination symbol.
+
+The conceptual novelty of our proof lies in its streamlined analytical architecture. Rather than analyzing data transmission and candidate confirmation separately via Wald's identity, Karush--Kuhn--Tucker (KKT) optimality conditions for $P^*$, and Ville's maximal inequality, we construct a \emph{single} nonnegative Foster--Lyapunov potential $\Phi_m(s)$ on the decoder's state machine and verify the exact one-step drift inequality $1 + \mathbb{E}[\Phi_m(S_{t+1})\mid S_t = s] \le \Phi_m(s)$ in all five operating cases (data step plus four confirmation-slot cases). Averaging over i.i.d.\ random codebook columns makes the expected information-density increment equal $C$ directly without invoking KKT pointwise on $\supp(P^*)$; Tychonoff compactness on the infinite codebook space $(\calX^M)^{\mathbb{N}}$ then derandomizes the ensemble simultaneously across all finite horizons, and monotone convergence yields almost-sure termination, zero error, and~\eqref{eq:intro-bound}.
+
+\section{Model and Main Result}\label{sec:model}
+
+Let $\calX$ and $\calY$ be finite nonempty alphabets and $W : \calX \to \Delta(\calY)$ be a DMC with transition probabilities $W(y\mid x)$, Shannon capacity $C = C(W) \coloneqq \sup_{P\in\Delta(\calX)} I(P,W)$ (measured in \emph{bits}, using $\log_2$), and message set $\calM = \{0,1,\dots,M-1\}$ ($M \ge 2$) equipped with the uniform distribution.
+
+\begin{definition}[Deterministic Zero-Error VLF Code]\label{def:vlf}
+A \emph{deterministic VLF code} for $M$ messages over $W$ consists of:
+\begin{itemize}
+  \item a causal feedback encoder $\mathrm{enc}_t : \calM \times \calY^t \to \calX$ ($t \ge 0$),
+  \item a causal decoder stopping rule $\mathrm{stop}_t : \calY^t \to \{\mathrm{false},\mathrm{true}\}$ ($t \ge 0$) adapted solely to past channel outputs $Y^t = (Y_0,\dots,Y_{t-1})$ (defining the first-stopping time $\tau \coloneqq \inf\{t \ge 0 : \mathrm{stop}_t(Y^t) = \mathrm{true}\}$), and
+  \item a decoder $\mathrm{dec}_t : \calY^t \to \calM$ ($t \ge 0$).
+\end{itemize}
+Call $y^t \in \calY^t$ a \emph{first-stopping transcript} at time $t$ if $\mathrm{stop}_t(y^t) = \mathrm{true}$ and $\mathrm{stop}_s(y^s) = \mathrm{false}$ for all $s < t$. Writing $P_m(y^t) \coloneqq \prod_{i=0}^{t-1} W(y_i \mid \mathrm{enc}_i(m, y^i))$ and letting $\Pr_m(\tau = t)$ be the sum of $P_m(y^t)$ over all first-stopping transcripts $y^t$ at time $t$, the code is a \emph{zero-error VLF code} if for every $m \in \calM$:
+\begin{enumerate}
+  \item $\sum_{t=0}^\infty \Pr_m(\tau = t) = 1$ (almost-sure termination) and $\sum_{t=0}^\infty t\,\Pr_m(\tau = t) < \infty$, and
+  \item $\mathrm{dec}_t(y^t) = m$ for every first-stopping transcript $y^t$ with $P_m(y^t) > 0$.
+\end{enumerate}
+Its average expected stopping time is $\mathbb{E}[\tau] \coloneqq \frac{1}{M}\sum_{m\in\calM}\sum_{t=0}^\infty t\,\Pr_m(\tau = t)$.
+\end{definition}
+
+For any input distribution $P \in \Delta(\calX)$ with induced output law $P_Y(y) \coloneqq \sum_{x\in\calX} P(x) W(y\mid x)$, define the one-use information density in bits by
+\begin{equation}\label{eq:info-density}
+  \imath_P(x; y) \coloneqq
+  \begin{cases}
+    \log_2\!\bigl(W(y\mid x)/P_Y(y)\bigr) & \text{if } W(y\mid x) > 0 \text{ and } P_Y(y) > 0, \\
+    0 & \text{otherwise.}
+  \end{cases}
+\end{equation}
+By compactness of $\Delta(\calX)$ and continuity of $P \mapsto I(P,W)$, there exists a capacity-achieving input law $P^* \in \Delta(\calX)$ with $I(P^*, W) = C$. Moreover, since $\calX$ and $\calY$ are finite, $B_{\max} \coloneqq \max(\{0\} \cup \{\imath_{P^*}(x;y) : x\in\calX, y\in\calY\}) \ge 0$ is finite.
+
+\begin{theorem}[Deterministic Constant-Overhead Zero-Error VLF Coding]\label{thm:main}
+Let $W$ be a finite DMC with $C = C(W) > 0$, and suppose there exist inputs $x_+, x_0 \in \calX$ and an output $y_* \in \calY$ such that
+\begin{equation}\label{eq:distinguish}
+  p \coloneqq W(y_* \mid x_+) > 0 \qquad \text{and} \qquad W(y_* \mid x_0) = 0.
+\end{equation}
+Let $P^* \in \Delta(\calX)$ achieve $I(P^*, W) = C$, and let $B \ge 0$ satisfy $\imath_{P^*}(x; y) \le B$ for all $x \in \calX$ and $y \in \calY$. Then for every integer $M \ge 2$, there exists a deterministic zero-error VLF code for $M$ messages over $W$ such that
+\begin{equation}\label{eq:main-bound}
+  \mathbb{E}[\tau] \le \frac{\log_2 M + B}{C} + \frac{4}{p}.
+\end{equation}
+\end{theorem}
+
+\section{Protocol, Foster--Lyapunov Potential, and Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Fix a capacity-achieving law $P^* \in \Delta(\calX)$ with induced output law $P_Y^*$, a letter $x_{\mathrm{def}} \in \supp(P^*)$, and an integer $M \ge 2$. To ensure that even an arbitrary deterministic codebook never transmits outside $\supp(P^*)$ during data steps, define the support-redirected letter $\tilde{x} \coloneqq x$ if $P^*(x) > 0$, and $\tilde{x} \coloneqq x_{\mathrm{def}}$ otherwise. Note that $P^*(\tilde{x}) > 0$ for all $x \in \calX$ (so $W(y\mid \tilde{x}) > 0 \implies P_Y^*(y) > 0$), while every $P^*$-weighted expectation of a function of $\tilde{x}$ equals that of $x$.
+
+\subsection{The Two-Phase State-Machine Protocol}
+
+The protocol is driven by a sequence of codebook columns $c = (c_0, c_1, \dots) \in (\calX^M)^{\mathbb{N}}$ (consumed only on data steps) and maintains a public state $s = (r, b, a)$ observable by both encoder and decoder via the feedback $Y^t$:
+\begin{itemize}
+  \item $r = (r_0, \dots, r_{M-1}) \in \mathbb{R}^M$: likelihood-ratio scores, initialized at $r_j = 1$ for all $j \in \calM$;
+  \item $b \in \{\mathrm{false}, \mathrm{true}\}$: parity bit for the two-slot confirmation phase, initialized at $\mathrm{false}$;
+  \item $a \in \{\mathrm{none}\} \cup \calM$: accepted message flag, initialized at $\mathrm{none}$ (the decoder stops as soon as $a \neq \mathrm{none}$ and outputs $a$).
+\end{itemize}
+At any non-terminal state $s = (r, b, \mathrm{none})$, define the eligible set $\mathcal{E}(r) \coloneqq \{j \in \calM : r_j \ge M\}$ and let $\operatorname{pick}(r) \coloneqq \min \mathcal{E}(r)$ (in the fixed order $0 < 1 < \dots < M-1$) if $\mathcal{E}(r) \neq \emptyset$, and $\mathrm{none}$ otherwise.
+\begin{enumerate}
+  \item \emph{Data step ($\operatorname{pick}(r) = \mathrm{none}$):} The protocol consumes the next column $v \in \calX^M$. For message $m$, the encoder transmits $\tilde{v}_m$. Upon observing $y \in \calY$, the state updates to $s' = (r', \mathrm{false}, \mathrm{none})$ with
+  \begin{equation}\label{eq:data-update}
+    r_j' \coloneqq r_j \cdot \frac{W(y \mid \tilde{v}_j)}{P_Y^*(y)} \qquad (j \in \calM),
+  \end{equation}
+  where the ratio is understood to be $0$ whenever $P_Y^*(y) = 0$ (an event of probability $0$ along any reachable path since $\tilde{v}_m \in \supp(P^*)$).
+  \item \emph{Confirmation step ($\operatorname{pick}(r) = j \in \calM$):} No column is consumed. The encoder and decoder run a two-slot Yamamoto--Itoh-style~\cite{YamamotoItoh1979} alternating confirmation test for candidate $j$:
+  \begin{itemize}
+    \item If $b = \mathrm{false}$ (slot~1): send $x_+$ if $j = m$, and $x_0$ if $j \neq m$.
+    \item If $b = \mathrm{true}$ (slot~2): send $x_0$ if $j = m$, and $x_+$ if $j \neq m$.
+  \end{itemize}
+  Upon observing $y \in \calY$:
+  \begin{itemize}
+    \item If $y = y_*$ and $b = \mathrm{false}$: \emph{accept} $j$, setting $a' = j$ (protocol terminates).
+    \item If $y = y_*$ and $b = \mathrm{true}$: \emph{permanently reject} $j$, setting $r_j' = 0$ (leaving all other $r_i$ unchanged), $b' = \mathrm{false}$, $a' = \mathrm{none}$. (Because $r_j$ is updated multiplicatively, $r_j = 0$ persists forever and $j$ is never re-tested.)
+    \item If $y \neq y_*$: keep $r' = r$, flip $b' = \neg b$, and keep $a' = \mathrm{none}$.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Invariant and Unified Foster--Lyapunov Potential}
+
+For a fixed transmitted message $m \in \calM$, define the \emph{reachability invariant} $\mathcal{I}_m(s)$ by four conditions on $s = (r, b, a)$:
+\begin{equation}\label{eq:invariant}
+  \text{(i) } \forall j,\, r_j \ge 0; \qquad
+  \text{(ii) } r_m > 0; \qquad
+  \text{(iii) } \log_2 r_m \le \log_2 M + B; \qquad
+  \text{(iv) } a = j \implies j = m.
+\end{equation}
+Next, define the \emph{unified Foster--Lyapunov potential} $\Phi_m(s)$:
+\begin{align}
+  \mathrm{data}_m(s) &\coloneqq \frac{\log_2 M + B - \log_2 r_m}{C}, \qquad
+  \mathrm{false}_m(s) \coloneqq \frac{2}{p M} \sum_{j \neq m} r_j, \nonumber \\
+  \mathrm{base}_m(s) &\coloneqq \mathrm{data}_m(s) + \frac{2}{p} + \mathrm{false}_m(s), \label{eq:base-def} \\
+  \mathrm{corr}_m(s) &\coloneqq
+  \begin{cases}
+    +1 & \text{if } b = \mathrm{true} \text{ and } \operatorname{pick}(r) = m, \\
+    -1 & \text{if } b = \mathrm{true} \text{ and } \operatorname{pick}(r) = j \neq m, \\
+    0 & \text{otherwise,}
+  \end{cases} \nonumber \\
+  \Phi_m(s) &\coloneqq
+  \begin{cases}
+    0 & \text{if } a \neq \mathrm{none}, \\
+    \mathrm{base}_m(s) + \mathrm{corr}_m(s) & \text{if } a = \mathrm{none}.
+  \end{cases} \label{eq:potential-def}
+\end{align}
+
+\begin{lemma}[Invariant Preservation and Potential Bounds]\label{lem:invariant}
+Fix any $m \in \calM$ and initial state $s_0 = (\mathbf{1}, \mathrm{false}, \mathrm{none})$.
+\begin{enumerate}
+  \item $\mathcal{I}_m(s_0)$ holds, and $\mathcal{I}_m$ is preserved along every positive-probability data or confirmation transition for any column sequence $c \in (\calX^M)^{\mathbb{N}}$. In particular, every reachable terminal state satisfies $a = m$ (strict zero error).
+  \item For every state $s$ satisfying $\mathcal{I}_m(s)$, $\mathrm{base}_m(s) \ge \frac{2}{p} \ge 2$ and $\Phi_m(s) \ge 0$.
+  \item At $s_0$,
+  \begin{equation}\label{eq:init-potential}
+    \Phi_m(s_0) = \frac{\log_2 M + B}{C} + \frac{2}{p} + \frac{2(M-1)}{pM} \le \frac{\log_2 M + B}{C} + \frac{4}{p}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+At $s_0$, $r_j = 1 > 0$, $\log_2 1 = 0 \le \log_2 M + B$ (as $M \ge 2$ and $B \ge 0$), and $a = \mathrm{none}$, so $\mathcal{I}_m(s_0)$ holds. On a data step ($\operatorname{pick}(r) = \mathrm{none}$), we have $r_m < M$, and every reachable output $y$ satisfies $W(y \mid \tilde{v}_m) > 0$ and $P_Y^*(y) > 0$; thus $r_j' \ge 0$, $r_m' > 0$, and
+\begin{equation*}
+  \log_2 r_m' = \log_2 r_m + \imath_{P^*}(\tilde{v}_m; y) < \log_2 M + B.
+\end{equation*}
+On a confirmation step ($\operatorname{pick}(r) = j$), condition~\eqref{eq:distinguish} ($W(y_*\mid x_0) = 0$) ensures that seeing $y_*$ in slot~1 ($b=\mathrm{false}$) has positive probability only when $j = m$ (preserving~(iv)), and seeing $y_*$ in slot~2 ($b=\mathrm{true}$) has positive probability only when $j \neq m$ (so $r_m$ is never zeroed, preserving~(ii)--(iii)). Thus $\mathcal{I}_m$ is invariant.
+
+For (2), under $\mathcal{I}_m(s)$ we have $\mathrm{data}_m(s) \ge 0$ by~(iii) and $\mathrm{false}_m(s) \ge 0$ by~(i), so $\mathrm{base}_m(s) \ge \frac{2}{p} \ge 2$ (as $0 < p \le 1$). Since $\mathrm{corr}_m(s) \ge -1$, $\Phi_m(s) \ge 2 - 1 > 0$ when $a = \mathrm{none}$ and $0$ otherwise. Equation~\eqref{eq:init-potential} is immediate from $r_j = 1$, $b = \mathrm{false}$, and $M - 1 \le M$.
+\end{IEEEproof}
+
+\subsection{Exact One-Step Foster--Lyapunov Drift}
+
+Consider now the random-column ensemble in which each consumed data column $V \sim (P^*)^{\otimes M}$ is drawn independently across data steps. For any non-terminal state $s$, let $\mathbb{E}_m[\Phi_m(S') \mid s]$ denote the one-step expectation of $\Phi_m$ after one transition from $s$ (averaging over $(V, Y)$ on a data step, and over $Y$ alone on a confirmation step), and let $\mu_m(n, s) \coloneqq \mathbb{E}_m[\min(\tau, n) \mid S_0 = s]$ be the $n$-step truncated expected stopping time in the random-column ensemble.
+
+\begin{proposition}[One-Step Drift and Truncated Random-Ensemble Cost]\label{prop:drift}
+For every $m \in \calM$ and every non-terminal state $s = (r, b, \mathrm{none})$ satisfying $\mathcal{I}_m(s)$,
+\begin{equation}\label{eq:one-step-drift}
+  1 + \mathbb{E}_m\bigl[\Phi_m(S') \mid s\bigr] \le \Phi_m(s).
+\end{equation}
+Consequently, for every horizon $n \ge 0$ and every $m \in \calM$,
+\begin{equation}\label{eq:truncated-ensemble}
+  \mu_m(n, s_0) \le \Phi_m(s_0) \le \frac{\log_2 M + B}{C} + \frac{4}{p}.
+\end{equation}
+\end{proposition}
+
+\begin{IEEEproof}
+We check~\eqref{eq:one-step-drift} in all five cases:
+\begin{enumerate}
+  \item \emph{Data step ($\operatorname{pick}(r) = \mathrm{none}$):} Both $\mathrm{corr}_m(s) = 0$ and $\mathrm{corr}_m(s') = 0$ (since $b' = \mathrm{false}$). Because $V \sim (P^*)^{\otimes M}$ has independent coordinates and support redirection preserves $P^*$-expectations,
+  \begin{equation*}
+    \mathbb{E}_{V,Y}\bigl[\imath_{P^*}(\tilde{V}_m; Y)\bigr] = \sum_{x,y} P^*(x) W(y\mid x)\,\imath_{P^*}(x;y) = I(P^*, W) = C,
+  \end{equation*}
+  so $\mathbb{E}[\mathrm{data}_m(S') \mid s] = \mathrm{data}_m(s) - 1$. Meanwhile, for every $j \neq m$, $\tilde{V}_j$ is independent of $(\tilde{V}_m, Y)$, so
+  \begin{equation*}
+    \mathbb{E}_{V,Y}\!\left[\frac{W(Y\mid \tilde{V}_j)}{P_Y^*(Y)}\right]
+    = \sum_{y : P_Y^*(y) > 0} P_Y^*(y)\,\frac{\sum_x P^*(x) W(y\mid x)}{P_Y^*(y)} \le 1,
+  \end{equation*}
+  giving $\mathbb{E}[\mathrm{false}_m(S') \mid s] \le \mathrm{false}_m(s)$. Adding the two bounds gives $1 + \mathbb{E}[\Phi_m(S') \mid s] \le \Phi_m(s)$.
+
+  \item \emph{Confirmation, slot~1, true candidate ($\operatorname{pick}(r) = m$, $b = \mathrm{false}$):} Here $\Phi_m(s) = \mathrm{base}_m(s)$ and the encoder sends $x_+$. With probability $p$, $Y = y_*$, accepting $m$ so $\Phi_m(S') = 0$; with probability $1-p$, $Y \neq y_*$, flipping $b' = \mathrm{true}$ so $\Phi_m(S') = \mathrm{base}_m(s) + 1$. Since $\mathrm{base}_m(s) \ge 2/p$ by Lemma~\ref{lem:invariant}(2), we have $p\,\mathrm{base}_m(s) \ge 2$, whence
+  \begin{equation*}
+    1 + (1-p)\bigl(\mathrm{base}_m(s) + 1\bigr)
+    = \mathrm{base}_m(s) + \bigl(2 - p\,\mathrm{base}_m(s)\bigr) - p
+    \le \mathrm{base}_m(s) - p < \Phi_m(s).
+  \end{equation*}
+
+  \item \emph{Confirmation, slot~2, true candidate ($\operatorname{pick}(r) = m$, $b = \mathrm{true}$):} Here $\Phi_m(s) = \mathrm{base}_m(s) + 1$ and the encoder sends $x_0$. Since $W(y_* \mid x_0) = 0$, $Y \neq y_*$ almost surely, flipping $b' = \mathrm{false}$ so $\Phi_m(S') = \mathrm{base}_m(s)$ identically; thus $1 + \mathbb{E}[\Phi_m(S')\mid s] = \mathrm{base}_m(s) + 1 = \Phi_m(s)$.
+
+  \item \emph{Confirmation, slot~1, false candidate ($\operatorname{pick}(r) = j \neq m$, $b = \mathrm{false}$):} Here $\Phi_m(s) = \mathrm{base}_m(s)$ and the encoder sends $x_0$. Again $Y \neq y_*$ almost surely, flipping $b' = \mathrm{true}$ so $\Phi_m(S') = \mathrm{base}_m(s) - 1$; thus $1 + \mathbb{E}[\Phi_m(S')\mid s] = \mathrm{base}_m(s) = \Phi_m(s)$.
+
+  \item \emph{Confirmation, slot~2, false candidate ($\operatorname{pick}(r) = j \neq m$, $b = \mathrm{true}$):} Here $\Phi_m(s) = \mathrm{base}_m(s) - 1$ and the encoder sends $x_+$. With probability $p$, $Y = y_*$, setting $r_j' = 0$ and $b' = \mathrm{false}$. Because $j = \operatorname{pick}(r)$ satisfies $r_j \ge M$, zeroing $r_j$ drops $\mathrm{false}_m$ by $\frac{2}{pM} r_j \ge \frac{2}{p}$, so $\Phi_m(S') \le \mathrm{base}_m(s) - \frac{2}{p}$. With probability $1-p$, $Y \neq y_*$, flipping $b' = \mathrm{false}$ so $\Phi_m(S') = \mathrm{base}_m(s)$. Hence
+  \begin{equation*}
+    1 + p\Bigl(\mathrm{base}_m(s) - \frac{2}{p}\Bigr) + (1-p)\mathrm{base}_m(s)
+    = \mathrm{base}_m(s) - 1 = \Phi_m(s).
+  \end{equation*}
+\end{enumerate}
+Finally,~\eqref{eq:truncated-ensemble} follows by induction on $n \ge 0$: $\mu_m(0, s) = 0 \le \Phi_m(s)$ by Lemma~\ref{lem:invariant}(2), terminal states satisfy $\mu_m(n,s) = 0 = \Phi_m(s)$, and for $n \ge 1$ and any non-terminal invariant state $s$, Lemma~\ref{lem:invariant}(1) ensures every positive-probability successor $S'$ satisfies $\mathcal{I}_m(S')$, so $\mu_m(n, s) = 1 + \mathbb{E}_m[\mu_m(n-1, S') \mid s] \le 1 + \mathbb{E}_m[\Phi_m(S') \mid s] \le \Phi_m(s)$. Evaluating at $s_0$ and applying~\eqref{eq:init-potential} yields~\eqref{eq:truncated-ensemble}.
+\end{IEEEproof}
+
+\subsection{Tychonoff Derandomization and Monotone Convergence}
+
+\begin{lemma}[Compactness Derandomization and Infinite-Horizon Limit]\label{lem:tychonoff}
+Let $K \coloneqq (\log_2 M + B)/C + 4/p$. For each codebook $c \in (\calX^M)^{\mathbb{N}}$, let $f_n(c) \coloneqq \frac{1}{M}\sum_{m\in\calM} \mathbb{E}_m[\min(\tau_c, n)]$ be the message-averaged $n$-step truncated stopping time of the deterministic protocol driven by $c$.
+\begin{enumerate}
+  \item There exists a single deterministic codebook $c^* \in (\calX^M)^{\mathbb{N}}$ satisfying $f_n(c^*) \le K$ for \emph{all} $n \ge 0$ simultaneously.
+  \item The deterministic VLF code driven by $c^*$ satisfies all conditions of Definition~\ref{def:vlf} (almost-sure termination, finite mean, and strict zero error) with $\mathbb{E}[\tau_{c^*}] \le K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+For (1), equip the finite set $V \coloneqq \calX^M$ with the discrete topology and the infinite product space $V^{\mathbb{N}}$ with the product topology; by Tychonoff's theorem, $V^{\mathbb{N}}$ is compact. For each $n \ge 0$, because the $n$-step protocol consumes at most $n$ columns, $f_n(c)$ depends only on the finite prefix $(c_0, \dots, c_{n-1}) \in V^n$ and is therefore continuous on $V^{\mathbb{N}}$. Define the sets
+\begin{equation*}
+  F_n \coloneqq \bigl\{ c \in V^{\mathbb{N}} : f_n(c) \le K \bigr\}, \qquad n \ge 0.
+\end{equation*}
+Each $F_n$ is closed (hence compact), and $F_{n+1} \subseteq F_n$ because $f_n(c)$ is nondecreasing in $n$. Moreover, because confirmation steps neither inspect nor advance the column index, averaging $f_n(c)$ over prefixes $(c_0,\dots,c_{n-1}) \in V^n$ drawn i.i.d.\ from $(P^*)^{\otimes M}$ equals the random-column ensemble average $\frac{1}{M}\sum_{m\in\calM} \mu_m(n, s_0) \le K$ by Proposition~\ref{prop:drift}. Hence at least one prefix $(c_0,\dots,c_{n-1}) \in V^n$ (and any infinite extension $c \in V^{\mathbb{N}}$) satisfies $f_n(c) \le K$, so each $F_n$ is nonempty. By Cantor's intersection theorem for nested nonempty compact sets, $\bigcap_{n=0}^\infty F_n$ is nonempty, supplying a single $c^* \in V^{\mathbb{N}}$ with $f_n(c^*) \le K$ for all $n \ge 0$.
+
+For (2), fix $c^*$ and any $m \in \calM$. For every $n \ge 0$, the truncated expected cost satisfies the standard tail identities
+\begin{equation*}
+  \mathbb{E}_m[\min(\tau_{c^*}, n)]
+  = \sum_{k=0}^{n-1} \Pr_m(\tau_{c^*} > k)
+  = \sum_{k=0}^{n} k\,\Pr_m(\tau_{c^*} = k) + n\,\Pr_m(\tau_{c^*} > n).
+\end{equation*}
+Since $\mathbb{E}_m[\min(\tau_{c^*}, n)] \le M f_n(c^*) \le MK$ for all $n$, the tail series $\sum_{k=0}^\infty \Pr_m(\tau_{c^*} > k)$ converges. Hence $\Pr_m(\tau_{c^*} > n) \to 0$ as $n\to\infty$, giving almost-sure termination: $\sum_{t=0}^\infty \Pr_m(\tau_{c^*} = t) = 1 - \lim_{n\to\infty}\Pr_m(\tau_{c^*} > n) = 1$. Similarly, $\sum_{k=0}^{n-1} k\,\Pr_m(\tau_{c^*} = k) \le MK$ implies that $t\,\Pr_m(\tau_{c^*} = t)$ is summable, and averaging over $m \in \calM$ before letting $n \to \infty$ gives
+\begin{equation*}
+  \frac{1}{M}\sum_{m\in\calM} \sum_{t=0}^{n-1} t\,\Pr_m(\tau_{c^*} = t) \le f_n(c^*) \le K \qquad (\forall n \ge 0),
+\end{equation*}
+whence $\mathbb{E}[\tau_{c^*}] \le K$. Strict zero error on every reachable path follows from Lemma~\ref{lem:invariant}(1).
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:main}]
+Combine the existence of a capacity-achieving input law $P^*$ and finite information-density bound $B \ge 0$ with Lemma~\ref{lem:invariant}, Proposition~\ref{prop:drift}, and Lemma~\ref{lem:tychonoff}.
+\end{IEEEproof}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[Positioning Relative to Prior Art, Converse, and Necessity of $C_1 = \infty$]\label{rem:prior-art}
+Together with the converse of Polyanskiy, Poor, and Verd\'u~\cite[Thm.~9]{PolyanskiyPoorVerdu2011} (if all conditional output supports coincide, no zero-error VLF code exists for $M \ge 2$) and the first-order converse $\mathbb{E}[\tau] \ge (\log_2 M)/C$~\cite[Thm.~2]{PolyanskiyPoorVerdu2011}, Theorem~\ref{thm:main} shows that~\eqref{eq:distinguish} is both necessary and sufficient not merely for positive first-order zero-error VLF capacity~\cite{KovacevicWangTan2019}, but for deterministic $O(1)$-overhead zero-error VLF achievability without a termination symbol. Although the two conceptual ingredients---sequential likelihood-ratio accumulation and two-slot zero-error confirmation---are classical and the qualitative $O(1)$ overhead may be viewed as folklore, no prior published proof of the explicit deterministic non-asymptotic bound~\eqref{eq:main-bound} without common randomness or a termination symbol appears in~\cite{PolyanskiyPoorVerdu2011,KovacevicWangTan2019,GuoKostina2023,YavasTan2025}. The additive constant $B/C + 4/p$ is generally non-tight (for instance, on $\mathrm{BEC}(\varepsilon)$ it gives $5/(1-\varepsilon)$ versus the exact overhead $1/(1-\varepsilon)$~\cite{PolyanskiyPoorVerdu2011,DevassyDurisiLindqvistYangDalai2016}).
+\end{remark}
+
+\begin{remark}[Tighter Support-Restricted Bound and Z-Channel Illustration]\label{rem:tighter}
+Because the data phase only transmits support-redirected letters $\tilde{v}_m \in \supp(P^*)$, the proof of Lemma~\ref{lem:invariant} only invokes $\imath_{P^*}(x;y) \le B$ on pairs $(x,y)$ with $P^*(x)W(y\mid x) > 0$. Thus $B_{\mathrm{supp}} \coloneqq \max\{\imath_{P^*}(x;y) : P^*(x)W(y\mid x) > 0\}$ suffices analytically (strictly smaller than $B_{\max}$ whenever $\supp(P^*) \subsetneq \calX$ admits a larger off-support ratio; the Lean~4 formalization uses the uniform hypothesis $\forall x,y,\, \imath_{P^*}(x;y) \le B$, satisfied by $B_{\max}$). Moreover,~\eqref{eq:init-potential} yields the finite-$M$ bound $\frac{\log_2 M + B}{C} + \frac{4}{p} - \frac{2}{pM}$, and optimizing~\eqref{eq:main-bound} over all distinguishing triples replaces $p$ by $p^* = \max\{W(y\mid x) : \exists x',\, W(y\mid x')=0\}$. For example, on a binary Z-channel with $W(1\mid 1) = 0.7$, $W(0\mid 1) = 0.3$, and $W(0\mid 0) = 1$, we have $p = 0.7$, $C \approx 0.5037$ bits, $B_{\max} = B_{\mathrm{supp}} \approx 1.2481$ bits, and $B/C + 4/p \approx 8.192 < 8.20$ channel uses (whereas fixed-length zero-error capacity is $0$). These tightenings and numerical evaluations are not formally verified in Lean~4.
+\end{remark}
+
+\begin{remark}[Formal Verification in Lean~4]\label{rem:lean}
+Theorem~\ref{thm:main}, Proposition~\ref{prop:drift}, and Lemmas~\ref{lem:invariant}--\ref{lem:tychonoff} have been completely formalized and kernel-verified in Lean~4 using only standard axioms, publicly archived at \url{https://github.com/gokhanmergen/agentic-information-theory} and \url{https://doi.org/10.5281/zenodo.24618303}. A separate Lean~4 formalization of the necessity of~\eqref{eq:distinguish} for $M \ge 2$~\cite[Thm.~9]{PolyanskiyPoorVerdu2011} is also included in the repository archive.
+\end{remark}
+
+\section*{Acknowledgment}
+
+Leonard MacEachern (Department of Electronics, Carleton University, Ottawa, Canada) contributed the mathematical proof and Lean~4 formalization on which this note is based. This standalone manuscript was prepared and cross-checked with the assistance of AI agents under human direction; all main results were validated by machine-checked Lean~4 proofs and cross-checked by independent AI referee agents, and no separate human peer review was performed. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
