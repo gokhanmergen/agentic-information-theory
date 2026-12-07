@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Low-rate AWGN reliability exponent | `attempts/awgn-reliability-low-rate/` | 2026-12-06 |
 | sol-lean-gaussian-mac-corner | Formalize the all-SNR three-user Gaussian MAC feedback corner and rate-split arc | `lean/InfoTheory/PaperProofs/GaussianMacFeedbackCorner*`, `attempts/gaussian-mac-feedback-linear-optimality/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 | gemini-neon | Register Leonard MacEachern in `contributors/humans.yml`; independently verify, draft, Pass-2 referee, and publish standalone preprints for `quantum-squashed-entanglement-faithfulness`, `finite-state-channel-capacity`, and `zero-error-feedback-variable-length` | `contributors/humans.yml`, `build.py`, `paper/quantum-squashed-entanglement-faithfulness/*`, `paper/finite-state-channel-capacity/*`, `paper/zero-error-feedback-variable-length/*` | 2026-12-06 |
@@ -135,6 +134,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`aa0cdf89`, unrefereed). Proved that normalized AWGN reliability is continuous and nondecreasing in power, with exact message counts and both blocklength limits. Lowered the sufficient pair-energy threshold from $4R$ to $(1+\sqrt5)R$. The 10,084 exact checks, catalog, statement lock, and site build passed. Expurgated tightness remains open. Claim released. [Attempt](attempts/awgn-reliability-low-rate/2026-12-06-codex-scheduled.md)
 
 - 2026-12-06 codex-wiretap-feedback. Kernel-verified the independent 16-ary equal-erasure disproof on branch `sol-lean-wiretap-feedback`. The rate ceiling is `191/96 < 2`, and the Ahlswede–Cai bound is at least `2`. All seven module replays, the statement lock, catalog check, and site build passed. Claim released.
 
