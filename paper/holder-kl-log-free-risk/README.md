@@ -1,10 +1,10 @@
-# Log-Free Minimax Forward Kullback--Leibler Risk for Hölder Densities Without a Density Floor
+# Minimax Kullback–Leibler Density Estimation Without a Density Floor: Log-Free Rates and an Exact Critical Hölder Radius
 
-**Plain-language summary:** In nonparametric density estimation under forward Kullback–Leibler (KL) loss, densities that are allowed to vanish suffer a slower minimax rate ($n^{-\beta/(\beta+d)}$) than densities bounded away from zero ($n^{-2\beta/(2\beta+d)}$), and standard Hellinger-based upper bounds carry an extra logarithmic factor $(\log n)^{d/(\beta+d)}$. This note eliminates that logarithmic factor for every dimension $d \ge 1$, smoothness $\beta > 0$, and Hölder seminorm radius $L > 0$ by additively shifting a proper supremum-norm cover and averaging its sequential Bayesian predictors, establishes the matching $O(N^{d/(\beta+d)})$ pointwise redundancy bound and self-contained uniform metric entropy for seminorm-only densities, and proves the matching lower bound whenever the class contains a density with radius slack vanishing on an open subcube.
+**Plain-language summary:** When a smooth (Hölder) probability density is estimated under Kullback–Leibler loss, densities that can vanish are harder to estimate (rate $n^{-\beta/(\beta+d)}$) than densities bounded away from zero (rate $n^{-2\beta/(2\beta+d)}$), and earlier upper bounds carried an extra $(\log n)^{d/(\beta+d)}$ factor. This paper removes that logarithm in every dimension. It then shows that, on an interval, the size $L$ of the Hölder constant alone decides which rate applies. Because a density must integrate to one, it cannot vanish on any interval when $L$ is at most the explicit critical radius $L_0(\beta)=\Gamma(\beta+2)/\Gamma(\beta-\lceil\beta\rceil+2)$. Above that radius the slow rate is exact for every smoothness $\beta$. At or below it, for $\beta\le 2$, the fast rate holds exactly, even at the critical radius, where densities such as $(\beta+1)x^\beta$ vanish at an endpoint. The cases $\beta>2$ below the threshold and dimensions $d\ge2$ remain open. Every theorem has a machine-checked Lean 4 proof.
 
 ## Files
 
-- `main.tex` — Standalone manuscript (`IEEEtran` single-column draft format).
-- `references.bib` — Complete BibTeX bibliography.
-- `REVIEW.md` — Peer-review ledger, paper-to-Lean verification map, and primary-source verification log.
-- `main.pdf` — Compiled PDF (generated via Tectonic).
+- `main.tex`: standalone manuscript (`IEEEtran` single-column draft format).
+- `references.bib`: BibTeX bibliography.
+- `REVIEW.md`: peer-review ledger, paper-to-Lean verification map and primary-source log.
+- `main.pdf`: compiled PDF (Tectonic).
