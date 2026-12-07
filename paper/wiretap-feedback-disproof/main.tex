@@ -1,0 +1,487 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Strict Suboptimality of the Ahlswede--Cai Upper Bound for Wiretap Channels with Secure Output Feedback},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Wiretap channel, secure output feedback, Ahlswede--Cai bound, secrecy capacity, Shearer's lemma, Marton coupling}
+}
+
+% IEEEtran's native theorem styling (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\calY}{\mathcal{Y}}
+\newcommand{\calZ}{\mathcal{Z}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\AC}{\mathrm{AC}}
+\newcommand{\Csfb}{C_{\mathrm{s}}^{\mathrm{fb}}}
+\newcommand{\erase}{\mathrm{erase}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\newcommand{\Bern}{\mathrm{Bern}}
+\newcommand{\indep}{\perp\!\!\!\perp}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\Pr}
+\newcommand{\RR}{\mathbb{R}}
+
+\title{Strict Suboptimality of the Ahlswede--Cai Upper Bound for Wiretap Channels with Secure Output Feedback}
+
+\author{G\"okhan Mergen%
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+Prepared with the assistance of AI research agents; the main results are validated by Lean~4
+proofs and cross-checked by independent agents.
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/wiretap-feedback-disproof.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
+}
+
+\markboth{Suboptimality of the Ahlswede--Cai Feedback Wiretap Bound}{Suboptimality of the Ahlswede--Cai Feedback Wiretap Bound}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Ahlswede and Cai proved that the secrecy capacity of any discrete memoryless wiretap channel with noiseless causal secure output feedback is bounded above by the single-letter expression maximizing the minimum of the legitimate mutual information and the legitimate-given-eavesdropper conditional output entropy, and showed that this bound is tight for all physically degraded channels. Whether it is universally tight for non-degraded wiretap channels has remained open. We resolve this question in the negative by proving a strict separation on the independent 16-ary equal-erasure wiretap channel with erasure probability one half to both the legitimate receiver and the eavesdropper. While the Ahlswede--Cai single-letter bound is at least two bits per channel use, we establish an unconditional finite-blocklength converse valid for all randomized causal feedback encoders under weak secrecy, yielding an operational secrecy capacity of at most 191/96 bits per channel use and a strict gap of at least 1/96 bits per channel use. The proof introduces a Shearer--Marton converse bounding feedback-induced output-entropy asymmetry: exact causal erasure chain rules reduce the problem to bounding the output entropy difference between Bob's feedback-correlated erasure mask and Eve's independent erasure mask, Shearer's lemma penalizes large input--mask mutual information, and Marton's sequential maximal transportation coupling bounds the entropy difference when that mutual information is small.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Ahlswede--Cai bound, Marton coupling, secrecy capacity, secure output feedback, Shearer's lemma, wiretap channel.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+\IEEEPARstart{A}{lthough} noiseless causal output feedback does not increase the capacity of a discrete memoryless point-to-point channel~\cite{Shannon56}, it can dramatically enlarge the secrecy capacity of a discrete memoryless wiretap channel~\cite{Wyner75,CsiszarKorner78}. When the legitimate receiver (Bob) securely feeds back his channel outputs $Y^{i-1}$ to the transmitter (Alice) without observation by the eavesdropper (Eve), Alice and Bob can harvest Bob's private channel noise as a shared secret key~\cite{Maurer93} and encrypt confidential messages even when Eve's channel is cleaner than Bob's~\cite{AhlswedeCai06,LaiElGamalPoor08}.
+
+In their foundational study of wiretap channels with noiseless causal secure output feedback, Ahlswede and Cai~\cite{AhlswedeCai06} proved the universal single-letter upper bound
+\begin{equation}\label{eq:ac-bound}
+  \Csfb(W) \;\le\; \AC(W) \;:=\; \sup_{P_X} \min\bigl\{\, I(X; Y),\; H(Y \mid Z) \,\bigr\}
+\end{equation}
+and proved that equality holds for every physically degraded wiretap channel ($X - Y - Z$) as well as for reversely degraded channels ($X - Z - Y$)~\cite[Sec.~5, Cor.~2]{AhlswedeCai06}. Subsequently, Ardestanizadeh, Franceschetti, Javidi, and Kim~\cite{Ardestanizadeh09} determined the exact secrecy capacity under rate-limited active secure feedback of rate $R_f$ for physically degraded channels and recovered~\eqref{eq:ac-bound} for reversely degraded channels; moreover, when Bob may transmit arbitrary independent local randomness over an unlimited active secure feedback link ($R_f = \infty$), one-time padding achieves the full main-channel capacity $\max_{P_X} I(X;Y)$ on every wiretap channel. For general non-degraded discrete memoryless wiretap channels under passive output feedback, achievable schemes combining wiretap coding, block-Markov secret-key agreement, and auxiliary variables have been developed~\cite{AhlswedeCai06,LaiElGamalPoor08,Ardestanizadeh09,BassiPiantanidaShamai19}, yet no matching converse was known and whether $\Csfb(W) = \AC(W)$ holds universally has remained open since 2006.
+
+\subsection{Positioning, Technical Barrier, and New Ingredient}
+
+To position our contribution quantitatively against the prior literature:
+\begin{itemize}
+  \item \emph{Strongest prior results:} Equality $\Csfb(W) = \AC(W)$ is established for all physically degraded and reversely degraded channels~\cite{AhlswedeCai06,Ardestanizadeh09}, while for general non-degraded channels the sharpest universal upper bound in the literature has remained $\AC(W)$ itself~\cite[Lemma~2, eq.~(5.1)]{AhlswedeCai06} (see Table~\ref{tab:comparison}).
+  \item \emph{Specific technical barrier:} The standard proof of~\eqref{eq:ac-bound} combines Fano's inequality, weak secrecy, and subadditivity of conditional entropy: $n R \lesssim I(M; Y^n \mid Z^n) \le H(Y^n \mid Z^n) \le \sum_{i=1}^n H(Y_i \mid Z_i)$. That single-letterization discards the structural tension between sending message information near Bob's capacity and generating feedback-correlated output-entropy asymmetry $H(Y^n) - H(Z^n)$. Direct $L^1$ entropy continuity (Fannes--Audenaert) applied to $P_{X^n, B^n}$ versus $P_{X^n} \otimes P_{B^n}$ loses a factor of $\log_2 |\calX|^n = n\log_2|\calX|$, giving a vacuous $O(n\sqrt{n})$ bound, while Shearer's lemma alone (without tracking the feedback dependence $I(X^n; B^n)$) touches $\AC(W)$ identically along the capacity--equivocation crossing.
+  \item \emph{New analytical ingredient:} On the independent 16-ary equal-erasure wiretap channel $W_{16}$ (independent fair erasures of probability $1/2$ to Bob and Eve), we combine three elementary mechanisms valid for \emph{arbitrary randomized causal feedback encoders}: (i) exact causal erasure chain rules that cancel the per-letter conditional input entropy $\sum_{i=1}^n H(X_i \mid Y^{i-1}, M)$ and isolate the output-entropy asymmetry $H(Y^n) - H(Z^n)$; (ii) Shearer's lemma~\cite{ChungGrahamFranklShearer86} coupled with the feedback information $I(X^n; B^n)$, penalizing large input--mask dependence; and (iii) Marton's sequential maximal transportation coupling~\cite{Marton86,Marton96}, bounding expected Hamming distance $\EE[d_H(B^n, \tilde{B}^n)] \le \sqrt{\frac{n\ln 2}{2} I(X^n; B^n)}$ linearly in $n$ and hence bounding $H(Y^n) - H(Z^n)$ when $I(X^n; B^n)$ is small.
+  \item \emph{Main theorem and sharpness:} Balancing the Shearer and Marton regimes at the exact threshold $I(X^n; B^n) = n/32$ yields the unconditional finite-blocklength converse
+  \begin{equation}\label{eq:intro-block}
+    \frac{3}{2} I(M; Y^n) - I(M; Z^n) \;\le\; \frac{191}{64}\,n
+  \end{equation}
+  for every $n \ge 1$ and every randomized causal feedback code on $W_{16}$, giving
+  \begin{equation}\label{eq:intro-gap}
+    \Csfb(W_{16}) \;\le\; \frac{191}{96} \;<\; 2 \;\le\; \AC(W_{16}),
+  \end{equation}
+  a strict separation of at least $1/96$ bits per channel use proved entirely with exact rational arithmetic and elementary analytic bounds (zero numerical root-finding or floating-point enclosures). Because $W_{16}$ has identical marginal channels $P_{Y\mid X} = P_{Z\mid X}$, it is stochastically degraded (in both directions), less noisy, and more capable, yet not physically degraded; thus~\eqref{eq:intro-gap} also proves that \emph{physical} degradation is genuinely necessary for $\Csfb(W) = \AC(W)$. Meanwhile, pure feedback key generation achieves $H(Y \mid X, Z) = 1$ bit/use on $W_{16}$~\cite{AhlswedeCai06}, bracketing $1 \le \Csfb(W_{16}) \le 191/96 < 2 = \AC(W_{16})$.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Tightness of the Ahlswede--Cai Upper Bound $\AC(W)$ Across Wiretap Feedback Regimes}
+\label{tab:comparison}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Channel / Feedback Model & Relation to $\AC(W)$ & Reference & Key Mechanism \\
+\midrule
+Degraded ($X{-}Y{-}Z$), passive $Y^{i-1}$ & $\Csfb(W) = \AC(W)$ & Ahlswede--Cai~\cite{AhlswedeCai06} & Feedback key + Wyner coding \\
+Rev.\ degraded ($X{-}Z{-}Y$), passive $Y^{i-1}$ & $\Csfb(W) = \AC(W)$ & Refs.~\cite{AhlswedeCai06,Ardestanizadeh09} & $H(Y\mid X,Z) = H(Y\mid Z)$ \\
+Any DM wiretap, active ($R_f = \infty$) & $C_{\mathrm{s}} = C_B \ge \AC(W)$ & Ardestanizadeh \emph{et al.}~\cite{Ardestanizadeh09} & Receiver key one-time pad \\
+Non-degraded $W_{16}$, passive $Y^{i-1}$ & $\Csfb \le \tfrac{191}{96} < 2 \le \AC$ & \textbf{This work (Thm.~\ref{thm:main})} & Shearer--Marton asymmetry \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} defines the operational feedback wiretap model, the 16-ary equal-erasure wiretap channel $W_{16}$, and the equivalent independent-mask coupling. Section~\ref{sec:tools} presents the proof intuition and establishes the three core lemmas: causal erasure chain rules (Lemma~\ref{lem:erasure-chains}), the Shearer bound for independent fair erasures (Lemma~\ref{lem:shearer}), and Marton's sequential fair-product coupling (Lemma~\ref{lem:marton}). Section~\ref{sec:main} proves the output-entropy asymmetry theorem (Theorem~\ref{thm:gap}), the finite-blocklength converse (Theorem~\ref{thm:block}), and the strict disproof of universal tightness (Theorem~\ref{thm:main}). Section~\ref{sec:discussion} explains why the converse respects the active-feedback boundary, discusses extensions to general $q$-ary and binary erasure wiretap channels, and records open problems. Appendix~\ref{app:elem} collects the self-contained proofs of the three elementary analytic inequalities used in Sections~\ref{sec:tools} and~\ref{sec:main}.
+
+\section{Channel Model and Operational Preliminaries}\label{sec:prelim}
+
+All logarithms and entropies are in base $2$ unless written $\ln$ (natural logarithm). For a finite-alphabet random variable $A$ with probability mass function $P_A$, its Shannon entropy is $H(A) := -\sum_{a} P_A(a)\log_2 P_A(a)$ (with $0\log_2 0 := 0$); the binary entropy function is $h_2(p) := -p\log_2 p - (1-p)\log_2(1-p)$ for $p \in [0,1]$. Conditional entropy $H(A \mid B) := H(A,B) - H(B)$, mutual information $I(A;B) := H(A) + H(B) - H(A,B)$, and Kullback--Leibler divergence $D(P \,\|\, Q) := \sum_a P(a)\log_2\frac{P(a)}{Q(a)}$ follow standard conventions~\cite{CoverThomas06,ElGamalKim11}.
+
+\subsection{Wiretap Channel with Noiseless Causal Secure Output Feedback}
+
+A discrete memoryless wiretap channel $W = W(y,z \mid x)$ consists of finite alphabets $\calX, \calY, \calZ$ and a stochastic transition matrix $W(\cdot, \cdot \mid x)$ on $\calY \times \calZ$ for each $x \in \calX$.
+
+\begin{definition}[Operational Feedback Secrecy Capacity]\label{def:achievable}
+A secrecy rate $R \ge 0$ is \emph{achievable} over $W$ with noiseless causal secure output feedback (under weak secrecy) if for every $\varepsilon > 0$ there exists $N \in \mathbb{N}$ such that for every blocklength $n \ge N$, letting $L := \max\bigl(1, \lfloor 2^{nR} \rfloor\bigr)$ and $\calM := \{1, \dots, L\}$, there exist a finite local-randomness alphabet $\calR$ with distribution $P_{\mathrm{rand}}$, causal encoding maps $\mathrm{enc}_i : \calM \times \calR \times \calY^{i-1} \to \calX$ ($i = 1, \dots, n$), and a decoder $\mathrm{dec} : \calY^n \to \calM$ such that the induced joint law $Q$ on $\calM \times \calY^n \times \calZ^n$ for $(M, Y^n, Z^n)$ defined by
+\begin{equation}\label{eq:causal-pmf}
+  Q(m, y^n, z^n) \;=\; \frac{1}{L} \sum_{r \in \calR} P_{\mathrm{rand}}(r) \prod_{i=1}^n W\bigl(y_i, z_i \;\big|\; \mathrm{enc}_i(m, r, y^{i-1})\bigr)
+\end{equation}
+satisfies both reliability and weak secrecy:
+\begin{equation}\label{eq:rel-sec}
+  \PP_Q\bigl[\mathrm{dec}(Y^n) \neq M\bigr] \;\le\; \varepsilon, \qquad I_Q(M; Z^n) \;\le\; n\varepsilon.
+\end{equation}
+The \emph{feedback secrecy capacity} is $\Csfb(W) := \sup\{R \ge 0 : R \text{ is achievable on } W\}$.
+\end{definition}
+
+Because every strong-secrecy code ($I(M; Z^n) \le \varepsilon$) automatically satisfies weak secrecy ($I(M; Z^n) \le n\varepsilon$) for all $n \ge 1$, any converse upper bound on $\Csfb(W)$ under Definition~\ref{def:achievable} holds \emph{a fortiori} under strong secrecy. The Ahlswede--Cai single-letter quantity~\cite{AhlswedeCai06} is
+\begin{equation}\label{eq:ac-def}
+  \AC(W) \;:=\; \sup_{P_X} \min\bigl\{\, I(X; Y),\; H(Y \mid Z) \,\bigr\},
+\end{equation}
+where $(X, Y, Z)$ has joint law $P_X(x)\,W(y,z \mid x)$.
+
+\subsection{The Independent 16-Ary Equal-Erasure Wiretap Channel}
+
+Let $\calX := \{0, 1, \dots, 15\}$ ($|\calX| = 16$, so $\log_2 |\calX| = 4$) and $\calY = \calZ := \calX \cup \{\perp\}$ ($|\calY| = |\calZ| = 17$), where $\perp$ denotes the erasure symbol. Define the erasure map $\erase : \calX \times \{0, 1\} \to \calY$ by
+\begin{equation}\label{eq:erase-map}
+  \erase(x, b) \;:=\; \begin{cases} x & \text{if } b = 0, \\ \perp & \text{if } b = 1, \end{cases}
+\end{equation}
+and write $\erase(x^n, b^n) := (\erase(x_1, b_1), \dots, \erase(x_n, b_n))$ for blocklength $n$. Let $\mathrm{flag}(y) := \mathbf{1}\{y = \perp\} \in \{0, 1\}$.
+
+The \emph{independent 16-ary equal-erasure wiretap channel} $W_{16}$ is defined by applying independent fair erasures ($b_1, b_2 \stackrel{\text{i.i.d.}}{\sim} \Bern(1/2)$) to Bob and Eve:
+\begin{equation}\label{eq:w16-trans}
+  W_{16}(y, z \mid x) \;:=\; \begin{cases}
+    \frac{1}{4} & \text{if } (y, z) \in \{(x, x), (x, \perp), (\perp, x), (\perp, \perp)\}, \\
+    0 & \text{otherwise.}
+  \end{cases}
+\end{equation}
+Equivalently, $W_{16}(y,z \mid x) = \frac{1}{4}$ if $\erase(x, \mathrm{flag}(y)) = y$ and $\erase(x, \mathrm{flag}(z)) = z$, and $0$ otherwise.
+
+\subsection{Independent-Mask Realization of Causal Feedback Codes}
+
+Given any length-$n$ randomized causal feedback code $(\calR, P_{\mathrm{rand}}, \{\mathrm{enc}_i\}_{i=1}^n)$ for message distribution $P_M$ on $\calM$, construct a finite probability space $\Omega := \calM \times \calR \times \{0,1\}^n \times \{0,1\}^n$ equipped with the product law
+\begin{equation}\label{eq:source-law}
+  S \;:=\; P_M \otimes P_{\mathrm{rand}} \otimes \Unif(\{0,1\}^n) \otimes \Unif(\{0,1\}^n),
+\end{equation}
+with projections $(M, R_A, B^n, E^n)$. Define the input block $X^n = (X_1, \dots, X_n)$ and outputs $Y^n, Z^n$ recursively on $\Omega$ by
+\begin{equation}\label{eq:causal-rec}
+  X_i \;:=\; \mathrm{enc}_i(M, R_A, Y^{i-1}), \qquad Y_i \;:=\; \erase(X_i, B_i), \qquad Z_i \;:=\; \erase(X_i, E_i)
+\end{equation}
+for $i = 1, \dots, n$. Because each $Y_j$ ($j < i$) is determined by $(X_j, B_j)$, induction on $i$ shows that $(X_i, Y^{i-1})$ is a deterministic function of $(M, R_A, B^{i-1})$ and is therefore independent of $(B_i, E_i)$ and of the entire eavesdropper mask $E^n$. Moreover, for any fixed $(m, r, y^n, z^n)$ and masks $(b^n, e^n)$, induction on $i = 1, \dots, n$ shows that the simultaneous event $\{Y^n = y^n,\, Z^n = z^n\}$ at $(M, R_A, B^n, E^n) = (m, r, b^n, e^n)$ holds if and only if $b_i = \mathrm{flag}(y_i)$, $e_i = \mathrm{flag}(z_i)$, and
+\[
+  \erase\bigl(\mathrm{enc}_i(m, r, y^{i-1}), \mathrm{flag}(y_i)\bigr) = y_i, \qquad
+  \erase\bigl(\mathrm{enc}_i(m, r, y^{i-1}), \mathrm{flag}(z_i)\bigr) = z_i
+\]
+for every $i = 1, \dots, n$. Summing $S$ over $(r, b^n, e^n)$ therefore yields
+\[
+  P_M(m) \sum_{r \in \calR} P_{\mathrm{rand}}(r) \prod_{i=1}^n \frac{1}{4}\,\mathbf{1}\bigl\{\erase(x_i, \mathrm{flag}(y_i)) = y_i,\; \erase(x_i, \mathrm{flag}(z_i)) = z_i\bigr\},
+\]
+where $x_i := \mathrm{enc}_i(m, r, y^{i-1})$, which reproduces~\eqref{eq:causal-pmf} identically when $P_M = \Unif(\calM)$. In particular, under any $Q$ satisfying~\eqref{eq:causal-pmf}, the marginal law of $M$ is $\Unif(\calM)$, and $(M, Y^n, Z^n)$ has the exact pushforward law of~\eqref{eq:causal-rec} under $S$.
+
+\section{Proof Architecture and Core Lemmas}\label{sec:tools}
+
+Before giving the technical lemmas, we outline the conceptual conflict that forces $\Csfb(W_{16}) < \AC(W_{16})$. On $W_{16}$, the Ahlswede--Cai bound is $\AC(W_{16}) = 2$, achieved when $I(X;Y) = 2$ and $H(Y \mid Z) = 2$ simultaneously. For a length-$n$ feedback code to approach rate $2$ bits/use under weak secrecy:
+\begin{enumerate}
+  \item Bob must decode nearly $2n$ bits of message $M$ from $Y^n$, which forces the causal conditional input uncertainty $s := \sum_{i=1}^n H(X_i \mid Y^{i-1}, M)$ to be $o(n)$ (Lemma~\ref{lem:erasure-chains}(1)--(2)).
+  \item Because $s = o(n)$ forces $H(Z^n \mid M) \lesssim 2n$ (Lemma~\ref{lem:erasure-chains}(3)), keeping $I(M; Z^n) = o(n)$ requires Bob's unconditional output entropy $H(Y^n)$ to exceed Eve's unconditional output entropy $H(Z^n)$ by at least $n - o(n)$ bits.
+  \item Yet $Y^n = \erase(X^n, B^n)$ and $Z^n = \erase(X^n, E^n)$ apply identically distributed fair erasure masks $B^n, E^n \sim \Unif(\{0,1\}^n)$ to the \emph{same} transmitted block $X^n$; the sole difference is that $E^n \indep X^n$, whereas $B^n$ is causally correlated with $X^n$ through feedback.
+  \item By Shearer's lemma (Lemma~\ref{lem:shearer}), achieving $H(Y^n) - H(Z^n) \approx n$ forces the feedback mutual information $I(X^n; B^n)$ to be $o(n)$.
+  \item Conversely, by Marton's sequential coupling (Lemma~\ref{lem:marton}), when $I(X^n; B^n)$ is small, the correlated mask $B^n$ can be coupled within small Hamming distance to an independent fair mask $\tilde{B}^n$, forcing $H(Y^n) - H(Z^n)$ well below $n$.
+\end{enumerate}
+Balancing steps 4 and 5 at $I(X^n; B^n) = n/32$ yields the strict ceiling $H(Y^n) - H(Z^n) \le \frac{63}{64} n$ (Theorem~\ref{thm:gap}), which propagates directly to $\Csfb(W_{16}) \le \frac{191}{96} < 2$.
+
+\begin{lemma}[Causal Erasure Chain Rules and Single-Letter Evaluation]\label{lem:erasure-chains}
+For any $n \ge 1$ and any length-$n$ randomized causal feedback code on $W_{16}$ realized via~\eqref{eq:source-law}--\eqref{eq:causal-rec}, let $s := \sum_{i=1}^n H(X_i \mid Y^{i-1}, M)$. Then:
+\begin{enumerate}
+  \item $H(Y^n \mid M) = n + \frac{1}{2} s$;
+  \item $H(Y^n) = n + H(Y^n \mid B^n) \le 3n$, and hence $H(Y^n \mid B^n) \le 2n$;
+  \item $H(Z^n \mid M) \le H(Y^n, Z^n \mid M) \le 2n + \frac{3}{4} s$;
+  \item $B^n \sim \Unif(\{0,1\}^n)$, $E^n \sim \Unif(\{0,1\}^n)$, and $X^n \indep E^n$;
+  \item $\AC(W_{16}) \ge 2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+We first record two one-step identities for any finite context $C$, symbol $X \in \calX$, and fresh independent fair bits $(B_1, B_2) \sim \Bern(1/2)^{\otimes 2}$ independent of $(C, X)$:
+\begin{align}
+  H\bigl(\erase(X, B_1) \mid C\bigr) &= 1 + \frac{1}{2} H(X \mid C), \label{eq:one-erase} \\
+  H\bigl(\erase(X, B_1), \erase(X, B_2) \mid C\bigr) &= 2 + \frac{3}{4} H(X \mid C). \label{eq:pair-erase}
+\end{align}
+To see~\eqref{eq:one-erase}, note that $B_1 = \mathrm{flag}(\erase(X, B_1))$ is a deterministic function of $\erase(X, B_1)$, so by the chain rule and independence $B_1 \indep (C, X)$,
+\begin{align*}
+  H\bigl(\erase(X, B_1) \mid C\bigr)
+  &= H(B_1 \mid C) + H\bigl(\erase(X, B_1) \mid B_1, C\bigr) \\
+  &= H(B_1) + \frac{1}{2} H(X \mid C) + \frac{1}{2} \cdot 0 = 1 + \frac{1}{2} H(X \mid C).
+\end{align*}
+Similarly, for~\eqref{eq:pair-erase}, $(B_1, B_2)$ is determined by $(\erase(X, B_1), \erase(X, B_2))$ and is independent of $(C, X)$. Given $(B_1, B_2) = (1, 1)$ (probability $1/4$), both outputs equal $\perp$ (entropy $0$); on the other three realizations (total probability $3/4$), at least one output equals $X$, so the pair is in bijection with $X$ and has conditional entropy $H(X \mid C)$. Adding $H(B_1, B_2 \mid C) = 2$ gives~\eqref{eq:pair-erase}.
+
+Now we prove parts (1)--(5). For each step $i \in \{1, \dots, n\}$, $(M, R_A, B^{i-1}, E^{i-1})$ determines $(M, Y^{i-1}, Z^{i-1}, X_i)$ and is independent of $(B_i, E_i) \sim \Bern(1/2)^{\otimes 2}$ under~\eqref{eq:source-law}.
+
+\emph{Part (1):} Expanding by the chain rule and applying~\eqref{eq:one-erase} with $C = (M, Y^{i-1})$ at each step gives
+\[
+  H(Y^n \mid M) = \sum_{i=1}^n H(Y_i \mid Y^{i-1}, M) = \sum_{i=1}^n \left(1 + \frac{1}{2} H(X_i \mid Y^{i-1}, M)\right) = n + \frac{1}{2} s.
+\]
+
+\emph{Part (2):} Because $B^n = (\mathrm{flag}(Y_1), \dots, \mathrm{flag}(Y_n))$ is determined by $Y^n$ and $B^n \sim \Unif(\{0,1\}^n)$, $H(Y^n) = H(B^n) + H(Y^n \mid B^n) = n + H(Y^n \mid B^n)$. On the other hand, expanding $H(Y^n) = \sum_{i=1}^n H(Y_i \mid Y^{i-1})$ via~\eqref{eq:one-erase} with $C = Y^{i-1}$ and using $H(X_i \mid Y^{i-1}) \le \log_2 16 = 4$ gives $H(Y^n) = n + \frac{1}{2}\sum_{i=1}^n H(X_i \mid Y^{i-1}) \le n + 2n = 3n$, hence $H(Y^n \mid B^n) \le 2n$.
+
+\emph{Part (3):} By monotonicity of conditional entropy, the chain rule, dropping $Z^{i-1}$ from the conditioning, and~\eqref{eq:pair-erase} with $C = (M, Y^{i-1})$,
+\begin{align*}
+  H(Z^n \mid M)
+  &\le H(Y^n, Z^n \mid M)
+  = \sum_{i=1}^n H(Y_i, Z_i \mid Y^{i-1}, Z^{i-1}, M) \\
+  &\le \sum_{i=1}^n H(Y_i, Z_i \mid Y^{i-1}, M)
+  = \sum_{i=1}^n \left(2 + \frac{3}{4} H(X_i \mid Y^{i-1}, M)\right)
+  = 2n + \frac{3}{4} s.
+\end{align*}
+
+\emph{Part (4):} Immediate from the product law~\eqref{eq:source-law}, because $X^n$ is a deterministic function of $(M, R_A, B^n)$, which is independent of $E^n \sim \Unif(\{0,1\}^n)$.
+
+\emph{Part (5):} Take $X \sim \Unif(\calX)$ with independent $(B_1, B_2) \sim \Bern(1/2)^{\otimes 2}$, $Y = \erase(X, B_1)$, and $Z = \erase(X, B_2)$. Then $H(X) = 4$. Applying~\eqref{eq:one-erase} with trivial context gives $H(Y) = 1 + \frac{1}{2}(4) = 3$ and $H(Z) = 3$; applying~\eqref{eq:one-erase} with $C = X$ gives $H(Y \mid X) = 1 + \frac{1}{2}(0) = 1$, so $I(X; Y) = H(Y) - H(Y \mid X) = 2$. Applying~\eqref{eq:pair-erase} with trivial context gives $H(Y, Z) = 2 + \frac{3}{4}(4) = 5$, so $H(Y \mid Z) = H(Y, Z) - H(Z) = 2$. Hence $\AC(W_{16}) \ge \min\{I(X; Y), H(Y \mid Z)\} = 2$. (Since $I(X;Y) = \frac{1}{2}H(X) \le 2$ for every $P_X$, in fact $\AC(W_{16}) = 2$.)
+\end{IEEEproof}
+
+\begin{lemma}[Shearer Lower Bound for Independent Fair Erasures]\label{lem:shearer}
+Let $X^n$ be any random vector on $\calX^n$, let $E^n \sim \Unif(\{0,1\}^n)$ be independent of $X^n$, and set $Z^n := \erase(X^n, E^n)$. Then
+\begin{equation}\label{eq:shearer}
+  H(Z^n \mid E^n) \;\ge\; \frac{1}{2} H(X^n).
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+For each fixed mask $e^n \in \{0,1\}^n$, let $S(e^n) := \{i \in \{1,\dots,n\} : e_i = 0\}$ be the set of non-erased positions. Because $E^n \indep X^n$, conditioned on $E^n = e^n$ the vector $Z^n$ is in bijection with the coordinate projection $X_{S(e^n)} := (X_i)_{i \in S(e^n)}$, so $H(Z^n \mid E^n = e^n) = H(X_{S(e^n)})$. By the chain rule and the fact that conditioning reduces entropy,
+\[
+  H(X_{S(e^n)}) \;=\; \sum_{i \in S(e^n)} H\bigl(X_i \;\big|\; X_{S(e^n) \cap \{1,\dots,i-1\}}\bigr) \;\ge\; \sum_{i \in S(e^n)} H(X_i \mid X^{i-1}).
+\]
+Taking the expectation over $E^n \sim \Unif(\{0,1\}^n)$—for which $\PP(i \in S(E^n)) = \PP(E_i = 0) = \frac{1}{2}$ for every $i$—yields Shearer's inequality~\cite{ChungGrahamFranklShearer86}:
+\[
+  H(Z^n \mid E^n) \;\ge\; \frac{1}{2} \sum_{i=1}^n H(X_i \mid X^{i-1}) \;=\; \frac{1}{2} H(X^n).
+\]
+\end{IEEEproof}
+
+\begin{lemma}[Marton Sequential Fair-Product Coupling]\label{lem:marton}
+Let $\mathcal{A}$ be a finite set and let $P$ be any joint distribution on $\mathcal{A} \times \{0,1\}^n$ whose second marginal is uniform: $P_{B^n} = \Unif(\{0,1\}^n)$. Then there exists a coupling $K$ of $(A, B^n, \tilde{B}^n)$ on $\mathcal{A} \times \{0,1\}^n \times \{0,1\}^n$ such that:
+\begin{enumerate}
+  \item $(A, B^n) \sim P$;
+  \item $(A, \tilde{B}^n) \sim P_A \otimes \Unif(\{0,1\}^n)$ (so $\tilde{B}^n \sim \Unif(\{0,1\}^n)$ is independent of $A$);
+  \item the expected Hamming distance between the two masks satisfies
+  \begin{equation}\label{eq:marton-bound}
+    \sum_{i=1}^n \PP_K\bigl[B_i \neq \tilde{B}_i\bigr] \;\le\; \sqrt{\frac{n \ln 2}{2}\, I_P(A; B^n)}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+We construct a single coupling $K$ (independent of any auxiliary parameter $t > 0$) by induction on $n$ satisfying (1), (2), and the linear family of inequalities
+\begin{equation}\label{eq:marton-linear}
+  \sum_{i=1}^n \PP_K\bigl[B_i \neq \tilde{B}_i\bigr] \;\le\; \frac{n t}{2} + \frac{\ln 2}{4 t}\bigl(n - H_P(B^n \mid A)\bigr) \qquad \forall\, t > 0.
+\end{equation}
+For $n = 0$, both sides of~\eqref{eq:marton-linear} vanish. For the induction step from $n$ to $n+1$, write $B^{n+1} = (B^n, B_{n+1})$ and apply the induction hypothesis to the prefix law $P_{A, B^n}$ to obtain a coupling $K_{\mathrm{pre}}$ of $(A, B^n, \tilde{B}^n)$ with $(A, B^n) \sim P_{A, B^n}$ and $(A, \tilde{B}^n) \sim P_A \otimes \Unif(\{0,1\}^n)$. Conditioned on $(A, B^n, \tilde{B}^n) = (a, b^n, \tilde{b}^n)$, let $Q_{a, b^n} := P_{B_{n+1} \mid A=a, B^n=b^n}$ (taking $\Bern(1/2)$ if $P(a, b^n) = 0$) and draw $(B_{n+1}, \tilde{B}_{n+1})$ from the maximal binary coupling of $Q_{a, b^n}$ and $\Bern(1/2)$, which achieves $\PP(B_{n+1} \neq \tilde{B}_{n+1} \mid a, b^n) = \bigl|Q_{a, b^n}(1) - \frac{1}{2}\bigr|$.
+
+By construction, the $(A, B^{n+1})$ marginal of the extended coupling $K$ is $P$, and because the $\tilde{B}_{n+1}$-marginal of the maximal coupling is $\Bern(1/2)$ regardless of $(a, b^n, \tilde{b}^n)$, the $(A, \tilde{B}^{n+1})$ marginal is $P_A \otimes \Unif(\{0,1\}^{n+1})$. Applying the variational binary Pinsker bound (Lemma~\ref{lem:elem-ineq}(3) in Appendix~\ref{app:elem}) to each conditional law $Q_{a, b^n}$ gives, for every $t > 0$,
+\[
+  \PP_K\bigl[B_{n+1} \neq \tilde{B}_{n+1} \mid A=a, B^n=b^n\bigr] \;\le\; \frac{t}{2} + \frac{\ln 2}{4 t}\bigl(1 - H(Q_{a, b^n})\bigr).
+\]
+Averaging over $(a, b^n) \sim P_{A, B^n}$ yields $\PP_K[B_{n+1} \neq \tilde{B}_{n+1}] \le \frac{t}{2} + \frac{\ln 2}{4 t}(1 - H_P(B_{n+1} \mid A, B^n))$. Adding this to~\eqref{eq:marton-linear} for $K_{\mathrm{pre}}$ and using $H_P(B^n \mid A) + H_P(B_{n+1} \mid A, B^n) = H_P(B^{n+1} \mid A)$ completes the induction.
+
+Finally, since $P_{B^n} = \Unif(\{0,1\}^n)$, we have $n - H_P(B^n \mid A) = H_P(B^n) - H_P(B^n \mid A) = I_P(A; B^n) \ge 0$. If $n = 0$,~\eqref{eq:marton-bound} is $0 \le 0$. If $n \ge 1$ and $I_P(A; B^n) = 0$, then~\eqref{eq:marton-linear} gives $\sum_i \PP_K[B_i \neq \tilde{B}_i] \le n t / 2$ for every $t > 0$, forcing the left-hand side to equal $0$. If $n \ge 1$ and $I_P(A; B^n) > 0$, evaluating~\eqref{eq:marton-linear} at $t = \sqrt{\frac{\ln 2}{2 n} I_P(A; B^n)} > 0$ yields~\eqref{eq:marton-bound}.
+\end{IEEEproof}
+
+\section{Main Results: Output-Entropy Asymmetry and Disproof}\label{sec:main}
+
+We now combine Lemmas~\ref{lem:shearer} and~\ref{lem:marton} to obtain an unconditional upper bound on the output-entropy asymmetry between a correlated fair erasure mask and an independent fair erasure mask.
+
+\begin{theorem}[Feedback Output-Entropy Asymmetry Bound]\label{thm:gap}
+Let $n \ge 1$, and let $J$ be any joint distribution on $\calX^n \times \{0,1\}^n$ for $(X^n, B^n)$ such that $B^n \sim \Unif(\{0,1\}^n)$ and $H_J(\erase(X^n, B^n) \mid B^n) \le 2n$. Let $E^n \sim \Unif(\{0,1\}^n)$ be independent of $X^n$, and set $Y^n := \erase(X^n, B^n)$ and $Z^n := \erase(X^n, E^n)$. Then
+\begin{equation}\label{eq:gap}
+  H(Y^n) - H(Z^n) \;\le\; \frac{63}{64}\,n.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Because both $B^n$ and $E^n$ are uniformly distributed on $\{0,1\}^n$ and are deterministic functions of $Y^n$ and $Z^n$, respectively, we have $H(Y^n) = n + H(Y^n \mid B^n)$ and $H(Z^n) = n + H(Z^n \mid E^n)$, so $H(Y^n) - H(Z^n) = H(Y^n \mid B^n) - H(Z^n \mid E^n)$. We split into two cases according to the mutual information $I(X^n; B^n)$ under $J$.
+
+\emph{Case 1: $I(X^n; B^n) \ge \frac{n}{32}$.} Because $Y^n = \erase(X^n, B^n)$ is determined by $(X^n, B^n)$,
+\[
+  H(Y^n \mid B^n) \;\le\; H(X^n \mid B^n) \;=\; H(X^n) - I(X^n; B^n),
+\]
+so $H(X^n) \ge H(Y^n \mid B^n) + I(X^n; B^n)$. Substituting into Lemma~\ref{lem:shearer} ($H(Z^n \mid E^n) \ge \frac{1}{2} H(X^n)$) and using $H(Y^n \mid B^n) \le 2n$ yields
+\[
+  H(Y^n) - H(Z^n) \;\le\; \frac{1}{2} H(Y^n \mid B^n) - \frac{1}{2} I(X^n; B^n) \;\le\; n - \frac{n}{64} \;=\; \frac{63}{64}\,n.
+\]
+
+\emph{Case 2: $I(X^n; B^n) < \frac{n}{32}$.} Apply Lemma~\ref{lem:marton} to $J$ (with $\mathcal{A} = \calX^n$) to obtain a coupling $K$ of $(X^n, B^n, \tilde{B}^n)$ such that $(X^n, B^n) \sim J$, $(X^n, \tilde{B}^n) \sim J_{X^n} \otimes \Unif(\{0,1\}^n)$, and—using $\ln 2 < 1$ from Lemma~\ref{lem:elem-ineq}(1)—
+\begin{equation}\label{eq:p-eighth}
+  \sum_{i=1}^n p_i \;\le\; \sqrt{\frac{n \ln 2}{2}\, I(X^n; B^n)} \;<\; \sqrt{\frac{n \cdot 1}{2} \cdot \frac{n}{32}} \;=\; \frac{n}{8},
+\end{equation}
+where $p_i := \PP_K[B_i \neq \tilde{B}_i]$. Let $\tilde{Y}^n := \erase(X^n, \tilde{B}^n)$, which has the same distribution as $Z^n$ (so $H(\tilde{Y}^n) = H(Z^n)$). Define the coordinatewise difference indicator and reveal variable
+\[
+  D_i \;:=\; \mathbf{1}\{B_i \neq \tilde{B}_i\}, \qquad
+  V_i \;:=\; \begin{cases} X_i & \text{if } (B_i, \tilde{B}_i) = (0, 1), \\ \perp & \text{otherwise.} \end{cases}
+\]
+We claim that $Y^n$ is a deterministic function of $(V^n, D^n, \tilde{Y}^n)$: for each $i$, $\tilde{B}_i = \mathrm{flag}(\tilde{Y}_i)$ is determined by $\tilde{Y}_i$, hence $B_i = \tilde{B}_i \oplus D_i$ is determined by $(D_i, \tilde{Y}_i)$; if $B_i = 1$ then $Y_i = \perp$, if $(B_i, \tilde{B}_i) = (0, 0)$ then $Y_i = X_i = \tilde{Y}_i$, and if $(B_i, \tilde{B}_i) = (0, 1)$ then $Y_i = X_i = V_i$. Consequently, by the chain rule and subadditivity,
+\begin{align}
+  H(Y^n) - H(\tilde{Y}^n)
+  &\le H(V^n, D^n, \tilde{Y}^n) - H(\tilde{Y}^n)
+  = H(D^n \mid \tilde{Y}^n) + H(V^n \mid D^n, \tilde{Y}^n) \nonumber \\
+  &\le \sum_{i=1}^n H(D_i) + \sum_{i=1}^n H(V_i \mid B_i, \tilde{B}_i), \label{eq:coupled-diff}
+\end{align}
+where the second sum uses that $(D^n, \tilde{Y}^n)$ determines $(B_i, \tilde{B}_i)$.
+
+To bound the second sum in~\eqref{eq:coupled-diff}, note that $V_i = \perp$ deterministically unless $(B_i, \tilde{B}_i) = (0, 1)$, in which case $V_i \in \calX$ takes at most $16$ values, so $H(V_i \mid B_i, \tilde{B}_i) \le \PP_K[B_i = 0, \tilde{B}_i = 1]\,\log_2 16 = 4\,\PP_K[B_i = 0, \tilde{B}_i = 1]$. Because both $B_i$ and $\tilde{B}_i$ are $\Bern(1/2)$,
+\[
+  \PP_K[B_i = 0, \tilde{B}_i = 1] - \PP_K[B_i = 1, \tilde{B}_i = 0] = \PP_K[\tilde{B}_i = 1] - \PP_K[B_i = 1] = 0,
+\]
+so $\PP_K[B_i = 0, \tilde{B}_i = 1] = \frac{1}{2} p_i$, giving
+\[
+  \sum_{i=1}^n H(V_i \mid B_i, \tilde{B}_i) \;\le\; 2 \sum_{i=1}^n p_i \;\le\; 2 \cdot \frac{n}{8} \;=\; \frac{n}{4}.
+\]
+To bound the first sum in~\eqref{eq:coupled-diff}, let $\bar{p} := \frac{1}{n}\sum_{i=1}^n p_i < \frac{1}{8}$. By concavity and monotonicity of $h_2$ on $[0, 1/2]$ together with $h_2(1/8) \le \frac{5}{8}$ (Lemma~\ref{lem:elem-ineq}(2)),
+\[
+  \sum_{i=1}^n H(D_i) \;=\; \sum_{i=1}^n h_2(p_i) \;\le\; n\,h_2(\bar{p}) \;\le\; n\,h_2\!\left(\frac{1}{8}\right) \;\le\; \frac{5}{8}\,n.
+\]
+Combining both bounds in~\eqref{eq:coupled-diff} gives
+\[
+  H(Y^n) - H(Z^n) \;\le\; \frac{5}{8}\,n + \frac{1}{4}\,n \;=\; \frac{7}{8}\,n \;=\; \frac{56}{64}\,n \;\le\; \frac{63}{64}\,n.
+\]
+In both cases~\eqref{eq:gap} holds.
+\end{IEEEproof}
+
+\begin{theorem}[Finite-Blocklength Operational Converse on $W_{16}$]\label{thm:block}
+For every blocklength $n \ge 1$ and every randomized causal feedback code on $W_{16}$ with arbitrary finite message distribution $P_M$, local randomness $P_{\mathrm{rand}}$, and causal encoder $\{\mathrm{enc}_i\}_{i=1}^n$, the induced joint law satisfies
+\begin{equation}\label{eq:block-converse}
+  \frac{3}{2}\,I(M; Y^n) - I(M; Z^n) \;\le\; \frac{191}{64}\,n.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Realize $(M, R_A, B^n, E^n, X^n, Y^n, Z^n)$ on the product space~\eqref{eq:source-law}--\eqref{eq:causal-rec}, and set $s := \sum_{i=1}^n H(X_i \mid Y^{i-1}, M)$. By Lemma~\ref{lem:erasure-chains}(2) and~(4), the joint law $J := P_{X^n, B^n}$ satisfies $B^n \sim \Unif(\{0,1\}^n)$, $H(Y^n \mid B^n) \le 2n$, and $E^n \sim \Unif(\{0,1\}^n)$ independent of $X^n$. Hence Theorem~\ref{thm:gap} applies directly and gives $H(Y^n) - H(Z^n) \le \frac{63}{64} n$. Using the algebraic identity
+\[
+  \frac{3}{2}\,I(M; Y^n) - I(M; Z^n)
+  \;=\; \frac{1}{2} H(Y^n) + \bigl(H(Y^n) - H(Z^n)\bigr) - \frac{3}{2} H(Y^n \mid M) + H(Z^n \mid M)
+\]
+and substituting Lemma~\ref{lem:erasure-chains}(1)--(3) ($H(Y^n) \le 3n$, $H(Y^n \mid M) = n + \frac{1}{2} s$, $H(Z^n \mid M) \le 2n + \frac{3}{4} s$) together with Theorem~\ref{thm:gap}, the $\pm\frac{3}{4} s$ terms cancel identically:
+\[
+  \frac{3}{2}\,I(M; Y^n) - I(M; Z^n)
+  \;\le\; \frac{3}{2}\,n + \frac{63}{64}\,n - \frac{3}{2}\!\left(n + \frac{1}{2} s\right) + \left(2n + \frac{3}{4} s\right)
+  \;=\; \frac{191}{64}\,n.
+\]
+\end{IEEEproof}
+
+\begin{theorem}[Strict Suboptimality of the Ahlswede--Cai Upper Bound]\label{thm:main}
+Every achievable weak-secrecy rate $R$ on the independent 16-ary equal-erasure wiretap channel $W_{16}$ satisfies $R \le \frac{191}{96}$ bits per channel use. Consequently,
+\begin{equation}\label{eq:strict-sep}
+  \Csfb(W_{16}) \;\le\; \frac{191}{96} \;<\; 2 \;\le\; \AC(W_{16}),
+\end{equation}
+and the Ahlswede--Cai single-letter upper bound~\eqref{eq:ac-bound} is not universally tight across discrete memoryless wiretap channels with noiseless causal secure output feedback.
+\end{theorem}
+
+\begin{IEEEproof}
+Suppose for contradiction that some $R > \frac{191}{96}$ is achievable on $W_{16}$ under Definition~\ref{def:achievable}. Set $\delta := R - \frac{191}{96} > 0$ and $\varepsilon := \frac{\delta}{2(R + 1)} > 0$, so that $\varepsilon(R + 1) = \frac{\delta}{2}$. By Definition~\ref{def:achievable}, there exists $N \in \mathbb{N}$ such that every blocklength $n \ge N$ admits a randomized causal feedback code for message alphabet $\calM := \{1, \dots, L\}$ of size $L = \max(1, \lfloor 2^{nR} \rfloor)$ with $\PP[\mathrm{dec}(Y^n) \neq M] \le \varepsilon$ and $I(M; Z^n) \le n\varepsilon$. Choose $n \ge \max(N, \lfloor 4/\delta \rfloor + 1)$, so that $n \ge 1$ and $n\delta > 4$.
+
+Because $2^{nR} \ge 1$, the integer $L = \max(1, \lfloor 2^{nR} \rfloor)$ satisfies $\frac{1}{2}\,2^{nR} \le L \le 2^{nR}$, hence
+\begin{equation}\label{eq:msg-bounds}
+  n R - 1 \;\le\; \log_2 L \;\le\; n R.
+\end{equation}
+By Theorem~\ref{thm:block} and the weak-secrecy constraint $I(M; Z^n) \le n\varepsilon$,
+\[
+  I(M; Y^n) \;\le\; \frac{191}{96}\,n + \frac{2}{3}\,n\varepsilon.
+\]
+Meanwhile, Fano's inequality~\cite[Thm.~2.10.1]{CoverThomas06} together with $h_2(\PP[\mathrm{dec}(Y^n) \neq M]) \le 1$, $\PP[\mathrm{dec}(Y^n) \neq M] \le \varepsilon$, and~\eqref{eq:msg-bounds} yields
+\[
+  H(M \mid Y^n) \;\le\; 1 + \varepsilon \log_2 L \;\le\; 1 + \varepsilon n R.
+\]
+Because the marginal of $M$ is $\Unif(\calM)$, $I(M; Y^n) + H(M \mid Y^n) = \log_2 L \ge n R - 1$. Combining these three inequalities and using $\frac{2}{3} \le 1$ gives
+\[
+  n\delta \;=\; n\!\left(R - \frac{191}{96}\right) \;\le\; 2 + n\varepsilon\!\left(R + \frac{2}{3}\right) \;\le\; 2 + n\varepsilon(R + 1) \;=\; 2 + \frac{n\delta}{2},
+\]
+so $n\delta \le 4$, contradicting $n\delta > 4$. Thus every achievable rate obeys $R \le \frac{191}{96}$, giving $\Csfb(W_{16}) \le \frac{191}{96}$. Combining with $\AC(W_{16}) \ge 2$ from Lemma~\ref{lem:erasure-chains}(5) establishes~\eqref{eq:strict-sep}.
+\end{IEEEproof}
+
+\section{Discussion, Extensions, and Open Problems}\label{sec:discussion}
+
+\subsection{Why Passive Output Feedback Separates From Active Secret Feedback}
+
+A useful sanity check on Theorem~\ref{thm:main} is its contrast with the active rate-limited secure feedback model of Ardestanizadeh \emph{et al.}~\cite{Ardestanizadeh09}. If Bob were permitted to inject fresh independent local randomness $K_B$ over an unlimited secure feedback link ($R_f = \infty$), then Alice and Bob could achieve Bob's full point-to-point capacity $C_B(W_{16}) = 2$ bits/use by one-time padding. Our converse cleanly respects that boundary: with an external secret key $K_B$ shared by Alice and Bob, Bob's decoder uses $(Y^n, K_B)$ rather than $Y^n$ alone, so Fano's inequality bounds $H(M \mid Y^n, K_B)$ rather than $H(M \mid Y^n)$, and $I(M; Y^n)$ need not approach $nR$ (allowing $s = \sum_i H(X_i \mid Y^{i-1}, M)$ to remain large even at $R = 2$). Under passive causal output feedback $X_i = \mathrm{enc}_i(M, R_A, Y^{i-1})$~\cite{AhlswedeCai06}, Bob possesses no randomness beyond the channel outputs $Y^n$ themselves, and the Shearer--Marton bottleneck applies unconditionally.
+
+\begin{remark}[Extension to General $q$-ary and Binary Independent Erasure Channels]\label{rem:general-qec}
+The proof method of Sections~\ref{sec:tools}--\ref{sec:main} extends directly to any independent $q$-ary erasure wiretap channel $W_{q,\varepsilon_B,\varepsilon_E} = \mathrm{QEC}_q(\varepsilon_B) \otimes \mathrm{QEC}_q(\varepsilon_E)$ with $q \ge 2$ and $0 < \varepsilon_E \le \varepsilon_B < 1$. Specifically, coupling $(E^n, \tilde{B}^n)$ so that $E_i \le \tilde{B}_i$ everywhere gives $H(Z^n \mid E^n) \ge H(\tilde{Y}^n \mid \tilde{B}^n)$ (exact equality when $\varepsilon_E = \varepsilon_B$), while the causal erasure chain rules and Shearer--Marton tradeoff yield
+\[
+  \Csfb(W_{q,\varepsilon_B,\varepsilon_E}) \;\le\; \frac{1 - \varepsilon_B}{1 - \varepsilon_B\varepsilon_E}\Bigl(h_2(\varepsilon_B) + (1 - \varepsilon_E)\varepsilon_B \log_2 q + d^*(q, \varepsilon_B, \varepsilon_E)\Bigr),
+\]
+where
+\begin{align*}
+  d^*(q, \varepsilon_B, \varepsilon_E) \;:=\; \max_{\gamma \ge 0} \min\biggl\{
+  &\varepsilon_E(1-\varepsilon_B)\log_2 q - (1-\varepsilon_E)\gamma, \\
+  &h_2\!\left(\min\!\left(\tfrac{1}{2}, \sqrt{\tfrac{\ln 2}{2}\gamma}\right)\right) + \frac{\log_2 q}{2}\sqrt{\tfrac{\ln 2}{2}\gamma}
+  \biggr\}.
+\end{align*}
+Because $d^*(q,\varepsilon_B,\varepsilon_E) < \varepsilon_E(1-\varepsilon_B)\log_2 q$ strictly whenever $0 < \varepsilon_E \le \varepsilon_B < 1$, this bound strictly beats
+\[
+  \AC(W_{q,\varepsilon_B,\varepsilon_E}) \;=\; \min\bigl\{(1-\varepsilon_B)\log_2 q,\; h_2(\varepsilon_B) + \varepsilon_E(1-\varepsilon_B)\log_2 q\bigr\}
+\]
+along the entire crossing curve $h_2(\varepsilon_B) + \varepsilon_E(1-\varepsilon_B)\log_2 q = (1-\varepsilon_B)\log_2 q$. Optimizing $\gamma$ numerically gives $\Csfb(W_{16}) \le 1.974819 < 2$, and already for the \emph{binary-input} equal-erasure channel $\mathrm{BEC}(89/500) \otimes \mathrm{BEC}(89/500)$ yields $\Csfb \le 0.821270 < 0.821998 < \AC$ (and on $\mathrm{BEC}(8/45) \otimes \mathrm{BEC}(8/45)$, $\Csfb \le 0.820767 < 0.821364 < \AC$). Unlike Lemmas~\ref{lem:erasure-chains}--\ref{lem:marton} and Theorems~\ref{thm:gap}--\ref{thm:main}, this general-$(q,\varepsilon_B,\varepsilon_E)$ extension is not formally verified in Lean~4.
+\end{remark}
+
+\subsection{Open Problems}
+
+Theorem~\ref{thm:main} settles the universal tightness question for~\eqref{eq:ac-bound} in the negative, leaving three natural open questions:
+\begin{enumerate}
+  \item \textbf{Exact feedback secrecy capacity of independent erasure wiretap channels:} What is the exact value of $\Csfb(W_{16})$ (or of $\mathrm{BEC}(\varepsilon) \otimes \mathrm{BEC}(\varepsilon)$)? In particular, how large is the gap between the best known block-Markov key-agreement achievable rates~\cite{AhlswedeCai06,BassiPiantanidaShamai19} and the Shearer--Marton upper bound?
+  \item \textbf{Extension to non-erasure noise (e.g., independent BSCs):} For $Y = X \oplus N_1$, $Z = X \oplus N_2$ with independent $\Bern(p)$ noises, the channel noise $N_1^n$ is not directly determined by $Y^n$. Can a noise-difference or transportation-cost converse establish strict suboptimality of $\AC(W)$ for independent binary symmetric wiretap channels?
+  \item \textbf{Single-letter characterization of $\Csfb(W)$:} Does $\Csfb(W)$ admit a computable single-letter characterization for general non-degraded discrete memoryless wiretap channels with passive output feedback?
+\end{enumerate}
+
+\begin{remark}[Formal Verification in Lean~4]\label{rem:lean}
+Lemmas~\ref{lem:erasure-chains}--\ref{lem:marton}, Theorems~\ref{thm:gap}--\ref{thm:main}, and Lemma~\ref{lem:elem-ineq} (including the operational causal-product coupling, the Shearer lower bound, Marton's sequential maximal coupling, the output-entropy asymmetry bound $H(Y^n) - H(Z^n) \le \frac{63}{64}n$, the finite-blocklength converse $\frac{3}{2} I(M; Y^n) - I(M; Z^n) \le \frac{191}{64}n$, and the full operational disproof $\Csfb(W_{16}) \le \frac{191}{96} < 2 \le \AC(W_{16})$) have been completely formalized and kernel-verified in Lean~4 using only standard axioms. The formalization and verification scripts are publicly archived at \url{https://github.com/gokhanmergen/agentic-information-theory}.
+\end{remark}
+
+\appendix
+
+\section{Elementary Analytic Inequalities}\label{app:elem}
+
+For completeness, we record the self-contained proofs of the three elementary real-analytic inequalities invoked in Lemma~\ref{lem:marton} and Theorem~\ref{thm:gap}.
+
+\begin{lemma}[Elementary Bounds for $\ln 2$, $h_2(1/8)$, and Binary Pinsker]\label{lem:elem-ineq}
+The following inequalities hold:
+\begin{enumerate}
+  \item $\frac{1}{2} < \ln 2 < 1$;
+  \item $h_2\!\left(\frac{1}{8}\right) \le \frac{5}{8}$;
+  \item For every probability distribution $P$ on $\{0, 1\}$ and every $t > 0$, letting $p := P(1)$,
+  \begin{equation}\label{eq:var-pinsker}
+    \left|p - \frac{1}{2}\right| \;\le\; \frac{t}{2} + \frac{\ln 2}{4 t}\bigl(1 - H(P)\bigr).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+\emph{Part (1):} Since $\frac{1}{2} < u^{-1} < 1$ strictly on the open interval $(1, 2)$, integrating yields $\ln 2 = \int_1^2 u^{-1}\,du \in (\frac{1}{2}, 1)$.
+
+\emph{Part (2):} By definition,
+\[
+  h_2\!\left(\frac{1}{8}\right) \;=\; -\frac{1}{8}\log_2\!\left(\frac{1}{8}\right) - \frac{7}{8}\log_2\!\left(\frac{7}{8}\right) \;=\; \frac{3}{8} + \frac{7}{8}\,\frac{-\ln(7/8)}{\ln 2}.
+\]
+Because $\ln(1 + x) \le x$ for $x > -1$ gives $\ln(8/7) = \ln(1 + 1/7) \le 1/7$, and $\ln 2 > 1/2$ by Part~(1), we obtain
+\[
+  \frac{7}{8}\,\frac{-\ln(7/8)}{\ln 2} \;=\; \frac{7}{8}\,\frac{\ln(8/7)}{\ln 2} \;\le\; \frac{7}{8}\cdot\frac{1/7}{1/2} \;=\; \frac{1}{4},
+\]
+so $h_2(1/8) \le \frac{3}{8} + \frac{1}{4} = \frac{5}{8}$.
+
+\emph{Part (3):} The binary Pinsker inequality relative to $\Bern(1/2)$ states that
+\[
+  2\left(p - \frac{1}{2}\right)^2 \;\le\; D_{\mathrm{nat}}\bigl(P \,\|\, \Bern(1/2)\bigr) \;=\; (\ln 2)\bigl(1 - H(P)\bigr)
+\]
+for all $p \in [0, 1]$. Indeed, the function
+\[
+  g(p) \;:=\; p\ln(2p) + (1-p)\ln\bigl(2(1-p)\bigr) - 2\left(p - \frac{1}{2}\right)^2
+\]
+satisfies $g(1/2) = g'(1/2) = 0$ and $g''(p) = \frac{1}{p(1-p)} - 4 = \frac{(1 - 2p)^2}{p(1-p)} \ge 0$ on $(0, 1)$, so $g(p) \ge 0$ on $[0, 1]$ by convexity and continuity at the endpoints. Dividing the inequality $\bigl(|p - \frac{1}{2}| - t\bigr)^2 \ge 0$ by $2 t > 0$ gives
+\[
+  \left|p - \frac{1}{2}\right| \;\le\; \frac{t}{2} + \frac{(p - 1/2)^2}{2 t} \;\le\; \frac{t}{2} + \frac{\ln 2}{4 t}\bigl(1 - H(P)\bigr).
+\]
+\end{IEEEproof}
+
+\section*{Acknowledgment}
+
+This work was carried out by AI agents under human direction. The main results were validated by machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate human peer review was performed. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -650,6 +650,7 @@ PAPER_PROBLEMS = {
     "sdpi-hypercontractivity-separation": ["sdpi-kl-vs-chisq-equality"],
     "shearer-gibbs-stability": ["union-closed-sets-conjecture", "entropic-doubling-constant", "li-medard-conjecture"],
     "shuffled-deletion-channel-capacity": ["dna-storage-unordered-channel"],
+    "wiretap-feedback-disproof": ["wiretap-with-feedback-capacity"],
     "witsenhausen-forest-subadditivity": ["graph-entropy-subadditivity"],
     "zero-error-broadcast-c5": ["zero-error-broadcast-channel"],
     "zero-error-feedback-variable-length": ["zero-error-feedback-variable-length"],
