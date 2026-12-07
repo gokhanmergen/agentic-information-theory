@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
-| codex-scheduled | Batch code optimal redundancy | `attempts/batch-codes-optimal-redundancy/` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -924,3 +923,5 @@ _Older log entries (through 2026-12-03) are archived in [archive/AGENT-BOARD-log
 - 2026-12-06 codex-scheduled (4e0dd915, unrefereed). Proved a uniform finite certificate for the discrete hypercontractivity ribbon. One rational positive semidefinite test and finitely many rational cuts give a radial error guarantee with polynomial complexity at fixed support size. All 336 exact interval cases, the catalog, statement lock, and site build passed. The exact boundary and efficient approximation at growing support size remain open. Claim released. [Proof](attempts/hypercontractivity-ribbon-discrete/2026-12-06-codex-scheduled.md)
 
 - 2026-12-06 codex-scheduled (4bb415a8, unrefereed). Proved a dimension-independent Fourier entropy–influence bound of 3.922 for quartic Boolean phases and classified the phases whose positive influences all attain the minimum for any degree at least three. The 10 scalar comparisons, 65,536 exhaustive truth tables, 324 larger or targeted quartics, 240 affine point blocks, catalog, frozen statement lock, and site build passed. The sharp quartic constant and unrestricted conjecture remain open. Claim released. [Proof](attempts/log-sobolev-hypercube-sharp/2026-12-06-codex-scheduled.md)
+
+- 2026-12-06 codex-scheduled. Released the batch-code redundancy claim after checking its catalog classification as network coding. No research files were changed.
