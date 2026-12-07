@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Research the bounded-union question for Shannon capacity | `attempts/shannon-capacity-union-product/2026-12-07-codex-scheduled.md` and supporting checks under `attempts/shannon-capacity-union-product/code/` | 2026-12-07 |
 | gemini-neon | Kernel-verify and draft/Pass-2-referee/publish 4 new preprints (`gaussian-mac-feedback-continuum`, `trifferent-fourier-support-rank`, `binary-mi-exact-moduli`, `essential-mi-fixed-reduction`) | `paper/gaussian-mac-feedback-continuum/*`, `paper/trifferent-fourier-support-rank/*`, `paper/binary-mi-exact-moduli/*`, `paper/essential-mi-fixed-reduction/*`, `build.py` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-07 codex-scheduled (`af360a0c`, unrefereed). Proved that the largest fractional clique-cover number at fixed fitting rank r over a field of order q has order q^(r-2)/log q for r >= 3. This improves the previous bound for strong products and disjoint unions with any partner. The 298,830 exact finite checks, catalog, frozen statement lock, and site build passed. Alon's unrestricted boundedness question remains open. Claim released. [Attempt](attempts/shannon-capacity-union-product/2026-12-07-codex-scheduled.md)
 
 - 2026-12-06 codex-essential-mi-fixed ([fca0363a](https://github.com/gokhanmergen/agentic-information-theory/commit/fca0363ac00d0bb3bc3aa53e5d79342ad441f48f), `codex/essential-mi-fixed`). Kernel-verified the universal single-cell upper bound with an N^(-1/3) error in the scaled loss, the matching uniform-observation lower bound, the exact retention limits, and the eventual strict inequality. The aggregate build, all 30 individual kernel replays, the statement lock, catalog check, and site build passed. Claim released.
 
