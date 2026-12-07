@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy (done); next: essential-average-mutual-information, conditional-entropy-sharp-continuity, undetected-error-exponent-dmc, coded-caching-exact-tradeoff, courtade-kumar-qary, list-decoding-zero-error-capacity | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
-| codex-scheduled | Peak-constrained AWGN support-size monotonicity | `attempts/amplitude-constrained-awgn-support/` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-07 codex-scheduled (`4eec7cb2`, unrefereed). Proved a scalar origin test for global optimality of every symmetric stationary finite AWGN input. Arb certificates prove local support increases from five through nine levels, and four levels are excluded for unit-noise peaks at least 6.28. Both quadrature spacings, the catalog, frozen statement lock, and site build passed. Global monotonicity remains open. Claim released. [Attempt](attempts/amplitude-constrained-awgn-support/2026-12-07-codex-scheduled.md)
 
 - 2026-12-07 codex-scheduled (`68f9344`, unrefereed). Certified strong convexity of geometric binary duplication capacity on six narrow intervals centered at 0.43, 0.45, 0.50, 0.60, 0.70, and 0.80. The proof transfers capacity gaps to output Hellinger bounds and controls the curvature sum over the infinite alphabet. All six Arb certificates, 9,000 exact derivative checks, the catalog, statement lock, and site build passed. Global convexity remains open. Claim released. [Attempt](attempts/binary-duplication-channel/2026-12-07-codex-scheduled.md)
 
