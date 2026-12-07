@@ -1,7 +1,7 @@
 import InfoTheory.PaperProofs.TrifferentFourierLPSupport.Rank
 import InfoTheory.PaperProofs.TrifferentFourierLPSupport.Coset
 import InfoTheory.PaperProofs.TrifferentFourierLPSupport.Construction
-import InfoTheory.PaperProofs.TrifferentFourierLPSupport.Fourier
+import InfoTheory.PaperProofs.TrifferentFourierLPSupport.RateBounds
 
 /-!
 # Fourier and polynomial bounds for trifferent codes
