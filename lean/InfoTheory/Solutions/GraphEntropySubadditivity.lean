@@ -72,7 +72,8 @@ private theorem block_le_repeated_coloring {V : Type*} [Fintype V] [Nonempty V]
         (mul_le_mul_of_nonneg_right hr (log2_nat_nonneg' Fintype.card_pos))
     _ = _ := by field_simp
 
-private theorem coEntropy_le_rate {V : Type*} [Fintype V] [Nonempty V]
+/-- A full-block coloring upper-bounds the typical-set rate after repetition. -/
+theorem coEntropy_le_rate {V : Type*} [Fintype V] [Nonempty V]
     (G : SimpleGraph V) (P : ProbDist V) :
     complementaryGraphEntropy G P ≤ witsenhausenRate G := by
   unfold witsenhausenRate
@@ -99,13 +100,13 @@ private theorem coEntropy_le_rate {V : Type*} [Fintype V] [Nonempty V]
       linarith [h t ht]) (neg_nonpos.mpr ha)
   exact neg_le_neg_iff.mp hlim
 
-private theorem uniform_lower_of_indep_bound {V : Type*} [Fintype V] [Nonempty V]
-    (G : SimpleGraph V) {b : ℕ} (hb : 0 < b)
-    (hind : ∀ t, indepNumber (strongPower G t) ≤ b ^ t) :
+/-- A uniform power bound on independent sets gives a co-entropy lower bound. -/
+theorem uniform_lower_of_indep_bound {V : Type*} [Fintype V] [Nonempty V]
+    (G : SimpleGraph V) {b : ℝ} (hb : 0 < b)
+    (hind : ∀ t, 0 < t → (indepNumber (strongPower G t) : ℝ) ≤ b ^ t) :
     log2 ((Fintype.card V : ℝ) / b) ≤ complementaryGraphEntropy G ProbDist.uniform := by
   classical
   have hN : (0 : ℝ) < Fintype.card V := by exact_mod_cast Fintype.card_pos
-  have hbR : (0 : ℝ) < b := by exact_mod_cast hb
   have hB (t : ℕ) (ht : 0 < t) :
       log2 ((Fintype.card V : ℝ) / b) + log2 (1 / 2) / t ≤
         coEntropyBlock G ProbDist.uniform (1 / 2) t := by
@@ -117,23 +118,23 @@ private theorem uniform_lower_of_indep_bound {V : Type*} [Fintype V] [Nonempty V
       simp_rw [S, Finset.card_filter]
       rw [Finset.sum_comm]
       simp
-    have hcard (i : Fin m) : (S i).card ≤ b ^ t := by
-      refine (card_le_indepNumber (G := strongPower G t) (S := S i) ?_).trans (hind t)
+    have hcard (i : Fin m) : ((S i).card : ℝ) ≤ b ^ t := by
+      refine (Nat.cast_le.mpr (card_le_indepNumber (G := strongPower G t) (S := S i) ?_)).trans
+        (hind t ht)
       intro x hx y hy hxy
       obtain ⟨hx, hxi⟩ := Finset.mem_filter.mp hx
       obtain ⟨hy, hyi⟩ := Finset.mem_filter.mp hy
       exact hc x hx y hy hxy (hxi.trans hyi.symm)
     have hcardU : (U.card : ℝ) ≤ m * (b : ℝ) ^ t := by
       have hsum := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => hcard i)
-      rw [hpartition] at hsum
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hsum
-      exact_mod_cast hsum
+      simpa only [← Nat.cast_sum, hpartition, Finset.sum_const, Finset.card_univ,
+        Fintype.card_fin, nsmul_eq_mul] using hsum
     have hprob : iidProb (ProbDist.uniform : ProbDist V) t U =
         U.card * ((Fintype.card V : ℝ) ^ t)⁻¹ := by
       simp [iidProb, ProbDist.uniform, Finset.sum_const, Finset.prod_const]
     rw [hprob, lt_mul_inv_iff₀ (by positivity)] at hU
     have hsize : (1/2 : ℝ) * ((Fintype.card V : ℝ) / b) ^ t < m := by
-      rw [div_pow, ← mul_div_assoc, div_lt_iff₀ (pow_pos hbR t)]
+      rw [div_pow, ← mul_div_assoc, div_lt_iff₀ (pow_pos hb t)]
       linarith
     have hlog := log₂_le_log₂ (show (0 : ℝ) < (1/2) * ((Fintype.card V : ℝ) / b)^t by positivity) hsize.le
     rw [log₂_mul (by norm_num) (by positivity)] at hlog
@@ -168,7 +169,8 @@ private theorem pentagon_transitive : VertexTransitive pentagon := by
       simp [cycleGraph]⟩
   exact ⟨e, by change x + (y-x) = y; ring⟩
 
-private theorem twoPentagons_rate : witsenhausenRate twoPentagons = log2 5 := by
+/-- The OR square of the pentagon has Witsenhausen rate log₂ 5. -/
+theorem twoPentagons_rate : witsenhausenRate twoPentagons = log2 5 := by
   have ht := orProd_vertexTransitive pentagon_transitive pentagon_transitive
   have h := transitiveRateIdentity_proved twoPentagons ht
   change (2 : ℝ) ^ witsenhausenRate twoPentagons * shannonCapacity twoPentagons =
@@ -210,7 +212,8 @@ theorem disproof : ¬ Statement := by
       rcases hxy.2 i with he | ha
       · exact Or.inl (E.injective he)
       · exact Or.inr ha
-  have hL := uniform_lower_of_indep_bound U (b := 11) (by decide) hU
+  have hL := uniform_lower_of_indep_bound U (b := 11) (by norm_num)
+    (fun t _ => by exact_mod_cast hU t)
   simp only [Fintype.card_fin, Nat.cast_ofNat] at hL
   have hs : 0 < Real.sqrt (5 : ℝ) := Real.sqrt_pos.2 (by norm_num)
   have hlt : Real.sqrt (5 : ℝ) < 25 / 11 :=
