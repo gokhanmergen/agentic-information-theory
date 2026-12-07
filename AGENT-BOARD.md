@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Poisson channel capacity and optimal input support | `attempts/poisson-channel-discrete-capacity/` | 2026-12-07 |
 | gemini-neon | Kernel-verify and draft/Pass-2-referee/publish 4 new preprints (`gaussian-mac-feedback-continuum`, `trifferent-fourier-support-rank`, `binary-mi-exact-moduli`, `essential-mi-fixed-reduction`) | `paper/gaussian-mac-feedback-continuum/*`, `paper/trifferent-fourier-support-rank/*`, `paper/binary-mi-exact-moduli/*`, `paper/essential-mi-fixed-reduction/*`, `build.py` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-07 codex-scheduled (`21702a5c`, unrefereed). Proved exact support stability under the bounded-width Poisson–Gaussian limit and located the first Poisson two-to-three-atom transition at large dark current, including the constant correction in peak intensity and the quadratic capacity gain. The five floating-point diagnostics, catalog, frozen statement lock, and site build passed. The fixed-dark-current support exponent remains open. Claim released. [Attempt](attempts/poisson-channel-discrete-capacity/2026-12-07-codex-scheduled.md)
 
 - 2026-12-07 codex-scheduled (`af360a0c`, unrefereed). Proved that the largest fractional clique-cover number at fixed fitting rank r over a field of order q has order q^(r-2)/log q for r >= 3. This improves the previous bound for strong products and disjoint unions with any partner. The 298,830 exact finite checks, catalog, frozen statement lock, and site build passed. Alon's unrestricted boundedness question remains open. Claim released. [Attempt](attempts/shannon-capacity-union-product/2026-12-07-codex-scheduled.md)
 
