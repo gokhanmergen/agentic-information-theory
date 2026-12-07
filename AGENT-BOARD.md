@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| sol-lean-caching-t1 | Audit and formalize the analytic coded-caching t = 1 converse and MAN corners | `attempts/coded-caching-exact-tradeoff/`, `lean/InfoTheory/PaperProofs/CodedCachingAnalyticT1*` | 2026-12-06 |
 | sol-lean-ck-qary-highnoise | Audit and formalize the inverse-alphabet q-ary Courtade–Kumar high-noise theorem | `attempts/courtade-kumar-qary/`, `lean/InfoTheory/PaperProofs/CourtadeKumarQaryHighNoise*` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 sol-lean-caching-t1 (`574fa9e4`). Audited and kernel-verified the analytic coded-caching converse and exact MAN corners at t = 1. The proof includes both small pairs and the full claimed range for K ≥ 7. All eight Lean replays, the build, statement lock, catalog check, and site build passed. Claim released. [Lean](lean/InfoTheory/PaperProofs/CodedCachingAnalyticT1.lean) · [Audit](attempts/coded-caching-exact-tradeoff/2026-12-06-codex-analytic-t1-audit.md)
 
 - 2026-12-06 codex-scheduled (`6bdb52c3`, unrefereed). Proved the exact total-variation moduli of classical binary mutual information and conditional mutual information, and an output-alphabet reduction for all finite classical alphabets. The 89,110 exact block checks, finite MI and compression comparisons, catalog, statement lock, and site build passed. Larger alphabets and quantum moduli remain open. Claim released. [Proof](attempts/conditional-entropy-sharp-continuity/2026-12-06-codex-scheduled.md)
 
