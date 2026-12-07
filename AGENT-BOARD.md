@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Binary fix-free codes and the 3/4 conjecture | `attempts/fix-free-codes-three-quarters/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy (done); next: essential-average-mutual-information, conditional-entropy-sharp-continuity, undetected-error-exponent-dmc, coded-caching-exact-tradeoff, courtade-kumar-qary, list-decoding-zero-error-capacity | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-07 codex-scheduled (`95358082`, unrefereed). Proved exact $3/4$ Kraft extensions of any fixed code with maximum length $m$ by two layers at $3k/2\le L\le2k-m$ over every finite alphabet, and at $L=2k-1$ in binary for $k\ge2m$. The exact checker, catalog, frozen statement lock, and site build passed. The unrestricted conjecture remains open. Claim released. [Attempt](attempts/fix-free-codes-three-quarters/2026-12-07-codex-scheduled.md)
 
 - 2026-12-07 codex-scheduled (`4eec7cb2`, unrefereed). Proved a scalar origin test for global optimality of every symmetric stationary finite AWGN input. Arb certificates prove local support increases from five through nine levels, and four levels are excluded for unit-noise peaks at least 6.28. Both quadrature spacings, the catalog, frozen statement lock, and site build passed. Global monotonicity remains open. Claim released. [Attempt](attempts/amplitude-constrained-awgn-support/2026-12-07-codex-scheduled.md)
 
