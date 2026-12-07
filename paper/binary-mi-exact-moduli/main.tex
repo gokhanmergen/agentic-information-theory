@@ -2,14 +2,15 @@
 \usepackage{newtxtext}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{booktabs}
+\usepackage{cite}
 \usepackage{xcolor}
 \PassOptionsToPackage{hyphens}{url}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 \hypersetup{
-  pdftitle={Exact Continuity Moduli for Binary Mutual Information and Conditional Mutual Information},
+  pdftitle={Exact Continuity Moduli of Classical Mutual Information: Binary and Perfect-Square Alphabets},
   pdfauthor={G\"okhan Mergen},
   pdfsubject={Information Theory Preprint},
-  pdfkeywords={Conditional mutual information, continuity bounds, mutual information, output compression, rational envelope, total variation distance}
+  pdfkeywords={Mutual information, conditional mutual information, continuity bounds, total variation distance, data processing, Lagrangian certificate, output compression}
 }
 
 \newtheorem{theorem}{Theorem}
@@ -17,6 +18,7 @@
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
 \newtheorem{remark}{Remark}
+\newtheorem{conjecture}{Conjecture}
 
 \setlength{\emergencystretch}{2em}
 
@@ -26,95 +28,108 @@
 \newcommand{\cZ}{\mathcal{Z}}
 \newcommand{\RR}{\mathbb{R}}
 
-\title{Exact Continuity Moduli for Binary Mutual Information and Conditional Mutual Information}
+\title{Exact Continuity Moduli of Classical Mutual Information: Binary and Perfect-Square Alphabets}
 
 \author{%
   G\"okhan Mergen\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
-The research, drafting and checking were carried out by AI agents under human direction; the results
-identified in the text as formally verified are validated by Lean~4 proofs, and all proofs
-were cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/binary-mi-exact-moduli.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
+Prepared with the assistance of AI research agents; the numbered results are validated by Lean~4
+proofs and cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/binary-mi-exact-moduli.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape Draft of December~7, 2026} % PAPER-DATE
 }
 
 \begin{document}
 
-\markboth{Exact Continuity Moduli for Binary MI and CMI}{Exact Continuity Moduli for Binary MI and CMI}
+\markboth{Exact Continuity Moduli of Mutual Information}{Exact Continuity Moduli of Mutual Information}
 
 \maketitle
 \thispagestyle{plain}
 
 \begin{abstract}
-We determine the exact uniform continuity moduli of classical binary mutual information (MI) and conditional mutual information (CMI) under total variation distance, and establish a general finite-alphabet attainment theorem for every fixed smaller alphabet size $d \ge 1$. First, we prove an output-compression lemma for arbitrary pairs of nonnegative finite tables: splitting each column's excess mass proportionally to its common part and merging onto the input alphabet produces a pair on $[d] \times [d]$ with the first table diagonal, identical row marginals, weakly larger overlap, and weakly larger signed homogeneous MI gap. Combined with a three-weight linear-programming pivot on the conditioning alphabet, this shows that for all $d \ge 1$ and $\varepsilon \ge 0$, the unrestricted MI modulus is attained on $[d] \times [d]$ (with the first law diagonal) and the CMI modulus is attained on $[d] \times [d] \times [3]$. Second, for $d = 2$ we prove an open conjecture for the exact binary MI modulus: it equals $1$ bit for $\varepsilon \ge \sqrt{2}-1$, and for $0 < \varepsilon < \sqrt{2}-1$ equals $2(h(p)-h(b)) + p\,h(\varepsilon/p) + \varepsilon$ bits, where $b \in (0, 1/2)$ is the unique root of $b^3 + (\varepsilon/2 - 1)b^2 - (\varepsilon/2)b + \varepsilon/4 = 0$ and $p = b + \varepsilon/2$, expanding as $h(\varepsilon) + \varepsilon - (\ln 2)^{-1}\varepsilon^{3/2} + O(\varepsilon^2)$. Third, via a homogeneous block-tangent inequality proved through an explicit rational parametrization of the stationary branch, we establish the exact binary CMI modulus: $(1+\varepsilon)h(2\varepsilon/(1+\varepsilon)) - \varepsilon$ bits on $[0, 1/3]$ and $1$ bit for $\varepsilon \ge 1/3$, expanding as $2h(\varepsilon) - 3\varepsilon + O(\varepsilon^2)$.
+We determine exact uniform continuity moduli of classical mutual information under total variation distance, that is, the largest change of $I(X;Y)$ between two joint distributions at total variation distance at most $\varepsilon$ when the smaller alphabet has $d$ letters and the other alphabet is unrestricted. First, for every $d$, an output-compression argument shows that this modulus and its conditional analogue are attained on $d\times d$ and $d\times d\times 3$ alphabets, with the first distribution diagonal. Second, for $d=2$ we determine both moduli exactly: with $h$ the binary entropy function, the mutual-information modulus is given by the root of an explicit cubic, equals $h(\varepsilon)+\varepsilon-\varepsilon^{3/2}/\ln 2+O(\varepsilon^2)$, and saturates at one bit for $\varepsilon\ge\sqrt2-1$, while the conditional modulus equals $(1+\varepsilon)h(2\varepsilon/(1+\varepsilon))-\varepsilon$ for $\varepsilon\le1/3$. Third, as our main new result, we settle every perfect-square alphabet size: for $d=k^2$ with $k\ge2$ the modulus equals $2h(\varepsilon)+2\varepsilon\log_2(k-1)$ bits for all $0\le\varepsilon\le1-1/k$. This closes a linear gap of $2\varepsilon\log_2(k/(k-1))$ between the best previous bounds; for $d=4$ the modulus is exactly $2h(\varepsilon)$. The proof applies data processing to the statistic $X\cdot\mathbf{1}\{X=Y\}$, which is lossless at the extremal block distributions, and closes with a separable Lagrangian certificate whose per-letter values balance precisely when $d$ is a perfect square. The same certificate yields explicit bounds with a negative linear term for non-square sizes such as $d=3$, where the exact modulus remains open. All numbered results are machine-checked in Lean~4.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Conditional mutual information, continuity bounds, mutual information, output compression, rational envelope, total variation distance.
+Mutual information, conditional mutual information, continuity bounds, total variation distance, data processing, Lagrangian certificate.
 \end{IEEEkeywords}
 
 \section{Introduction}\label{sec:intro}
 
-\IEEEPARstart{S}{harp} uniform continuity bounds for information measures under total variation (TV) and trace distance are fundamental tools in Shannon theory. Following Fannes's inequality~\cite{Fannes73}, the exact continuity modulus of unconditional entropy on a $d$-letter alphabet was determined by Zhang~\cite{Zhang07} and Audenaert~\cite{Audenaert07} (see also Ho and Yeung~\cite{HY10}): $h(\varepsilon) + \varepsilon\log_2(d-1)$ for $\varepsilon \le 1 - 1/d$ and $\log_2 d$ thereafter, where $h(u) := -u\log_2 u - (1-u)\log_2(1-u)$ is the binary Shannon entropy in bits. For conditional entropy without marginal constraints, the Alicki--Fannes--Winter almost-affinity method~\cite{AF04,Winter16} (developed further by Shirokov~\cite{Shirokov17,Shirokov23} and Bluhm \emph{et al.}~\cite{BCGP23}) was sharpened to the exact classical modulus $h(\varepsilon) + \varepsilon\log_2(d-1)$ by Alhejji and Smith~\cite{AS20} and lifted to classical--quantum states by Wilde~\cite{Wilde20}, alongside recent integral-representation and fundamental-inequality approaches~\cite{BLT25,ABDJCG25}.
+\IEEEPARstart{U}{niform} continuity bounds for information measures under total variation (TV) or trace distance are basic tools in Shannon theory, used in converse proofs, in estimation, and in capacity continuity arguments. Following Fannes~\cite{Fannes73}, the exact continuity modulus of the entropy of a $d$-letter distribution was determined by Zhang~\cite{Zhang07} and Audenaert~\cite{Audenaert07} (see also Ho and Yeung~\cite{HY10} and Sason~\cite{Sason13}): it equals $h(\varepsilon)+\varepsilon\log_2(d-1)$ for $\varepsilon\le 1-1/d$ and $\log_2 d$ thereafter, where $h(u):=-u\log_2u-(1-u)\log_2(1-u)$ is the binary entropy. For conditional entropy, the Alicki--Fannes--Winter method~\cite{AF04,Winter16}, refined by Shirokov~\cite{Shirokov17,Shirokov23} and by Bluhm \emph{et al.}~\cite{BCGP23}, gives dimension-free bounds in the conditioning system, and Alhejji and Smith~\cite{AS20} proved that the classical modulus is again $h(\varepsilon)+\varepsilon\log_2(d-1)$. Wilde~\cite{Wilde20} extended this to classical--quantum states. Integral-representation and fundamental-inequality methods~\cite{BLT25,ABDJCG25} settled the equal-marginal quantum case, and Berta \emph{et al.}~\cite{BCKLZ26} have recently announced the sharp fully quantum conditional-entropy bound.
 
-In contrast, the \emph{exact} unrestricted continuity moduli of classical mutual information (MI) and conditional mutual information (CMI),
+For mutual information (MI) and conditional mutual information (CMI) the exact moduli
 \begin{align}
-  M_d(\varepsilon) &\;:=\; \sup\bigl\{\,|I(X;Y)_P - I(X;Y)_Q| : |\cX| = d,\ |\cY| < \infty,\ \TV(P, Q) \le \varepsilon\,\bigr\}, \label{eq:mi-mod}\\
-  M_d^{\mathrm{c}}(\varepsilon) &\;:=\; \sup\bigl\{\,|I(X;Y\mid Z)_P - I(X;Y\mid Z)_Q| : |\cX| = d,\ |\cY|, |\cZ| < \infty,\ \TV(P, Q) \le \varepsilon\,\bigr\}, \label{eq:cmi-mod}
+  M_d(\varepsilon) &:= \sup\bigl\{|I(X;Y)_P-I(X;Y)_Q| : \min(|\cX|,|\cY|)=d,\ \TV(P,Q)\le\varepsilon\bigr\}, \label{eq:mi-mod}\\
+  M_d^{\mathrm c}(\varepsilon) &:= \sup\bigl\{|I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q| : \min(|\cX|,|\cY|)=d,\ \TV(P,Q)\le\varepsilon\bigr\}, \label{eq:cmi-mod}
 \end{align}
-are substantially subtler because neither marginal is fixed and the output alphabet $\cY$ and conditioning alphabet $\cZ$ are unrestricted. (By $(X, Y)$-symmetry and zero-padding, requiring $|\cX| = d$ with finite $\cY$ gives the exact same suprema as $\min(|\cX|, |\cY|) = d$.) In a companion study~\cite{Mergen26MI}, we determined the exact saturation thresholds $\varepsilon_{\mathrm{sat}}^{\mathrm{MI}}(2) = \sqrt{2}-1$ and $\varepsilon_{\mathrm{sat}}^{\mathrm{CMI}}(2) = 1/3$, constructed candidate attaining families on $[2]\times[2]$ and $[2]\times[2]\times[2]$, proved the loose upper envelopes
-\begin{equation}\label{eq:prior-bounds}
-  M_2(\varepsilon) \;\le\; \min\bigl(1,\, h(\varepsilon) + \varepsilon\bigr) \quad (\varepsilon \in [0, 1]), \qquad
-  M_2^{\mathrm{c}}(\varepsilon) \;\le\; \min\bigl(1,\, 2h(\varepsilon)\bigr) \quad (\varepsilon \in [0, 1/2]),
-\end{equation}
-and conjectured (Conjecture~1 of~\cite{Mergen26MI}) that the explicit cubic family achieves $M_2(\varepsilon)$ for every $\varepsilon \in (0, \sqrt{2}-1]$.
+with the suprema over all finite alphabets $\cX,\cY$ (and $\cZ$) and all pairs of joint laws, are harder to obtain. Neither marginal is fixed, the larger alphabet is unrestricted, and $I=H(X)-H(X\mid Y)$ is a difference of two terms whose extremal pairs are different, so applying the entropy and conditional-entropy moduli separately is not sharp. In the concluding discussion of~\cite{BLT25}, Berta, Lami and Tomamichel asked whether a bound of the form $h(\varepsilon)+\varepsilon\log(\min(|A|,|B|)^2-1)$ might hold for small $\varepsilon$, and noted that the question appeared open even classically.
 
-This note resolves both binary continuity problems completely and establishes a general alphabet-reduction and attainment theorem valid for every $d \ge 1$ (summarized quantitatively in Table~\ref{tab:summary}):
+\subsection{Prior Results and the Gap}
+
+The strongest previously known bounds are as follows. Shirokov~\cite{Shirokov17} proved $|I(A{:}B\mid C)_\rho-I(A{:}B\mid C)_\sigma|\le 2\varepsilon\log_2 d+2g(\varepsilon)$ for quantum states, with $g(\varepsilon)=(1+\varepsilon)h(\varepsilon/(1+\varepsilon))$ and $d=\min(\dim A,\dim B)$; its leading linear term is attained by quantum states. Classically, writing $I(X;Y)=H(X)-H(X\mid Y)$ and applying the entropy and conditional-entropy moduli~\cite{Zhang07,AS20} gives $2h(\varepsilon)+2\varepsilon\log_2(d-1)$. In a companion study~\cite{Mergen26MI} we proved the classical bound $M_d(\varepsilon),M_d^{\mathrm c}(\varepsilon)\le\min(\log_2 d,\,2h(\varepsilon)+\varepsilon\log_2 d)$, the binary bounds $M_2(\varepsilon)\le h(\varepsilon)+\varepsilon$ and $M_2^{\mathrm c}(\varepsilon)\le 2h(\varepsilon)$, the exact saturation thresholds, and the block lower bound
+\begin{equation}\label{eq:block-lower}
+  M_d(\varepsilon)\;\ge\;2h(\varepsilon)+\varepsilon\log_2\frac{(k-1)(d-k)}{k}\qquad(2\le k\le d-1,\ 0\le\varepsilon\le 1),
+\end{equation}
+which refutes the Berta--Lami--Tomamichel form classically for every $d\ge3$. For $d\ge 3$ this left a gap of order $\varepsilon$ between the upper bound $2h(\varepsilon)+\varepsilon\log_2 d$ and the best block value $2h(\varepsilon)+\varepsilon\log_2 C_d$, where $C_d:=\max_{2\le k\le d-1}(k-1)(d-k)/k$. For $d=k^2$ one has $C_d=(k-1)^2$, and the gap is $2\varepsilon\log_2\frac{k}{k-1}$, for instance $2\varepsilon$ bits at $d=4$. For $d=2$ the exact moduli were open; the binary MI case was stated as a conjecture in~\cite{Mergen26MI}.
+
+\subsection{Contributions}
+
 \begin{enumerate}
-  \item \textbf{Output compression and finite-alphabet attainment (Lemma~\ref{lem:compression} and Theorem~\ref{thm:attainment}):} For every integer $d \ge 1$ and every pair of nonnegative tables $(P, Q)$ on $[d] \times [m]$, there exists a compressed pair $(\tilde P, \tilde Q)$ on $[d] \times [d]$ with $\tilde P$ diagonal, identical row marginals, weakly larger pointwise overlap, and weakly larger signed homogeneous MI gap. Combined with a three-weight linear-programming pivot on $\cZ$, this proves that $M_d(\varepsilon)$ is attained on $[d] \times [d]$ (with $P$ diagonal) and $M_d^{\mathrm{c}}(\varepsilon)$ is attained on $[d] \times [d] \times [3]$ for every $d \ge 1$ and $\varepsilon \ge 0$.
-  \item \textbf{Exact binary MI modulus (Theorem~\ref{thm:binary-mi}):} We confirm Conjecture~1 of~\cite{Mergen26MI}. For $0 < \varepsilon < \sqrt{2}-1$, $M_2(\varepsilon) = 2(h(p) - h(b)) + p\,h(\varepsilon/p) + \varepsilon$ bits, where $t := \varepsilon/2$, $b \in (t, \frac{1}{2}-t)$ is the unique root of $b^3 + (t-1)b^2 - t b + t/2 = 0$, and $p := b + t$; for $\varepsilon \ge \sqrt{2}-1$, $M_2(\varepsilon) = 1$. As $\varepsilon \downarrow 0$,
-  \[
-    M_2(\varepsilon) \;=\; h(\varepsilon) + \varepsilon - \frac{1}{\ln 2}\varepsilon^{3/2} + O(\varepsilon^2),
-  \]
-  pinning down the exact $-(\ln 2)^{-1}\varepsilon^{3/2}$ deficit relative to~\eqref{eq:prior-bounds}.
-  \item \textbf{Exact binary CMI modulus (Theorem~\ref{thm:binary-cmi}):} For $0 \le \varepsilon \le 1/3$,
-  \[
-    M_2^{\mathrm{c}}(\varepsilon) \;=\; (1 + \varepsilon)\,h\!\left(\frac{2\varepsilon}{1 + \varepsilon}\right) - \varepsilon \quad\text{bits},
-  \]
-  and $M_2^{\mathrm{c}}(\varepsilon) = 1$ bit for $\varepsilon \ge 1/3$. As $\varepsilon \downarrow 0$,
-  \[
-    M_2^{\mathrm{c}}(\varepsilon) \;=\; 2h(\varepsilon) - 3\varepsilon + O(\varepsilon^2) \;=\; 2\varepsilon\log_2\!\frac{1}{\varepsilon} + \left(\frac{2}{\ln 2} - 3\right)\varepsilon + O(\varepsilon^2),
-  \]
-  strictly improving the loose bound $2h(\varepsilon)$ of~\eqref{eq:prior-bounds} and the Alhejji--Smith triangle bound by $-3\varepsilon + O(\varepsilon^2)$ for every $\varepsilon \in (0, 1/3)$.
+\item \textbf{Finite-alphabet attainment for every $d$} (Lemma~\ref{lem:compression}, Theorem~\ref{thm:attainment}). An output-compression lemma for arbitrary nonnegative tables shows that $M_d(\varepsilon)$ is attained on $[d]\times[d]$ with the first law diagonal, and a three-weight pivot shows that $M_d^{\mathrm c}(\varepsilon)$ is attained on $[d]\times[d]\times[3]$.
+\item \textbf{Exact binary moduli} (Theorems~\ref{thm:binary-mi} and~\ref{thm:binary-cmi}). $M_2(\varepsilon)$ is given by the root of an explicit cubic for $0<\varepsilon<\sqrt2-1$ and equals $h(\varepsilon)+\varepsilon-\varepsilon^{3/2}/\ln2+O(\varepsilon^2)$; $M_2^{\mathrm c}(\varepsilon)=(1+\varepsilon)h\bigl(\tfrac{2\varepsilon}{1+\varepsilon}\bigr)-\varepsilon$ on $[0,1/3]$. This confirms the conjecture of~\cite{Mergen26MI}.
+\item \textbf{Exact modulus for every perfect-square alphabet size} (Theorem~\ref{thm:square}). For $d=k^2$, $k\ge2$, and $0\le\varepsilon\le1-1/k$,
+\[
+  M_{k^2}(\varepsilon)\;=\;2h(\varepsilon)+2\varepsilon\log_2(k-1).
+\]
+In particular $M_4(\varepsilon)=2h(\varepsilon)$ on $[0,1/2]$ and $M_9(\varepsilon)=2h(\varepsilon)+2\varepsilon$ on $[0,2/3]$ (Corollary~\ref{cor:small-squares}). These are the first exact MI moduli for any $d\ge3$, and they hold on the whole range below saturation, not only to first order.
+\item \textbf{A separable certificate method} (Lemma~\ref{lem:dpi}, Lemma~\ref{lem:psi}, Proposition~\ref{prop:vector}). We reduce the MI gap, by data processing to the statistic $X\cdot\mathbf 1\{X=Y\}$, to a finite-dimensional vector inequality and prove the latter with explicit per-letter Lagrange multipliers. The vector inequality holds on every alphabet size and gives an explicit correction $-(k^2-d)\varepsilon/(k(k-1))$ nats for $d<k^2$.
 \end{enumerate}
+
+\subsection{Positioning}
+
+\emph{Strongest prior result.} For $d\ge3$, the best upper bound was $\min(\log_2 d,\,2h(\varepsilon)+\varepsilon\log_2 d)$~\cite{Mergen26MI} (Shirokov's bound~\cite{Shirokov17} and the doubled Alhejji--Smith bound are weaker classically), with the block lower bound~\eqref{eq:block-lower}. For $d=2$ the best bounds were $h(\varepsilon)+\varepsilon$ (MI) and $2h(\varepsilon)$ (CMI).
+
+\emph{Barrier.} Coupling and almost-convexity arguments bound $H(X)$ and $H(X\mid Y)$ separately, or bound the gap through a single mixture parameter, and lose a linear term because the two entropies are extremized by different pairs. A direct optimization is blocked by the unrestricted output alphabet, by the lack of concavity of the MI gap, and, for CMI, by unequal masses across conditioning slices.
+
+\emph{New ingredients.} (i) Output compression reduces every problem to a compact one on $[d]\times[d]$ with $P$ diagonal. (ii) For $d=2$, a cubic stationarity condition and a rational parametrization of a stationary branch give exact envelopes. (iii) For $d=k^2$, data processing to $X\cdot\mathbf 1\{X=Y\}$ is lossless at the extremal block pair, because there the likelihood ratio of $Q$ against the product of its marginals is constant on each fibre of the statistic. The resulting vector problem admits a separable Lagrangian certificate in which every letter has the same maximal value. This balance holds exactly when $d-k=k(k-1)$, that is, when $d=k^2$.
+
+\emph{Sharpness.} The binary and square-alphabet results are exact. For non-square $d\ge3$ the exact modulus remains open; Section~\ref{sec:nonsquare} records the best bounds we can prove and a conjecture for $d=3$.
 
 \begin{table}[!t]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{Exact Binary Continuity Moduli and General-$d$ Attainment vs.\ Prior Sharpest Bounds (in Bits)}
+\caption{Continuity Moduli of Classical MI and CMI (Bits): Prior Bounds and Exact Values}
 \label{tab:summary}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Quantity & Prior Sharpest Upper Bound & Exact Result (This Work) & Saturation / Support \\
+Quantity & Prior upper bound & Exact value (this work) & Range \\
 \midrule
-Binary MI $M_2(\varepsilon)$ & $\min(1, h(\varepsilon) + \varepsilon)$~\cite{Mergen26MI} & $h(\varepsilon) + \varepsilon - \frac{1}{\ln 2}\varepsilon^{3/2} + O(\varepsilon^2)$ (Thm.~\ref{thm:binary-mi}) & $\varepsilon \ge \sqrt{2}-1$ \\
-Binary CMI $M_2^{\mathrm{c}}(\varepsilon)$ & $\min(1, 2h(\varepsilon))$~\cite{AS20,Mergen26MI} & $(1+\varepsilon)h(\frac{2\varepsilon}{1+\varepsilon}) - \varepsilon = 2h(\varepsilon) - 3\varepsilon + O(\varepsilon^2)$ (Thm.~\ref{thm:binary-cmi}) & $\varepsilon \ge 1/3$ \\
-General $M_d, M_d^{\mathrm{c}}$ & Unbounded $|\cY|, |\cZ|$ & Attained on $[d]\times[d]$ and $[d]\times[d]\times[3]$ (Thm.~\ref{thm:attainment}) & All $d \ge 1, \varepsilon \ge 0$ \\
+$M_2(\varepsilon)$ & $h(\varepsilon)+\varepsilon$~\cite{Mergen26MI} & $h(\varepsilon)+\varepsilon-\frac{\varepsilon^{3/2}}{\ln 2}+O(\varepsilon^2)$ (Thm.~\ref{thm:binary-mi}) & $\varepsilon<\sqrt2-1$ \\
+$M_2^{\mathrm c}(\varepsilon)$ & $2h(\varepsilon)$~\cite{Mergen26MI} & $(1+\varepsilon)h(\frac{2\varepsilon}{1+\varepsilon})-\varepsilon$ (Thm.~\ref{thm:binary-cmi}) & $\varepsilon\le 1/3$ \\
+$M_4(\varepsilon)$ & $2h(\varepsilon)+2\varepsilon$~\cite{Mergen26MI} & $2h(\varepsilon)$ (Cor.~\ref{cor:small-squares}) & $\varepsilon\le1/2$ \\
+$M_9(\varepsilon)$ & $2h(\varepsilon)+\varepsilon\log_2 9$~\cite{Mergen26MI} & $2h(\varepsilon)+2\varepsilon$ (Cor.~\ref{cor:small-squares}) & $\varepsilon\le2/3$ \\
+$M_{k^2}(\varepsilon)$ & $2h(\varepsilon)+2\varepsilon\log_2 k$~\cite{Mergen26MI} & $2h(\varepsilon)+2\varepsilon\log_2(k-1)$ (Thm.~\ref{thm:square}) & $\varepsilon\le1-\frac1k$ \\
+$M_d,M_d^{\mathrm c}$, all $d$ & unrestricted $|\cY|,|\cZ|$ & attained on $[d]^2$ and $[d]^2\times[3]$ (Thm.~\ref{thm:attainment}) & $\varepsilon\ge0$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-A notable analytical feature of the CMI converse (Lemma~\ref{lem:cmi-tangent}) is that direct raywise concavity fails on the nonnegative-determinant domain of $2\times 2$ tables: along rays $t = c z$, the second derivative of the penalized symmetric cost has the sign of $c(1+2c)z - 1$, which can be positive while $c^2 z \le 1$. Moreover, the attaining CMI family relies fundamentally on \emph{unequal} conditional block masses across $Z \in \{0, 1\}$. We handle both phenomena simultaneously by proving an exact homogeneous block-tangent inequality for pairs of unequal-mass $2\times 2$ tables via an explicit rational parametrization of the stationary branch, bypassing the implicit function theorem altogether.
+\subsection{Organization}
 
-\section{Output Compression and Finite-Alphabet Attainment}\label{sec:compression}
+Section~\ref{sec:compression} sets notation and proves output compression and attainment. Sections~\ref{sec:binary-mi} and~\ref{sec:binary-cmi} treat $d=2$. Section~\ref{sec:square} proves the perfect-square theorem. Section~\ref{sec:nonsquare} discusses non-square sizes, and Section~\ref{sec:discussion} concludes. Routine calculations are in the Appendices.
 
-All main continuity moduli are measured in \emph{bits} ($\log_2$), while intermediate calculus bounds in Sections~\ref{sec:binary-mi} and~\ref{sec:binary-cmi} use \emph{nats} ($\ln$) with subscript $\mathrm{nat}$. Let $\eta_2(x) := -x\log_2 x$ and $\eta(x) := -x\ln x$ for $x > 0$ (with $\eta_2(0) = \eta(0) := 0$). For a finite nonnegative vector $v = (v_1, \dots, v_k) \in \RR_{\ge 0}^k$ with mass $S := \sum_{j=1}^k v_j$, define its \emph{homogeneous Shannon entropy} (in bits) by
+\section{Notation, Output Compression, and Attainment}\label{sec:compression}
+
+All moduli are in \emph{bits}; some intermediate calculus is in \emph{nats}, marked by the subscript $\mathrm{nat}$ (so $h_{\mathrm{nat}}=(\ln2)h$). Let $\eta_2(x):=-x\log_2x$ and $\eta(x):=-x\ln x$ for $x>0$, with $\eta_2(0)=\eta(0):=0$. The total variation distance is $\TV(P,Q):=\frac12\sum|P-Q|$. By symmetry in $(X,Y)$ and zero padding, the condition $\min(|\cX|,|\cY|)=d$ in~\eqref{eq:mi-mod} and~\eqref{eq:cmi-mod} can be replaced by $|\cX|=d$ with $\cY$ arbitrary finite. Since the feasible sets grow with $\varepsilon$ and every gap is at most $\log_2 d$, both moduli are nondecreasing in $\varepsilon$ and bounded by $\log_2 d$. For a diagonal law $P=\operatorname{diag}(p)$ one has $I(X;Y)_P=H(p)$.
+
+For a nonnegative vector $v\in\RR_{\ge0}^k$ with mass $S:=\sum_jv_j$, define its \emph{homogeneous entropy}
 \begin{equation}\label{eq:hom-ent}
-  G(v) \;:=\; \sum_{j=1}^k \eta_2(v_j) - \eta_2(S) \;=\; S\,H\!\left(\frac{v}{S}\right) \;\ge\; 0
+  G(v):=\sum_{j=1}^k\eta_2(v_j)-\eta_2(S)=S\,H(v/S)\ \ge 0
 \end{equation}
-(taking $G(0) := 0$), and set $G_{\mathrm{nat}}(v) := (\ln 2)\,G(v)$. Note two elementary properties of $G$: (i) \emph{monotonicity}, $0 \le v \le w \implies G(v) \le G(w)$ (since $x \mapsto \eta_2(x) - \eta_2(x + c)$ is increasing for $c \ge 0$), and (ii) \emph{superadditivity}, $G(v) + G(w) \le G(v + w)$ for all $v, w \in \RR_{\ge 0}^k$ (concavity of Shannon entropy in homogeneous form). For a nonnegative table $A \in \RR_{\ge 0}^{d \times m}$ with row sums $r_x(A) := \sum_{y=1}^m A_{xy}$ and columns $A_{\cdot y}$, define its \emph{homogeneous mutual information} (in bits) by
+(with $G(0):=0$), and $G_{\mathrm{nat}}:=(\ln2)G$. $G$ is \emph{monotone} ($0\le v\le w\Rightarrow G(v)\le G(w)$, since $x\mapsto\eta_2(x)-\eta_2(x+c)$ is increasing for $c\ge0$) and \emph{superadditive} ($G(v)+G(w)\le G(v+w)$, by concavity of entropy in homogeneous form). For a nonnegative table $A\in\RR_{\ge0}^{d\times m}$ with row sums $r(A)$ and columns $A_{\cdot y}$, the \emph{homogeneous mutual information} is
 \begin{equation}\label{eq:hom-mi}
-  J(A) \;:=\; G\bigl(r(A)\bigr) - \sum_{y=1}^m G(A_{\cdot y}) \;\ge\; 0,
+  J(A):=G\bigl(r(A)\bigr)-\sum_{y=1}^mG(A_{\cdot y})\ \ge 0,
 \end{equation}
-and set $J_{\mathrm{nat}}(A) := (\ln 2)\,J(A)$ in nats. If $A$ is a probability law ($\sum A = 1$), then $J(A) = I(X;Y)_A$ in bits; for $P_{XYZ}$ with slices $P^{(z)}_{xy} := P_{XYZ}(x,y,z)$, $I(X;Y\mid Z)_P = \sum_z J(P^{(z)})$. The \emph{pointwise overlap} of two nonnegative tables $P, Q \in \RR_{\ge 0}^{d \times m}$ is $\omega(P, Q) := \sum_{x,y} \min(P_{xy}, Q_{xy})$; when both are probability laws, $\TV(P, Q) = 1 - \omega(P, Q)$.
+and $J_{\mathrm{nat}}:=(\ln2)J$. If $\sum A=1$ then $J(A)=I(X;Y)_A$; for $P_{XYZ}$ with slices $P^{(z)}_{xy}:=P_{XYZ}(x,y,z)$, $I(X;Y\mid Z)_P=\sum_zJ(P^{(z)})$. The \emph{overlap} of two nonnegative tables is $\omega(P,Q):=\sum_{x,y}\min(P_{xy},Q_{xy})$; for probability laws, $\TV(P,Q)=1-\omega(P,Q)$.
 
 \begin{lemma}[Output Compression for Nonnegative Tables]\label{lem:compression}
 Let $d, m \ge 1$ be integers, and let $P, Q \in \RR_{\ge 0}^{d \times m}$ be arbitrary nonnegative tables. For each column $y \in [m]$, decompose $Q_{\cdot y} = M_y + B_y$ where $M_y(x) := \min(P_{xy}, Q_{xy}) \ge 0$ and $B_y(x) := Q_{xy} - M_y(x) \ge 0$, with common column mass $m_y := \sum_{x=1}^d M_y(x)$. Define weights $w_y(u) := M_y(u)/m_y$ if $m_y > 0$ and $w_y(u) := \mathbf{1}_{u = 1}$ if $m_y = 0$, and form the compressed tables $\tilde P, \tilde Q \in \RR_{\ge 0}^{d \times d}$ by
@@ -257,21 +272,8 @@ and direct polynomial expansion yields the exact factorization
 \end{equation}
 At $b_0 := y_0 + t$, the defining quadratic $y_0(1 - y_0 - 2t) = t^2$ rewrites as $b_0^2 = b_0 - t$, whence $f_t(b_0) = t(\frac{1}{2} - t - b_0) > 0$. Because $f_t$ is strictly decreasing on $[0, 1/2]$ with unique root $b \in (b_0, \frac{1}{2}-t)$, putting $y^* := b - t \in (y_0, \frac{1}{2}-\varepsilon)$ yields $\Phi'(y) \ge 0$ on $(y_0, y^*]$ and $\Phi'(y) \le 0$ on $[y^*, \frac{1}{2}-\varepsilon)$, so $\Phi(y) \le \Phi(y^*)$ on $[y_0, \frac{1}{2}-\varepsilon]$. Dividing by $\ln 2$ proves~\eqref{eq:mi-exact}.
 
-\emph{Step 4 (Small-$\varepsilon$ expansion):} Let $t = \varepsilon/2 \downarrow 0$, $b = b(\varepsilon)$, and $p = b + t$. From $f_t(b) = 0$ we have $b^2(1 - b - t) = t(1/2 - b)$, which implies $b = \frac{1}{2}\sqrt{\varepsilon} + O(\varepsilon)$ and $p = \frac{1}{2}\sqrt{\varepsilon} + O(\varepsilon)$. Set $w(u) := (1 - u)\ln(1 - u)$ for $u < 1$. Direct algebraic regrouping of~\eqref{eq:mi-exact} minus $h(\varepsilon) + \varepsilon$ cancels all $\ln p$ and $\ln \varepsilon$ singularities identically:
-\begin{align}
-  (\ln 2)\bigl[M_2(\varepsilon) - h(\varepsilon) - \varepsilon\bigr]
-  &= p\!\left(2w\!\left(\frac{\varepsilon}{2p}\right) - w\!\left(\frac{\varepsilon}{p}\right)\right)
-     + \varepsilon\ln(1 - p) \nonumber \\
-  &\quad + 2(1 - p)\,w\!\left(-\frac{\varepsilon}{2(1 - p)}\right) + w(\varepsilon). \label{eq:combined-exp}
-\end{align}
-Since $w(u) = -u + \frac{1}{2}u^2 + O(u^3)$ as $u \to 0$, we obtain $2w(\frac{\varepsilon}{2p}) - w(\frac{\varepsilon}{p}) = -\frac{\varepsilon^2}{4 p^2} + O(\varepsilon^{3/2})$ (as $\varepsilon/p = O(\sqrt{\varepsilon})$), $\varepsilon\ln(1 - p) = -\varepsilon p + O(\varepsilon^2)$, $2(1 - p)w(-\frac{\varepsilon}{2(1-p)}) = \varepsilon + O(\varepsilon^2)$, and $w(\varepsilon) = -\varepsilon + O(\varepsilon^2)$. Substituting into~\eqref{eq:combined-exp} cancels $\pm \varepsilon$ and leaves
-\begin{align*}
-  (\ln 2)\bigl[M_2(\varepsilon) - h(\varepsilon) - \varepsilon\bigr]
-  &\;=\; -\frac{\varepsilon^2}{4p} - \varepsilon p + O(\varepsilon^2) \\
-  &\;=\; -\varepsilon^{3/2} - \frac{\varepsilon\bigl(p - \sqrt{\varepsilon}/2\bigr)^2}{p} + O(\varepsilon^2)
-  \;=\; -\varepsilon^{3/2} + O(\varepsilon^2),
-\end{align*}
-using $|p - \sqrt{\varepsilon}/2| = O(\varepsilon)$ and $p \asymp \sqrt{\varepsilon}$. Dividing by $\ln 2$ proves~\eqref{eq:mi-expansion}.
+
+\emph{Step 4 (Small-$\varepsilon$ expansion):} This is a routine calculation from~\eqref{eq:mi-exact} and the cubic~\eqref{eq:mi-cubic}; see Appendix~\ref{app:expansions}.
 \end{IEEEproof}
 
 \section{Exact Binary Conditional Mutual Information Continuity Modulus}\label{sec:binary-cmi}
@@ -398,28 +400,228 @@ Because $L + K - c = 2\ln\frac{1+r}{r} - \ln 2 - \ln(1+r) = \ln\frac{1+r}{2r^2} 
 \end{align*}
 Dividing by $\ln 2$ proves the matching upper bound for all $\varepsilon \in (0, 1/3)$. At $\varepsilon = 1/3$, the upper bound $M_2^{\mathrm{c}}(1/3) \le 1$ is immediate.
 
-\emph{Step 3 (Small-$\varepsilon$ expansion):} For $0 < \varepsilon \le 1/4$, put $u := \frac{2\varepsilon}{1+\varepsilon} \in (0, 1/2)$ and $1 - u = \frac{1-\varepsilon}{1+\varepsilon}$. Expanding in nats via $|\ln(1 \pm \varepsilon) \mp \varepsilon| \le 2\varepsilon^2$,
+
+\emph{Step 3 (Small-$\varepsilon$ expansion):} See Appendix~\ref{app:expansions}.
+\end{IEEEproof}
+
+
+\section{Exact Modulus for Perfect-Square Alphabet Sizes}\label{sec:square}
+
+We now turn to $d\ge3$. Logarithms in this section are natural unless a statement is in bits. The lower bound comes from a block family, which we restate in the form used below.
+
+\begin{proposition}[Block Family~\cite{Mergen26MI}]\label{prop:block}
+Let $k\ge2$ and $m\ge1$ be integers and $0\le\varepsilon\le1$. There exist joint laws $P,Q$ on $[k+m]\times[k+m]$ with $\TV(P,Q)=\varepsilon$ and
+\[
+  I(X;Y)_P-I(X;Y)_Q\;=\;2h(\varepsilon)+\varepsilon\log_2\frac{(k-1)m}{k}.
+\]
+\end{proposition}
+
+\begin{IEEEproof}
+Call the first $k$ letters \emph{block letters} and the last $m$ letters \emph{outside letters}. Let $P$ be diagonal with mass $(1-\varepsilon)/k$ on each block letter and $\varepsilon/m$ on each outside letter. Let $Q$ put mass $(1-\varepsilon)/k$ on each diagonal block cell, mass $\varepsilon/(k(k-1))$ on each off-diagonal cell $(i,j)$ with $i\ne j\le k$, and nothing elsewhere. Then $\omega(P,Q)=1-\varepsilon$. Moreover $I(P)=H(P)=h(\varepsilon)+(1-\varepsilon)\log_2k+\varepsilon\log_2m$, and both marginals of $Q$ are uniform on the block letters, so $I(Q)=2\log_2k-H(Q)=\log_2k-h(\varepsilon)-\varepsilon\log_2(k-1)$. Subtracting gives the claim.
+\end{IEEEproof}
+
+With $m=k^2-k$ the value is $2h(\varepsilon)+2\varepsilon\log_2(k-1)$. Our goal is the matching upper bound. By Theorem~\ref{thm:attainment} it suffices to bound $I(P)-I(Q)$ for $P=\operatorname{diag}(p)$ and $Q$ on $[d]\times[d]$. Here $I(P)=H(p)$, so we need a lower bound on $I(Q)$ that is tight at the block pair.
+
+\subsection{Data Processing to the Diagonal Statistic}
+
+\begin{lemma}[Diagonal-Statistic Bound]\label{lem:dpi}
+Let $Q$ be a joint law on $[d]\times[d]$ with marginals $q_X,q_Y$. Put $t_i:=Q(i,i)$, $\omega:=1-\sum_it_i$, $\rho_i:=\sqrt{q_X(i)q_Y(i)}$ and $R:=\sum_i\rho_i^2$. Then, in nats and with the convention $0\ln(0/u)=0$,
+\begin{equation}\label{eq:dpi}
+  I_{\mathrm{nat}}(X;Y)_Q\;\ge\;\sum_{i=1}^d t_i\ln\frac{t_i}{\rho_i^2}+\omega\ln\frac{\omega}{1-R}.
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Let $f(x,y):=x$ if $x=y$ and $f(x,y):=\star$ otherwise. Since $I(X;Y)_Q=D(Q\,\|\,q_X\otimes q_Y)$, the data-processing inequality for relative entropy~\cite{CoverThomas06} under $f$ gives $I_{\mathrm{nat}}(X;Y)_Q\ge D(Q\circ f^{-1}\,\|\,(q_X\otimes q_Y)\circ f^{-1})$. The image laws put masses $t_i$ and $\rho_i^2$ on the letter $i$, and $\omega$ and $1-R$ on $\star$, which is~\eqref{eq:dpi}. (If $t_i>0$ then $\rho_i^2\ge t_i^2>0$; if $\omega>0$ then $Q$ is not a point mass on the diagonal, so $R<1$.)
+\end{IEEEproof}
+
+The statistic $Z=f(X,Y)=X\cdot\mathbf 1\{X=Y\}$ loses nothing at the block pair of Proposition~\ref{prop:block}. There the likelihood ratio $Q/(q_X\otimes q_Y)$ equals $k(1-\varepsilon)$ on the diagonal block cells and $k\varepsilon/(k-1)$ on the off-diagonal block cells, and $q_X\otimes q_Y$ vanishes outside the block. The ratio is thus a function of $Z$, and~\eqref{eq:dpi} holds with equality. Coarser statistics such as the indicator $\mathbf 1\{X=Y\}$ alone are also lossless at the block pair, but they lose too much elsewhere for the certificate below to close.
+
+\subsection{A Separable Certificate}
+
+Fix a real $k>1$ and $0<\varepsilon\le1-1/k$, and define the multipliers
+\begin{align*}
+  \kappa&:=\frac{\varepsilon k}{k-1}, & \lambda&:=2(1-\varepsilon)-\frac{2\varepsilon}{k-1}, & \lambda_c&:=-2-2\ln(1-\varepsilon),\\
+  A&:=\frac{\varepsilon}{k(k-1)}, & \lambda_a&:=-1-\ln A, & \lambda_b&:=\ln\frac{k-1}{k\varepsilon}-1,
+\end{align*}
+and the per-letter Lagrangian
+\begin{equation}\label{eq:psi}
+  \psi(c,a,b,\rho):=\eta(c+a)+\eta(c+b)+2(c+b)\ln\rho-\kappa\rho^2-\lambda\rho-\lambda_cc-\lambda_aa-\lambda_bb,
+\end{equation}
+with $2(c+b)\ln\rho:=0$ when $c+b=0$. The condition $\varepsilon\le1-1/k$ is equivalent to $\lambda\ge0$.
+
+\begin{lemma}[Per-Letter Certificate]\label{lem:psi}
+Let $k>1$ and $0<\varepsilon\le1-1/k$. For all $c,a,b,\rho\ge0$ with $ab=0$, and with $\rho>0$ whenever $c+b>0$,
+\[
+  \psi(c,a,b,\rho)\;\le\;A.
+\]
+\end{lemma}
+
+The proof (Appendix~\ref{app:psi}) uses only the Gibbs inequality $\eta(x)+x(\ln M+1)\le M$ ($x\ge0$, $M>0$) and its monotone form, in five cases. The cases that are not settled by the elementary bound~\eqref{eq:lemmaK} close on the same perfect square $\bigl((k-1)(1-\varepsilon)-\varepsilon\bigr)^2\ge0$, and the multiplier $\lambda$ is nonnegative exactly when $\varepsilon\le1-1/k$; this is the origin of the range in Theorem~\ref{thm:square}.
+
+\begin{proposition}[Separable Vector Inequality]\label{prop:vector}
+Let $k\ge2$ be an integer, $0<\varepsilon\le1-1/k$, and $d\ge1$. Let $c,a,b,\rho\in\RR_{\ge0}^d$ and $\omega\ge0$ satisfy $a_ib_i=0$ for all $i$, $\rho_i>0$ whenever $c_i+b_i>0$,
+\[
+  \sum_ic_i=1-\varepsilon,\quad\sum_ia_i=\varepsilon,\quad\sum_ib_i=\varepsilon-\omega,\quad\sum_i\rho_i\le1,\quad\sum_i\rho_i^2\le1,
+\]
+and $\sum_i\rho_i^2<1$ if $\omega>0$. Then, with $\omega\ln(u/\omega):=0$ at $\omega=0$,
+\begin{multline}\label{eq:vector}
+  \sum_{i=1}^d\eta(c_i+a_i)+\sum_{i=1}^d\bigl[\eta(c_i+b_i)+2(c_i+b_i)\ln\rho_i\bigr]+\omega\ln\frac{1-\sum_i\rho_i^2}{\omega}\\
+  \le\;2h_{\mathrm{nat}}(\varepsilon)+2\varepsilon\ln(k-1)-\frac{(k^2-d)\,\varepsilon}{k(k-1)}.
+\end{multline}
+\end{proposition}
+
+\begin{IEEEproof}
+The map $(\omega,u)\mapsto\omega\ln(u/\omega)$ is the perspective of $\ln$. Applying $\ln y\le y/x_0+\ln x_0-1$ at $x_0=1/\kappa$ gives $\omega\ln((1-R)/\omega)\le\omega\lambda_b+\kappa(1-R)$, where $R=\sum_i\rho_i^2$. Adding and subtracting the multiplier terms, the left side of~\eqref{eq:vector} is at most
+\[
+  \sum_i\psi(c_i,a_i,b_i,\rho_i)+\lambda\sum_i\rho_i+\lambda_c(1-\varepsilon)+\lambda_a\varepsilon+\lambda_b\varepsilon+\kappa,
+\]
+because the terms $\kappa R$ and $\lambda_b\omega$ cancel. By Lemma~\ref{lem:psi}, $\sum_i\psi\le dA$; by $\lambda\ge0$ and $\sum\rho_i\le1$, $\lambda\sum\rho_i\le\lambda$. A direct computation gives
+\[
+  k^2A+\lambda+\lambda_c(1-\varepsilon)+\lambda_a\varepsilon+\lambda_b\varepsilon+\kappa\;=\;2h_{\mathrm{nat}}(\varepsilon)+2\varepsilon\ln(k-1),
+\]
+so the bound equals $2h_{\mathrm{nat}}(\varepsilon)+2\varepsilon\ln(k-1)-(k^2-d)A$, which is~\eqref{eq:vector}.
+\end{IEEEproof}
+
+For $d=k^2$ the correction term in~\eqref{eq:vector} vanishes. The certificate is then tight: at the block pair, a block letter ($c=(1-\varepsilon)/k$, $a=b=0$, $\rho=1/k$) and an outside letter ($c=b=\rho=0$, $a=\varepsilon/(d-k)$) both reach $\psi=A$ exactly when $\varepsilon/(d-k)=A$, that is, when $d-k=k(k-1)$. For other $d$ one letter type is overpaid, which is why a separable certificate cannot be exact off the squares.
+
+\subsection{The Perfect-Square Theorem}
+
+\begin{theorem}[Exact MI Modulus for $d=k^2$]\label{thm:square}
+Let $k\ge2$ be an integer and $d=k^2$. For every $0\le\varepsilon\le1-1/k$,
+\[
+  M_{k^2}(\varepsilon)\;=\;2h(\varepsilon)+2\varepsilon\log_2(k-1)\quad\text{bits}.
+\]
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Lower bound.} Apply Proposition~\ref{prop:block} with $m=k^2-k$; then $(k-1)m/k=(k-1)^2$.
+
+\emph{Upper bound.} By Theorem~\ref{thm:attainment}(1), $M_d(\varepsilon)=I(P)-I(Q)$ for some $P=\operatorname{diag}(p)$ and $Q$ on $[d]\times[d]$ with $\delta:=\TV(P,Q)\le\varepsilon$. If $\delta=0$ the gap is $0$. Otherwise put $c_i:=\min(p_i,Q_{ii})$, $a:=p-c$, $b_i:=Q_{ii}-c_i$, and let $t,\omega,\rho$ be as in Lemma~\ref{lem:dpi}, so $t=c+b$. Because $P$ is diagonal, $\omega(P,Q)=\sum_ic_i$, hence $\sum c=1-\delta$, $\sum a=\delta$ and $\sum b=\delta-\omega$; also $a_ib_i=0$. By the AM--GM inequality $\sum_i\rho_i\le\sum_i(q_X(i)+q_Y(i))/2=1$, and $\sum_i\rho_i^2=\sum_iq_X(i)q_Y(i)\le1$, with strict inequality if $\omega>0$ (proof of Lemma~\ref{lem:dpi}). If $t_i>0$ then $\rho_i>0$. Since $I_{\mathrm{nat}}(P)=\sum_i\eta(c_i+a_i)$, Lemma~\ref{lem:dpi} and Proposition~\ref{prop:vector} (with $\delta$ in place of $\varepsilon$ and $d=k^2$) give
+\[
+  I_{\mathrm{nat}}(P)-I_{\mathrm{nat}}(Q)\;\le\;2h_{\mathrm{nat}}(\delta)+2\delta\ln(k-1).
+\]
+Finally, $\delta\mapsto2h_{\mathrm{nat}}(\delta)+2\delta\ln(k-1)$ has derivative $2\ln\frac{(k-1)(1-\delta)}{\delta}\ge0$ on $(0,1-1/k]$, so the right side is at most its value at $\varepsilon$. Dividing by $\ln2$ completes the proof.
+\end{IEEEproof}
+
+\begin{corollary}[Four and Nine Letters]\label{cor:small-squares}
+$M_4(\varepsilon)=2h(\varepsilon)$ for $0\le\varepsilon\le1/2$, and $M_9(\varepsilon)=2h(\varepsilon)+2\varepsilon$ for $0\le\varepsilon\le2/3$.
+\end{corollary}
+
+\begin{IEEEproof}
+Take $k=2$ and $k=3$ in Theorem~\ref{thm:square}.
+\end{IEEEproof}
+
+\begin{remark}[Saturation]\label{rem:saturation}
+At $\varepsilon=1-1/k$ the formula of Theorem~\ref{thm:square} equals $2h(1/k)+2(1-1/k)\log_2(k-1)=2\log_2k=\log_2d$. Since $M_d$ is nondecreasing and bounded by $\log_2 d$ (Section~\ref{sec:compression}), $M_{k^2}(\varepsilon)=\log_2d$ for all $\varepsilon\ge1-1/k$. This agrees with the saturation threshold $1-m/d-(1-m/\sqrt d)^2$, $m=\lfloor\sqrt d\rfloor$, of~\cite{Mergen26MI}. The general-$d$ saturation statement of~\cite{Mergen26MI} is formally verified; the elementary specialization to $d=k^2$ in this remark is not separately formalized. Thus $M_4(\varepsilon)=\min\{2,2h(\varepsilon)\}$ for all $\varepsilon\ge0$.
+\end{remark}
+
+Theorem~\ref{thm:square} also settles the classical form of the Berta--Lami--Tomamichel question quantitatively for square sizes: the true modulus exceeds $h(\varepsilon)+\varepsilon\log_2(d^2-1)$ for small $\varepsilon$ because its leading term is $2\varepsilon\log_2(1/\varepsilon)$, and its exact linear coefficient is $2\log_2(k-1)+2/\ln2$.
+
+\section{Non-Square Alphabet Sizes}\label{sec:nonsquare}
+
+The results of this section are not formally verified as stated, and we record them as remarks.
+
+\begin{remark}[Uniform bound for $d\le k^2$; not formally verified in Lean~4]\label{rem:nonsquare}
+Let $d\ge2$, let $k\ge2$ be an integer with $d\le k^2$, and let $0\le\varepsilon\le1-1/k$. Define, in bits,
+\[
+  B_{d,k}(\delta):=2h(\delta)+2\delta\log_2(k-1)-\frac{(k^2-d)\,\delta}{k(k-1)\ln2}.
+\]
+Then $M_d(\varepsilon)\le\max_{0\le\delta\le\varepsilon}B_{d,k}(\delta)$. The proof of Theorem~\ref{thm:square} goes through verbatim with Proposition~\ref{prop:vector} for general $d$, except for the final monotonicity step, which is replaced by the maximum over $\delta$. All ingredients are formally verified, but their composition is not. Since $B_{d,k}$ is concave, the maximum is $B_{d,k}(\varepsilon)$ while $B_{d,k}'(\varepsilon)\ge0$. For $d=3$, $k=2$ this gives
+\[
+  M_3(\varepsilon)\;\le\;2h(\varepsilon)-\frac{\varepsilon}{2\ln2}\;\approx\;2h(\varepsilon)-0.7213\,\varepsilon\qquad\Bigl(0\le\varepsilon\le\frac{1}{1+e^{1/4}}\approx0.4378\Bigr),
+\]
+compared with the block lower bound $2h(\varepsilon)-\varepsilon$ and the previous upper bound $2h(\varepsilon)+\varepsilon\log_23$.
+\end{remark}
+
+\begin{remark}[Linear coefficient for every $d\ge3$; not formally verified in Lean~4]\label{rem:second-order}
+For $d\ge3$ and $0<\varepsilon\le1/4$, a different argument gives
+\[
+  2h(\varepsilon)+\varepsilon\log_2C_d\;\le\;M_d(\varepsilon)\;\le\;2h(\varepsilon)+\varepsilon\log_2\bigl(C_d+2\sqrt2(d-1)\sqrt\varepsilon+2(d-1)\varepsilon\bigr),
+\]
+with $C_d=\max_{2\le k\le d-1}(k-1)(d-k)/k$. The lower bound is Proposition~\ref{prop:block}. The upper bound combines an exact decomposition of $I(P)-I(Q)$ through a flag variable marking the excess mass, two Jensen steps, and an elementary inequality $\bigl(\sum_ia_i/(c_i+a_i)\bigr)\bigl(1-\sum_ic_i^2\bigr)\le C_d+O(\sqrt\varepsilon)$ for vectors with $\sum c=1-\varepsilon$ and $\sum a\le\varepsilon$. Only this last inequality has been formally verified. The bound improves on $2h(\varepsilon)+\varepsilon\log_2d$ only for small $\varepsilon$ (for example $\varepsilon<1/8$ at $d=3$), but it identifies the linear coefficient: $M_d(\varepsilon)=2h(\varepsilon)+\varepsilon\log_2C_d+O_d(\varepsilon^{3/2})$. For square $d$, Theorem~\ref{thm:square} removes the remainder.
+\end{remark}
+
+\begin{conjecture}[Three Letters]\label{conj:three}
+$M_3(\varepsilon)=2h(\varepsilon)-\varepsilon$ for $0\le\varepsilon\le1/3$.
+\end{conjecture}
+
+Numerical multistart optimization over the compressed $3\times3$ problem of Theorem~\ref{thm:attainment} reproduces the block value $2h(\varepsilon)-\varepsilon$ to within $10^{-7}$ for $\varepsilon\le0.32$ and exceeds it for $\varepsilon$ slightly above $1/3$, where the diagonal law of the block pair becomes uniform. The data-processing step of Lemma~\ref{lem:dpi} appears to remain lossless at $d=3$. What is missing is a certificate that is not separable across letters; the balance argument after Proposition~\ref{prop:vector} shows that no separable one can be exact.
+
+\begin{remark}[The binary CMI method does not extend; not formally verified in Lean~4]\label{rem:cmi-fails}
+The proof of Theorem~\ref{thm:binary-cmi} bounds each conditioning slice by a homogeneous linear certificate of the form~\eqref{eq:block-tangent}. For $d=3$, the coefficients tangent to the block pair, $c_0=-2\ln(1-\varepsilon)$, $L=\ln(1/\varepsilon)$ and $K=\ln(1/(2\varepsilon))$, are violated by the unbalanced pair $P=\operatorname{diag}(1,\varepsilon,\varepsilon)$, $Q=\operatorname{diag}(1,0,0)$: the violation is $(1+2\varepsilon)\ln(1+2\varepsilon)+2\ln(1-\varepsilon)=\varepsilon^2+O(\varepsilon^3)>0$ nats. Slices with unequal masses are therefore a real obstruction for $d\ge3$. In numerical experiments, $M_3^{\mathrm c}(\varepsilon)$ is strictly larger than $M_3(\varepsilon)$ for small $\varepsilon$. The MI proof avoids slices altogether.
+\end{remark}
+
+\section{Discussion}\label{sec:discussion}
+
+For binary alphabets, Theorems~\ref{thm:binary-mi} and~\ref{thm:binary-cmi} give the exact MI and CMI moduli: $M_2(\varepsilon)$ lies below $h(\varepsilon)+\varepsilon$ by $\varepsilon^{3/2}/\ln2+O(\varepsilon^2)$, and $M_2^{\mathrm c}(\varepsilon)$ lies below $2h(\varepsilon)$ by $3\varepsilon+O(\varepsilon^2)$. For every perfect-square size, Theorem~\ref{thm:square} shows that the block family is optimal on the whole range below saturation.
+
+Three questions remain open. (i) The exact modulus for non-square $d\ge3$, starting with Conjecture~\ref{conj:three}; this calls for a certificate that couples letters, for instance through the number of letters with large common mass. (ii) The CMI moduli $M_d^{\mathrm c}$ for $d\ge3$, where Remark~\ref{rem:cmi-fails} shows that the slice-wise method must change. (iii) Quantum mutual information under trace distance, where the diagonal statistic has no direct analogue.
+
+\begin{remark}[Formal verification]\label{rem:lean}
+Lemmas~\ref{lem:compression}--\ref{lem:psi}, Propositions~\ref{prop:block} and~\ref{prop:vector}, Theorems~\ref{thm:attainment}--\ref{thm:square} (including the asymptotic expansions of Theorems~\ref{thm:binary-mi} and~\ref{thm:binary-cmi}) and Corollary~\ref{cor:small-squares} have been formalized and kernel-checked in Lean~4 with Mathlib, using only the standard axioms. In the formalization the moduli are defined as suprema over all finite alphabets with $\min(|\cX|,|\cY|)=d$, exactly as in~\eqref{eq:mi-mod} and~\eqref{eq:cmi-mod}. Remarks~\ref{rem:saturation}--\ref{rem:cmi-fails} and Conjecture~\ref{conj:three} are not formally verified, except for the ingredients named there. The formalization and the numerical scripts are archived at \url{https://github.com/gokhanmergen/agentic-information-theory}.
+\end{remark}
+
+\appendices
+
+\section{Proof of Lemma~\ref{lem:psi}}\label{app:psi}
+
+Write $g_M(x):=\eta(x)+x(\ln M+1)$ for $M>0$. Then $g_M(x)\le M$ for $x\ge0$ (Gibbs), and $g_M$ is increasing on $[0,M]$ and decreasing on $[M,\infty)$. We use two identities. First, $\lambda_a=-(\ln A+1)$ and $\lambda_b=-(\ln\kappa+1)$. Second (\emph{Lemma~K}), for $x\ge0$ and $\rho>0$, Gibbs with $M=\rho(1-\varepsilon)$ gives
+\begin{equation}\label{eq:lemmaK}
+  2\eta(x)+2x\ln\rho-\lambda_cx-\kappa\rho^2-\lambda\rho\;\le\;2\rho(1-\varepsilon)-\kappa\rho^2-\lambda\rho\;=\;A-A(k\rho-1)^2\;\le\;A.
+\end{equation}
+Let $s:=(k-1)(1-\varepsilon)-\varepsilon$.
+
+\emph{Case $c=b=0$.} Then $\psi=g_A(a)-\kappa\rho^2-\lambda\rho\le A$, since $\kappa,\lambda\ge0$.
+
+\emph{Case $b=0$, $c>0$, $c\ge A$.} By monotonicity of $g_A$ on $[A,\infty)$, $g_A(c+a)\le g_A(c)$, that is, $\eta(c+a)-\lambda_aa\le\eta(c)$. Then $\psi\le A$ by~\eqref{eq:lemmaK} with $x=c$.
+
+\emph{Case $b=0$, $0<c<A$.} Gibbs gives $\eta(c+a)-\lambda_aa\le A-c(\ln A+1)$, so $\psi\le A+g_M(c)-\kappa\rho^2-\lambda\rho$ with $M:=\rho^2(1-\varepsilon)^2/A$ (note $\rho>0$ as $c>0$). If $\rho(1-\varepsilon)\le A$, then $g_M(c)\le M$ and $M-\kappa\rho^2-\lambda\rho=\rho\bigl[\rho((1-\varepsilon)^2/A-\kappa)-\lambda\bigr]\le0$, because $\rho\le A/(1-\varepsilon)$ and
+\[
+  \lambda-(1-\varepsilon)+\frac{\kappa A}{1-\varepsilon}\;=\;\frac{s^2}{(k-1)^2(1-\varepsilon)}\;\ge\;0.
+\]
+If $\rho(1-\varepsilon)>A$, then $c<A<M$ and $g_M(c)\le g_M(A)$; the resulting bound equals the left side of~\eqref{eq:lemmaK} at $x=A$, hence is at most $A$.
+
+\emph{Case $a=0$, $t:=c+b>0$.} Put $c_0:=(1-\varepsilon)^2/\kappa$. Using $b=t-c$ and the identities above,
+\[
+  \psi\;=\;g_{c_0}(c)+g_{\kappa\rho^2}(t)-\kappa\rho^2-\lambda\rho.
+\]
+If $\rho(1-\varepsilon)\ge c_0$, then $\psi\le c_0-\lambda\rho\le c_0\bigl(1-\lambda/(1-\varepsilon)\bigr)$, and
+\[
+  A-c_0\Bigl(1-\frac{\lambda}{1-\varepsilon}\Bigr)\;=\;\frac{s^2}{k(k-1)\varepsilon}\;\ge\;0.
+\]
+Otherwise $\kappa\rho<1-\varepsilon$, so $\kappa\rho^2<\rho(1-\varepsilon)<c_0$. If $t\le c_0$, then $g_{c_0}(c)\le g_{c_0}(t)$ as $c\le t\le c_0$, and $g_{c_0}(t)+g_{\kappa\rho^2}(t)-\kappa\rho^2-\lambda\rho$ is the left side of~\eqref{eq:lemmaK} at $x=t$ (since $\ln c_0+\ln(\kappa\rho^2)+2=2\ln\rho-\lambda_c$). If $t>c_0$, then $g_{c_0}(c)\le c_0=g_{c_0}(c_0)$ and $g_{\kappa\rho^2}(t)\le g_{\kappa\rho^2}(c_0)$ as $\kappa\rho^2<c_0<t$; the bound is the left side of~\eqref{eq:lemmaK} at $x=c_0$. In all cases $\psi\le A$. \hfill$\blacksquare$
+
+
+\section{Small-\texorpdfstring{$\varepsilon$}{epsilon} Expansions}\label{app:expansions}
+
+\emph{Expansion~\eqref{eq:mi-expansion} of Theorem~\ref{thm:binary-mi}.} Let $t = \varepsilon/2 \downarrow 0$, $b = b(\varepsilon)$, and $p = b + t$. From $f_t(b) = 0$ we have $b^2(1 - b - t) = t(1/2 - b)$, which implies $b = \frac{1}{2}\sqrt{\varepsilon} + O(\varepsilon)$ and $p = \frac{1}{2}\sqrt{\varepsilon} + O(\varepsilon)$. Set $w(u) := (1 - u)\ln(1 - u)$ for $u < 1$. Direct algebraic regrouping of~\eqref{eq:mi-exact} minus $h(\varepsilon) + \varepsilon$ cancels all $\ln p$ and $\ln \varepsilon$ singularities identically:
+\begin{align}
+  (\ln 2)\bigl[M_2(\varepsilon) - h(\varepsilon) - \varepsilon\bigr]
+  &= p\!\left(2w\!\left(\frac{\varepsilon}{2p}\right) - w\!\left(\frac{\varepsilon}{p}\right)\right)
+     + \varepsilon\ln(1 - p) \nonumber \\
+  &\quad + 2(1 - p)\,w\!\left(-\frac{\varepsilon}{2(1 - p)}\right) + w(\varepsilon). \label{eq:combined-exp}
+\end{align}
+Since $w(u) = -u + \frac{1}{2}u^2 + O(u^3)$ as $u \to 0$, we obtain $2w(\frac{\varepsilon}{2p}) - w(\frac{\varepsilon}{p}) = -\frac{\varepsilon^2}{4 p^2} + O(\varepsilon^{3/2})$ (as $\varepsilon/p = O(\sqrt{\varepsilon})$), $\varepsilon\ln(1 - p) = -\varepsilon p + O(\varepsilon^2)$, $2(1 - p)w(-\frac{\varepsilon}{2(1-p)}) = \varepsilon + O(\varepsilon^2)$, and $w(\varepsilon) = -\varepsilon + O(\varepsilon^2)$. Substituting into~\eqref{eq:combined-exp} cancels $\pm \varepsilon$ and leaves
+\begin{align*}
+  (\ln 2)\bigl[M_2(\varepsilon) - h(\varepsilon) - \varepsilon\bigr]
+  &\;=\; -\frac{\varepsilon^2}{4p} - \varepsilon p + O(\varepsilon^2) \\
+  &\;=\; -\varepsilon^{3/2} - \frac{\varepsilon\bigl(p - \sqrt{\varepsilon}/2\bigr)^2}{p} + O(\varepsilon^2)
+  \;=\; -\varepsilon^{3/2} + O(\varepsilon^2),
+\end{align*}
+using $|p - \sqrt{\varepsilon}/2| = O(\varepsilon)$ and $p \asymp \sqrt{\varepsilon}$. Dividing by $\ln 2$ proves~\eqref{eq:mi-expansion}.
+
+\emph{Expansion~\eqref{eq:cmi-expansion} of Theorem~\ref{thm:binary-cmi}.} For $0 < \varepsilon \le 1/4$, put $u := \frac{2\varepsilon}{1+\varepsilon} \in (0, 1/2)$ and $1 - u = \frac{1-\varepsilon}{1+\varepsilon}$. Expanding in nats via $|\ln(1 \pm \varepsilon) \mp \varepsilon| \le 2\varepsilon^2$,
 \begin{align*}
   (1 + \varepsilon)\,h_{\mathrm{nat}}\!\left(\frac{2\varepsilon}{1+\varepsilon}\right) - \varepsilon\ln 2
   &= 2\varepsilon\ln\!\frac{1+\varepsilon}{2\varepsilon} + (1 - \varepsilon)\ln\!\frac{1+\varepsilon}{1-\varepsilon} - \varepsilon\ln 2 \\
   &= 2\varepsilon\ln\frac{1}{\varepsilon} - 3\varepsilon\ln 2 + 2\varepsilon + O(\varepsilon^2).
 \end{align*}
 Dividing by $\ln 2$ gives $2\varepsilon\log_2(1/\varepsilon) + (\frac{2}{\ln 2} - 3)\varepsilon + O(\varepsilon^2)$; comparing with $2h(\varepsilon) = 2\varepsilon\log_2(1/\varepsilon) + \frac{2}{\ln 2}\varepsilon + O(\varepsilon^2)$ yields $2h(\varepsilon) - 3\varepsilon + O(\varepsilon^2)$, proving~\eqref{eq:cmi-expansion}.
-\end{IEEEproof}
-
-\section{Discussion}\label{sec:discussion}
-
-Theorems~\ref{thm:attainment}--\ref{thm:binary-cmi} complete the exact continuity picture for binary classical mutual information and conditional mutual information under total variation distance, showing quantitatively how much tighter the true moduli are than the Fano/Alhejji--Smith triangle envelopes: for $d = 2$, $M_2(\varepsilon)$ falls below $h(\varepsilon) + \varepsilon$ by $\frac{1}{\ln 2}\varepsilon^{3/2} + O(\varepsilon^2)$, while $M_2^{\mathrm{c}}(\varepsilon)$ falls below $2h(\varepsilon)$ by $3\varepsilon + O(\varepsilon^2)$ and takes the closed rational-entropy form $(1+\varepsilon)h(\frac{2\varepsilon}{1+\varepsilon}) - \varepsilon$ throughout $[0, 1/3]$.
-
-Two natural extensions remain open: (i) using the general alphabet-reduction theorem (Theorem~\ref{thm:attainment}) to determine the exact moduli $M_d(\varepsilon)$ and $M_d^{\mathrm{c}}(\varepsilon)$ for $d \ge 3$ (where $M_d(\varepsilon)$ exhibits the $2h(\varepsilon)$ leading scaling established in~\cite{Mergen26MI}), and (ii) investigating whether an analogous output-compression and rational-envelope mechanism extends to classical--quantum or fully quantum mutual information under trace distance.
-
-\begin{remark}[Formal Verification in Lean~4]\label{rem:lean}
-Lemmas~\ref{lem:compression} and~\ref{lem:cmi-tangent} and Theorems~\ref{thm:attainment}--\ref{thm:binary-cmi} (including output compression for arbitrary nonnegative tables, three-weight pivoting, finite-alphabet attainment for every $d \ge 1$, the cubic root and exact binary MI modulus, the rational stationary envelope and unequal-mass block tangent for binary CMI, the exact binary CMI modulus, and both $O(\varepsilon^2)$ asymptotic expansions) have been completely formalized and kernel-verified in Lean~4 using only standard axioms. The formalization is publicly archived at \url{https://github.com/gokhanmergen/agentic-information-theory}.
-\end{remark}
 
 \section*{Acknowledgment}
 
-This work was carried out by AI agents under human direction. The main results were validated by machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate human peer review was performed. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+This work was carried out by AI agents under human direction. The numbered results were validated by machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate human peer review was performed. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
