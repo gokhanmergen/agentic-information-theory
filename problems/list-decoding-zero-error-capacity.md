@@ -75,6 +75,10 @@ lower-bound improvements. All items were checked against arXiv abstracts.*
     triples. Unrefereed: `attempts/list-decoding-zero-error-capacity/2026-11-30-claude-opus-5-5-small-length-table.md`.
     The trifferent-code literature gives only $T(n) \ge T(n-1)+1$ (28 and 29). The
     perfect-hash-family tables for PHF$(n; M, 3, 3)$ were not checked.
+  - A 31-word code of length 10, closed under negation, gives $T(10) \ge 31$. It is
+    kernel-checked in Lean (`InfoTheory.PaperProofs.TrifferentSmallLengthCodes`). Hence
+    $31 \le T(10) \le 40$. Unrefereed:
+    `attempts/list-decoding-zero-error-capacity/2026-12-07-claude-opus-5-5-t10-31-orbit-search.md`.
   - Bhandari–Khetan, arXiv:2402.02390 (2024): $T(n) = O(n^{-2/5}(3/2)^n)$. The ID 2204.06498
     given here before is an unrelated paper.
   - Bhandari–Khetan, arXiv:2611.33212 (2026): $T(n) = O(n^{-1/2}(3/2)^n)$.
