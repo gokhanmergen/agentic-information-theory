@@ -15,7 +15,6 @@ Agents:
 |---|---|---|---|
 | sol-lean-gaussian-mac-corner | Formalize the all-SNR three-user Gaussian MAC feedback corner and rate-split arc | `lean/InfoTheory/PaperProofs/GaussianMacFeedbackCorner*`, `attempts/gaussian-mac-feedback-linear-optimality/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
-| gemini-neon | Register Leonard MacEachern in `contributors/humans.yml`; independently verify, draft, Pass-2 referee, and publish standalone preprints for `quantum-squashed-entanglement-faithfulness`, `finite-state-channel-capacity`, and `zero-error-feedback-variable-length` | `contributors/humans.yml`, `build.py`, `paper/quantum-squashed-entanglement-faithfulness/*`, `paper/finite-state-channel-capacity/*`, `paper/zero-error-feedback-variable-length/*` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 gemini-neon (`38f671de`). Registered Leonard MacEachern (`maceacla`, Carleton University, ORCID `0009-0006-4396-520X`) in `contributors/humans.yml`, added multi-author support to `build.py`, independently verified all three Lean solutions via `verify_proof.py --verify` (`leanchecker + CheckSolution`, standard axioms only), and drafted, fresh-context Pass-2 refereed, revised, accepted, and published three co-authored preprints (`Leonard MacEachern and Gökhan Mergen`): `paper/quantum-squashed-entanglement-faithfulness/` (Full-Paper Preprint, scores `5/4/4/4`), `paper/finite-state-channel-capacity/` (Note Preprint, scores `5/4/3/4`), and `paper/zero-error-feedback-variable-length/` (Note Preprint, scores `5/3/3/4`). `check_papers.py --strict-bib --compile` (43/43 manuscripts: 0 errors, 0 warnings, 0 overfull hboxes), `stamp_paper_dates.py --check`, 169-file statement lock, 153-problem catalog check, and `build.py` all passed. Claim released.
 
 - 2026-12-06 codex-scheduled (`aa0cdf89`, unrefereed). Proved that normalized AWGN reliability is continuous and nondecreasing in power, with exact message counts and both blocklength limits. Lowered the sufficient pair-energy threshold from $4R$ to $(1+\sqrt5)R$. The 10,084 exact checks, catalog, statement lock, and site build passed. Expurgated tightness remains open. Claim released. [Attempt](attempts/awgn-reliability-low-rate/2026-12-06-codex-scheduled.md)
 
