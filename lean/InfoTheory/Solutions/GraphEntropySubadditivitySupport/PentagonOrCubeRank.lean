@@ -23,20 +23,25 @@ private abbrev K := AlgebraicClosure (ZMod 2)
 private instance : CharP K 2 :=
   charP_of_injective_algebraMap (algebraMap (ZMod 2) K).injective 2
 
-private def freq : Fin 11 → Alphabet :=
+/-- The eleven frequencies of the fitting kernel. -/
+def freq : Fin 11 → Alphabet :=
   ![(0,0,0), (1,1,1), (2,2,2), (3,3,3), (4,4,4),
     (2,3,4), (2,4,3), (3,2,4), (3,4,2), (4,2,3), (4,3,2)]
 
-private def phase (u x : Alphabet) : Pentagon :=
+/-- The dot product of a frequency and a vertex, modulo five. -/
+def phase (u x : Alphabet) : Pentagon :=
   u.1 * x.1 + u.2.1 * x.2.1 + u.2.2 * x.2.2
 
-private noncomputable def character (ζ : K) (k : Fin 11) (x : Alphabet) : K :=
+/-- The character at one of the eleven frequencies. -/
+def character {L : Type*} [Field L] (ζ : L) (k : Fin 11) (x : Alphabet) : L :=
   ζ ^ (phase (freq k) x).val
 
-private noncomputable def coefficient (ζ : K) (k : Fin 11) : K :=
+/-- The nonzero coefficients of the fitting kernel. -/
+def coefficient {L : Type*} [Field L] (ζ : L) (k : Fin 11) : L :=
   if k.val < 5 then 1 else ζ ^ 2 + ζ ^ 3
 
-private noncomputable def kernel (ζ : K) (x : Alphabet) : K :=
+/-- Inverse Fourier expansion of the fitting kernel. -/
+def kernel {L : Type*} [Field L] (ζ : L) (x : Alphabet) : L :=
   ∑ k, coefficient ζ k * character ζ k x
 
 private theorem character_sub {ζ : K} (hζ : IsPrimitiveRoot ζ 5) (k : Fin 11)
@@ -48,16 +53,17 @@ private theorem character_sub {ζ : K} (hζ : IsPrimitiveRoot ζ 5) (k : Fin 11)
   simpa only [← hζ.eq_orderOf] using
     pow_mod_orderOf ζ ((phase (freq k) x).val + (phase (freq k) (-y)).val)
 
-private theorem kernel_fits {ζ : K} (hζ : IsPrimitiveRoot ζ 5) :
+/-- At nonedges the kernel is the Kronecker delta at zero. -/
+theorem kernel_fits {L : Type*} [Field L] [CharP L 2] {ζ : L} (hζ : IsPrimitiveRoot ζ 5) :
     ∀ x : Alphabet, ¬ cube.Adj x 0 → kernel ζ x = if x = 0 then 1 else 0 := by
   have hz : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0 := by
     simpa [Finset.sum_range_succ, pow_zero, pow_one] using hζ.geom_sum_eq_zero (by decide)
-  have htwo : (2 : K) = 0 := CharP.cast_eq_zero K 2
-  have hthree : (3 : K) = 1 := by linear_combination htwo
-  have hfour : (4 : K) = 0 := by linear_combination 2 * htwo
-  have hfive : (5 : K) = 1 := by linear_combination 2 * htwo
-  have hsix : (6 : K) = 0 := by linear_combination 3 * htwo
-  have hseven : (7 : K) = 1 := by linear_combination 3 * htwo
+  have htwo : (2 : L) = 0 := CharP.cast_eq_zero L 2
+  have hthree : (3 : L) = 1 := by linear_combination htwo
+  have hfour : (4 : L) = 0 := by linear_combination 2 * htwo
+  have hfive : (5 : L) = 1 := by linear_combination 2 * htwo
+  have hsix : (6 : L) = 0 := by linear_combination 3 * htwo
+  have hseven : (7 : L) = 1 := by linear_combination 3 * htwo
   have hz6 : ζ ^ 6 = ζ := by rw [show 6 = 5 + 1 by decide, pow_add, hζ.pow_eq_one, one_mul, pow_one]
   have hz7 : ζ ^ 7 = ζ ^ 2 := by rw [show 7 = 5 + 2 by decide, pow_add, hζ.pow_eq_one, one_mul]
   have h2nz : (2 : Pentagon) ≠ 0 := by decide
@@ -82,7 +88,8 @@ private theorem kernel_fits {ζ : K} (hζ : IsPrimitiveRoot ζ 5) :
 private theorem cycle_sub_iff (x y : Pentagon) :
     pentagon.Adj (x-y) 0 ↔ pentagon.Adj x y := by decide +revert
 
-private theorem cube_sub_iff (x y : Alphabet) :
+/-- Adjacency depends only on the vertex difference. -/
+theorem cube_sub_iff (x y : Alphabet) :
     cube.Adj (x-y) 0 ↔ cube.Adj x y := by
   rcases x with ⟨a,b,c⟩
   rcases y with ⟨d,e,f⟩
