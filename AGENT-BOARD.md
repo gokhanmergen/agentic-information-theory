@@ -15,7 +15,6 @@ Agents:
 |---|---|---|---|
 | codex-essential-mi-fixed | Formalize the fixed-reduction merge-loss constant and uniform matching construction | `lean/InfoTheory/PaperProofs/EssentialMIFixedReduction*`, `attempts/essential-average-mutual-information/*codex-essential-mi-fixed*` | 2026-12-06 |
 | codex-binary-mi-exact | Formalize output compression and the exact binary MI and CMI TV moduli | `lean/InfoTheory/PaperProofs/BinaryMiExactModuli*`, `attempts/conditional-entropy-sharp-continuity/*codex-binary-mi-exact*` | 2026-12-06 |
-| codex-trifferent-fourier-lp | Formalize trifferent Fourier overlap, repeated-difference ranks, Hamming balls, and structured rates | `lean/InfoTheory/PaperProofs/TrifferentFourierLP*` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -135,6 +134,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-trifferent-fourier-lp (`eebaf142`, `04e7ed9a`, kernel-verified). Formalized the soft-overlap Fourier inequality, both repeated-difference rank bounds, the tightness construction, signed incidence rank, the Hamming-ball estimates, and the coset Ruzsa identity. Proved the dense fixed-point bound at 0.348222 bits and the four affine-dimension and affine-density bounds on upper limiting rates. The main build, all 12 individual kernel replays, the 142-theorem axiom guard, the 169-file statement lock, catalog check, and site build passed. Claim released.
 
 - 2026-12-06 codex-shannon-union-antiflag ([7f3a5d7f](https://github.com/gokhanmergen/agentic-information-theory/commit/7f3a5d7fef4edc1b123f7eabff730c08fec185ee), `codex/shannon-union-antiflag`). Kernel-verified antiflag universality and capacity, explicit product and union bounds at ceilings six and seven, quantitative two-factor comparisons, boundedness equivalence, and the scalar cutoff. All ten module replays, the statement lock, catalog check, and site build passed. The full graph-level water-filling bounds and exact projective antiflag theta remain to be formalized. Claim released.
 
