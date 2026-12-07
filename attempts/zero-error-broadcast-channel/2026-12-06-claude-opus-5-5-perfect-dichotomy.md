@@ -58,6 +58,11 @@ Notation:
 
    Equivalently, if the direction space of the face $F=\mathrm{conv}\{\chi_S\}$ of
    $\mathrm{STAB}(G)$ contains some $e_a-e_b$, then $F$ has an edge of length $\sqrt2$.
+
+   *(Note added 2026-12-06: Conjecture P is **false**. The perfect 10-vertex graph
+   $\overline{L(K_{3,3}-u_1w_1+u_1p+qw_1)}$ is swap-free and has an unsplit edge; see
+   `2026-12-06-claude-opus-5-5-split-letter.md`. That attempt still proves $\rho^*=0$ for this
+   graph by a different converse, so Conjecture 9 for perfect graphs remains open.)*
 4. **[proved]** (Edge-deletion criterion.) Let $G$ be perfect, and let $e$ be an edge that is
    not $\alpha$-critical with $G-e$ perfect. Then $e$ is split. Hence if $G-e$ is perfect for
    every non-$\alpha$-critical edge $e$, then $\rho^*(G)>0$ iff $G$ has a swap.

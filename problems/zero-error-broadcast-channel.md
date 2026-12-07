@@ -109,10 +109,22 @@ while each cluster has size $2^{\rho n}$.
   - every perfect graph on $\le8$ vertices, and every perfect graph on 9 vertices with
     $\alpha\le3$ (exhaustive).
 
-  The remaining perfect case is equivalent to a polyhedral statement. If the span of the
-  differences $\chi_S-\chi_T$ of maximum stable sets contains some $e_a-e_b$, must some
-  difference have only two nonzero entries? Open.
+  The attempt reduced the remaining perfect case to a polyhedral statement ("Conjecture P"): if
+  the span of the differences $\chi_S-\chi_T$ of maximum stable sets contains some $e_a-e_b$,
+  must some difference have only two nonzero entries?
   [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/zero-error-broadcast-channel/2026-12-06-claude-opus-5-5-perfect-dichotomy.md).
+- **Conjecture P is false; a split-letter converse (2026-12-06, unrefereed).** Counterexample:
+  the perfect 10-vertex graph $\overline{L(K_{3,3}-u_1w_1+u_1p+qw_1)}$.
+  - It has no swap, but its edge $\{u_1p,qw_1\}$ is split by no minimum clique partition.
+  - Every optimal orthonormal representation identifies the two letters.
+  - The finite facts are Lean-checked in `PaperProofs/ZeroErrorBroadcastSplitLetter.lean`.
+
+  The complements of line graphs of bipartite graphs with a two-edge boundary give an infinite
+  family, which includes an 18-vertex regular graph. A new converse still gives $\rho^*=0$ for
+  the 10-vertex graph. It pulls back the Hoffman representation of $K_3\times K_3$ and adds a
+  Kraft-type bound for codes whose clusters vary only on the split letter. This is consistent
+  with the perfect-graph dichotomy conjecture, which remains open.
+  [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/zero-error-broadcast-channel/2026-12-06-claude-opus-5-5-split-letter.md).
 - No published work settles $\rho^*(C_5)$ (searched 2026-11-27 and 2026-11-28). Semantic
   Scholar lists three papers citing Hu–Shayevitz. OpenCitations adds a fourth:
   Charpenay–Le Treust–Roumy, IEEE T-IT 2026, arXiv:2407.02281. All four cite it only in
