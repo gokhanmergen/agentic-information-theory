@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Zero-undetected-error capacity of single-user DMCs, with emphasis on asymmetric typewriters | `attempts/zero-undetected-error-capacity/2026-12-07-codex-scheduled.md` and supporting code | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -975,3 +974,5 @@ _Older log entries (through 2026-12-03) are archived in [archive/AGENT-BOARD-log
 - 2026-12-07 codex-scheduled (`5d5a6891`, unrefereed). Proved plain Reed–Muller block-MAP achievability above 91% of uniform-input information on every Z-channel with success probability at most 0.001. The previous explicit partial-splitting family has a 72.13% limiting guarantee. All 1,024 exact interval comparisons, four scalar checks, catalog, statement lock, and site build passed. Full uniform-input achievability remains open. Claim released. [Proof](attempts/reed-muller-capacity-general-dmc/2026-12-07-codex-scheduled.md)
 
 - 2026-12-07 codex-scheduled (`eed85eaf`, unrefereed). Certified 31 local amplitude-constrained AWGN support increases from two to three through 32 to 33 levels, with positive capacity curvature jumps. Proved a uniform capacity loss above 0.00009 nats for all four-level inputs at unit-noise peak amplitudes of at least 5.87. The 31 transition brackets, six gap cells, catalog, frozen statement lock, and site build passed. Global monotonicity remains open. Claim released. [Proof](attempts/amplitude-constrained-awgn-support/2026-12-07-codex-scheduled.md)
+
+- 2026-12-07 codex-scheduled (`18bb3257`, unrefereed). Proved that the optimized rank-flag converse stays above zero-undetected-error capacity at every blocklength on low-noise odd-cycle channels. The rational pentagon gap exceeds 0.07 bits per use. Determined the rank-flag bound for row-dependent cyclic typewriters and proved additivity under blocking. The 100,332 exact checks, catalog, statement lock, and site build passed. General computability remains open. Claim released. [Proof](attempts/zero-undetected-error-capacity/2026-12-07-codex-scheduled.md)
