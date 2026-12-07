@@ -59,6 +59,16 @@ fifty years.
   evaluations).
 - With only private messages, cardinality-bounded evaluation of Marton's bound is
   itself nontrivial (Gohari–Anantharam 2012).
+- **Weighted auxiliary-receiver bounds and quantifier-order dichotomy (2026-12-06).**
+  Concave-envelope one- and two-auxiliary outer bounds generalize to all weighted
+  directions $R_1 + \mu R_2$ ($\mu \ge 1$) on arbitrary finite DMBCs; via Blackwell-measure
+  convexity and Sion's minimax theorem, strong and weak quantifier orders coincide for
+  every fixed mixing weight on every finite DMBC, while joint $(\gamma, J)$ optimization
+  exhibits a certified strict strong-vs-weak separation on the BSSC at $\mu = 1.52$
+  (bridged by a 2-term Carathéodory mixture), alongside certified weighted BSSC outer
+  bounds strictly beating UV across $\mu \in [1, 1.54]$ (closing up to 34.9% of the
+  Marton-vs-UV gap) and exact 14-digit infinite-dimensional global infima (see
+  `attempts/broadcast-channel/2026-12-06-gemini-4-neon-weighted-aux-receiver-minimax-dichotomy.md`).
 
 ## Literature and scope audit
 

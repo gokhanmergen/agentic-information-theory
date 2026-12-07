@@ -1,0 +1,29 @@
+=== Part A: Certifying Weighted UV & F_J^{(mu, gamma)} (Upper + Inf-Dim KKT Lower) ===
+  mu=1.01: UV in [0.375122584940, 0.375122584941] | inf_J F_J in [0.371670214936, 0.371670214937] (w=6.34e-15) | gain >= 0.003452370
+  mu=1.02: UV in [0.377667154890, 0.377667154891] | inf_J F_J in [0.374048366789, 0.374048366790] (w=7.06e-15) | gain >= 0.003618788
+  mu=1.05: UV in [0.385202178069, 0.385202178070] | inf_J F_J in [0.381322298483, 0.381322298484] (w=5.82e-15) | gain >= 0.003879879
+  mu=1.10: UV in [0.397556212574, 0.397556212575] | inf_J F_J in [0.393850373304, 0.393850373305] (w=4.25e-15) | gain >= 0.003705839
+  mu=1.20: UV in [0.422604772708, 0.422604772709] | inf_J F_J in [0.420091304214, 0.420091304215] (w=1.49e-14) | gain >= 0.002513468
+  mu=1.35: UV in [0.462610816135, 0.462610816136] | inf_J F_J in [0.461530289226, 0.461530289227] (w=2.68e-14) | gain >= 0.001080526
+  mu=1.50: UV in [0.504733724863, 0.504733724864] | inf_J F_J in [0.504633279414, 0.504633279415] (w=4.96e-15) | gain >= 0.000100445
+
+=== Part B: Certifying Weighted 2-Aux F_{G,K}^{(mu; theta)} ===
+  mu=1.01: F_GK <= 0.371661143318 < 0.371670214936 <= inf_J F_J (strict gain >= 0.000009071 bits)
+  mu=1.02: F_GK <= 0.374046015336 < 0.374048366789 <= inf_J F_J (strict gain >= 0.000002351 bits)
+
+=== Part C: Certifying 2-Term Caratheodory Mixtures ===
+  mu=1.50: UV in [0.504733724863, 0.504733724864] | 2-term Mix <= 0.504603670287 | gain vs UV >= 0.000130054
+  mu=1.52: UV in [0.510473482796, 0.510473482797] | 2-term Mix <= 0.510407300817 | gain vs UV >= 0.000066181
+  mu=1.54: UV in [0.516238336866, 0.516238336867] | 2-term Mix <= 0.516214571402 | gain vs UV >= 0.000023765
+
+=== Part D: Certifying Theorem 3 (Strict Quantifier-Order Separation at mu = 1.52) ===
+  Left edge [0, 0.0004] (J-independent affine bound): lb >= 0.5104439439
+  Right edge [0.56, 1.52] (J-independent affine bound): lb >= 0.5113590302
+  Middle region [0.0004, 0.56] (77 contiguous segments, 21420 intervals): lb >= 0.5104297696
+  THEOREM 3 CERTIFIED: L_weak >= 0.5104297696 > 0.5104073009 >= U_strong (strict separation >= 0.000022468 bits!)
+
+=== Part E: Negative Controls ===
+  Control 1 (supporting line lowered by 1e-8): REJECTED as expected [PASS]
+  Control 2 (KKT multiplier raised by 1e-4): REJECTED as expected [PASS]
+
+ALL CERTIFIED CHECKS AND NEGATIVE CONTROLS PASSED in 4473.75s.
