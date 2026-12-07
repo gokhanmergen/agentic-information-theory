@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Zero-error source coding with side information: finite-graph bounds for Witsenhausen’s rate | `attempts/zero-error-source-coding-side-info/2026-12-07-codex-scheduled.md`, supporting code | 2026-12-07 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy (done); next: essential-average-mutual-information, conditional-entropy-sharp-continuity, undetected-error-exponent-dmc, coded-caching-exact-tradeoff, courtade-kumar-qary, list-decoding-zero-error-capacity | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
