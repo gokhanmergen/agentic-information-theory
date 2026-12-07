@@ -1,22 +1,23 @@
 ---
 paper: binary-mi-exact-moduli
-editorial_status: t-it-ready
-verified: 2026-12-07
+editorial_status: major-update
+previously_verified: 2026-12-07
 paper_type: full-paper
 human_contributors: []
 target_venue: "Full-Paper Preprint"
 category: entropy-inequalities
-review_rounds: 4
+review_rounds: 5
 last_reviewed: 2026-12-07
-verdict_summary: "Verified Full-Paper Preprint (Round 4 fresh-context referee): exact MI modulus 2h(eps)+2eps log2(k-1) for every perfect-square alphabet d=k^2 on [0,1-1/k] (data processing to X*1{X=Y} plus a balanced separable Lagrangian certificate), with the exact binary MI/CMI moduli and general-d attainment; all theorems, lemmas, propositions and corollaries re-checked by hand, numerically (d=2,3,4,9) and against kernel-replayed Lean declarations; scores C5/N4/S4/E4 after referee edits (dense binary case analyses moved to appendices, positioning against the strongest published bound added, Pinsker-type MI literature distinguished, 'numbered results' overclaim removed)."
-next_steps: "Coordinator: rebuild the site. Optional, non-blocking: formalize Remark 1 (saturation specialization) and the Remark 2 composition so the d=3 bound 2h-eps/(2 ln 2) can become a numbered result; read the published IEEE versions of Berta-Lami-Tomamichel 2025 and Alhejji-Smith 2020 and the full texts of Zhang 2007 and Prelov 2007 (only abstracts and Crossref metadata were inspected for the latter two)."
-tags: [mutual-information, conditional-mutual-information, continuity-bounds, total-variation, data-processing, lagrangian-certificate, lean4-verified]
+verdict_summary: "Accepted as a Verified Full-Paper Preprint on 2026-12-07 (Round 4, C5/N4/S4/E4); Round 5 adds a new Lean-verified result, the exact three-letter modulus M_3(eps) = 2h(eps) - eps on [0,1/7] (the first exact MI modulus for a non-square size), proved by the same data-processing reduction plus a coupled three-letter certificate (Lemmas 5-6, Propositions 3-4, Theorem 5), retitled to Binary, Ternary and Perfect-Square Alphabets, and narrows Conjecture 1 to (1/7,1/3]; held at major-update pending a fresh-context referee check of the added material only."
+next_steps: "Blocking: a fresh-context adversarial referee pass on the Round 5 additions (Section VI, Appendix D, the Section I/abstract/table changes, Remark 2 and Conjecture 1 edits), including an independent unfolding of ternary_mi_modulus, three_sum, psi3_le and psi_le_big against Lemmas 5-6, Propositions 3-4 and Theorem 5; if it passes, restore editorial_status: t-it-ready with a new verified date and paper_type: full-paper, restamp the date, and rebuild the site. Optional, non-blocking (carried over): formalize Remark 1 and the Remark 2 composition; read the published IEEE versions of Berta-Lami-Tomamichel 2025 and Alhejji-Smith 2020 and the full texts of Zhang 2007 and Prelov 2007."
+tags: [mutual-information, coupled-certificate, conditional-mutual-information, continuity-bounds, total-variation, data-processing, lagrangian-certificate, lean4-verified]
 ---
 
 # Peer Review & Editorial Ledger: `binary-mi-exact-moduli`
 
 ## Editorial Verdict
 
+- **Status (Round 5, revision with a new result, 2026-12-07):** `In review/revision` (`major-update`), Full-Paper candidate. The paper **was accepted as a Verified Full-Paper Preprint on 2026-12-07** (Round 4 below) before this addition. Round 5 adds the exact three-letter modulus on [0,1/7] (Theorem 5) and its supporting results. The previously accepted material is unchanged except for cross-references and the narrowed Conjecture 1. The added material is **not** self-accepted: a fresh-context referee check of it is required before the status returns to `t-it-ready`.
 - **Status (Round 4, fresh-context referee, 2026-12-07):** `Verified Full-Paper Preprint` (`t-it-ready`, `paper_type: full-paper`). Referee scores: Correctness 5/5, Novelty 4/5, Significance 4/5, Exposition 4/5 (after the referee's edits). See "Round 4" below. The drafting-round text that follows is kept for the record and was not relied on.
 - **Status (Round 3, drafting):** `In review/revision` (`major-update`). The previous version was a Verified Note Preprint (verified 2026-12-06). This Round 3 rewrite is a Full-Paper candidate and is **not** self-accepted. A fresh-context referee pass is required.
 - **Preprint category (proposed):** `Full-Paper Preprint`. Justification by contribution depth: (i) the first exact MI continuity moduli for any alphabet size d >= 3, for an infinite family (all perfect squares) and on the whole range below saturation; (ii) a reusable method (data processing to a statistic that is lossless at the extremizer, plus a separable Lagrangian certificate with a structural explanation of when it is exact); (iii) the exact binary MI and CMI moduli and the general-d attainment theorem from the Note. If the referee judges (i)-(ii) too narrow, the fallback is an expanded Note.
@@ -57,13 +58,18 @@ Units: the paper states moduli in bits and the square-alphabet lemmas in nats. L
 | Proposition 2 (Separable vector inequality, any d) | `SquareMiExact.vector_bound_card` (general d; the correction term is `(k² - card ι)·ε/(k(k-1))`), `vector_bound` (d = k²), `const_eq`, `omega_tangent` | `MATCH` |
 | Theorem 4 (M_{k²}(eps) = 2h + 2 eps log2(k-1), integer k >= 2, 0 ≤ eps ≤ (k-1)/k) | `SquareMiExact.square_mi_modulus` (uses `square_mi_upper`, `block_mono`, `mi_diag`, `mi_modulus_attained`, `theorem2_block`) | `MATCH` |
 | Corollary 1 (M_4, M_9) | `SquareMiExact.square_mi_modulus` at `kn = 2, 3` (log2 1 = 0, log2 2 = 1) | `MATCH` (direct instance) |
+| Lemma 5 (Letter bounds for k = 2; 0 < eps ≤ 1/7; c,a,b,ρ ≥ 0, a=0 or b=0, ρ>0 if c+b>0; ψ+a ln2 ≤ eps, and ≤ eps/2 if c ≥ eps/4) | `InfoTheory.PaperProofs.TernaryMiExact.psi3_le` (with `psi3_crude`, `ell_le`, `mul_log_chord`, `lamA2`, `Aval2`; reuses `SquareMiExact.psi_le`, `gibbs`, `gibbs_mono`, `lemmaK`) | `MATCH` |
+| Lemma 6 (Heavy letter; 0 < eps ≤ 1/7; a,b ≥ 0, c,ρ ≤ 1, a=0 or b=0, ρ>0 if c+b>0, c ≥ 1-3eps/2; ψ ≤ 3eps/10) | `TernaryMiExact.psi_le_big` (with `log_le_quad`, `kap2`, `lamR2`, `lamB2`). Lean has no explicit `0 ≤ c`/`0 ≤ ρ` hypotheses (they follow), exactly as stated | `MATCH` |
+| Proposition 3 (Coupled three-letter certificate; Fin 3; Σc = 1-eps, Σa = eps, Σρ ≤ 1; Σψ ≤ 2eps - eps ln 2) | `TernaryMiExact.three_sum` | `MATCH` |
+| Proposition 4 (Three-letter vector inequality; bound 2h_nat(eps) - eps ln 2) | `TernaryMiExact.ternary_vector_bound` (uses `three_sum`, `SquareMiExact.omega_tangent`, `const_eq`, `param_facts`) | `MATCH` |
+| Theorem 5 (M_3(eps) = 2h(eps) - eps bits, 0 ≤ eps ≤ 1/7) | `TernaryMiExact.ternary_mi_modulus : miModulus 3 ε = 2 * binaryEntropy ε - ε` for `0 ≤ ε`, `ε ≤ 1/7` (uses `ternary_mi_upper`, `ternary_mono`, `mi_lower`, `mi_modulus_attained`, `theorem2_block` with k = 2, m = 1) | `MATCH` |
 | Remark 1 (Saturation for eps >= 1-1/k) | General-d `MutualInformationSharpContinuity.miModulus_eq_of_ge` (threshold `epsMI d`) and `miModulus_le`. The identity `epsMI (k²) = 1 - 1/k` is not formalized | `NONE` (Remark; labelled) |
-| Remark 2 (Uniform non-square bound; d=3: 2h - eps/(2 ln 2)) | Ingredients `vector_bound_card`, `mi_lower`, `mi_modulus_attained`; the composition and the max over delta are not formalized | `NONE` (Remark; labelled) |
+| Remark 2 (Uniform non-square bound; d=3: 2h - eps/(2 ln 2), superseded by Theorem 5 on [0,1/7]) | Ingredients `vector_bound_card`, `mi_lower`, `mi_modulus_attained`; the composition and the max over delta are not formalized | `NONE` (Remark; labelled) |
 | Remark 3 (Linear coefficient log2 C_d with O(sqrt eps) remainder) | Only the scalar core `InfoTheory.PaperProofs.QaryMiSecondOrder.pi_bound`, `pi_bound_sqrt`; the entropy steps are not formalized | `NONE` (Remark; labelled) |
-| Conjecture 1 (M_3 = 2h - eps on [0,1/3]) | numerical evidence only (`attempts/conditional-entropy-sharp-continuity/code/`) | `NONE` (conjecture) |
+| Conjecture 1 (M_3 = 2h - eps on (1/7,1/3]; narrowed in Round 5) | numerical evidence only (`attempts/conditional-entropy-sharp-continuity/code/`, incl. `mi_ternary_exact.py`) | `NONE` (conjecture) |
 | Remark 4 (Binary CMI certificate fails at d = 3) | exact one-line identity plus numerics; not formalized | `NONE` (Remark; labelled) |
 
-Kernel checks: the coordinator re-ran `lake build` and `lake env leanchecker` on `InfoTheory.PaperProofs.SquareMiExact` (exit 0, 2026-12-07; reported in the task brief). `BinaryMiExactModuli` and `MutualInformationSharpContinuity` were kernel-replayed at their own validations (2026-12-06 and 2026-12-05). The drafting agent did not re-run Lean in Round 3 (Lean files untouched). The `run_cmd` axiom guard in `SquareMiExact.lean` lists every declaration used above.
+Kernel checks: the coordinator re-ran `lake build` and `lake env leanchecker` on `InfoTheory.PaperProofs.SquareMiExact` (exit 0, 2026-12-07; reported in the task brief). `BinaryMiExactModuli` and `MutualInformationSharpContinuity` were kernel-replayed at their own validations (2026-12-06 and 2026-12-05). The drafting agent did not re-run Lean in Round 3 (Lean files untouched). The `run_cmd` axiom guard in `SquareMiExact.lean` lists every declaration used above. Round 5: the coordinator independently re-ran `lake build` and `lake env leanchecker` on `InfoTheory.PaperProofs.TernaryMiExact`, `TernaryMiExactSupport.Certificate` and `TernaryMiExactSupport.EndToEnd` (both exit 0, 2026-12-07; reported in the task brief); the `run_cmd` guard in `TernaryMiExact.lean` covers all 16 new declarations. The Round 5 drafting agent did not modify or re-run Lean.
 
 ## Primary-Source Literature Verification Log (Mandatory per §1.3)
 
@@ -88,6 +94,31 @@ Kernel checks: the coordinator re-ran `lake build` and `lake env leanchecker` on
 - The diagonal-statistic reduction and the separable certificate appear to be new.
 
 ## Round-by-Round Review Log
+
+### Round 5 (2026-12-07, drafting agent claude-opus-5-5: new three-letter result)
+
+**Context.** The paper was accepted as a Verified Full-Paper Preprint in Round 4 (same day). This round adds a new Lean-verified theorem, so the status returns to `major-update` until a fresh-context referee checks the added material.
+
+**Added mathematics** (source: `attempts/conditional-entropy-sharp-continuity/2026-12-07-claude-opus-5-5-ternary-exact-mi.md`, Lean `InfoTheory.PaperProofs.TernaryMiExact`):
+- New Section VI, "Exact Modulus for Three Letters": a motivation subsection (why separable certificates fail at d = 3 and why the constraint Σc = 1-ε must stay hard), Lemma 5 (letter bounds for ψ₃ = ψ + a ln 2), Lemma 6 (heavy letter), Proposition 3 (coupled three-letter certificate, proved in the main text by the case split on the number of letters with c_i ≥ ε/4), Proposition 4 (three-letter vector inequality), Theorem 5 (M₃(ε) = 2h(ε) - ε on [0,1/7]), and a paragraph on where 1/7 comes from.
+- New Appendix D (the small-ε expansions move from D to E): proofs of Lemmas 5 and 6 (Gibbs, tangent cancellation of λρ, the chord of x ln x on [1/4,1], the second-order bound ln y ≤ y - 1 - (1-y)²/2, and the exact polynomial identity behind 3ε/10).
+- Section I: abstract (232 words) gains the three-letter result and drops the binary expansion; new contribution item 4 and the certificate item now covers coupled certificates; Prior Results adds the d = 3 gap ε log₂ 6; Positioning adds the 3ε improvement over the strongest published bound, new ingredient (iv), and a revised Sharpness paragraph; Table I gains an M₃ row; Organization updated.
+- Section VII: Remark 2 notes it is superseded on [0,1/7]; Remark 3 notes the remainder is removed for d = 3, ε ≤ 1/7; Conjecture 1 is narrowed to (1/7,1/3]; the paragraph after it now reports the coupled-relaxation numerics and states that Proposition 3 on (0,1/3] would imply the conjecture.
+- Discussion and the formal-verification remark updated (Lemmas 1-6, Propositions 1-4, Theorems 1-5).
+- Retitled "Exact Continuity Moduli of Classical Mutual Information: Binary, Ternary and Perfect-Square Alphabets" (`\title`, `pdftitle`, README). The `\markboth` short title is unchanged.
+
+**Checks performed by the drafting agent.**
+- Statement-to-Lean match: Lemma 5 ↔ `psi3_le` (hypotheses 0 < ε ≤ 1/7, c,a,b,ρ ≥ 0, a = 0 ∨ b = 0, 0 < c+b → 0 < ρ); Lemma 6 ↔ `psi_le_big` (c ≤ 1, a,b ≥ 0, ρ ≤ 1, a = 0 ∨ b = 0, 0 < c+b → 0 < ρ, 1 - 3ε/2 ≤ c); Proposition 3 ↔ `three_sum`; Proposition 4 ↔ `ternary_vector_bound`; Theorem 5 ↔ `ternary_mi_modulus` (0 ≤ ε ≤ 1/7). The k = 2 multipliers in the paper (κ = 2ε, λ = 2-4ε, A = ε/2, λ_a = -1-ln(ε/2), λ_b = ln(1/(2ε))-1) agree with `kap2`, `lamR2`, `Aval2`, `lamA2`, `lamB2`.
+- Hand re-derivation of every case of Lemmas 5-6 and of Proposition 3 (including the crude bound ψ₃ ≤ ε + c(ln(c/ε) - 1 + 2ℓ), the chord identity -⅔(1-x)ln 2 + x(2 ln 2 - 2) = -½ - (x-¼)(2 - (8/3)ln 2), ρ ≥ 1 - 1/12 in the Gibbs branch, the block-pair values ψ = ε/2, ε/2, ε(1-ln 2), the (3/2 + ln 2)ε configuration, and the derivative ln(2ε/(1-ε)) of ψ₃ in a at a block letter).
+- The polynomial identity of Lemma 6 was checked at random points (residual ≤ 5e-16); the smaller root of 18ε²-20ε+3 is (10-√46)/18 ≈ 0.1788 > 1/7.
+- `python3 attempts/conditional-entropy-sharp-continuity/code/mi_ternary_exact.py --quick` re-run: per-letter maxima/ε = 0.989, 0.490, 0.218 (limits 1, 0.5, 0.3); coupled relaxation max Σψ₃/ε = 2.0000000000 at ε ∈ {0.05, 0.1, 1/7, 0.2, 0.25, 0.3, 0.33}. These numerics back only the unnumbered prose after Conjecture 1 and in Section VI, which is labelled as numerical.
+- Novelty: no new literature search this round; the Round 3-4 searches found no exact MI modulus for any d ≥ 3, and the coupled certificate is new as far as we know (see the attempt's novelty check).
+
+**Self-assessment (not a referee score).** The addition strengthens Significance (first non-square exact case; answers Strongest-Case objection 2 of Round 4 partially) without changing Correctness of the accepted material. Expected weak points for the referee: the range 1/7 is an artifact of the case split, and the "≈ 0.19" limit of the split is numerical and stated as such.
+
+**Build.** See the compile results recorded at the end of this round's commit: `stamp_paper_dates.py --compile`/`--check` and `check_papers.py --compile binary-mi-exact-moduli`.
+
+**Required before re-acceptance.** A fresh-context adversarial referee pass on the Round 5 additions (see `next_steps`).
 
 ### Round 4 (2026-12-07, fresh-context adversarial referee, claude-opus-5-5): Full Paper vs Note decision
 
