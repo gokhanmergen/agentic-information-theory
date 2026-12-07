@@ -1,0 +1,9 @@
+N=6 K=6 D=112345;111326 classes=668; target R + 3/4 M >= 17/6
+iter 0: elemental support 272, total weight 6.1526
+iter 1: elemental support 257, total weight 6.1614
+iter 2: elemental support 249, total weight 6.1632
+iter 3: elemental support 248, total weight 6.1660
+iter 4: elemental support 248, total weight 6.1716
+iter 5: elemental support 245, total weight 6.1829
+written cert_N6K6_t2.json {'demands': 2, 'elemental': 245, 'nonneg': 0, 'cache': 1, 'rate': 2, 'file_entropy': 6}
+done [1043s]
