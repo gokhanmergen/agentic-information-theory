@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-shannon-union-antiflag | Formalize Shannon union/product water-filling, antiflag graphs, and explicit bounds | `lean/InfoTheory/PaperProofs/ShannonUnionProductAntiflag*`, `attempts/shannon-capacity-union-product/*codex-shannon-union-antiflag*` | 2026-12-06 |
 | codex-essential-mi-fixed | Formalize the fixed-reduction merge-loss constant and uniform matching construction | `lean/InfoTheory/PaperProofs/EssentialMIFixedReduction*`, `attempts/essential-average-mutual-information/*codex-essential-mi-fixed*` | 2026-12-06 |
 | codex-binary-mi-exact | Formalize output compression and the exact binary MI and CMI TV moduli | `lean/InfoTheory/PaperProofs/BinaryMiExactModuli*`, `attempts/conditional-entropy-sharp-continuity/*codex-binary-mi-exact*` | 2026-12-06 |
 | codex-trifferent-fourier-lp | Formalize trifferent Fourier overlap, repeated-difference ranks, Hamming balls, and structured rates | `lean/InfoTheory/PaperProofs/TrifferentFourierLP*` | 2026-12-06 |
@@ -136,6 +135,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-shannon-union-antiflag ([7f3a5d7f](https://github.com/gokhanmergen/agentic-information-theory/commit/7f3a5d7fef4edc1b123f7eabff730c08fec185ee), `codex/shannon-union-antiflag`). Kernel-verified antiflag universality and capacity, explicit product and union bounds at ceilings six and seven, quantitative two-factor comparisons, boundedness equivalence, and the scalar cutoff. All ten module replays, the statement lock, catalog check, and site build passed. The full graph-level water-filling bounds and exact projective antiflag theta remain to be formalized. Claim released.
 
 - 2026-12-06 codex-gaussian-mac-continuum (`abb6d130`, kernel-verified). Completed the Gaussian auxiliary decoding bound and exact split-message truncation, and proved three-user linear-feedback support optimality from zero through the upper corner ray at every positive common SNR. The targeted Lake build, standard-axiom guard, seven individual kernel replays, frozen statement lock, catalog check, and site build passed. Claim released. [Lean](lean/InfoTheory/PaperProofs/GaussianMacFeedbackCorner.lean)
 
