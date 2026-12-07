@@ -1,13 +1,15 @@
 ---
 paper: bsc-undetected-zero-rate-sqrt
-editorial_status: major-update
+editorial_status: t-it-ready
+verified: 2026-12-07
+paper_type: note
 human_contributors: []
-target_venue: "Full-Paper Preprint"
+target_venue: "Note Preprint"
 category: channel-capacity
-review_rounds: 3
+review_rounds: 4
 last_reviewed: 2026-12-07
-verdict_summary: "Full-Paper candidate (Round 3 drafting pass; not self-accepted). Generalizes the verified BSC Note to every strictly positive DMC with two distinct rows: c sqrt(R) <= F_W/ln2 - E_u(W,R) <= C sqrt(R) uniformly on (0,R0], plus Telatar's zero-rate value recovered. Every numbered result maps to a kernel-checked Lean declaration. The sharp BSC constant window is a labelled, unverified remark. Novelty and significance are self-scored 4/5, but Significance is borderline. A fresh-context adversarial referee pass is required."
-next_steps: "1) Fresh-context adversarial referee pass (Pass 2) on main.tex against the Lean declarations in the map below; decide Full Paper vs. expanded Note. 2) Coordinator re-run of lake build, leanchecker and axiom guards on all 8 backing PaperProofs modules. 3) Re-read Telatar's thesis Sec. 4.4 (MIT scan; rate-limited during this pass) to confirm Thm. 4.4 is stated for general strictly positive DMCs, and check whether his positive-rate construction already gives the O(sqrt R) achievability for general DMCs. 4) Optional: read the published version of the Nakiboglu-Zheng straight-line argument (only the abstract was read)."
+verdict_summary: "Verified Note (not Full Paper). Round-4 fresh-context referee: correct and fully Lean-matched proof that c sqrt(R) <= F_W/ln2 - E_u(W,R) <= C sqrt(R) on (0,R0] for every strictly positive DMC with two distinct rows. The general-DMC Omega(sqrt R) converse is new, but the minoration is a one-sided label-valued analogue of Talagrand's 1993 Bernoulli minoration (same min(a sqrt(log m), a^2/b) shape, now credited), the achievability is routine, the regime is zero-rate only, and C/c is about 5e4 to 2e5. Scores 5/4/3/4."
+next_steps: "None blocking for the Note. Optional: (1) re-read Telatar's thesis Sec. 4.4 when MIT DSpace stops returning HTTP 429, to cite whether Sec. 4.4.1 already gives O(sqrt R) achievability for general DMCs; (2) decide whether MDG's general list-genie bound (Cor. 1) is linear near R=0 (numerically linear for their BSC auxiliary family, slope about 2.87); (3) a Full-Paper upgrade would need the sharp-constant program (Remark 1 formalized, a general-DMC Gaussian-comparison constant) or a positive-rate consequence; (4) trim toward 15 pages."
 tags: [undetected-error-exponent, erasure-decoding, zero-rate-asymptotics, dmc, exponential-weights, sudakov-minoration, plotkin-bound, gilbert-varshamov]
 ---
 
@@ -15,7 +17,7 @@ tags: [undetected-error-exponent, erasure-decoding, zero-rate-asymptotics, dmc, 
 
 ## Editorial Verdict
 
-- **Status:** In review/revision (`major-update`). This is a Full-Paper upgrade of the Note verified on 2026-12-06. The verified Note text remains in git history. The manuscript is **not** self-accepted.
+- **Status (Round 4, fresh referee, 2026-12-07):** **Verified Note Preprint** (`t-it-ready`, `paper_type: note`). The Round-3 Full-Paper proposal is **declined**: Significance scores 3/5, below the Full-Paper bar. See the Round 4 report below. (Round-3 text: "This is a Full-Paper upgrade of the Note verified on 2026-12-06. The verified Note text remains in git history.")
 - **Preprint category (proposed):** Full-Paper Preprint. Contribution-depth justification:
   - (i) it determines the order of the zero-rate deficit for the whole class of strictly positive DMCs, not one channel;
   - (ii) it introduces a reusable tool, the exponential-weights minoration for bounded label-valued product noise (Theorem 2);
@@ -132,6 +134,127 @@ Drafting and a Pass-2 fresh-context adversarial audit of the BSC-only Note ($c_p
 - **Bibliography.** Added MDG v1 (corrected title: "An upper bound to the undetected error exponent with erasure decoding at positive rates"), Merhav'08, Somekh-Baruch–Merhav'11, Weinberger–Merhav'17, Hayashi–Tan'15, Nakiboğlu–Zheng'12, Fernique'75, and Chatterjee'05/'06. Removed Kabatiansky–Levenshtein and Cohn–Zhao, which are no longer used. DOIs were checked against Crossref.
 - **Build.** `tectonic -X compile main.tex`: 0 errors, 0 undefined references/citations, 0 overfull hboxes (after adding `\emergencystretch`); 19 pages. `scripts/check_papers.py --compile`: 0 errors, 0 warnings; `stamp_paper_dates.py --compile`/`--check`: clean.
 - **Lean.** No Lean file was edited. Local rebuild in this pass: `lake build` of `UndetectedZeroRateDmcSqrt` and `UndetectedZeroRateDmc` succeeded ("Axiom guard passed for 164 theorems"), and `lake env leanchecker InfoTheory.PaperProofs.UndetectedZeroRateDmc` exited 0. The coordinator had already replayed the other 7 modules.
+
+### Round 4 (2026-12-07, fresh-context adversarial referee `claude-opus-5-5`): Full Paper vs. Note
+
+**Disposition: Verified Note Preprint (`t-it-ready`, `paper_type: note`). The Full-Paper proposal is declined.**
+
+**1. Correctness: audit performed.**
+
+Every proof in Sections II–VI and Appendix A was re-derived line by line:
+- **Lemma 2(2).** The per-message bound $\sum_{i\ne j}P_i(g=j)\ge e^{-T}p_0/2$ is followed by an exchange of sums.
+- **Theorem 2.**
+  - Step 2: the cavity weights $\pi$ are independent of $Y_k$, so the centering term vanishes; $w_i\le e^{2\lambda A}\pi_i$, which gives the $e^{-6\lambda A}$ factor.
+  - Step 4: Markov's inequality on $V^*-\bar V\ge0$; Jensen's inequality gives $w_i\le e^{\lambda t}/|\mathcal I|\le\frac12$ on $G$; hence $\E[1-\sum w_i^2]\ge\frac14$.
+- **Tilt identity.** It was re-derived, including its symmetrization.
+- **Lemma 5.** Row-sum bound $n|s|(F+\kappa(|s|-1))$, Markov's inequality, and the count $F/(2\kappa)+|s|/2$.
+- **Lemma 9.** The increment of $V^{(j)}_i-V^{(j)}_{i'}$ is a constant plus $\ell_{x_{ik},x_{i'k}}$, by $\ell_{a,s'}-\ell_{a,s}=\ell_{s,s'}$. The reverse Markov step gives $c_1/(4B)$, and the margin $3\kappa-c_1/2\le-\kappa/2$.
+- **Theorem 4.**
+  - Case 1 needs $\kappa\le8B$, which follows from $F_W\le B$.
+  - In Case 2, $\mathcal G_0$ is pairwise separated in both orders, because each member is separated from *all* messages.
+- **Theorem 5.** $\varepsilon=\min\{p_0/2,(E-u)/2\}$ gives $(E-\varepsilon)\ln2>u\ln2$.
+- **Theorem 3.** $t^2/(64B^2)=\eta^2/(16B^2)=4\rho$, $M_n\le2e^{n\rho}$, and $\Ptot\le2e^{-3n\rho}$. The $E\le0$ branch was also checked.
+- **Theorem 1 bookkeeping.** $12\lambda B=6sB\le\frac12$; $\kappa\le s/28\le F/2$; $p_0\le s/(16B)\le\frac12$; and the conversion $s=\sqrt{R}\sqrt{\ln2}$.
+- **Proposition 1** ($F/\ln2=J/2$) and the intro Pinsker bound $\frac12-\delta_{\rm GV}\le\sqrt{R\ln2/2}$ (bits).
+- **Remark 1/App. B constants.** Lower $L\sqrt{2p(1-p)\ln2}$; ratio $1/(2\sqrt{p(1-p)})=5/3$ at $p=0.1$. Remark 3's threshold $(2-\sqrt2)/4$ was also checked.
+
+No error was found. Uniformity on $(0,R_0]$ holds: all constants are fixed before $R$, and Theorem 5 is applied with the $R$-dependent $\lambda=\theta=s/2$, $\kappa=c_1/7$, which satisfy its hypotheses for every $R\le R_0$.
+
+**Numerical sanity check.** Scripts are in the referee's scratch space and are not committed. They recompute $B,F_W,v,c,C,R_0$:
+
+| Channel | $c$ | $C$ | $C/c$ |
+|---|---|---|---|
+| $\BSC_{0.1}$ | $1.16\times10^{-3}$ | $65.7$ | $5.6\times10^4$ |
+| $3\times3$ example | $4.9\times10^{-4}$ | $58.5$ | $1.2\times10^5$ |
+| random $3\times4$ | $6.1\times10^{-4}$ | $108$ | $1.8\times10^5$ |
+
+- $F_W/\ln2=J/2$ for the BSC to machine precision.
+- Telatar's BSC deficit$/\sqrt R$ tends to $L\sqrt{\ln2/2}=1.866$ (checked at $R=10^{-2..-4}$).
+- The verified BSC lower constant is about $1.6\times10^3$ times smaller than Telatar's upper constant. Round 3 said about $10^4$, which is too pessimistic.
+- A Monte Carlo check of Theorem 2 on random label-valued instances is consistent, and very loose.
+
+**2. Lean gate: re-run by this referee.**
+- **Build.** `lake build` of `UndetectedZeroRateDmcSqrt`, `UndetectedZeroRateDmc` and `BscUndetectedZeroRateSqrt` succeeded, with "Axiom guard passed for 164 theorems".
+- **Kernel replay.** `lake env leanchecker` exited 0 on:
+  - `UndetectedZeroRateDmcSqrt` and `UndetectedZeroRateDmc`;
+  - the `Support.{Minoration,Converse,Achievability,Product,Channel,Codes}` modules;
+  - `BscUndetectedZeroRateSqrtSupport.Channel`;
+  - `Problems.UndetectedErrorExponentDmc`.
+- **Definitions unfolded.**
+  - The frozen `undetectedErrorExponent` matches Definition 1 exactly: $E\ge0$; for every $\varepsilon$ and all large $n$, a code with $M=\lceil 2^{nR}\rceil$ has maximal total error $\le\varepsilon$ and maximal undetected error $\le2^{-n(E-\varepsilon)}$; the exponent is `sSup`. These are optimal codes (∃ enc/dec), vanishing total error, bits.
+  - The `sSup` pitfall (an unbounded set gives 0) is handled: `undetected_bdd` proves `BddAbove`, and the converse uses `csSup_le` on a nonempty set.
+  - `zeroRateValue` is `sSup` over probability vectors, with `zeroRateValue_bdd`. `llr`, `rowDiv` and `quadForm` are as in the paper.
+- **Statements compared** (hypotheses and quantifiers): Theorems 1–5, Lemmas 1–10, Propositions 1–2, Corollaries 1–2. All `MATCH`; the map above is confirmed.
+- **Remarks.** 1 and 3 and Appendix B are correctly labelled as not formally verified. Remark 2 is prose.
+- **Remaining frozen statement.** The `Statement` itself (a Turing-machine computability proxy) is untouched by this paper, which is correct: the paper does not claim to resolve it.
+
+**3. Novelty and prior art.**
+- **MDG.** Re-read arXiv:2610.15420v1 in full (the PDF text).
+  - It confirms (4)–(6), (15) and (18), and that Telatar's Thm. 4.4 is restated for general strictly positive DMCs.
+  - MDG never discusses the speed of approach to $F_W$.
+  - Its *general* bound (Cor. 1, an infimum over auxiliary channels, Eq. (12)) is not closed-form. The manuscript's claim "previously known converses are linear" was therefore an overstatement as written.
+  - I evaluated MDG's own BSC auxiliary family (17) at $p=0.1$ for $R=10^{-2}\dots10^{-5}$. Its deficit is linear: $\approx2.874R$ nats, versus the straight-line slope $F_W/C\approx2.39$.
+  - So the evidence supports novelty of the $\Omega(\sqrt R)$ order, but the general MDG infimum is not proved to be linear.
+  - **Fixed in this round** (abstract, Sec. I-A): "closed-form converses", plus a sentence noting that MDG's general bound is not analyzed near $R=0$ in MDG, and that Theorem 1 caps its deficit at $O(\sqrt R)$.
+- **Talagrand.** Read Bednorz–Latała (arXiv:1305.4292, Thm. 2.7, restating Talagrand, Ann. Probab. 21 (1993) and *Generic Chaining* Thm. 4.2.4). Talagrand's Bernoulli minoration under sup-norm control states: $\|t_\ell-t_{\ell'}\|_2\ge a$ and $\|t_\ell\|_\infty\le b$ imply $\E\sup\ge L^{-1}\min\{a\sqrt{\log m},a^2/b\}$.
+  - Optimizing Theorem 2 over $\lambda$ gives exactly these two regimes, with $a^2=\delta n$ and $b=A$.
+  - The manuscript had said only that Bernoulli statements are "deep" and had not credited this result.
+  - **Fixed in this round:**
+    - Sec. IV and contribution 2 now present Theorem 2 as a one-sided, label-valued, non-identically distributed analogue of that result.
+    - `Talagrand93` (DOI 10.1214/aop/1176989409, Crossref-verified) was added.
+  - What remains genuinely new in Theorem 2 is the one-sidedness for non-symmetric scores, which symmetrization does not give (it bounds $\E\max V+\E\max(-V)$, not $\E\max V$), together with explicit constants and the short cavity proof. That is a modest novelty.
+- **Telatar.** The thesis (MIT DSpace) again returned HTTP 429 on both bitstream URLs; I did not attempt to circumvent it.
+  - The 2026-12-06 audit recorded reading pp. 54–59 (Thm. 4.4, Sec. 4.4.1), and MDG v1 restates Thm. 4.4 for general DMCs.
+  - The paper uses Thm. 4.4 only for attribution (Cor. 1 reproves it), and Remark 2 disclaims novelty of the achievability order.
+  - I therefore downgrade this item to **non-blocking**.
+  - I also removed the claim that Definition 1 is exactly "the exponent studied in [Telatar92]". Telatar's error criterion was not re-checked; the sentence now attributes the definition to MDG and only the zero-rate value to Telatar.
+- **Telatar–Gallager.** The EPFL infoscience copy at that URL is actually Telatar's ITW'98 list-moment abstract, which is irrelevant here; the ISIT'94 paper was not found openly.
+
+**4. Four-axis scores (this referee).**
+- **Correctness & Rigor: 5/5.** Every numbered result was hand-checked and is Lean-matched, and the kernel replay was re-run. Unverified material is confined to labelled remarks.
+- **Novelty: 4/5.**
+  - The $\Omega(\sqrt R)$ converse for general strictly positive DMCs is new against all sources found, MDG 2026 included.
+  - The noise-side idea (Plotkin averaging for the code plus minoration for the noise) cleanly bypasses the GV–LP barrier.
+  - Discounts: the tool is a known-shape minoration; the Plotkin step is one-line averaging; the achievability is routine; the BSC case was already in the verified Note.
+- **Significance: 3/5.**
+  - It settles the *order* of the zero-rate deficit for a whole class of channels.
+  - But the regime is $R\downarrow0$ only and the constants are off by $10^4$–$10^5$; the BSC's sharp window is unverified. The positive-rate problem (the open problem) is untouched.
+  - The only structural message beyond the BSC Note is "the same architecture works for asymmetric channels". This is a focused special-regime resolution, which the standards place in the Note class.
+- **Exposition: 4/5.** Good roadmap ("Why square root"), Table I, routine estimates in App. A, and honest labelling. At 19 pages it is long for a Note, but it is one focused point with complete proofs, which the standards allow.
+
+**Strongest Case for Rejection.**
+- A strict T-IT AE would argue as follows.
+  - The result is a second-order refinement of Telatar's 1992 limit in a degenerate regime.
+  - The constants are so loose ($C/c\sim10^5$) that "$\Theta(\sqrt R)$" carries no quantitative information about any channel.
+  - The converse combines a known minoration (Talagrand 1993, adapted) with trivial Plotkin averaging and a standard change of measure. The achievability is textbook pairwise testing with expurgation, and probably already in Telatar's Sec. 4.4.
+  - Relative to the authors' own BSC Note, the increment is a generalization by the same method.
+  - Finally, the novelty claim rests on the absence of a zero-rate analysis of MDG's general bound, not on a proof that prior bounds are linear.
+- **Rebuttal (why not reject).**
+  - No previous converse of order $\sqrt R$ exists for any channel, and the obvious distance-based route provably needs a GV-vs-LP breakthrough.
+  - The paper explains why the noise-side approach evades it, and the result is exact in order for every channel in the class.
+  - That clears the Note bar (Novelty ≥3, Significance ≥3) but not the Full-Paper bar (Significance ≥4).
+
+**Fixes made by this referee** (all small; `check_papers.py --compile` gives 0 errors and 0 warnings; tectonic: 0 undefined, 0 overfull; 19 pp.):
+1. Abstract: "Previously known converses" became "Previously known closed-form converses".
+2. Sec. I-A: added the sentence on MDG's general bound (Cor. 1).
+3. Sec. II (after Definition 1): attribution narrowed to MDG, with only the zero-rate value attributed to Telatar.
+4. Sec. IV and contribution 2: credited Talagrand's Bernoulli minoration under sup-norm control (`Talagrand93`, and Bednorz–Latała Thm. 2.7), and stated precisely what Theorem 2 adds.
+5. README plain-language summary: matching qualifications.
+6. REVIEW frontmatter: `t-it-ready`, `paper_type: note`, `target_venue: "Note Preprint"`, `verified: 2026-12-07`.
+
+**Required fixes before any future Full-Paper re-submission** (none blocking for the Note):
+- **R1.** Either prove that MDG's general bound (Cor. 1) has a deficit $\Theta(R)$ near zero, or soften "improves the order of every converse" to the closed-form converses everywhere. Sec. I and Table I are now consistent with the softer reading.
+- **R2.** Reduce the constant gap substantially, e.g. a formalized Gaussian-comparison constant (Remark 1) or a general-DMC analogue, or derive a positive-rate consequence.
+- **R3.** Re-read Telatar Sec. 4.4.1 and state whether the general-DMC $O(\sqrt R)$ achievability is already there; if so, cite it and shorten Sec. V.
+- **R4.** Tighten to $\le15$ pp. if kept as a Note: Remark 3 and App. B could be condensed.
+
+**Literature read in this round:**
+| Source | Version | What |
+|---|---|---|
+| MDG | arXiv:2610.15420v1 | full text; Eqs. (4)–(6), (12)–(18), Cor. 1, Prop. 1 |
+| Bednorz–Latała | arXiv:1305.4292 | Thm. 2.7 (Talagrand's sup-norm Bernoulli minoration), refs [17], [22] |
+| Talagrand (1993) | Crossref record (Ann. Probab. 21(1):362–432) | bibliographic data; statement taken from Bednorz–Latała's restatement |
+| Telatar thesis | MIT DSpace | HTTP 429 again; not read in this round |
 
 ## Known Limitations
 
