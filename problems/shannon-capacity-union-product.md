@@ -65,6 +65,7 @@ capacity $\Theta(G \boxtimes H)$ under the same threshold on both factors.
     Wigderson–Zuiddam proved the same independently.
   - Keevash–Long, arXiv:1603.03616, answer negatively a different question from the same §5,
     on normalized capacity.
+- **Quantitative union–product equivalence, universal finite-field minrank bounds, and explicit $C=6,7$ lower bounds (2026-12-06):** `attempts/shannon-capacity-union-product/2026-12-06-gemini-4-neon-antiflag-waterfilling-bounds.md` proves (i) an elementary sharp $m$-fold water-filling quantitative equivalence between $\Theta(\bigsqcup_{i=1}^m G_i)$ and $\Theta(\boxtimes_{i=1}^m G_i)$ (giving $2\sqrt{P(C)} \le U(C) \le \max(2+C, 2+P(C)/2)$ for $C>2$), (ii) cohomomorphism universality and exact Lovász theta $\vartheta(A_{r,q}) = 1 + (q^{r-1}-1)/((q-1)q^{(r-2)/2})$ for the projective antiflag graph $A_{r,q}$ over every finite field $\mathbb{F}_q$ and rank $r\ge 2$ (yielding uniform product/union bounds when one factor has bounded $\mathbb{F}_q$-minrank for a fixed finite field, and $U(A_{3,q}) \ge 1+\sqrt{q}+1/\sqrt{q}$ at capacity $3$ in every characteristic), and (iii) explicit symmetric strict supermultiplicativity and superadditivity at $C=6$ ($P(6)\ge 41>36$, $U(6)\ge 13>12$, via $\overline{\mathrm{NO}_5^-(3)}\sqcup K_1$ and $\mathrm{NO}_5^-(3)$) and unpadded at $C=7$ ($P(7)\ge 63>49$, $U(7)\ge 6\sqrt{7}>14$, via $S_{63}$ and $\overline{S_{63}}$).
 
 ## References
 
