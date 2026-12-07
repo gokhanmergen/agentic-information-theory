@@ -1583,7 +1583,7 @@ private theorem eventual_grid_margin (modes : Mode → ℂ) (K : Matrix Mode Mod
     _ < 1 := hk
 
 
-private def messageCount (R : Sender → ℝ) (n : ℕ) (j : Sender) : ℕ :=
+def messageCount (R : Sender → ℝ) (n : ℕ) (j : Sender) : ℕ :=
   max 1 ⌊(2 : ℝ)^((n : ℝ)*R j)⌋₊
 
 private theorem eventual_messageCount_le_levels (R a : Sender → ℝ) (hR : ∀ j, 0 ≤ R j)
@@ -1628,6 +1628,27 @@ theorem fourModes_norm {β γ : ℝ} (hβ : 0 ≤ β) (hγ : 0 ≤ γ) (p : Mode
     ‖fourModes β γ p‖ = senderModulus β γ (owner p) := by
   fin_cases p <;> simp [fourModes, senderModulus, owner, abs_of_nonneg hβ, abs_of_nonneg hγ]
 
+private theorem exists_grid_growth {β γ : ℝ} (hβ : 1 < β) (hγ : 1 < γ)
+    (R : Sender → ℝ) (hR : ∀ j, 0 ≤ R j)
+    (hgap : ∀ j, 2*R j*Real.log 2 <
+      (senderDimension j : ℝ)*Real.log (senderModulus β γ j)) (j : Sender) :
+    ∃ x : ℝ, 1 < x ∧ x < senderModulus β γ j ∧
+      2*R j*Real.log 2 < (senderDimension j : ℝ)*Real.log x := by
+  have hd : 0 < (senderDimension j : ℝ) := by unfold senderDimension; split <;> norm_num
+  have hs : 0 < senderModulus β γ j := by
+    fin_cases j <;> simp [senderModulus] <;> linarith
+  let s := Real.exp (2*R j*Real.log 2/(senderDimension j : ℝ))
+  have hs0 : 1 ≤ s := Real.one_le_exp_iff.mpr (div_nonneg (mul_nonneg (mul_nonneg (by norm_num) (hR j)) (Real.log_nonneg (by norm_num))) hd.le)
+  have hs1 : s < senderModulus β γ j := by
+    rw [← Real.exp_log hs]
+    exact Real.exp_lt_exp.mpr ((div_lt_iff₀ hd).mpr (by linarith only [hgap j]))
+  obtain ⟨x,hx,hx'⟩ := exists_between hs1
+  refine ⟨x,hs0.trans_lt hx,hx',?_⟩
+  have hl := Real.strictMonoOn_log (Real.exp_pos _) (by linarith : 0 < x) hx
+  change Real.log s < Real.log x at hl
+  rw [show Real.log s = _ from Real.log_exp _] at hl
+  exact (by simpa [mul_comm] using (div_lt_iff₀ hd).mp hl)
+
 /-- Rate vectors strictly below all three modal rates are operationally achievable
 whenever the rational stationary powers are strictly below the common budget. -/
 theorem fourMode_strict_achievable {β γ N P : ℝ} (hβ : 1 < β) (hγ : 1 < γ) (hN : 0 < N)
@@ -1639,23 +1660,7 @@ theorem fourMode_strict_achievable {β γ N P : ℝ} (hβ : 1 < β) (hγ : 1 < �
   let K := modalCovariance β γ
   have hu := fourModes_unstable hβ hγ
   have hinv : precisionMatrix modes*K = 1 := modalPrecision_mul_covariance hβ hγ
-  have haExists (j : Sender) : ∃ x : ℝ, 1 < x ∧ x < senderModulus β γ j ∧
-      2*R j*Real.log 2 < (senderDimension j : ℝ)*Real.log x := by
-    have hd : 0 < (senderDimension j : ℝ) := by unfold senderDimension; split <;> norm_num
-    have hs : 0 < senderModulus β γ j := by
-      fin_cases j <;> simp [senderModulus] <;> linarith
-    let s := Real.exp (2*R j*Real.log 2/(senderDimension j : ℝ))
-    have hs0 : 1 ≤ s := Real.one_le_exp_iff.mpr (div_nonneg (mul_nonneg (mul_nonneg (by norm_num) (hR j)) (Real.log_nonneg (by norm_num))) hd.le)
-    have hs1 : s < senderModulus β γ j := by
-      rw [← Real.exp_log hs]
-      exact Real.exp_lt_exp.mpr ((div_lt_iff₀ hd).mpr (by linarith only [hgap j]))
-    obtain ⟨x,hx,hx'⟩ := exists_between hs1
-    refine ⟨x,hs0.trans_lt hx,hx',?_⟩
-    have hl := Real.strictMonoOn_log (Real.exp_pos _) (by linarith : 0 < x) hx
-    change Real.log s < Real.log x at hl
-    rw [show Real.log s = _ from Real.log_exp _] at hl
-    exact (by simpa [mul_comm] using (div_lt_iff₀ hd).mp hl)
-  choose a ha ha' haGap using haExists
+  choose a ha ha' haGap using exists_grid_growth hβ hγ R hR hgap
   have hag (p : Mode) : a (owner p) < ‖modes p‖ := by
     rw [fourModes_norm (by linarith : 0 ≤ β) (by linarith : 0 ≤ γ)]
     exact ha' _
@@ -1732,6 +1737,67 @@ theorem fourMode_strict_achievable {β γ N P : ℝ} (hβ : 1 < β) (hγ : 1 < �
           have e : covariance (β^2) (γ^2) 0 0 = power₁ (β^2) (γ^2) := rfl
           exact le_of_lt ((mul_pos hN (e.symm ▸ hv)).trans (hP 0)))))
     · rwa [silenceLast_avgError]
+
+/-- The same grid construction supports arbitrary smaller message counts. Its uniform
+transient budget bounds both the block energy excess and each use's energy excess. -/
+theorem fourMode_base_family {β γ N : ℝ} (hβ : 1 < β) (hγ : 1 < γ) (hN : 0 ≤ N)
+    (R : Sender → ℝ) (hR : ∀ j, 0 ≤ R j)
+    (hgap : ∀ j, 2*R j*Real.log 2 <
+      (senderDimension j : ℝ)*Real.log (senderModulus β γ j)) :
+    ∃ D : Sender → ℝ, (∀ j, 0 ≤ D j) ∧
+      ∀ᶠ k : ℕ in Filter.atTop, ∀ M : Sender → ℕ,
+        (∀ j, 0 < M j) → (∀ j, M j ≤ messageCount R (k*2+1) j) →
+        ∃ C : MacFeedbackCode 3 (k*2) M, C.IsLinear ∧
+          (∀ j, C.expectedEnergy N j ≤ ENNReal.ofReal ((k*2 : ℕ)*N*
+            covariance (β^2) (γ^2) j j+D j)) ∧
+          (∀ j m i, (∫ z, (C.input j m z i)^2 ∂awgnNoise (k*2) N) ≤
+            N*covariance (β^2) (γ^2) j j+D j) ∧
+          C.avgErrorProb N ≤ (↑(k*2) : ℝ≥0∞)*ENNReal.ofReal (N/(k : ℝ)^2) := by
+  let modes := fourModes β γ
+  let K := modalCovariance β γ
+  have hu := fourModes_unstable hβ hγ
+  have hinv : precisionMatrix modes*K = 1 := modalPrecision_mul_covariance hβ hγ
+  choose a ha ha' haGap using exists_grid_growth hβ hγ R hR hgap
+  have hag (p : Mode) : a (owner p) < ‖modes p‖ := by
+    rw [fourModes_norm (by linarith : 0 ≤ β) (by linarith : 0 ≤ γ)]
+    exact ha' _
+  obtain ⟨D₁,hD₁,hblock⟩ := fourModeCode_block_energy hβ hγ hN
+  choose D₂ hD₂ htr using fun j => bounded_transient modes K hu j
+  refine ⟨fun j => D₁ j+D₂ j, fun j => add_nonneg (hD₁ j) (hD₂ j), ?_⟩
+  filter_upwards [eventual_messageCount_le_levels R a hR ha haGap,
+    eventual_grid_margin modes K hu a ha hag, Filter.eventually_ge_atTop (1 : ℕ)]
+    with k hcount hmargin hk M hM hM'
+  let L := levelCount a k
+  have hL (j : Sender) : 0 < L j := by
+    exact_mod_cast (pow_pos (zero_lt_one.trans (ha j)) k).trans_le (Nat.le_ceil _)
+  have hfit (j : Sender) : M j ≤ (L j)^(senderDimension j) :=
+    (hM' j).trans (hcount j _ le_rfl)
+  let C := gridFeedbackCode (k := k) modes K hM hL hfit
+  have hseed (j : Sender) (m : Fin (M j)) (p : Mode) : ‖gridSeed (hfit j) m p‖ ≤ 2 :=
+    gridSeed_norm (hL j) _ _ _
+  refine ⟨C, gridFeedbackCode_linear _ _ _ _ _, ?_, ?_,
+    gridFeedbackCode_error modes K hu hinv hM hL hfit hN
+      (by exact_mod_cast (zero_lt_one.trans_le hk)) hmargin⟩
+  · intro j
+    exact (hblock hM (fun j => gridSeed (hfit j)) hseed _ _ j).trans
+      (ENNReal.ofReal_le_ofReal (by linarith [hD₂ j]))
+  · intro j m i
+    obtain ⟨⟨t,r⟩,rfl⟩ := finProdFinEquiv.surjective i
+    let gain := updateGain modes K
+    have he := (fourModeCode_use_energy hβ hγ hN (fun j => gridSeed (hfit j))
+      (gridDecoder modes gain hM hfit) (measurable_gridDecoder modes gain hM hL hfit) m t r j).2
+    apply he.trans
+    let a (p : Mode) := gridSeed (hfit (owner p)) (m (owner p)) p
+    let d := senderTransient modes K a j t.val
+    have hd : ‖d‖^2 ≤ D₂ j := by
+      refine (Finset.single_le_sum (f := fun u => ‖senderTransient modes K a j u‖^2)
+        (fun u _ => sq_nonneg _) (Finset.mem_range.mpr t.isLt)).trans
+        (htr j k a (fun p => hseed _ _ _))
+    have hcoord : quadCoord r d ^ 2 ≤ ‖d‖^2 := by
+      rw [Complex.sq_norm, Complex.normSq_apply]
+      fin_cases r <;> simp [quadCoord] <;> nlinarith [sq_nonneg d.re, sq_nonneg d.im]
+    change quadCoord r d ^ 2 + N*covariance (β^2) (γ^2) j j ≤ _
+    linarith [hcoord.trans hd, hD₁ j]
 
 end
 

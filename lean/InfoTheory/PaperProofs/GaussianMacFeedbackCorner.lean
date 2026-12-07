@@ -1,6 +1,7 @@
 import InfoTheory.PaperProofs.GaussianMacFeedbackCornerSupport.CutSetConverse
 import InfoTheory.PaperProofs.GaussianMacFeedbackCornerSupport.FourModeAchievability
-import InfoTheory.PaperProofs.GaussianMacFeedbackCornerSupport.RateSplitArc
+import InfoTheory.PaperProofs.GaussianMacFeedbackCornerSupport.SplitAchievability
+import InfoTheory.PaperProofs.GaussianMacFeedbackCornerSupport.SplitSlope
 
 /-! The all-SNR supporting converse for the three-user Gaussian MAC feedback corner. -/
 
@@ -400,6 +401,198 @@ theorem all_snr_split_converse {N P q : ℝ} (hN : 0 < N) (hq : 0 < q) (hqP : q 
   intro j
   fin_cases j <;> simp [covariance, h1, h2, mul_div_cancel₀ _ hNq.ne']
 
+private theorem log2_continuousAt {x : ℝ} (hx : x ≠ 0) : ContinuousAt log2 x :=
+  (Real.continuousAt_log hx).div_const _
+
+private theorem cornerRate_continuousOn {α : Type*} [TopologicalSpace α] {S : Set α}
+    {B G : α → ℝ} (hB : ContinuousOn B S) (hG : ContinuousOn G S)
+    (hb : ∀ x ∈ S, B x ≠ 0) (hg : ∀ x ∈ S, G x ≠ 0) :
+    ContinuousOn (fun x => cornerRate (B x) (G x)) S := by
+  apply continuousOn_pi.mpr
+  intro j x hx
+  have h₁ := (log2_continuousAt (hb x hx)).comp_continuousWithinAt (hB x hx)
+  have h₂ := ((log2_continuousAt (hg x hx)).comp_continuousWithinAt (hG x hx)).div_const 2
+  fin_cases j
+  · exact h₁
+  · exact h₂
+  · exact h₂
+
+/-- The split rate belongs to the closure of the frozen linear-feedback region
+whenever the stationary diagonal powers plus the auxiliary budget fit. -/
+theorem splitRate_mem_linearClosure {B G N P q : ℝ} (hB : 1 < B) (hG : 1 < G)
+    (hN : 0 < N) (hq : 0 < q)
+    (hp : ∀ j, (q+N)*covariance B G j j+(if j = 0 then q else 0) ≤ P) :
+    splitRate B G N q ∈ closure (macLinearFbRegion 3 P N) := by
+  let b (t : ℝ) := 1+(B-1)*t
+  let g (t : ℝ) := 1+(G-1)*t
+  let s := 1/2*Real.log ((q+N)/N)
+  let R (t : ℝ) (j : Sender) := t*cornerRate (b t) (g t) j +
+    (if j = 0 then (t*s)/Real.log 2 else 0)
+  have hs : 0 < s := by
+    dsimp [s]
+    exact mul_pos (by norm_num) (Real.log_pos ((one_lt_div hN).2 (by linarith)))
+  have hb (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) 1) : 1 < b t ∧ b t < B := by
+    dsimp [b]
+    constructor
+    · linarith [mul_pos (sub_pos.mpr hB) ht.1]
+    · nlinarith only [mul_pos (sub_pos.mpr hB) (sub_pos.mpr ht.2)]
+  have hg (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) 1) : 1 < g t ∧ g t < G := by
+    dsimp [g]
+    constructor
+    · linarith [mul_pos (sub_pos.mpr hG) ht.1]
+    · nlinarith only [mul_pos (sub_pos.mpr hG) (sub_pos.mpr ht.2)]
+  have hc : ContinuousOn R (Set.Icc 0 1) := by
+    have hbc : Continuous b := by unfold b; fun_prop
+    have hgc : Continuous g := by unfold g; fun_prop
+    have h := cornerRate_continuousOn (S := Set.Icc 0 1) hbc.continuousOn hgc.continuousOn
+      (fun t ht => by
+        have h : 0 ≤ t := ht.1
+        dsimp [b]
+        positivity [sub_pos.mpr hB])
+      (fun t ht => by
+        have h : 0 ≤ t := ht.1
+        dsimp [g]
+        positivity [sub_pos.mpr hG])
+    apply continuousOn_pi.mpr
+    intro j
+    have hfj := continuousOn_pi.mp h j
+    apply (continuous_id.continuousOn.mul hfj).add
+    by_cases hj : j = 0 <;> simp only [hj, ite_true, ite_false]
+    · exact ((continuous_id.mul continuous_const).div_const _).continuousOn
+    · exact continuousOn_const
+  have hR1 : R 1 = splitRate B G N q := by
+    have eb : b 1 = B := by dsimp [b]; ring
+    have eg : g 1 = G := by dsimp [g]; ring
+    funext j
+    simp only [R, eb, eg, one_mul, splitRate]
+    by_cases hj : j = 0
+    · simp only [hj, ite_true]
+      unfold s log2
+      rw [add_comm q N]
+      ring
+    · simp [hj]
+  have hi : (1 : ℝ) ∈ closure (Set.Ioo (0 : ℝ) 1) := by
+    rw [closure_Ioo (by norm_num : (0 : ℝ) ≠ 1)]
+    exact ⟨zero_le_one,le_rfl⟩
+  have := mem_closure_iff_nhdsWithin_neBot.mp hi
+  rw [← hR1]
+  refine mem_closure_of_tendsto ((hc 1 ⟨zero_le_one,le_rfl⟩).mono Set.Ioo_subset_Icc_self)
+    (Filter.mem_of_superset self_mem_nhdsWithin ?_)
+  intro t ht
+  have hb₀ : 0 ≤ b t := by linarith [(hb t ht).1]
+  have hg₀ : 0 ≤ g t := by linarith [(hg t ht).1]
+  have hbs : 1 < Real.sqrt (b t) := by
+    nlinarith [Real.sq_sqrt hb₀, Real.sqrt_nonneg (b t), (hb t ht).1]
+  have hgs : 1 < Real.sqrt (g t) := by
+    nlinarith [Real.sq_sqrt hg₀, Real.sqrt_nonneg (g t), (hg t ht).1]
+  change IsMacFbAchievable 3 P N true (R t)
+  refine fourMode_split_strict hbs hgs hN hq (mul_pos ht.1 hs)
+    (show t*s < s from mul_lt_of_lt_one_left hs ht.2) ?_
+    (fun j => t*cornerRate (b t) (g t) j) ?_ ?_
+  · rw [Real.sq_sqrt hb₀,Real.sq_sqrt hg₀]
+    have h₁ := (power₁_lt_left (hb t ht).1.le (hg t ht).1.le (hb t ht).2).trans_le
+      (power₁_mono_right hB.le (hg t ht).1.le (hg t ht).2.le)
+    have h₂ := (power₂_lt_left (hb t ht).1.le (hg t ht).1 (hb t ht).2).trans
+      (power₂_lt_right hB.le (hg t ht).1.le (hg t ht).2)
+    intro j
+    specialize hp j
+    have he : covariance (b t) (g t) j j < covariance B G j j := by
+      fin_cases j
+      · exact h₁
+      · exact h₂
+      · exact h₂
+    exact (add_lt_add_left (mul_lt_mul_of_pos_left he (by positivity)) _).trans_le hp
+  · exact fun j => mul_pos ht.1 (cornerRate_pos (hb t ht).1 (hg t ht).1 j)
+  · intro j
+    rw [← corner_log_identity (hb t ht).1 (hg t ht).1]
+    have hh := mul_lt_of_lt_one_left (cornerRate_pos (hb t ht).1 (hg t ht).1 j) ht.2
+    nlinarith only [mul_lt_mul_of_pos_right hh (Real.log_pos (by norm_num : (1 : ℝ) < 2))]
+
+/-- At every positive common SNR, linear feedback attains the unrestricted feedback
+maximum for each slope from zero up to the unsplit corner's upper supporting ray. -/
+theorem all_snr_continuum {N P : ℝ} (hN : 0 < N) (hP : 0 < P) :
+    ∃ B G : ℝ, 1 < B ∧ 1 < G ∧ power₁ B G = P/N ∧ power₂ B G = P/N ∧
+      ∀ slope ∈ Set.Icc 0 (lambdaU B G), ∃ R ∈ closure (macLinearFbRegion 3 P N),
+        IsGreatest (directionalRate slope '' closure (macFbRegion 3 P N)) (directionalRate slope R) := by
+  obtain ⟨B,G,hB,hG,hBpow,hGpow,_,hcorner,hupper⟩ := all_snr_corner hN hP
+  obtain ⟨bg,hbg,hL,hpow,hstrict,hend⟩ := continuous_split_parameters hP hN
+  let L (q : ℝ) := lambdaL (bg q).1 (bg q).2
+  let R (q : ℝ) := splitRate (bg q).1 (bg q).2 N q
+  have hp₀ : (0 : ℝ) ∈ Set.Ico 0 P := ⟨le_rfl,hP⟩
+  have hstart : L 0 = lambdaL B G := by
+    have hh := hpow 0 (Set.Ico_subset_Icc_self hp₀)
+    have he : (bg 0).1 = B ∧ (bg 0).2 = G := by
+      have eq := power_map_bijective.injOn (x₁ := bg 0) (x₂ := (B,G))
+        (hstrict 0 hp₀) ⟨hB,hG⟩ (Prod.ext (by simpa [hBpow] using hh.2.2.1)
+          (by simpa [hGpow] using hh.2.2.2))
+      exact ⟨congrArg Prod.fst eq,congrArg Prod.snd eq⟩
+    simp [L,he.1,he.2]
+  have hRc : ContinuousOn R (Set.Icc 0 P) := by
+    have hb : ContinuousOn (fun q => cornerRate (bg q).1 (bg q).2) (Set.Icc 0 P) :=
+      cornerRate_continuousOn hbg.fst hbg.snd
+        (fun q hq => (zero_lt_one.trans_le (hpow q hq).1).ne')
+        (fun q hq => (zero_lt_one.trans_le (hpow q hq).2.1).ne')
+    have hl : ContinuousOn (fun q => log2 ((N+q)/N)) (Set.Icc 0 P) := by
+      intro q hq
+      have hq' : 0 ≤ q := hq.1
+      exact (log2_continuousAt (by positivity)).comp_continuousWithinAt
+        ((continuous_const.add continuous_id).div_const N).continuousWithinAt
+    apply continuousOn_pi.mpr
+    intro j
+    apply (continuousOn_pi.mp hb j).add
+    by_cases hj : j = 0
+    · simpa only [R, splitRate, hj, ite_true] using hl.const_mul (1/2)
+    · simpa only [R, splitRate, hj, ite_false] using
+        (continuousOn_const (c := (0 : ℝ)) (s := Set.Icc (0 : ℝ) P))
+  have hinterior (q : ℝ) (hq : q ∈ Set.Ioo 0 P) :
+      R q ∈ closure (macLinearFbRegion 3 P N) ∧
+      ∀ T ∈ closure (macFbRegion 3 P N), directionalRate (L q) T ≤ directionalRate (L q) (R q) := by
+    have hq' : q ∈ Set.Icc 0 P := Set.Ioo_subset_Icc_self hq
+    have ⟨hb,hg⟩ := hstrict q ⟨hq.1.le,hq.2⟩
+    have ⟨_,_,e₁,e₂⟩ := hpow q hq'
+    have hNq : 0 < N+q := add_pos hN hq.1
+    refine ⟨splitRate_mem_linearClosure hb hg hN hq.1 ?_,?_⟩
+    · intro j
+      fin_cases j <;> simp [covariance,e₁,e₂, add_comm q N,mul_div_cancel₀ _ hNq.ne']
+    · obtain ⟨b,g,hb',hg',e₁',e₂',h⟩ := all_snr_split_converse hN hq.1 hq.2
+      have he : bg q = (b,g) := power_map_bijective.injOn ⟨hb,hg⟩ ⟨hb',hg'⟩
+        (Prod.ext (e₁.trans e₁'.symm) (e₂.trans e₂'.symm))
+      simpa only [L,R,he] using h
+  have hclosed (q : ℝ) (hq : q ∈ Set.Icc 0 P) :
+      R q ∈ closure (macLinearFbRegion 3 P N) ∧
+      ∀ T ∈ closure (macFbRegion 3 P N), directionalRate (L q) T ≤ directionalRate (L q) (R q) := by
+    have hq' : q ∈ closure (Set.Ioo 0 P) := by rwa [closure_Ioo hP.ne]
+    have := mem_closure_iff_nhdsWithin_neBot.mp hq'
+    have hr := (hRc q hq).mono Set.Ioo_subset_Icc_self
+    have hl : Filter.Tendsto L (𝓝[Set.Ioo 0 P] q) (𝓝 (L q)) :=
+      (hL q hq).mono Set.Ioo_subset_Icc_self
+    have he : ∀ᶠ q' in 𝓝[Set.Ioo 0 P] q,
+        R q' ∈ closure (macLinearFbRegion 3 P N) ∧
+        ∀ T ∈ closure (macFbRegion 3 P N), directionalRate (L q') T ≤ directionalRate (L q') (R q') :=
+      Filter.mem_of_superset self_mem_nhdsWithin fun q' hq' => hinterior q' hq'
+    refine ⟨by simpa only [closure_closure] using mem_closure_of_tendsto hr (he.mono fun _ h => h.1),?_⟩
+    intro T hT
+    have hr' (j : Fin 3) := tendsto_pi_nhds.mp hr j
+    have hconst (x : ℝ) : Filter.Tendsto (fun _ : ℝ => x) (𝓝[Set.Ioo 0 P] q) (𝓝 x) :=
+      tendsto_const_nhds
+    exact le_of_tendsto_of_tendsto
+      ((hconst (T 0)).add (hl.mul (hconst (T 1+T 2))))
+      ((hr' 0).add (hl.mul ((hr' 1).add (hr' 2)))) (he.mono fun _ h => h.2 T hT)
+  refine ⟨B,G,hB,hG,hBpow,hGpow,?_⟩
+  intro slope hs
+  by_cases hl : lambdaL B G ≤ slope
+  · exact ⟨cornerRate B G,hcorner,hupper slope ⟨hl,hs.2⟩⟩
+  · have hEnd : L P = 0 := hend
+    have hsl : slope ∈ Set.Icc (L P) (L 0) := by
+      rw [hEnd,hstart]
+      exact ⟨hs.1,le_of_not_ge hl⟩
+    obtain ⟨q,hq,rfl⟩ := intermediate_value_Icc' hP.le hL hsl
+    obtain ⟨hr,hmax⟩ := hclosed q hq
+    exact ⟨R q,hr,
+      ⟨⟨R q,closure_mono (linearRegion_subset_feedback N P) hr,rfl⟩,
+        fun _ ⟨T,hT,hx⟩ => hx ▸ hmax T hT⟩⟩
+
+
 end
 
 run_cmd do
@@ -408,6 +601,10 @@ run_cmd do
       ``corner_support_L, ``corner_support_U, ``all_snr_corner_converse, ``split_arc_support, ``all_snr_split_converse,
       ``fourModeCode_linear, ``information_tendsto, ``fourMode_stationary_energy,
       ``fourMode_strict_achievable, ``corner_mem_linearClosure, ``all_snr_corner,
+      ``fourMode_base_family, ``messageCount, ``splitMessageEquiv,
+      ``empiricalEnergy_memLp, ``empiricalEnergy_mean,
+      ``gaussian_overlay_error_bound, ``truncate_first_user, ``fourMode_split_strict,
+      ``continuous_split_parameters, ``splitRate_mem_linearClosure, ``all_snr_continuum,
       ``select_split_codebook, ``split_effective_noise, ``splitCode_decode_of_stages,
       ``splitInput_secondMoment, ``splitConditionalEnergy_mean, ``splitInput_hasGaussianLaw,
       ``splitConditionalEnergy_variance, ``gaussian_overlay_base_error, ``derandomize_gaussian_overlay] do

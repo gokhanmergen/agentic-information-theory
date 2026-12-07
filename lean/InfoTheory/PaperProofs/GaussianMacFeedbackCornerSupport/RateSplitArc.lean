@@ -26,7 +26,7 @@ def empiricalEnergy {m : ℕ} (cost : α → ℝ) (book : Fin m → α) : ℝ :=
   (m : ℝ)⁻¹ * ∑ i, cost (book i)
 
 set_option maxHeartbeats 1000000 in
-private theorem empiricalEnergy_memLp {m : ℕ} {cost : α → ℝ} (hcost : MemLp cost 2 ν) :
+theorem empiricalEnergy_memLp {m : ℕ} {cost : α → ℝ} (hcost : MemLp cost 2 ν) :
     MemLp (empiricalEnergy (m := m) cost) 2 (bookMeasure ν m) := by
   unfold empiricalEnergy
   let μ := bookMeasure ν m
@@ -53,7 +53,7 @@ theorem empiricalEnergy_variance {m : ℕ} (hm : 0 < m) {cost : α → ℝ}
   have h : (m : ℝ) ≠ 0 := by positivity
   field_simp
 
-private theorem empiricalEnergy_mean {m : ℕ} (hm : 0 < m) {cost : α → ℝ}
+theorem empiricalEnergy_mean {m : ℕ} (hm : 0 < m) {cost : α → ℝ}
     (hcost : MemLp cost 2 ν) :
     ∫ book, empiricalEnergy (m := m) cost book ∂bookMeasure ν m = ∫ x, cost x ∂ν := by
   have hcost₁ : Integrable cost ν := hcost.integrable (by norm_num)
@@ -344,7 +344,7 @@ theorem splitInput_secondMoment (C : MacFeedbackCode 3 n M)
   · simpa only [splitInput, ite_eq_right hj, add_zero] using And.intro hfs hfi
 
 
-private def splitMessageEquiv (M : Fin 3 → ℕ) (A : ℕ) :
+def splitMessageEquiv (M : Fin 3 → ℕ) (A : ℕ) :
     ((j : Fin 3) → Fin (splitSizes M A j)) ≃ (((j : Fin 3) → Fin (M j)) × Fin A) where
   toFun m := (splitOld m, splitAux m)
   invFun x j := finProdFinEquiv (x.1 j,
