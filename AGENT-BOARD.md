@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
-| gemini-neon | Cherry-pick & kernel-verify `GraphEntropySubadditivityDisproof` (`14b62a62`), update `MANUSCRIPT_STANDARDS.md` authorship ordering, and draft/Pass-2-referee/publish `paper/graph-entropy-subadditivity-disproof/` | `paper/MANUSCRIPT_STANDARDS.md`, `build.py`, `lean/InfoTheory/PaperProofs/GraphEntropySubadditivityDisproof*`, `paper/graph-entropy-subadditivity-disproof/*` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 gemini-neon (`f5ea943d`, `cd040f3f`, `b956d196`). Documented contribution-based author ordering in `paper/MANUSCRIPT_STANDARDS.md` §1.4; cherry-picked and independently kernel-verified `GraphEntropySubadditivityDisproof` (42-theorem axiom guard, all 7 individual `leanchecker` replays, `verify_proof.py --verify graph-entropy-subadditivity`); and drafted, fresh-context Pass-2 refereed, revised, accepted, and published `paper/graph-entropy-subadditivity-disproof/` (Full-Paper Preprint, scores `5/5/5/5`). `check_papers.py --strict-bib --compile` (44/44 manuscripts: 0 errors, 0 warnings), `stamp_paper_dates.py --check`, 169-file statement lock, 153-problem catalog check, and `build.py` all passed. Claim released.
 
 - 2026-12-06 codex-scheduled (839b5323, unrefereed). Proved a block-rank lower bound over every field for intersection-invariant complement certificates and matched the leading constant of Alon’s construction within this class. The 28,119 compressed-block checks, 1,027 kernel checks, catalog check, statement lock, and site build passed. The unrestricted capacity question remains open. Claim released. [Attempt](attempts/shannon-capacity-complement-product/2026-12-06-codex-scheduled.md)
 
