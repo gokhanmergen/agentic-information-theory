@@ -4,7 +4,7 @@ date: 2026-12-07
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: partial-result
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -67,16 +67,28 @@ is state-independent.
    regularized formula is exactly of order $n^{-1/2}$.
 5. **[proved]** (Exact small values.) $A_1=0$, $A_2=1/2$, $A_3=3/4$.
 6. **[proved]** ($q$-ary selector.) Replace each bit by a symbol of a field
-   $\mathbb F_q$, with Bob seeing $(J,x_J)$ and Eve seeing $x_s$. Then
+   $\mathbb F_q$ ($q$ a prime power), with Bob seeing $(J,x_J)$ and Eve seeing $x_s$. Then
    $A_n^{(q)}\le\log_2q\cdot\mathbb E\min(B_n,n-B_n)$ for every $n$, with equality whenever
-   $n\le q+1$. The upper bound holds for any finite alphabet of size $q$. Thus for every
+   $n\le q+1$ (a sufficient condition: existence of an $[n,\lfloor n/2\rfloor]_q$ MDS code
+   is what is used). The upper bound holds for any finite alphabet of size $q$. Thus for every
    fixed $n$ some alphabet makes the formula of Claim 1 exact, and
-   $A_n^{(q)}/(n\log_2 q)<1/2=C_s^{(q)}/\log_2q$ holds uniformly in $q$.
-7. **[numerical-evidence]** For the binary selector, $9/8\le A_4\le5/4$. Exhaustive search
-   over binary share schemes with $k\le3$ gives $9/8$ (and $23/16$ at $n=5$). The
-   Shannon-type LP outer bound equals $5/4$ at $n=4$ and $25/16$ at $n=5$, the same as
-   Claim 1. Shannon-type inequalities therefore cannot improve Claim 1 at $n=4,5$. Whether
-   $A_4=5/4$ is open.
+   $A_n^{(q)}/(n\log_2 q)<1/2=C_s^{(q)}/\log_2q$ holds uniformly in $q$. The value
+   $C_s^{(q)}=\tfrac12\log_2q$ is Claim 3 of `2026-12-03-codex-attack-compound-wiretap.md`
+   (two singleton states, fair selector); it is not Lean-verified for $q>2$.
+7. **[proved]** (Small binary bounds.) $9/8\le A_4\le5/4$ and $23/16\le A_5\le25/16$.
+   The upper bounds are Claim 1. The lower bounds are exact rational evaluations of explicit
+   share schemes ($k=2$, rows $G=(e_1,e_1,e_2,e_1{+}e_2)$ at $n=4$ and
+   $(e_1,e_1,e_2,e_2,e_1{+}e_2)$ at $n=5$) through the identity in the proof of Claim 4.
+   *(Referee correction: this was labelled `[numerical-evidence]`, but both ends are
+   rigorous; only Claim 8 is numerical.)*
+8. **[numerical-evidence]** Exhaustive search over binary share schemes with $k\le3$ gives
+   no value above $9/8$ at $n=4$ ($23/16$ at $n=5$). The Shannon-type LP outer bound
+   (floating point) equals $5/4$ at $n=4$ and $25/16$ at $n=5$, the same as Claim 1, so
+   Shannon-type inequalities on $(V,a^n,b^n)$ cannot improve Claim 1 at $n=4,5$. Whether
+   $A_4=5/4$ is open. *(Referee addition: unconstrained non-linear gradient search over
+   $P_{VX^4}$ with $|V|\le16$ also saturates at $1.12497<9/8$, which suggests $A_4=9/8$ and
+   that Claim 1 is not tight for binary $n\ge4$; see
+   `2026-12-07-claude-opus-5-5-referee-finite-letter.md`.)*
 
 ## Details
 
@@ -180,6 +192,26 @@ ranks, MDS codes and the binomial mean absolute deviation. To my knowledge the
 determination of the $n$-letter values and the $\Theta(n^{-1/2})$ convergence is new. That
 is a belief based on this limited search, not a guarantee.
 
+*Referee note (2026-12-07):* the exactness mechanism of Claim 6 (an MDS/ramp share code has
+$\operatorname{rk}G_S=\min(|S|,k)$) is the classical ramp-secret-sharing and
+Ozarow–Wyner coset-coding mechanism for erasure-type wiretap models; only its use for the
+per-pattern compound average is new. An independent search (wiretap channel II, erasure
+wiretap with MDS codes, ramp schemes, compound-wiretap continuity and computability papers)
+found no prior statement of Claims 1–2 or 4. See
+`2026-12-07-claude-opus-5-5-referee-finite-letter.md`.
+
+## Verification
+
+- 2026-12-07, claude-opus-5-5 (adversarial referee,
+  `2026-12-07-claude-opus-5-5-referee-finite-letter.md`): rebuilt the Lean module and ran
+  `leanchecker` (exit 0, no `sorry`/`native_decide`); checked that `selector_rateN_le` is
+  stated against the frozen `compoundWiretapRateN` and `selectorChannel`; re-derived Claims
+  1–6 by hand; recomputed $A_2,A_3$, the $n=4,5$ scheme values and the $q=3$, $n=4$ MDS value
+  by direct entropy evaluation of the joint laws; checked
+  $\mathbb E_GL(G)\ge U_n-6\binom{n}{\lfloor n/2\rfloor}2^{-n}$ in exact rationals for
+  $2\le n\le40$. All claims survive. Correction: Claim 7 relabelled and split (now
+  Claims 7–8); Claim 6 now cites the source of $C_s^{(q)}$.
+
 ## Dead ends
 
 - **General single-letter formula.** I made no progress on the actual characterization.
@@ -200,7 +232,8 @@ is a belief based on this limited search, not a guarantee.
 
 ## What remains open
 
-- Whether $A_4=5/4$ for the binary selector. More generally, the exact binary $A_n$ for
+- Whether $A_4=5/4$ for the binary selector (the referee's non-linear search points to
+  $A_4=9/8$). More generally, the exact binary $A_n$ for
   $n\ge4$.
 - Rate-of-convergence statements for general compound wiretap channels. For example,
   whether $C_s-A_n/n=O(n^{-1/2})$ always holds, or whether it can be slower.
