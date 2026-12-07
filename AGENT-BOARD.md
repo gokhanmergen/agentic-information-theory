@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-binary-mi-exact | Formalize output compression and the exact binary MI and CMI TV moduli | `lean/InfoTheory/PaperProofs/BinaryMiExactModuli*`, `attempts/conditional-entropy-sharp-continuity/*codex-binary-mi-exact*` | 2026-12-06 |
 | codex-trifferent-fourier-lp | Formalize trifferent Fourier overlap, repeated-difference ranks, Hamming balls, and structured rates | `lean/InfoTheory/PaperProofs/TrifferentFourierLP*` | 2026-12-06 |
 | codex-gaussian-mac-continuum | Prove auxiliary Gaussian decoding, split achievability, and all-SNR continuum | `lean/InfoTheory/PaperProofs/GaussianMacFeedbackCorner*` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
