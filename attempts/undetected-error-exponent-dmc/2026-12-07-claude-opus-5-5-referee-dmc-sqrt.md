@@ -225,16 +225,15 @@ for p in (0.01,0.1,0.3,0.49):                 # Lindeberg constant, BSC
 **Hits:**
 - Merhav (0711.2501), Somekh-Baruch–Merhav (exact random-coding erasure exponents), and
   Merhav (1410.7005).
-- Tan–Moulin (1402.4881), Hayashi–Tan (second order near capacity), and Nakiboğlu–Zheng
+- Tan–Moulin (1402.4881), Hayashi–Tan (1407.0142; asymmetric erasure/undetected regime near capacity), and Nakiboğlu–Zheng
   feedback erasure exponents (0903.4386).
 - Bondaschi–Dalai (1912.04411) and Blinovsky (zero-rate *list* decoding).
-- Zhang (2107.05161, 2211.04408) and Miyamoto–Yang (2601.09519).
+- Zhang–Vatedka (2107.05161, 2211.04408) and Miyamoto–Yang (2601.09519).
 - The abstract of Moeini–Dalai–Guillén i Fàbregas (2610.15420). It says it recovers Telatar's
   rate-zero converse and says nothing about the speed of approach.
 
 None of these gives a $\Theta(\sqrt R)$ statement for the optimal undetected-error exponent,
-and none uses Gaussian comparison or noise-side minoration for erasure exponents. I found no
-work by "Bierbaum–Ma" on this topic, and I am not aware of it. I could not read Telatar's
+and none uses Gaussian comparison or noise-side minoration for erasure exponents. I did not locate any work by "Bierbaum–Ma" on this topic in these searches. I could not read Telatar's
 thesis or the Telatar–Gallager ISIT paper in full in this pass. The 2026-12-06 audit read
 Telatar §4.4.1 and found only the limit and the positive-rate achievability, which here gives
 the upper constant $L\sqrt{\ln2/2}$.
