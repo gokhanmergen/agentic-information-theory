@@ -1,0 +1,456 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={A Universal Pure-Shannon Proof of the Exact MBR-Adjacent Facet for All (n, k, d) Regenerating Codes},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Distributed storage, regenerating codes, exact repair, storage-bandwidth tradeoff, Shannon outer bound, Cascade codes}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rshan}{\mathcal{R}_{\mathrm{Shannon}}}
+\newcommand{\Rex}{\mathcal{R}_{\mathrm{exact}}}
+
+\title{A Universal Pure-Shannon Proof of the Exact MBR-Adjacent Facet for All $(n, k, d)$ Regenerating Codes}
+
+\author{G\"okhan Mergen%
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+Prepared with the assistance of AI research agents; the main results are validated by Lean~4
+proofs and cross-checked by independent agents.
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/regenerating-codes-mbr-facet.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
+}
+
+\markboth{Universal MBR-Adjacent Shannon Facet for Regenerating Codes}{Universal MBR-Adjacent Shannon Facet for Regenerating Codes}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We prove an analytic, pure original-variable Shannon converse characterizing the tight supporting inequality and optimal Minimum-Bandwidth-Regenerating (MBR)-adjacent boundary segment of both the Shannon outer bound and the exact-repair storage--bandwidth tradeoff for all regenerating code parameters $(n, k, d)$ with $3 \le k \le d < n$. Writing $t := d - k \ge 0$, every normalized storage--bandwidth pair in the Shannon outer bound obeys $k(k + 1 + 3t)\bar\alpha + k\bigl(\binom{k+1}{2} + 2(k+1)t + 3t^2\bigr)\bar\beta \ge 3(k + 2t)$. This single inequality holds with exact equality along the entire closed segment joining the MBR point (mode one of Elyasi and Mohajer's Cascade codes) to the first interior Cascade corner (mode two), thereby settling the exact-repair tradeoff on the MBR-adjacent segment for all $3 \le k \le d < n$ without non-Shannon inequalities, auxiliary variables, or computer-assisted linear programming. The proof restricts to $d + 1$ nodes, symmetrizes over node permutations, and combines three elementary pure-Shannon inequality families---outgoing-overlap, local ordered-repair, and lower-triangular repair bounds---through a nonnegative dual certificate whose interior weights solve an explicit $\ell_\infty$-contraction of modulus $(3t+1)/(3t+3) < 1$ obeying an exact conservation law. All converse, contraction, dual-cancellation, and endpoint-equality theorems are formally verified in Lean~4.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Cascade codes, distributed storage, exact repair, polymatroids, regenerating codes, Shannon outer bound, storage--bandwidth tradeoff.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{I}{n} an $(n, k, d)$ distributed storage system~\cite{DimakisEtAl10}, a file of normalized size $1$ is encoded across $n$ storage nodes of per-node storage capacity $\bar\alpha$ so that: (i) any $k$ nodes recover the entire file (data reconstruction), and (ii) any failed node can be repaired by downloading helper data of size $\bar\beta$ from each of any $d$ surviving nodes ($k \le d < n$). Under \emph{functional repair}, Dimakis et al.~\cite{DimakisEtAl10} characterized the optimal storage--bandwidth tradeoff completely via the cut-set bound. Under \emph{exact repair}, however, Tian~\cite{Tian14} discovered that for $(4, 3, 3)$ the exact-repair region $\Rex(n, k, d)$ is strictly separated from the functional-repair cut-set bound across the entire interior between the Minimum Storage Regenerating (MSR) and Minimum Bandwidth Regenerating (MBR) points.
+
+Over the past decade, exact-repair converses have been established only in special parameter regimes: for $(4, 3, 3)$~\cite{Tian14}, $(5, 4, 4)$~\cite{Tian15}, the $d = k$ line~\cite{MohajerTandon15} (with a recent preprint~\cite{Tian26} settling the full $d = k$ tradeoff via conditional copies), and the $k = 3$ line~\cite{SasidharanSenthoorKumar16}. On the achievability side, following product-matrix MBR codes~\cite{RashmiShahKumar11} and layered exact-repair codes~\cite{TianEtAl15}, Elyasi and Mohajer~\cite{ElyasiMohajer20} introduced \emph{Cascade codes}, producing a sequence of explicit exact-repair corner points indexed by mode $\mu \in \{1, 2, \dots, k\}$ for all $3 \le k \le d < n$ (with mode $\mu = 1$ attaining MBR and mode $\mu = 2$ giving the first interior corner adjacent to MBR) and conjecturing optimality of the resulting piecewise-linear tradeoff. Outside $d = k$ and $k = 3$, whether the MBR-adjacent segment joining modes $\mu = 1$ and $\mu = 2$ is tight against the exact-repair region---and whether original-variable Shannon inequalities alone suffice to prove it---remained open throughout $3 < k < d < n$.
+
+\subsection{Main Contributions and Quantitative Positioning}
+
+We resolve the MBR-adjacent boundary segment completely for \emph{all} $3 \le k \le d < n$ using only original-variable Shannon submodularity and monotonicity. Table~\ref{tab:prior-art} positions our result against prior converses.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of Exact-Repair MBR-Adjacent Converse Bounds for $(n, k, d)$ Regenerating Codes}
+\label{tab:prior-art}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.7cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Work & Parameter Scope & Proof Method & MBR-Adjacent Segment Status \\
+\midrule
+Tian~\cite{Tian14,Tian15} & $(4,3,3)$, $(5,4,4)$ & Symmetry + Shannon LP & Exact for $k \in \{3, 4\}$, $d = k$ \\
+Mohajer--Tandon~\cite{MohajerTandon15} & All $3 \le k \le d$ & Layerwise Shannon induction & Tight for $d = k$; loose for $d > k$ \\
+Sasidharan et al.~\cite{SasidharanSenthoorKumar16} & All $3 \le k \le d$ & Repair-matrix + improved MT & Tight for $k = 3$; loose for $4 \le k < d$ \\
+Tian~\cite{Tian26} & All $d = k$ & Conditional-copy converse & Full exact tradeoff for $d = k$ only \\
+\midrule
+\textbf{Theorem~\ref{thm:universal-facet} (this work)} & \textbf{All $3 \le k \le d < n$} & \textbf{Pure Shannon + dual contraction} & \textbf{Exact MBR-to-Cascade ($\mu=1$ to $\mu=2$) facet} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{enumerate}
+\item \textbf{Universal MBR-adjacent pure-Shannon facet (Theorem~\ref{thm:universal-facet}):} Writing $t := d - k \ge 0$, every $(\bar\alpha, \bar\beta)$ in the original-variable Shannon outer bound $\Rshan(n, k, d)$ satisfies
+  \begin{equation}
+    k(k + 1 + 3t)\,\bar\alpha
+    \;+\; k\!\left(\binom{k + 1}{2} + 2(k + 1)t + 3t^2\right)\!\bar\beta
+    \;\ge\; 3(k + 2t).
+    \label{eq:universal-facet}
+  \end{equation}
+  Inequality \eqref{eq:universal-facet} unifies Tian's $(4,3,3)$ and $(5,4,4)$ facets~\cite{Tian14,Tian15}, Mohajer--Tandon's $d = k$ facet~\cite{MohajerTandon15}, and Sasidharan et al.'s $k = 3$ facet~\cite{SasidharanSenthoorKumar16}, and settles the MBR-adjacent segment throughout the previously open regime $4 \le k < d < n$.
+\item \textbf{Exact endpoint matching with Cascade codes (Theorem~\ref{thm:universal-facet}):} Inequality \eqref{eq:universal-facet} holds with exact equality at both the MBR point (mode $\mu = 1$) and the adjacent Cascade corner (mode $\mu = 2$) of Elyasi and Mohajer~\cite[Thm.~1, Cor.~1]{ElyasiMohajer20}, and hence along their entire joining segment. Combined with Cascade achievability and space sharing, this proves that $\Rex(n, k, d)$ and $\Rshan(n, k, d)$ coincide on the entire MBR-adjacent boundary segment for all $3 \le k \le d < n$.
+\item \textbf{Dual contraction and conservation law (Propositions~\ref{prop:contraction} and~\ref{prop:dual-cert}):} The key technical obstacle for $d > k$ is that intermediate symmetric overlap and outgoing-fan variables $(a_m, o_r, e_m)$ couple across all indices $1 \le m \le k - 1$ through non-constant triangular weights. We isolate three elementary pure-Shannon families and construct a nonnegative dual certificate $(w, u, v)$ via an explicit nonnegative $\ell_\infty$-contraction of modulus $\frac{3t+1}{3t+3} < 1$ on $k - 3$ interior weights, whose exact conservation law $\sum_{i=2}^{k-2} w_i + 2t w_{k-2} + (k - 3) w_{k-1} = 2t$ guarantees positivity of all ordered-repair multipliers simultaneously for every $k \ge 3$ and $t \ge 0$.
+\end{enumerate}
+
+\subsection{Formal Verification Scope}
+
+Every numbered theorem, proposition, and lemma in this paper (including symmetrization from the original-variable Shannon outer bound, all three pure-Shannon families, the $\ell_\infty$-contraction, the conservation law, dual cancellation, the universal facet \eqref{eq:universal-facet}, and endpoint/segment equalities) is formally verified in Lean~4~\cite{MouraUllrich21} and Mathlib~\cite{Mathlib20} using only standard foundational axioms. Exact-repair achievability of the mode-$\mu=1$ and mode-$\mu=2$ Cascade endpoints is cited from~\cite[Thm.~1, Cor.~1]{ElyasiMohajer20}, and the textbook inclusion $\Rex(n, k, d) \subseteq \Rshan(n, k, d)$ used in Corollary~\ref{cor:exact-segment} is standard~\cite{Tian14}.
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} defines the original-variable Shannon outer bound, $S_{d+1}$-symmetrization, and the symmetric rank profile $(a_m, o_r, e_m)$. Section~\ref{sec:inequalities} proves the three elementary pure-Shannon inequality families (Lemma~\ref{lem:sym-shannon}). Section~\ref{sec:contraction} establishes the interior contraction, conservation law, and nonnegative dual certificate (Propositions~\ref{prop:contraction} and~\ref{prop:dual-cert}). Section~\ref{sec:main} proves Theorem~\ref{thm:universal-facet} via endpoint-profile coefficient identification and compares \eqref{eq:universal-facet} quantitatively against prior outer bounds at $(k, d) = (4, 8)$. Section~\ref{sec:conclusion} concludes with open problems. Elementary finite-sum identities are collected in Appendix~\ref{app:sums}.
+
+\section{Preliminaries and Symmetrization}
+\label{sec:prelim}
+
+Fix integers $3 \le k \le d < n$, write $[n] := \{0, \dots, n - 1\}$, and set $t := d - k \ge 0$. A \emph{polymatroid} (rank function) on a finite ground set $V$ is a function $h : 2^V \to \R$ satisfying $h(\emptyset) = 0$, monotonicity ($A \subseteq B \Rightarrow h(A) \le h(B)$), and submodularity ($h(A \cup B) + h(A \cap B) \le h(A) + h(B)$). Write the conditional rank $h(A \mid C) := h(A \cup C) - h(C) \ge 0$, and write $C \twoheadrightarrow A$ ($C$ determines $A$) when $h(A \mid C) = 0$. Monotonicity and submodularity imply diminishing returns ($C \subseteq D \Rightarrow h(A \mid D) \le h(A \mid C)$, and more generally $C \twoheadrightarrow D \Rightarrow h(A \mid C) = h(A \mid C \cup D) \le h(A \mid D)$), conditional subadditivity ($h(A \cup B \mid C) \le h(A \mid C) + h(B \mid C)$), and pullback stability: if $f : U \to V$ is any map, $A \mapsto h(f(A))$ is a polymatroid on $U$ (because $f(A \cap B) \subseteq f(A) \cap f(B)$).
+
+\begin{definition}[Original-Variable Shannon Outer Bound and Exact-Repair Region]
+\label{def:shannon-bound}
+A normalized pair $(\bar\alpha, \bar\beta) \in \R_{>0}^2$ belongs to the original-variable Shannon outer bound $\Rshan(n, k, d)$ if there exists a finite ground set $V$ equipped with a polymatroid $h : 2^V \to \R$ and designated elements $W_i \in V$ ($i \in [n]$) and $S_{j \to i}^{(H)} \in V$ (for each $i \in [n]$, each $d$-element helper set $H \subseteq [n] \setminus \{i\}$, and each $j \in H$) such that:
+\begin{enumerate}
+\item $h(V) = 1$, $h(\{W_i\}) \le \bar\alpha$, and $h(\{S_{j \to i}^{(H)}\}) \le \bar\beta$;
+\item \emph{Helper encoding:} $\{W_j\} \twoheadrightarrow \{S_{j \to i}^{(H)}\}$ for all $j \in H$;
+\item \emph{Exact repair:} $\{S_{j \to i}^{(H)} : j \in H\} \twoheadrightarrow \{W_i\}$ for all $i, H$;
+\item \emph{Data reconstruction:} $\{W_i : i \in A\} \twoheadrightarrow V$ (equivalently $h(\{W_i : i \in A\}) = 1$) for every $k$-element subset $A \subseteq [n]$.
+\end{enumerate}
+The \emph{exact-repair achievable region} $\Rex(n, k, d) \subseteq \R_{>0}^2$ is the closure (under space sharing) of all normalized pairs $(\alpha/B, \beta/B)$ attained by finite-alphabet exact-repair regenerating codes storing a uniform file of $B > 0$ symbols across $n$ nodes of capacity $\alpha$ with helper messages of capacity $\beta$~\cite{DimakisEtAl10,Tian14,ElyasiMohajer20}.
+\end{definition}
+
+For any finite-alphabet exact-repair code attaining $(\alpha, \beta, B)$, normalizing the joint Shannon entropy of the storage and helper random variables by $B$ produces a polymatroid satisfying Definition~\ref{def:shannon-bound}; since every closed half-space containing $\Rshan(n, k, d)$ is preserved under convex combinations and closure, every linear inequality valid on $\Rshan(n, k, d)$ holds throughout $\Rex(n, k, d)$ as well (in particular, $\Rex(n, k, d) \subseteq \overline{\Rshan(n, k, d)}$).
+
+Given any witness $h$ for $(\bar\alpha, \bar\beta) \in \Rshan(n, k, d)$, restrict to the first $d + 1$ nodes $\{0, \dots, d\}$ (which is valid since $d < n$) and fix for each node $i \in \{0, \dots, d\}$ its unique $d$-element helper set $H_i := \{0, \dots, d\} \setminus \{i\}$. Pull $h$ back along the canonical labeling map from the disjoint label set $\mathcal{L}_{d+1} := \{W_i : 0 \le i \le d\} \sqcup \{S_{j \to i} : 0 \le i, j \le d\}$ (identifying diagonal labels $S_{i \to i}$ with $W_i$, and off-diagonal $S_{j \to i}$ with $S_{j \to i}^{(H_i)}$). Averaging the resulting polymatroid over all $(d+1)!$ permutations $\pi \in S_{d+1}$ acting on node indices yields an $S_{d+1}$-symmetric polymatroid $\bar h$ on $\mathcal{L}_{d+1}$ preserving all four properties of Definition~\ref{def:shannon-bound} (on $\{0, \dots, d\}$) together with $0 \le \bar h(A) \le 1$ for all $A \subseteq \mathcal{L}_{d+1}$.
+
+For any $S_{d+1}$-symmetric repair polymatroid $\bar h$ on $\mathcal{L}_{d+1}$, define the three symmetric sequences:
+\begin{align}
+  a_m &\;:=\; \bar h\bigl(W_0, \dots, W_{m-1}\bigr), & 0 \le m \le d + 1, \\
+  o_m &\;:=\; \bar h\bigl(S_{m \to 0}, \dots, S_{m \to m-1}\bigr), & 0 \le m \le d, \\
+  e_m &\;:=\; \bar h\bigl(S_{m \to 0} \mid W_0, \dots, W_{m-1}\bigr), & 1 \le m \le d.
+\end{align}
+By $S_{d+1}$-symmetry, $a_m$ is the rank of any $m$ storage nodes ($a_0 = 0$, $a_1 \le \bar\alpha$, $a_k = 1$), $o_m$ is the rank of the outgoing helper fan from one node to any $m$ distinct targets ($o_1 \le \bar\beta$), and $e_m$ is the conditional rank of a single helper message from an outside node to one member of an $m$-node storage set given those $m$ nodes ($e_m = 0$ for all $m \ge k$ by data reconstruction).
+
+\section{Three Elementary Pure-Shannon Inequality Families}
+\label{sec:inequalities}
+
+\begin{lemma}[Symmetric Pure-Shannon Families]
+\label{lem:sym-shannon}
+Let $3 \le k \le d$, $t := d - k \ge 0$, and let $\bar h$ be any $S_{d+1}$-symmetric repair polymatroid on $\mathcal{L}_{d+1}$. Then:
+\begin{enumerate}
+\item \textbf{Outgoing-overlap increment:} For every $1 \le m \le d$,
+  \begin{equation}
+    a_{m+1} - a_m \;\le\; a_1 - o_m + m\, e_m.
+    \label{eq:I1}
+  \end{equation}
+\item \textbf{Local ordered-repair increment:} For every $0 \le j < k$,
+  \begin{equation}
+    a_{j+1} - a_j + \sum_{i = j+1}^{k-1} e_i \;\le\; (d - j)\, o_1.
+    \label{eq:I2}
+  \end{equation}
+\item \textbf{Lower-triangular repair bound:} For every $1 \le m < k$,
+  \begin{equation}
+    a_k \;\le\; a_m + (t + 1)\, o_{k - m} + \sum_{r = 1}^{k - m - 1} o_r.
+    \label{eq:I3}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+Write $W_{[m]} := \{W_0, \dots, W_{m-1}\}$ and $F_m := \{S_{m \to 0}, \dots, S_{m \to m-1}\}$ for the outgoing fan from node $m$ to $\{0, \dots, m-1\}$.
+
+\emph{Proof of \eqref{eq:I1}.} Because $W_m \twoheadrightarrow F_m$, we have $\bar h(W_m, F_m) = \bar h(W_m) = a_1$ and $\bar h(W_m, W_{[m]}) = \bar h(W_m, F_m, W_{[m]})$. Expanding the chain rule in two ways gives
+\begin{equation}
+  a_{m+1} - a_m
+  \;=\; \bar h(W_m \mid W_{[m]})
+  \;=\; \bar h(W_m \mid F_m, W_{[m]}) + \bar h(F_m \mid W_{[m]}).
+\end{equation}
+By diminishing returns, $\bar h(W_m \mid F_m, W_{[m]}) \le \bar h(W_m \mid F_m) = \bar h(W_m, F_m) - \bar h(F_m) = a_1 - o_m$. By conditional subadditivity and $S_{d+1}$-symmetry, $\bar h(F_m \mid W_{[m]}) \le \sum_{r=0}^{m-1} \bar h(S_{m \to r} \mid W_{[m]}) = m\, e_m$, proving \eqref{eq:I1}.
+
+\emph{Proof of \eqref{eq:I2}.} Fix $0 \le j < k$. Let $M_{>j} := \{S_{i \to j} : j < i \le d\}$ be the $d - j$ incoming helper messages to node $j$ from nodes strictly above $j$. Since $W_{[j]}$ determines all incoming messages $\{S_{r \to j} : 0 \le r < j\}$, exact repair of node $j$ gives $W_{[j]} \cup M_{>j} \twoheadrightarrow W_j$. Therefore $\bar h(W_j \mid W_{[j]}) = \bar h(M_{>j} \mid W_{[j]}) - \bar h(M_{>j} \mid W_{[j+1]})$, i.e.,
+\begin{equation}
+  a_{j+1} - a_j + \bar h(M_{>j} \mid W_{[j+1]}) \;=\; \bar h(M_{>j} \mid W_{[j]}) \;\le\; (d - j)\, o_1,
+\end{equation}
+using subadditivity and $\bar h(S_{i \to j}) = o_1$. Expanding $\bar h(M_{>j} \mid W_{[j+1]})$ sequentially over $i = j + 1, \dots, d$: when processing sender $i$, the storage set $W_{[i]}$ determines $W_{[j+1]} \cup \{S_{r \to j} : j < r < i\}$, so diminishing returns yields
+\begin{equation}
+  \bar h\bigl(S_{i \to j} \mid W_{[j+1]}, \{S_{r \to j}\}_{r=j+1}^{i-1}\bigr)
+  \;\ge\; \bar h\bigl(S_{i \to j} \mid W_{[i]}\bigr) \;=\; e_i.
+\end{equation}
+Summing over $j < i < k$ (and dropping nonnegative terms for $i \ge k$, where $e_i = 0$) gives \eqref{eq:I2}.
+
+\emph{Proof of \eqref{eq:I3}.} Fix $1 \le m < k$. Partition the remaining nodes $\{m, \dots, d\}$ into the $k - m$ target nodes $T := \{m, \dots, k - 1\}$ and the $t + 1 = d - k + 1$ excess nodes $E := \{k, \dots, d\}$. For each $s \in T$, repair of node $s$ uses helpers from $W_{[m]}$, previously repaired nodes $\{m, \dots, s - 1\}$, strictly higher target nodes $\{s + 1, \dots, k - 1\}$, and excess nodes $E$. Thus $W_{[m]}$ together with the lower-triangular target fans $\{S_{i \to s} : m \le s < i < k\}$ and the excess fans $\{S_{i \to s} : i \in E,\, m \le s < k\}$ determines $W_m, W_{m+1}, \dots, W_{k-1}$ in order, hence determines $W_{[k]}$. Grouping messages by sender $i$:
+\begin{itemize}
+\item each target sender $i \in \{m + 1, \dots, k - 1\}$ sends to the $r = i - m \in \{1, \dots, k - m - 1\}$ nodes $\{m, \dots, i - 1\}$, contributing fan rank $o_r$;
+\item each of the $t + 1$ excess senders $i \in E$ sends to all $k - m$ nodes in $T$, contributing fan rank $o_{k - m}$.
+\end{itemize}
+Subadditivity of $\bar h$ immediately yields \eqref{eq:I3}.
+\end{IEEEproof}
+
+\begin{remark}
+Summing the local ordered-repair bound \eqref{eq:I2} over prefixes $0 \le j < q$ and suffixes $q \le j < k$ directly recovers the cumulative prefix/suffix bounds $a_q + \sum_{i=1}^{k-1} \min(q, i)\, e_i \le \frac{q(2d - q + 1)}{2} o_1$ and $a_k - a_q + \sum_{i=q+1}^{k-1}(i - q) e_i \le \frac{(k - q)(2d - q - k + 1)}{2} o_1$ (cf.\ Duursma~\cite{Duursma14} and Tian~\cite{Tian26}). Working with the local increments \eqref{eq:I2} directly simplifies nonnegativity verification in the dual certificate below.
+\end{remark}
+
+\section{Dual Contraction, Conservation Law, and Certificate}
+\label{sec:contraction}
+
+To eliminate every intermediate variable $(a_2, \dots, a_{k-1}, o_2, \dots, o_{k-1}, e_1, \dots, e_{k-1})$ from nonnegative linear combinations of \eqref{eq:I1}--\eqref{eq:I3}, we construct explicit dual multipliers $(w, u, v)$ via an interior $\ell_\infty$-contraction.
+
+For any sequence $w : \N \to \R$ and integer $r \ge 2$, define the weighted moment and normalized moment average
+\begin{equation}
+  M_r(w) \;:=\; \sum_{j=2}^{r} j(j - 1)\, w_j,
+  \qquad
+  \delta_r(w) \;:=\; \frac{M_r(w)}{(r - 1) r (r + 1)},
+  \label{eq:moment-def}
+\end{equation}
+with $\delta_1(w) := 0$. For $K \ge 2$ and $t \ge 0$, define the linear operator $\mathcal{T}_{K,t}$ and forcing vector $b_{K,t}$ on $\R^{\{2, \dots, K\}}$ by
+\begin{equation}
+  \bigl(\mathcal{T}_{K,t} w\bigr)_i \;:=\;
+  \frac{t}{t + 1}\, w_{i-1} \mathbf{1}\{i > 2\}
+  + \frac{1}{t + 1}\, \delta_{K + 2 - i}(w),
+  \qquad
+  \bigl(b_{K,t}\bigr)_i \;:=\; \frac{t}{t + 1}\,\mathbf{1}\{i = 2\},
+  \label{eq:dual-op}
+\end{equation}
+for $2 \le i \le K$.
+
+\begin{proposition}[Interior Contraction and Exact Conservation Law]
+\label{prop:contraction}
+Let $K \ge 2$ and $t \ge 0$.
+\begin{enumerate}
+\item On $\R^{\{2, \dots, K\}}$ equipped with the $\ell_\infty$ norm, $\mathcal{T}_{K,t}$ has nonnegative entries and is a contraction with Lipschitz constant
+  \begin{equation}
+    \gamma(t) \;:=\; \frac{3t + 1}{3t + 3} \;<\; 1.
+    \label{eq:contraction-ratio}
+  \end{equation}
+\item There exists a nonnegative sequence $w : \N \to \R_{\ge 0}$ with $w_1 = 1$, $w_{K+1} = \delta_K(w)$, satisfying the reflected fixed-point system
+  \begin{equation}
+    (t + 1)\, w_{K + 2 - r} - t\, w_{K + 1 - r} \;=\; \delta_r(w)
+    \qquad (2 \le r \le K),
+    \label{eq:fp-system}
+  \end{equation}
+  and obeying the exact conservation law
+  \begin{equation}
+    \sum_{i=2}^{K} w_i + 2t\, w_K + (K - 1)\, w_{K+1} \;=\; 2t.
+    \label{eq:conservation}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+\emph{Part (1).} Nonnegativity of every entry of $\mathcal{T}_{K,t}$ is immediate from $t \ge 0$ and $(r-1)r(r+1) > 0$ for $r \ge 2$. By the elementary sum $\sum_{j=2}^{r} j(j - 1) = \frac{1}{3}(r - 1)r(r + 1)$ (Lemma~\ref{lem:finite-sums}(1) in Appendix~\ref{app:sums}), the $\ell_1$ row sum of $\delta_r$ equals $1/3$ for every $r \ge 2$. Therefore, for every $x, y \in \R^{\{2, \dots, K\}}$ and every $2 \le i \le K$,
+\begin{equation}
+  \bigl|(\mathcal{T}_{K,t} x)_i - (\mathcal{T}_{K,t} y)_i\bigr|
+  \;\le\; \left(\frac{t}{t + 1} + \frac{1}{3(t + 1)}\right) \|x - y\|_\infty
+  \;=\; \frac{3t + 1}{3t + 3}\, \|x - y\|_\infty.
+\end{equation}
+
+\emph{Part (2).} Because $\mathcal{T}_{K,t}$ is a contraction on the complete metric space $(\R^{\{2,\dots,K\}}, \|\cdot\|_\infty)$ and the affine map $x \mapsto \mathcal{T}_{K,t} x + b_{K,t}$ preserves the closed nonnegative orthant $\R_{\ge 0}^{\{2,\dots,K\}}$, Banach's fixed-point theorem yields a unique nonnegative vector $(w_2, \dots, w_K) \in \R_{\ge 0}^{\{2,\dots,K\}}$ satisfying $w_i - (\mathcal{T}_{K,t} w)_i = (b_{K,t})_i$ for all $2 \le i \le K$. Setting $w_1 := 1$ and $w_{K+1} := \delta_K(w) \ge 0$ (and $w_i := 0$ elsewhere), multiplying the fixed-point equation at $i = K + 2 - r$ by $t + 1$ yields \eqref{eq:fp-system} verbatim for every $2 \le r \le K$ (noting that at $r = K$, $i = 2$ supplies the forcing term $t = t w_1$).
+
+Finally, summing \eqref{eq:fp-system} over $r = 2, \dots, K$ gives on the left-hand side
+\begin{equation}
+  \sum_{r=2}^{K} \bigl((t + 1) w_{K + 2 - r} - t w_{K + 1 - r}\bigr)
+  \;=\; \sum_{i=2}^{K} w_i + t w_K - t w_1
+  \;=\; \sum_{i=2}^{K} w_i + t w_K - t,
+\end{equation}
+while on the right-hand side the telescoping moment-average identity (Lemma~\ref{lem:finite-sums}(2) in Appendix~\ref{app:sums}) yields
+\begin{equation}
+  \sum_{r=2}^{K} \delta_r(w)
+  \;=\; \frac{1}{2}\!\left(\sum_{r=2}^{K} w_r - (K - 1)\,\delta_K(w)\right)
+  \;=\; \frac{1}{2}\!\left(\sum_{r=2}^{K} w_r - (K - 1)\, w_{K+1}\right).
+\end{equation}
+Equating the two sides and multiplying by $2$ produces \eqref{eq:conservation}.
+\end{IEEEproof}
+
+\begin{definition}[Dual Certificate]
+\label{def:dual-cert}
+For $k \ge 3$ and $t \ge 0$, a \emph{dual certificate} consists of three nonnegative sequences $(w_i)_{i=1}^{k-1}$, $(u_i)_{i=1}^{k-1}$, and $(v_j)_{j=0}^{k-1}$ satisfying $w_1 = 1$, $v_0 = v_1$, and the three cancellation identities:
+\begin{align}
+  u_i &\;=\; (t + 1)\, w_{k - i} + \sum_{m=1}^{k - i - 1} w_m, & 2 \le i \le k - 1, \label{eq:cancel-out} \\
+  (u_{i-1} - u_i) + (v_{i-1} - v_i) &\;=\; w_i, & 2 \le i \le k - 1, \label{eq:cancel-prefix} \\
+  \sum_{j=0}^{i-1} v_j &\;=\; i\, u_i, & 1 \le i \le k - 1. \label{eq:cancel-overlap}
+\end{align}
+Associated with any dual certificate are its three boundary coefficients
+\begin{align}
+  c_{\mathrm{store}} &\;:=\; u_1 + \sum_{i=1}^{k-1} u_i + w_1, \qquad
+  c_{\mathrm{file}} \;:=\; u_{k-1} + v_{k-1} + \sum_{i=1}^{k-1} w_i, \nonumber \\
+  c_{\mathrm{bw}}(d) &\;:=\; (t + 1) w_{k-1} + \sum_{m=1}^{k-2} w_m - u_1 + \sum_{j=0}^{k-1} (d - j) v_j,
+  \label{eq:dual-coeffs}
+\end{align}
+where $c_{\mathrm{store}}, c_{\mathrm{file}} \ge 0$, and $c_{\mathrm{bw}}(d) \ge 0$ whenever $d \ge k - 1$ (since $v_0 = u_1$ by \eqref{eq:cancel-overlap} at $i = 1$, giving $d v_0 - u_1 = (d - 1) u_1 \ge 0$).
+\end{definition}
+
+\begin{proposition}[Existence, Elimination, and Slope Identification]
+\label{prop:dual-cert}
+For every integer $k \ge 3$ and every real $t \ge 0$, there exists a dual certificate $(w, u, v)$ with $c_{\mathrm{file}} > 0$ such that:
+\begin{enumerate}
+\item For any sequences $(a_m, o_r, e_m)$ with $a_0 = 0$ satisfying \eqref{eq:I1} ($1 \le m \le k - 1$), \eqref{eq:I2} ($0 \le j \le k - 1$), and \eqref{eq:I3} ($1 \le m \le k - 1$) with $d = k + t$,
+  \begin{equation}
+    c_{\mathrm{file}}\, a_k \;\le\; c_{\mathrm{store}}\, a_1 + c_{\mathrm{bw}}(k + t)\, o_1.
+    \label{eq:dual-bound}
+  \end{equation}
+\item The normalized boundary coefficients match the universal facet slopes of \eqref{eq:universal-facet} identically:
+  \begin{align}
+    3(k + 2t)\, c_{\mathrm{store}} &\;=\; c_{\mathrm{file}}\cdot k(k + 1 + 3t), \label{eq:slope-store} \\
+    3(k + 2t)\, c_{\mathrm{bw}}(k + t) &\;=\; c_{\mathrm{file}}\cdot k\!\left(\binom{k+1}{2} + 2(k + 1)t + 3t^2\right). \label{eq:slope-bw}
+  \end{align}
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+\emph{Existence.} For $k = 3$, set $w_1 = 1$, $w_2 = 0$, $u_1 = u_2 = t + 1$, and $v_0 = v_1 = v_2 = t + 1$; every nonnegativity and cancellation identity \eqref{eq:cancel-out}--\eqref{eq:cancel-overlap} holds by direct substitution.
+
+For $k = K + 2 \ge 4$ ($K \ge 2$), let $w \ge 0$ be the sequence from Proposition~\ref{prop:contraction}(2). Define $U(r) := (t + 1) w_{K + 2 - r} + \sum_{m=1}^{K + 1 - r} w_m$, set $u_r := U(\max(2, r))$ (so $u_0 = u_1 = u_2$ and $u_{K+1} = t + 1$), define $D_j := (j + 1) u_{j+1} - j u_j$, and set $v_j := D_{\min(K, j)}$ for $0 \le j \le K + 1$. Then:
+\begin{itemize}
+\item \eqref{eq:cancel-out} holds by definition of $u_i$ for $2 \le i \le K + 1$, and $u_i \ge 0$ since $w \ge 0$.
+\item For $2 \le r \le K$, subtracting $U(r + 1)$ from $U(r)$ yields $u_r - u_{r+1} = (t + 1) w_{K + 2 - r} - t w_{K + 1 - r} = \delta_r(w)$ by \eqref{eq:fp-system} (and $u_1 - u_2 = 0 = \delta_1(w)$). In particular, $u_K - u_{K+1} = \delta_K(w) = w_{K+1}$, and $u$ is nonincreasing.
+\item By Lemma~\ref{lem:finite-sums}(1), $(r + 1)\delta_r(w) - (r - 2)\delta_{r-1}(w) = w_r$ for $2 \le r \le K$. Expanding $D_{j-1} + u_{j-1} - (D_j + u_j)$ for $2 \le j \le K$ gives $(1 - (j - 1))(u_{j-1} - u_j) + (j + 1)(u_j - u_{j+1}) = (j + 1)\delta_j(w) - (j - 2)\delta_{j-1}(w) = w_j$, establishing \eqref{eq:cancel-prefix} for $2 \le j \le K$. At $j = K + 1$, $v_K = v_{K+1} = D_K$, so $(u_K - u_{K+1}) + (v_K - v_{K+1}) = u_K - u_{K+1} = w_{K+1}$.
+\item Since $v_0 = D_0 = u_1 = D_1 = v_1$, summing $v_j = D_j = (j+1)u_{j+1} - j u_j$ over $0 \le j < i$ telescopes to $i u_i$ for every $1 \le i \le K + 1$, giving \eqref{eq:cancel-overlap}.
+\item To prove $v_j \ge 0$ for all $0 \le j \le K + 1$: because $D_{j-1} + u_{j-1} - (D_j + u_j) = w_j \ge 0$, the sequence $j \mapsto D_{\min(K, j)} + u_{\min(K, j)}$ is nonincreasing, while $u_j$ is nonincreasing and bounded above by $u_2$. Hence for every $0 \le j \le K + 1$,
+  \begin{equation}
+    v_j \;=\; (v_j + u_{\min(K, j)}) - u_{\min(K, j)} \;\ge\; D_K + u_K - u_2.
+  \end{equation}
+  Using $u_2 - u_{K+1} = \sum_{r=2}^K \delta_r(w) = \frac{1}{2}\bigl(\sum_{r=2}^K w_r - (K - 1) w_{K+1}\bigr)$ and $D_K = u_{K+1} - K w_{K+1}$, together with the conservation law \eqref{eq:conservation}, yields
+  \begin{align}
+    D_K + u_K - u_2
+    &\;=\; 2 u_{K+1} - (K - 1) w_{K+1} - u_2 \nonumber \\
+    &\;=\; (t + 1) - \frac{1}{2}\!\left(\sum_{r=2}^K w_r + (K - 1) w_{K+1}\right)
+    \;=\; 1 + t w_K \;\ge\; 1 \;>\; 0.
+  \end{align}
+\end{itemize}
+Finally, $c_{\mathrm{file}} \ge w_1 = 1 > 0$.
+
+\emph{Part (1) (Elimination).} Define the three nonpositive residuals
+\begin{align}
+  R^{(1)}_i &\;:=\; a_{i+1} - a_i - a_1 + o_i - i e_i \;\le\; 0, & 1 \le i \le k - 1, \nonumber \\
+  R^{(2)}_j &\;:=\; a_{j+1} - a_j + \sum_{i=j+1}^{k-1} e_i - (d - j) o_1 \;\le\; 0, & 0 \le j \le k - 1, \nonumber \\
+  R^{(3)}_m &\;:=\; a_k - a_m - (t + 1) o_{k-m} - \sum_{r=1}^{k-m-1} o_r \;\le\; 0, & 1 \le m \le k - 1,
+\end{align}
+and form the nonnegative linear combination $S := \sum_{i=1}^{k-1} u_i R^{(1)}_i + \sum_{j=0}^{k-1} v_j R^{(2)}_j + \sum_{m=1}^{k-1} w_m R^{(3)}_m \le 0$. Collecting the three sequence families separately:
+\begin{itemize}
+\item \emph{Terms in $a$:} Summation by parts using $a_0 = 0$, $v_0 = v_1$, and \eqref{eq:cancel-prefix} gives
+  $\sum_{i=1}^{k-1} u_i(a_{i+1}-a_i) + \sum_{j=0}^{k-1} v_j(a_{j+1}-a_j) - \sum_{m=1}^{k-1} w_m a_m = (u_{k-1} + v_{k-1}) a_k - (u_1 + w_1) a_1$; adding $\sum_{m=1}^{k-1} w_m a_k - (\sum_{i=1}^{k-1} u_i) a_1$ yields $c_{\mathrm{file}}\, a_k - c_{\mathrm{store}}\, a_1$.
+\item \emph{Terms in $e$:} Swapping the double sum gives $\sum_{j=0}^{k-1} v_j \sum_{i=j+1}^{k-1} e_i = \sum_{i=1}^{k-1} (\sum_{j=0}^{i-1} v_j) e_i = \sum_{i=1}^{k-1} i u_i e_i$ by \eqref{eq:cancel-overlap}, cancelling $-\sum_{i=1}^{k-1} i u_i e_i$ identically.
+\item \emph{Terms in $o$:} Reindexing $r = k - m$ yields $\sum_{m=1}^{k-1} w_m \bigl[(t+1)o_{k-m} + \sum_{r=1}^{k-m-1} o_r\bigr] = \sum_{r=1}^{k-1} \bigl[(t+1)w_{k-r} + \sum_{m=1}^{k-r-1} w_m\bigr] o_r$. For $2 \le r \le k - 1$, the bracket equals $u_r$ by \eqref{eq:cancel-out}, cancelling $+\sum_{r=2}^{k-1} u_r o_r$ identically; at $r = 1$, the remaining coefficient of $-o_1$ is $(t+1)w_{k-1} + \sum_{m=1}^{k-2} w_m - u_1 + \sum_{j=0}^{k-1}(d-j)v_j = c_{\mathrm{bw}}(d)$.
+\end{itemize}
+Therefore $S = c_{\mathrm{file}}\, a_k - c_{\mathrm{store}}\, a_1 - c_{\mathrm{bw}}(d)\, o_1 \le 0$, proving \eqref{eq:dual-bound}.
+
+\emph{Part (2) (Slope identification via two tight profiles).} Because the elimination identity in Part~(1) is a purely algebraic identity valid for \emph{any} real sequences $(a_m, o_r, e_m)$ with $a_0 = 0$, evaluate it on two explicit exact-equality profiles for $d = k + t$:
+\begin{itemize}
+\item \textbf{Profile 1 (MBR / Cascade mode $\mu = 1$):} Set $a_m^{(1)} := m(2d - m + 1)/2$ ($0 \le m \le k$), $o_r^{(1)} := r$ ($1 \le r \le k - 1$), and $e_m^{(1)} := 0$ ($1 \le m \le k - 1$). Every inequality \eqref{eq:I1}--\eqref{eq:I3} holds with exact equality. Thus
+  \begin{equation}
+    c_{\mathrm{file}}\, B^{(1)} \;=\; c_{\mathrm{store}}\, \alpha^{(1)} + c_{\mathrm{bw}}(d)\, \beta^{(1)},
+    \qquad
+    \bigl(\alpha^{(1)}, \beta^{(1)}, B^{(1)}\bigr) = \left(d,\; 1,\; \frac{k(2d - k + 1)}{2}\right).
+    \label{eq:profile1}
+  \end{equation}
+\item \textbf{Profile 2 (Cascade mode $\mu = 2$):} Set $\alpha^{(2)} := \binom{k}{2} + d t$, $a_m^{(2)} := m \alpha^{(2)} - \binom{m}{3}$ for $0 \le m \le k$ (with $\binom{m}{3} := 0$ for $m < 3$), $o_r^{(2)} := r d - \binom{r + 1}{2}$ for $1 \le r \le k - 1$, and $e_m^{(2)} := d - m$ for $1 \le m \le k - 1$. Direct polynomial algebra verifies that every inequality \eqref{eq:I1}--\eqref{eq:I3} holds with exact equality (using $\sum_{r=1}^{s-1} o_r^{(2)} = d\binom{s}{2} - \binom{s+1}{3}$), yielding
+  \begin{equation}
+    c_{\mathrm{file}}\, B^{(2)} \;=\; c_{\mathrm{store}}\, \alpha^{(2)} + c_{\mathrm{bw}}(d)\, \beta^{(2)},
+    \label{eq:profile2}
+  \end{equation}
+  at the published Cascade mode-$\mu = 2$ raw triple
+  \begin{equation}
+    \bigl(\alpha^{(2)},\, \beta^{(2)},\, B^{(2)}\bigr)
+    \;=\; \left(\binom{k}{2} + d t,\;\; d - 1,\;\; \frac{k(k^2 - 1)}{3} + k d t\right).
+    \label{eq:profile2-raw}
+  \end{equation}
+\end{itemize}
+The two-equation linear system \eqref{eq:profile1}--\eqref{eq:profile2} in $(c_{\mathrm{store}}, c_{\mathrm{bw}}(d))$ has determinant $\Delta := d(d - 1) - \alpha^{(2)} = \frac{(k - 1)(k + 2t)}{2} > 0$ for all $k \ge 3$ and $t \ge 0$. Because the universal slopes of \eqref{eq:universal-facet} also satisfy the exact same two linear equations at \eqref{eq:profile1} and \eqref{eq:profile2-raw}, uniqueness of the solution proves \eqref{eq:slope-store}--\eqref{eq:slope-bw}.
+\end{IEEEproof}
+
+\section{Universal Facet Theorem and Quantitative Comparison}
+\label{sec:main}
+
+\begin{theorem}[Universal MBR-Adjacent Exact-Repair Facet]
+\label{thm:universal-facet}
+Let $n, k, d \in \N$ satisfy $3 \le k \le d < n$, and write $t := d - k \ge 0$.
+\begin{enumerate}
+\item \textbf{Pure-Shannon converse:} Every normalized pair $(\bar\alpha, \bar\beta) \in \Rshan(n, k, d)$ satisfies
+  \begin{equation}
+    k(k + 1 + 3t)\,\bar\alpha
+    \;+\; k\!\left(\binom{k + 1}{2} + 2(k + 1)t + 3t^2\right)\!\bar\beta
+    \;\ge\; 3(k + 2t).
+    \label{eq:main-facet}
+  \end{equation}
+\item \textbf{Exact endpoint and segment equality:} Inequality \eqref{eq:main-facet} holds with exact equality at the normalized MBR point (Elyasi--Mohajer Cascade mode $\mu = 1$)
+  \begin{equation}
+    P_{\mathrm{MBR}}(k, t) \;:=\; \left(\frac{2(k + t)}{k(k + 2t + 1)},\;\; \frac{2}{k(k + 2t + 1)}\right),
+  \end{equation}
+  at the normalized Cascade mode $\mu = 2$ point
+  \begin{equation}
+    P_{\mathrm{Cas}, 2}(k, t) \;:=\; \left(\frac{\binom{k}{2} + (k + t)t}{\frac{k(k^2 - 1)}{3} + k(k + t)t},\;\; \frac{k + t - 1}{\frac{k(k^2 - 1)}{3} + k(k + t)t}\right),
+  \end{equation}
+  and at every convex combination $(1 - \theta) P_{\mathrm{MBR}}(k, t) + \theta P_{\mathrm{Cas}, 2}(k, t)$ ($\theta \in [0, 1]$).
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+For Part~(1), given $(\bar\alpha, \bar\beta) \in \Rshan(n, k, d)$, Section~\ref{sec:prelim} gives an $S_{d+1}$-symmetric repair polymatroid $\bar h$ on $\mathcal{L}_{d+1}$ with $a_0 = 0$, $a_k = 1$, $a_1 \le \bar\alpha$, and $o_1 \le \bar\beta$. By Lemma~\ref{lem:sym-shannon}, $(a_m, o_r, e_m)$ obeys \eqref{eq:I1}--\eqref{eq:I3}. Applying Proposition~\ref{prop:dual-cert}, multiplying \eqref{eq:dual-bound} by $3(k + 2t) > 0$, substituting \eqref{eq:slope-store}--\eqref{eq:slope-bw}, dividing by $c_{\mathrm{file}} > 0$, and using $a_1 \le \bar\alpha$ and $o_1 \le \bar\beta$ (with nonnegative slopes) proves \eqref{eq:main-facet}. Part~(2) follows by direct rational substitution into \eqref{eq:main-facet} and linearity in $\theta$.
+\end{IEEEproof}
+
+\begin{corollary}[Exact-Repair Optimality on the MBR-Adjacent Segment]
+\label{cor:exact-segment}
+For every $3 \le k \le d < n$, inequality \eqref{eq:main-facet} is a tight supporting inequality of both $\Rex(n, k, d)$ and $\Rshan(n, k, d)$, and the published Cascade codes at modes $\mu = 1$ and $\mu = 2$~\cite[Thm.~1, Cor.~1]{ElyasiMohajer20} together with space sharing achieve the entire closed segment $[P_{\mathrm{MBR}}(k, t),\, P_{\mathrm{Cas}, 2}(k, t)]$. Consequently, this closed segment is an exact optimal boundary segment on which $\Rex(n, k, d)$ and $\Rshan(n, k, d)$ coincide (with $P_{\mathrm{MBR}}(k, t)$ its exact right endpoint by the cut-set bound; ruling out continuation of \eqref{eq:main-facet} strictly to the left of $P_{\mathrm{Cas}, 2}(k, t)$ for $4 \le k < d$ requires a mode-2-to-3 converse).
+\end{corollary}
+
+\begin{IEEEproof}
+By~\cite[Thm.~1, Cor.~1]{ElyasiMohajer20}, explicit exact-repair Cascade codes achieve the normalized points $P_{\mathrm{MBR}}(k, t)$ ($\mu = 1$) and $P_{\mathrm{Cas}, 2}(k, t)$ ($\mu = 2$), so space sharing places the entire closed segment $[P_{\mathrm{MBR}}(k, t),\, P_{\mathrm{Cas}, 2}(k, t)]$ inside $\Rex(n, k, d)$. Conversely, by the standard inclusion discussed after Definition~\ref{def:shannon-bound}, Theorem~\ref{thm:universal-facet}(1) holds throughout $\Rex(n, k, d)$ and $\Rshan(n, k, d)$, while Theorem~\ref{thm:universal-facet}(2) verifies exact equality in \eqref{eq:main-facet} along the entire segment.
+\end{IEEEproof}
+
+\subsection{Strict Quantitative Improvement Over Prior General Outer Bounds}
+\label{sec:comparison}
+
+To illustrate the strict improvement of Theorem~\ref{thm:universal-facet} over prior general outer bounds in the open regime $4 \le k < d$, evaluate at $(k, d) = (4, 8)$ ($t = 4$, $n \ge 9$) with $(\alpha, \beta) = (15/2, 1)$, which lies strictly between the two endpoint rays $\alpha/\beta = 38/7$ (mode $\mu = 2$) and $\alpha/\beta = 8$ (mode $\mu = 1$):
+\begin{itemize}
+\item \emph{Functional-repair cut-set bound~\cite{DimakisEtAl10}:} $B \le \sum_{i=0}^3 \min(\alpha, (d-i)\beta) = 15/2 + 7 + 6 + 5 = 51/2 = 25.5$.
+\item \emph{Mohajer--Tandon~\cite[Thm.~1]{MohajerTandon15}:} Minimizing over $m \in \{1, \dots, 4\}$ yields $B \le 76/3 \approx 25.333$ (at $m = 4$).
+\item \emph{Sasidharan et al.~\cite[Table~I, Thm.~V.1]{SasidharanSenthoorKumar16}:} The repair-matrix bound gives $151/6 \approx 25.167$, and their improved Mohajer--Tandon bound (43) gives $631/23$, $288/11$, and $176/7$ at $p = 2, 3, 4$, yielding a combined upper bound of $176/7 \approx 25.143$.
+\item \emph{Theorem~\ref{thm:universal-facet} (this work):} Substituting $k = 4, t = 4$ into \eqref{eq:main-facet} gives $36 B \le 68\alpha + 392\beta$, i.e., $B \le \frac{68(15/2) + 392}{36} = \frac{451}{18} \approx 25.056$, strictly improving on Sasidharan et al.\ by $11/126$ and attained exactly by space sharing raw Cascade mode $\mu = 1$ $(8, 1, 26)$ and mode $\mu = 2$ $(38, 7, 148)$ in proportion $29/30 : 1/30$ (scaled by $5/6$).
+\end{itemize}
+
+\section{Conclusion and Open Problems}
+\label{sec:conclusion}
+
+Theorem~\ref{thm:universal-facet} settles the exact MBR-adjacent boundary segment of both $\Rex(n, k, d)$ and $\Rshan(n, k, d)$ for every $3 \le k \le d < n$ via a single pure-Shannon converse. Two open directions remain: (1) extending the dual-contraction method to subsequent interior facets joining Cascade modes $\mu \ge 2$ and $\mu + 1$ when $d > k$ (where Tian~\cite{Tian26} used conditional copies to resolve $d = k$); and (2) determining whether original-variable Shannon inequalities suffice for all interior facets when $d > k$, or whether non-Shannon inequalities become necessary near the MSR point.
+
+\appendix
+
+\section{Elementary Finite-Sum Identities}
+\label{app:sums}
+
+\begin{lemma}[Moment and Moment-Average Identities]
+\label{lem:finite-sums}
+For any sequence $w : \N \to \R$ and any integer $r \ge 2$, let $M_r(w) = \sum_{j=2}^r j(j-1) w_j$ (with the empty-sum convention $M_1(w) := 0$) and $\delta_r(w) = \frac{M_r(w)}{(r-1)r(r+1)}$ (with $\delta_1(w) := 0$). Then:
+\begin{enumerate}
+\item $\sum_{j=2}^{r} j(j - 1) = \frac{1}{3}(r - 1)r(r + 1)$ and $(r + 1)\delta_r(w) - (r - 2)\delta_{r-1}(w) = w_r$.
+\item For every integer $K \ge 1$,
+  \begin{equation}
+    \sum_{r=2}^{K} \delta_r(w) \;=\; \frac{1}{2}\!\left(\sum_{r=2}^{K} w_r - (K - 1)\,\delta_K(w)\right).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+Part~(1) follows from telescoping $j(j-1) = \frac{1}{3}\bigl[(j-1)j(j+1) - (j-2)(j-1)j\bigr]$. For the recurrence, when $r = 2$ we have $3\delta_2(w) - 0\cdot\delta_1(w) = 3 \cdot \frac{2 w_2}{6} = w_2$; for $r \ge 3$, substituting $M_r(w) - M_{r-1}(w) = r(r-1) w_r$ gives
+\begin{equation}
+  (r + 1)\delta_r(w) - (r - 2)\delta_{r-1}(w)
+  \;=\; \frac{M_r(w) - M_{r-1}(w)}{r(r - 1)} \;=\; w_r.
+\end{equation}
+For Part~(2), rewrite $(r + 1)\delta_r(w) - (r - 2)\delta_{r-1}(w) = w_r$ as
+\begin{equation}
+  2\,\delta_r(w) \;=\; w_r - \Bigl[(r - 1)\delta_r(w) - (r - 2)\delta_{r-1}(w)\Bigr].
+\end{equation}
+Summing over $r = 2, \dots, K$ telescopes the bracketed difference to $(K - 1)\delta_K(w) - 0$, proving Part~(2).
+\end{IEEEproof}
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by
+machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate
+human review was performed.
+The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
