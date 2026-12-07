@@ -1,5 +1,8 @@
+"""Add each candidate 4th demand to a base list at (N,K)=(6,6); print the Shannon LP value.
+Usage: python3 try_fourth_demand.py "d1;d2;d3" "e1,e2,..." t"""
 import sys, time, random
-sys.path.insert(0, '/Users/gokhanmergen/PycharmProjects/information_theory_problems_all/information_theory_problems_gemini/information-theory-problems/attempts/coded-caching-exact-tradeoff/code/man-corner-lp')
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'man-corner-lp'))
 from fractions import Fraction as F
 from caching_lp import CachingLP
 base = sys.argv[1]
