@@ -629,6 +629,7 @@ PAPER_PROBLEMS = {
     "finite-state-channel-capacity": ["finite-state-channel-capacity"],
     "gaussian-relay-nonlinear-energy": ["gaussian-relay-channel-capacity"],
     "gaussian-three-description-md-converse": ["gaussian-multiple-descriptions-3"],
+    "graph-entropy-subadditivity-disproof": ["graph-entropy-subadditivity"],
     "haemers-quantum-functional-barrier": ["shannon-capacity-c7", "shannon-capacity-computability", "perfect-hashing-four-capacity"],
     "hll-independent-verification": ["marton-inner-bound-tightness"],
     "holder-kl-log-free-risk": ["nonparametric-holder-kl-risk-log-gap"],

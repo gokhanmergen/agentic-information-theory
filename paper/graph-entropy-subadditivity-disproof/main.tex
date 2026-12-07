@@ -1,0 +1,464 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Disproof of Edge-Union Subadditivity for Complementary Graph Entropy and Witsenhausen's Zero-Error Rate},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Complementary graph entropy, Witsenhausen zero-error rate, Shannon capacity, Haemers minrank, Lovasz theta, finite fields, Galois obstruction, lexicographic powers, Lean 4}
+}
+
+% IEEEtran native theorem environments (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Hbar}{\overline{H}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\minrk}{\operatorname{minrk}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\newcommand{\Perm}{\operatorname{Perm}}
+\newcommand{\Gal}{\operatorname{Gal}}
+
+\title{Disproof of Edge-Union Subadditivity for Complementary Graph Entropy and Witsenhausen's Zero-Error Rate}
+
+\author{G\"okhan Mergen%
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+Prepared with the assistance of AI research agents; all main results are validated by machine-checked Lean~4 proofs and cross-checked by independent agents.
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/graph-entropy-subadditivity-disproof.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
+}
+
+\markboth{Subadditivity Fails for Complementary Graph Entropy}{Subadditivity Fails for Complementary Graph Entropy}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+K\"orner's graph entropy is subadditive under graph edge unions, a property fundamental to zero-error source coding and combinatorics. Whether the same edge-union subadditivity holds for the operational complementary graph entropy $\overline{H}(F \cup G, P) \le \overline{H}(F, P) + \overline{H}(G, P)$ and for Witsenhausen's zero-error rate $R_0(F \cup G) \le R_0(F) + R_0(G)$ has been open since K\"orner and Marton's work and Simonyi's survey. We disprove both inequalities on $125$ vertices. Taking $V = (\mathbb{Z}/5\mathbb{Z})^3$ with uniform law $P$, $F$ given by pentagon adjacency in the first coordinate, and $G$ given by pentagon OR-square adjacency in the remaining two coordinates, the union is the triple OR-power $C_5^{\vee 3}$. We prove exact factor rates $\overline{H}(F,P) = R_0(F) = \log_2\sqrt{5}$ and $\overline{H}(G,P) = R_0(G) = \log_2 5$, and construct an explicit eleven-frequency circulant Haemers fitting matrix over $\mathbb{F}_{16}$ of exact rank $11$, establishing $10 \le \Theta(C_5^{\vee 3}) \le 11 < 5\sqrt{5} = \Theta(C_5)\Theta(C_5^{\vee 2}) = \vartheta(C_5^{\vee 3})$. Consequently, both $\overline{H}(F\cup G,P)$ and $R_0(F\cup G)$ exceed the sum of their factor rates by at least $\frac{1}{2}\log_2(125/121) > 0.023460$ bits. A cyclotomic Galois-orbit theorem shows that every circulant fitting matrix over any field where $\Phi_5$ is irreducible has rank at least $12$, explaining why passing to $\mathbb{F}_{16}$ is essential. Finally, lexicographic powers drive both additive violations to $+\infty$. Every numbered result is kernel-verified in Lean~4.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Complementary graph entropy, Witsenhausen zero-error rate, Shannon capacity, Haemers minrank, Lov\'asz theta, finite fields, Galois orbits, lexicographic product, formal verification.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\IEEEPARstart{I}{n} zero-error source coding with decoder side information, a memoryless source $X \sim P$ on a finite alphabet $V$ is encoded so that a receiver who only needs to distinguish pairs of symbols connected by edges of a characteristic graph $G = (V, E)$ can recover every required distinction with zero error. When blocklength-$t$ sequences are encoded into a variable-length (or vanishing-error fixed-length) zero-error code using the $t$-fold strong power $G^{\boxtimes t}$, the optimal asymptotic rate is governed by two canonical quantities:
+\begin{itemize}
+  \item \emph{Witsenhausen's zero-error rate}~\cite{Witsenhausen76}, $R_0(G) \coloneqq \lim_{t\to\infty} \frac{1}{t}\log_2\chi(G^{\boxtimes t})$, governing fixed-length zero-error coding regardless of the distribution $P$ (for full-support $P$); and
+  \item \emph{Complementary graph entropy} (or \emph{co-entropy})~\cite{KornerLongo73,Simonyi01,KoulgiTRR03,TNKR09}, $\Hbar(G, P)$, defined as the minimum asymptotic description rate required to properly color a high-probability subset $U \subseteq V^t$ ($P^{\otimes t}(U) > 1 - \varepsilon$) of $G^{\boxtimes t}$ as $t \to \infty$ and $\varepsilon \to 0^+$.
+\end{itemize}
+In contrast, K\"orner's original graph entropy $H(G, P)$~\cite{Korner73} (which uses the OR-power $G^{\vee t}$ rather than the strong power $G^{\boxtimes t}$) admits a single-letter characterization via the vertex packing polytope and satisfies the celebrated \emph{edge-union subadditivity inequality}~\cite{Korner86,KornerMarton88,CKLMS90,Simonyi95}
+\begin{equation}\label{eq:korner-subadd}
+  H(F \cup G, P) \le H(F, P) + H(G, P)
+\end{equation}
+for all graphs $F, G$ on a common vertex set $V$ and all distributions $P$ on $V$. Inequality~\eqref{eq:korner-subadd} is a workhorse of extremal combinatorics, yielding short proofs of Hansel's lemma, Fredman--Koml\'os bounds on perfect hashing, and graph-covering lower bounds~\cite{Simonyi95,KornerOrlitsky98}.
+
+A longstanding open problem in zero-error information theory---highlighted by Simonyi~\cite[\S7.4]{Simonyi01} and studied in~\cite{Marton93,AlonOrlitsky96,KoulgiTRR01,TNKR09,CLR23}---asks whether the operational complementary graph entropy $\Hbar(G, P)$ and Witsenhausen's rate $R_0(G)$ satisfy the analogous edge-union subadditivity inequalities:
+\begin{align}
+  \Hbar(F \cup G, P) &\le \Hbar(F, P) + \Hbar(G, P), \label{eq:hbar-subadd} \\
+  R_0(F \cup G) &\le R_0(F) + R_0(G). \label{eq:r0-subadd}
+\end{align}
+Because $R_0(G)$ coincides with $\Hbar(G, \Unif)$ on every vertex-transitive graph, any violation of~\eqref{eq:r0-subadd} on vertex-transitive graphs sharing a common group action immediately violates~\eqref{eq:hbar-subadd} as well. On the positive side,~\eqref{eq:hbar-subadd} holds whenever at least one of $F, G$ is perfect~\cite{KoulgiTRR01} (because $\Hbar(G, P) = H(G, P)$ for perfect graphs), and~\eqref{eq:r0-subadd} holds for one-sided $\chi_f$-tight pairs and for strong-square-tight pairs including $C_5 \vee C_5$~\cite{Mergen26Forest}. Moreover, for disjoint unions (the dual operation), Alon~\cite{Alon98} famously disproved Shannon-capacity additivity via $\Theta(G + H) > \Theta(G) + \Theta(H)$, whereas for the OR-product $A \vee B$---arising as the edge union of the independent-set blowups $(A \vee \overline{K_{|B|}}) \cup (\overline{K_{|A|}} \vee B) = A \vee B$---restricting~\eqref{eq:r0-subadd} to such vertex-transitive blowup pairs is equivalent to OR-product supermultiplicativity of Shannon capacity:
+\begin{equation}\label{eq:or-supermult}
+  \Theta(A \vee B) \ge \Theta(A)\,\Theta(B).
+\end{equation}
+
+\subsection{Technical Barrier and Why \texorpdfstring{$C_5^{\vee 3}$}{C5 vee 3} Over \texorpdfstring{$\F_{16}$}{F16} Breaks It}
+
+Why did~\eqref{eq:hbar-subadd}--\eqref{eq:or-supermult} remain open for decades? Two classical barriers conspired to hide any counterexample:
+\begin{enumerate}
+  \item \textbf{Spectral / Lov\'asz $\vartheta$ invisibility:} Lov\'asz's $\vartheta$-function~\cite{Lovasz79} is strictly multiplicative on OR-products of vertex-transitive graphs ($\vartheta(A \vee B) = \vartheta(A)\vartheta(B)$), so whenever $\Theta(A) = \vartheta(A)$ and $\Theta(B) = \vartheta(B)$---for instance for $A = C_5$ and $B = C_5 \vee C_5$, where $\Theta(C_5) = \vartheta(C_5) = \sqrt{5}$ and $\Theta(C_5 \vee C_5) = \vartheta(C_5 \vee C_5) = 5$---we have $\vartheta(A \vee B) = 5\sqrt{5} = \Theta(A)\Theta(B)$. Thus no spectral or Lov\'asz-$\vartheta$ upper bound can ever certify $\Theta(A \vee B) < \Theta(A)\Theta(B)$.
+  \item \textbf{Rational and prime-field circulant barrier:} The main non-spectral tool capable of beating $\vartheta$ is Haemers' minrank bound $\Theta(J) \le \minrk_K(J)$~\cite{Haemers79,Haemers81}. On the $125$-vertex graph $C_5^{\vee 3}$ (isolated as the sharpest test case because every $2$-graph Euler--forest lower bound on $\Theta(C_5^{\vee 3})$ is capped at $10 < 5\sqrt{5}$~\cite{Mergen26Forest}), searching for circulant fitting matrices over $\Q$, $\F_2$, or $\F_3$ fails structurally: by Theorem~\ref{thm:galois}, over any field $K$ where $\Phi_5(T)$ is irreducible, every circulant matrix on $(\Z/5\Z)^3$ has rank congruent to $0$ or $1$ modulo $4$. Since $\Theta(C_5^{\vee 3}) \ge 10$, every circulant fitting matrix over such $K$ has rank at least $12$, exceeding $5\sqrt{5} \approx 11.180340$.
+\end{enumerate}
+
+The key breakthrough is to pass to the splitting field $\F_{16} = \F_2[\zeta]/(\Phi_5(\zeta))$ (of characteristic $2$, containing a primitive fifth root of unity $\zeta$), which breaks the $4$-element Galois orbits on $(\Z/5\Z)^3 \setminus \{0\}$ while letting pairwise cancellations in characteristic $2$ annihilate all $26$ non-edges of $C_5^{\vee 3}$ using only \emph{eleven} Fourier frequencies: the $5$ diagonal frequencies $\{(a,a,a) : a\in\Z/5\Z\}$ and the $6$ permutations of $(2,3,4)$. This produces an explicit $125\times 125$ circulant fitting matrix of exact rank $11 < 5\sqrt{5}$.
+
+\subsection{Summary of Main Contributions}
+
+Table~\ref{tab:summary} summarizes the quantitative invariants of our $125$-vertex witness $(V, P, F, G)$ with $F \cup G = C_5^{\vee 3}$. Our five main results are:
+\begin{enumerate}
+  \item \textbf{Disproof of both subadditivity conjectures (Theorem~\ref{thm:disproof}):} On $V = (\Z/5\Z)^3$ with $P = \Unif(V)$, $F = C_5 \vee \overline{K_5} \vee \overline{K_5}$, and $G = \overline{K_5} \vee C_5 \vee C_5$, we prove exact factor rates $\Hbar(F, P) = R_0(F) = \log_2\sqrt{5}$ and $\Hbar(G, P) = R_0(G) = \log_2 5$, whereas $\Hbar(F \cup G, P) \ge \log_2(125/11)$ and $R_0(F \cup G) \ge \log_2(125/11)$. Both~\eqref{eq:hbar-subadd} and~\eqref{eq:r0-subadd} fail by at least $\Delta \coloneqq \frac{1}{2}\log_2(125/121) > 0.023460$ bits.
+  \item \textbf{Explicit $11$-frequency $\F_{16}$ circulant fitting matrix (Theorem~\ref{thm:f16}):} Over any field $L$ of characteristic $2$ containing a primitive fifth root of unity $\zeta$ (in particular $\F_{16}$), an explicit $11$-frequency circulant matrix fits $C_5^{\vee 3}$ and has exact rank $11$, proving $\alpha((C_5^{\vee 3})^{\boxtimes t}) \le 11^t$ for all $t \ge 1$.
+  \item \textbf{Capacity sandwich and separation from $\vartheta$ and multiplicativity (Theorem~\ref{thm:theta}):} We establish unconditionally
+  \begin{equation}\label{eq:capacity-chain}
+    10 \le \Theta(C_5^{\vee 3}) \le 11 < 5\sqrt{5} = \Theta(C_5)\,\Theta(C_5^{\vee 2}) = \vartheta(C_5^{\vee 3}),
+  \end{equation}
+  refuting OR-product supermultiplicativity~\eqref{eq:or-supermult} for vertex-transitive graphs and separating $\minrk_{\F_{16}}(C_5^{\vee 3}) \le 11$ strictly below $\vartheta(C_5^{\vee 3}) = 5\sqrt{5}$.
+  \item \textbf{Cyclotomic Galois-orbit obstruction (Theorem~\ref{thm:galois}):} Over every field $K$ for which $\Phi_5(T)$ is irreducible (including $\Q, \F_2, \F_3, \F_7$, and all $\F_p$ with $p \equiv 2,3 \pmod 5$), every circulant matrix on $(\Z/5\Z)^3$ has rank $\equiv 0, 1 \pmod 4$, and hence every circulant fitting matrix for $C_5^{\vee 3}$ over $K$ has rank at least $12$.
+  \item \textbf{Unbounded additive amplification via lexicographic powers (Theorem~\ref{thm:lex}):} Because the $k$-fold lexicographic power commutes with edge union, $(F \cup G)^{[k]} = F^{[k]} \cup G^{[k]}$, both additive gaps grow at least linearly: for every $k \ge 1$,
+  \begin{align*}
+    \Hbar\bigl((F\cup G)^{[k]}, P^{\otimes k}\bigr) - \Hbar(F^{[k]}, P^{\otimes k}) - \Hbar(G^{[k]}, P^{\otimes k}) &\ge k\Delta, \\
+    R_0\bigl((F\cup G)^{[k]}\bigr) - R_0(F^{[k]}) - R_0(G^{[k]}) &\ge k\Delta,
+  \end{align*}
+  and therefore both additive subadditivity gaps diverge to $+\infty$ as $k \to \infty$.
+\end{enumerate}
+
+\begin{table}[!t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Exact Values and Bounds on the $125$-Vertex Witness $V = (\Z/5\Z)^3$, $P = \Unif(V)$ (Rates in Bits)}
+\label{tab:summary}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Graph & $\Theta(\cdot)$ & $\vartheta(\cdot)$ & $\Hbar(\cdot, P)$ & $R_0(\cdot)$ \\
+\midrule
+$F = C_5 \vee \overline{K_5} \vee \overline{K_5}$ & $25\sqrt{5}$ & $25\sqrt{5}$ & $\log_2\sqrt{5} \approx 1.160964$ & $\log_2\sqrt{5} \approx 1.160964$ \\
+$G = \overline{K_5} \vee C_5 \vee C_5$ & $25$ & $25$ & $\log_2 5 \approx 2.321928$ & $\log_2 5 \approx 2.321928$ \\
+Sum $F + G$ & --- & --- & $\log_2(5\sqrt{5}) \approx 3.482892$ & $\log_2(5\sqrt{5}) \approx 3.482892$ \\
+\midrule
+$F \cup G = C_5^{\vee 3}$ & $[10, 11]$ & $5\sqrt{5} \approx 11.180340$ & $[\log_2(\frac{125}{11}), \log_2(12.5)]$ & $[\log_2(\frac{125}{11}), \log_2(12.5)]$ \\
+Violation gap$^*$ & $\le -0.180339$ & $0$ (blind) & $\ge \frac{1}{2}\log_2(\frac{125}{121}) > 0.023460$ & $\ge \frac{1}{2}\log_2(\frac{125}{121}) > 0.023460$ \\
+\bottomrule
+\end{tabular}
+\\[0.6ex]
+\footnotesize $^*$Capacity and $\vartheta$ gaps compare $C_5^{\vee 3}$ against the multiplicative benchmark $\Theta(C_5)\Theta(C_5^{\vee 2}) = \Theta(F)\Theta(G)/125 = 5\sqrt{5}$.
+\end{table}
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} establishes exact definitions and proves the general rate/co-entropy comparison lemmas and exact factor rates on $C_5$ and $C_5 \vee C_5$. Section~\ref{sec:f16} constructs the $11$-frequency circulant fitting matrix over $\F_{16}$, proves Theorems~\ref{thm:f16} and~\ref{thm:disproof}, and establishes the unconditional Lov\'asz-$\vartheta$ comparison (Theorem~\ref{thm:theta}). Section~\ref{sec:galois} proves the cyclotomic Galois-orbit obstruction (Theorem~\ref{thm:galois}). Section~\ref{sec:lex} proves unbounded lexicographic amplification (Theorem~\ref{thm:lex}). Section~\ref{sec:discussion} discusses open problems (including the exact value of $\Theta(C_5^{\vee 3}) \in [10, 11]$) and formal verification.
+
+\section{Preliminaries and Exact Factor Evaluations}\label{sec:prelim}
+
+All logarithms $\log_2$ and all rates and graph entropies are measured in \emph{bits}. Let $J = (V, E)$ be a finite simple (undirected, loopless) graph on a nonempty vertex set $V$. We write $u \sim_J v$ for adjacency, $J^c$ for the complement graph ($u \sim_{J^c} v \iff u \neq v \land u \not\sim_J v$), and $F \cup G$ for the edge union on a common vertex set $V$ ($u \sim_{F\cup G} v \iff u \sim_F v \lor u \sim_G v$).
+
+\subsection{Graph Products, Capacities, and Entropies}
+
+Given finite simple graphs $A = (V_A, E_A)$ and $B = (V_B, E_B)$:
+\begin{itemize}
+  \item The \emph{strong (AND) product} $A \boxtimes B$ on $V_A \times V_B$ connects distinct $(u_1, v_1) \neq (u_2, v_2)$ iff $(u_1 = u_2 \lor u_1 \sim_A u_2) \land (v_1 = v_2 \lor v_1 \sim_B v_2)$. The $t$-fold strong power on $V^t$ is $J^{\boxtimes t}$.
+  \item The \emph{OR (co-normal / disjunctive) product} $A \vee B$ on $V_A \times V_B$ connects $(u_1, v_1)$ and $(u_2, v_2)$ iff $u_1 \sim_A u_2 \lor v_1 \sim_B v_2$. Under complementation, $(A \vee B)^c = A^c \boxtimes B^c$.
+  \item The \emph{$k$-fold lexicographic power} $J^{[k]}$ on $V^k$ ($k \ge 0$) connects $x = (x_1,\dots,x_k)$ and $y = (y_1,\dots,y_k)$ iff there exists an index $i \in \{1,\dots,k\}$ such that $x_j = y_j$ for all $j < i$ and $x_i \sim_J y_i$.
+\end{itemize}
+Let $\alpha(J)$ be the independence number of $J$, $\Theta(J) \coloneqq \sup_{t \ge 1} \alpha(J^{\boxtimes t})^{1/t}$ be its \emph{Shannon capacity}~\cite{Shannon56}, and $\vartheta(J)$ be its \emph{Lov\'asz theta number}~\cite{Lovasz79} in the confusability convention ($\alpha(J) \le \Theta(J) \le \vartheta(J)$):
+\begin{align*}
+  \vartheta(J) \coloneqq \inf \Bigl\{ t \in \R :{}& \exists d \ge 1,\; u: V \to S^{d-1},\; c \in S^{d-1}, \\
+  &\bigl(\forall v \neq w,\; v \not\sim_J w \Rightarrow \langle u_v, u_w\rangle = 0\bigr) \land \bigl(\forall v,\; \langle c, u_v\rangle \neq 0 \land \langle c, u_v\rangle^{-2} \le t\bigr) \Bigr\}.
+\end{align*}
+For any field $K$, a matrix $A \in K^{V\times V}$ \emph{fits} $J$ if $A_{v,v} \neq 0$ for all $v \in V$ and $A_{v,w} = 0$ whenever $v \neq w$ and $v \not\sim_J w$. The \emph{Haemers minrank}~\cite{Haemers79,Haemers81} is $\minrk_K(J) \coloneqq \min\{\rank_K(A) : A \text{ fits } J\}$, which satisfies $\alpha(J) \le \minrk_K(J)$ and $\minrk_K(A \boxtimes B) \le \minrk_K(A)\minrk_K(B)$ (via Kronecker products), hence $\Theta(J) \le \minrk_K(J)$.
+
+\begin{definition}[Witsenhausen Rate and Complementary Graph Entropy]\label{def:rates}
+Let $J$ be a finite simple graph on nonempty $V$ and $P$ be a probability distribution on $V$.
+\begin{enumerate}
+  \item \emph{Witsenhausen's zero-error rate}~\cite{Witsenhausen76} is
+  \begin{equation*}
+    R_0(J) \coloneqq \inf \Bigl\{ \frac{\log_2 m}{k} : k \ge 1,\; m \ge 1,\; \exists \text{ proper } m\text{-coloring of } J^{\boxtimes k} \Bigr\}.
+  \end{equation*}
+  \item For $\varepsilon \in (0, 1)$ and $t \ge 1$, let
+  \begin{align*}
+    \beta_t(J, P, \varepsilon) \coloneqq \inf \Bigl\{ \frac{\log_2 m}{t} :{}& U \subseteq V^t,\; P^{\otimes t}(U) > 1 - \varepsilon,\; m \ge 1, \\
+    &\exists \text{ proper } m\text{-coloring of } J^{\boxtimes t}[U] \Bigr\}.
+  \end{align*}
+  The \emph{complementary graph entropy}~\cite{KornerLongo73,Simonyi01} is
+  \begin{equation*}
+    \Hbar(J, P) \coloneqq \sup_{\varepsilon \in (0, 1)} \limsup_{t\to\infty} \beta_t(J, P, \varepsilon).
+  \end{equation*}
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Comparison, Uniform Independence Bound, and Vertex-Transitive Identity]\label{lem:rate-bridge}
+Let $J$ be a simple graph on a finite nonempty vertex set $V$.
+\begin{enumerate}
+  \item For every probability distribution $P$ on $V$, $\Hbar(J, P) \le R_0(J)$.
+  \item If $b > 0$ satisfies $\alpha(J^{\boxtimes t}) \le b^t$ for all $t \ge 1$, then $\log_2(|V|/b) \le \Hbar(J, \Unif(V))$.
+  \item If $J$ is vertex-transitive, then $2^{R_0(J)}\Theta(J) = |V|$ and
+  \begin{equation*}
+    \Hbar\bigl(J, \Unif(V)\bigr) = R_0(J) = \log_2\bigl(|V|/\Theta(J)\bigr).
+  \end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+For (1), fix any proper $m$-coloring $c$ of $J^{\boxtimes k}$ ($k, m \ge 1$). For any blocklength $t \ge 1$, write $t = qk + r$ with $0 \le r < k$. Coloring $q$ consecutive $k$-blocks with $c$ and the remaining $r$ symbols injectively gives a proper coloring of all of $J^{\boxtimes t}$ (hence of $U = V^t$, which has $P^{\otimes t}(U) = 1 > 1 - \varepsilon$) with $m^q |V|^r \le m^{t/k} |V|^k$ colors. Thus $\beta_t(J, P, \varepsilon) \le \frac{\log_2 m}{k} + \frac{k\log_2 |V|}{t}$. Taking $\limsup_{t\to\infty}$, $\sup_{\varepsilon\in(0,1)}$, and the infimum over $(k, m)$ yields $\Hbar(J, P) \le R_0(J)$.
+
+For (2), set $\varepsilon = 1/2$ and $P = \Unif(V)$. Any subset $U \subseteq V^t$ with $P^{\otimes t}(U) > 1/2$ satisfies $|U| > \frac{1}{2}|V|^t$. Since every color class of a proper $m$-coloring of $J^{\boxtimes t}[U]$ is an independent set of $J^{\boxtimes t}$, it has size at most $\alpha(J^{\boxtimes t}) \le b^t$, whence $m b^t \ge |U| > \frac{1}{2}|V|^t$. Taking $\frac{1}{t}\log_2$ gives $\beta_t(J, P, 1/2) \ge \log_2(|V|/b) - \frac{1}{t}$. Letting $t \to \infty$ gives $\log_2(|V|/b) \le \limsup_{t\to\infty}\beta_t(J, P, 1/2) \le \Hbar(J, P)$.
+
+For (3), the vertex-transitive rate identity $2^{R_0(J)}\Theta(J) = |V|$ follows from Lov\'asz's greedy covering lemma~\cite{Lovasz75} on vertex-transitive strong powers $J^{\boxtimes t}$: $\frac{|V|^t}{\alpha(J^{\boxtimes t})} \le \chi(J^{\boxtimes t}) \le \bigl(1 + \ln(|V|^t)\bigr)\frac{|V|^t}{\alpha(J^{\boxtimes t})}$, so taking $\frac{1}{t}\log_2$ and $t\to\infty$ gives $R_0(J) = \log_2(|V|/\Theta(J))$. Since $\alpha(J^{\boxtimes t}) \le \Theta(J)^t$ for all $t \ge 1$, applying (1) and (2) with $b = \Theta(J)$ yields $\log_2(|V|/\Theta(J)) \le \Hbar(J, \Unif(V)) \le R_0(J) = \log_2(|V|/\Theta(J))$.
+\end{IEEEproof}
+
+\subsection{The Witness \texorpdfstring{$(V, P, F, G)$}{(V, P, F, G)} and Exact Factor Rates}
+
+Let $C_5$ be the $5$-cycle on $\Z/5\Z$ with adjacency $x \sim_{C_5} y \iff x - y \in \{\pm 1\} \pmod 5$. Set $V \coloneqq (\Z/5\Z)^3$ ($|V| = 125$), $P \coloneqq \Unif(V)$, and define two Cayley graphs on $V$:
+\begin{align*}
+  (x_1, x_2, x_3) \sim_F (y_1, y_2, y_3) &\iff x_1 - y_1 \in \{\pm 1\}, \\
+  (x_1, x_2, x_3) \sim_G (y_1, y_2, y_3) &\iff x_2 - y_2 \in \{\pm 1\} \;\lor\; x_3 - y_3 \in \{\pm 1\}.
+\end{align*}
+Thus $F = C_5 \vee \overline{K_5} \vee \overline{K_5}$, $G = \overline{K_5} \vee (C_5 \vee C_5)$, and their edge union is the triple OR-power $F \cup G = C_5^{\vee 3}$. Note that all three graphs $F, G, F \cup G$ are Cayley graphs on $(\Z/5\Z)^3$, hence vertex-transitive, and the non-edges of $C_5^{\vee 3}$ correspond to nonzero differences $x - y \in D \coloneqq \{0, 2, 3\}^3 \setminus \{(0,0,0)\}$ ($|D| = 26$).
+
+\begin{lemma}[Exact Factor Rates and Cube Lower Bound]\label{lem:factors}
+For $F$, $G$, $F \cup G = C_5^{\vee 3}$, and $P = \Unif((\Z/5\Z)^3)$:
+\begin{enumerate}
+  \item For every $t \ge 1$, $\alpha((C_5 \vee C_5)^{\boxtimes t}) = 4 \cdot 5^{t-1}$; consequently $\Theta(C_5 \vee C_5) = 5$ and $R_0(C_5 \vee C_5) = \log_2 5$.
+  \item $\Hbar(F, P) = R_0(F) = \log_2\sqrt{5}$ and $\Hbar(G, P) = R_0(G) = \log_2 5$, so
+  \begin{equation}\label{eq:factor-sum}
+    \Hbar(F, P) + \Hbar(G, P) = R_0(F) + R_0(G) = \log_2(5\sqrt{5}).
+  \end{equation}
+  \item $\Theta(C_5^{\vee 3}) \ge 10$.
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+For (1), we include the short self-contained proof (also established in~\cite{Mergen26Forest}). For the lower bound, let $S_t \subset ((\Z/5\Z)^2)^t$ consist of all sequences $X = ((a_1, b_1), \dots, (a_t, b_t))$ with $a_1 \in \{0, 2\}$, $b_t \in \{0, 2\}$, and $a_{i+1} = 2 b_i \pmod 5$ for $1 \le i \le t-1$ (choosing $b_1,\dots,b_{t-1} \in \Z/5\Z$ freely, so $|S_t| = 4 \cdot 5^{t-1}$). Suppose for contradiction that two distinct sequences $X, X' \in S_t$ are adjacent in $(C_5 \vee C_5)^{\boxtimes t}$, and let $j \in \{1,\dots,t\}$ be the smallest index where $(a_j, b_j) \neq (a_j', b_j')$. Then $a_j \not\sim_{C_5} a_j'$ (if $j=1$, both $a_1, a_1' \in \{0,2\}$; if $j \ge 2$, then $b_{j-1} = b_{j-1}'$ forces $a_j = 2b_{j-1} = a_j'$). Since $(a_j, b_j)$ and $(a_j', b_j')$ are distinct and adjacent in $C_5 \vee C_5$, we must have $b_j \sim_{C_5} b_j'$. We claim by induction on $i = j, \dots, t$ that $b_i \sim_{C_5} b_i'$. Indeed, if $i < t$ and $b_i \sim_{C_5} b_i'$, then $b_i - b_i' \in \{\pm 1\} \pmod 5$, so $a_{i+1} - a_{i+1}' = 2(b_i - b_i') \in \{\pm 2\} \pmod 5$; thus $a_{i+1} \neq a_{i+1}'$ and $a_{i+1} \not\sim_{C_5} a_{i+1}'$, so adjacency of $(a_{i+1}, b_{i+1})$ and $(a_{i+1}', b_{i+1}')$ in $C_5 \vee C_5$ forces $b_{i+1} \sim_{C_5} b_{i+1}'$. At $i = t$ this yields $b_t \sim_{C_5} b_t'$, contradicting $b_t, b_t' \in \{0, 2\}$. Hence $S_t$ is independent in $(C_5 \vee C_5)^{\boxtimes t}$ and $\alpha((C_5 \vee C_5)^{\boxtimes t}) \ge 4\cdot 5^{t-1}$.
+
+For the upper bound $\alpha((C_5 \vee C_5)^{\boxtimes t}) \le 4\cdot 5^{t-1}$, we induct on $t \ge 1$. For $t = 1$, every independent set $I$ of $C_5 \vee C_5$ projects to independent sets of size at most $\alpha(C_5) = 2$ in each factor, so $|I| \le 4$. For $t \to t+1$, the five diagonal sets $K_c \coloneqq \{(a, 2a+c) : a \in \Z/5\Z\}$ ($c \in \Z/5\Z$) are cliques in $C_5 \vee C_5$ (for distinct $a, a'$, either $a - a' \in \{\pm 1\}$ or $2(a - a') \in \{\pm 1\}$) partitioning $(\Z/5\Z)^2$. For any independent set $I$ of $(C_5 \vee C_5)^{\boxtimes(t+1)}$ and each $c \in \Z/5\Z$, the slice $I_c \coloneqq \{x \in I : x_1 \in K_c\}$ cannot contain two elements agreeing on coordinates $2,\dots,t+1$ (as $K_c$ is a clique), and its projection onto coordinates $2,\dots,t+1$ is an independent set in $(C_5 \vee C_5)^{\boxtimes t}$ (if two projected tails were adjacent in $(C_5 \vee C_5)^{\boxtimes t}$, their first coordinates in the clique $K_c$ would make the full words adjacent). Hence $|I_c| \le \alpha((C_5 \vee C_5)^{\boxtimes t})$, and summing over $c \in \Z/5\Z$ yields $\alpha((C_5 \vee C_5)^{\boxtimes(t+1)}) \le 5\,\alpha((C_5 \vee C_5)^{\boxtimes t}) \le 4\cdot 5^t$. Taking $t$-th roots of $\alpha((C_5 \vee C_5)^{\boxtimes t}) = 4\cdot 5^{t-1}$ gives $\Theta(C_5 \vee C_5) = \sup_{t\ge 1} 5(4/5)^{1/t} = 5$, and Lemma~\ref{lem:rate-bridge}(3) gives $R_0(C_5 \vee C_5) = \log_2(25/5) = \log_2 5$.
+
+For (2), projection $\pi_1(x_1, x_2, x_3) = x_1$ and section $x_1 \mapsto (x_1, 0, 0)$ are graph homomorphisms $F \leftrightarrows C_5$, so $R_0(F) = R_0(C_5) = \log_2(5/\sqrt{5}) = \log_2\sqrt{5}$ (using Lov\'asz's $\Theta(C_5) = \sqrt{5}$~\cite{Lovasz79} and Lemma~\ref{lem:rate-bridge}(3)). Likewise, projection $(x_1, x_2, x_3) \mapsto (x_2, x_3)$ and section $(x_2, x_3) \mapsto (0, x_2, x_3)$ yield $R_0(G) = R_0(C_5 \vee C_5) = \log_2 5$. Because $F$ and $G$ are vertex-transitive on $V$, Lemma~\ref{lem:rate-bridge}(3) gives $\Hbar(F, P) = R_0(F) = \log_2\sqrt{5}$ and $\Hbar(G, P) = R_0(G) = \log_2 5$.
+
+For (3), since $\{0, 2\}$ is an independent set in $C_5$, no two elements of $\{0, 2\}^t$ can be adjacent in $C_5$ at any coordinate (i.e., $\{0,2\}^t$ is independent in $C_5^{\vee t}$). Pairing every sequence in $\{0, 2\}^t$ in coordinate $1$ with every sequence in $S_t$ in coordinates $2, 3$ therefore yields an independent set in $(C_5^{\vee 3})^{\boxtimes t}$ of size $2^t \cdot 4 \cdot 5^{t-1} = \frac{4}{5}\cdot 10^t$. Taking $t$-th roots and letting $t \to \infty$ gives $\Theta(C_5^{\vee 3}) \ge 10$.
+\end{IEEEproof}
+
+\section{The Eleven-Frequency \texorpdfstring{$\F_{16}$}{F16} Fitting Matrix and Disproof}\label{sec:f16}
+
+We now construct the explicit circulant fitting matrix over $\F_{16}$ that breaks the $5\sqrt{5}$ barrier on $C_5^{\vee 3}$.
+
+\begin{theorem}[Eleven-Frequency Circulant Fitting Matrix over $\F_{16}$]\label{thm:f16}
+Let $L$ be any field of characteristic $2$ containing a primitive fifth root of unity $\zeta \in L$ (in particular $L = \F_{16} \cong \F_2[\zeta]/(\zeta^4 + \zeta^3 + \zeta^2 + \zeta + 1)$). Define the eleven frequencies $\Omega = \{\omega_0,\dots,\omega_{10}\} \subset (\Z/5\Z)^3$ by
+\begin{align*}
+  \omega_0,\dots,\omega_4 &\coloneqq (0,0,0),\; (1,1,1),\; (2,2,2),\; (3,3,3),\; (4,4,4), \\
+  \omega_5,\dots,\omega_{10} &\coloneqq \Perm(2,3,4) = \bigl\{(2,3,4),(2,4,3),(3,2,4),(3,4,2),(4,2,3),(4,3,2)\bigr\},
+\end{align*}
+with coefficients $c_k \coloneqq 1$ for $0 \le k \le 4$ and $c_k \coloneqq \zeta^2 + \zeta^3$ for $5 \le k \le 10$. Define the kernel $f : (\Z/5\Z)^3 \to L$ and the $125\times 125$ circulant matrix $M \in L^{V\times V}$ by
+\begin{equation}\label{eq:kernel}
+  f(x) \coloneqq \sum_{k=0}^{10} c_k\,\zeta^{\langle \omega_k, x\rangle}, \qquad M_{x,y} \coloneqq f(x - y),
+\end{equation}
+where $\langle u, x\rangle \coloneqq u_1 x_1 + u_2 x_2 + u_3 x_3 \in \Z/5\Z$. Then:
+\begin{enumerate}
+  \item $f(0) = 1$ and $f(x) = 0$ for every non-edge difference $x \in D = \{0,2,3\}^3 \setminus \{(0,0,0)\}$; hence $M$ fits $C_5^{\vee 3}$.
+  \item $\rank_L(M) = 11$, and consequently $\minrk_L(C_5^{\vee 3}) \le 11$.
+  \item For every integer $t \ge 1$, $\alpha((C_5^{\vee 3})^{\boxtimes t}) \le 11^t$, and therefore $\Theta(C_5^{\vee 3}) \le 11$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+Because $\zeta$ is a primitive fifth root of unity, $\Phi_5(\zeta) = 1 + \zeta + \zeta^2 + \zeta^3 + \zeta^4 = 0$. In characteristic $2$, $1 = -1$ and $x + x = 0$ for all $x \in L$.
+
+For (1), write $f(x) = S_1(x) + (\zeta^2 + \zeta^3) S_2(x)$, where
+\begin{equation*}
+  S_1(x) \coloneqq \sum_{a \in \Z/5\Z} \zeta^{a(x_1 + x_2 + x_3)}, \qquad
+  S_2(x) \coloneqq \sum_{(a,b,c) \in \Perm(2,3,4)} \zeta^{a x_1 + b x_2 + c x_3}.
+\end{equation*}
+For the diagonal sum, $S_1(x) = 5 \equiv 1 \pmod 2$ if $x_1 + x_2 + x_3 \equiv 0 \pmod 5$, and $S_1(x) = \Phi_5(\zeta) = 0$ otherwise. For the permutation sum, whenever two coordinates of $x$ coincide (say $x_i = x_j$ with $i \neq j$), swapping the $i$-th and $j$-th entries defines a fixed-point-free involution on $\Perm(2,3,4)$ that preserves $\zeta^{a x_1 + b x_2 + c x_3}$, so all six summands cancel in pairs in characteristic $2$, giving $S_2(x) = 0$.
+
+Now evaluate $f(x)$ on $\{0, 2, 3\}^3$:
+\begin{itemize}
+  \item \emph{Origin $x = (0,0,0)$:} All coordinates coincide and $0 + 0 + 0 = 0$, so $f(0) = 1 + 0 = 1 \neq 0$.
+  \item \emph{Repeated-coordinate non-edges $x \in D$:} Here $S_2(x) = 0$. Moreover, the coordinate sum $x_1 + x_2 + x_3 \pmod 5$ over all $8$ multisets in $\{0,2,3\}^3\setminus\{(0,0,0)\}$ with a repeated entry takes values $0+0+2=2$, $0+0+3=3$, $2+2+0=4$, $2+2+3=2$, $2+2+2=1$, $3+3+0=1$, $3+3+2=3$, and $3+3+3=4$---none congruent to $0 \pmod 5$. Thus $S_1(x) = 0$ as well, giving $f(x) = 0$.
+  \item \emph{Distinct-coordinate non-edges $x \in \Perm(0,2,3)$:} Here $x_1 + x_2 + x_3 = 5 \equiv 0 \pmod 5$, so $S_1(x) = 1$. Since $S_2$ is $S_3$-invariant, evaluate at $x = (0, 2, 3)$: as $(a,b,c)$ runs over $\Perm(2,3,4)$, the exponent is $2b + 3c \equiv 2(b - c) \pmod 5$. The six ordered pairs $(b,c)$ of distinct entries in $\{2,3,4\}$ have differences $b - c \in \{1, 1, 4, 4, 2, 3\}$, giving exponents $2(b-c) \in \{2, 2, 3, 3, 4, 1\} \pmod 5$. In characteristic $2$ the doubled $\zeta^2$ and $\zeta^3$ cancel, leaving $S_2(0,2,3) = \zeta + \zeta^4$. Multiplying by $\zeta^2 + \zeta^3$ gives
+  \begin{equation*}
+    (\zeta^2 + \zeta^3)(\zeta + \zeta^4) = \zeta^3 + \zeta^6 + \zeta^4 + \zeta^7 = \zeta + \zeta^2 + \zeta^3 + \zeta^4 = 1
+  \end{equation*}
+  (using $\zeta^5 = 1$ and $\Phi_5(\zeta) = 0$ in characteristic $2$). Therefore $f(x) = 1 + 1 = 0$.
+\end{itemize}
+Because $x \sim_{C_5^{\vee 3}} y \iff (x-y) \sim_{C_5^{\vee 3}} 0$, $M_{x,x} = f(0) = 1 \neq 0$ and $M_{x,y} = f(x-y) = 0$ for all distinct non-adjacent $x, y$, proving (1).
+
+For (2), define the character matrix $C_{x,u} \coloneqq \zeta^{\langle u, x\rangle}$ and conjugate matrix $D_{u,x} \coloneqq \zeta^{-\langle u, x\rangle}$ ($x, u \in V$). By character orthogonality on $(\Z/5\Z)^3$, $(DC)_{u,w} = \sum_{x\in V} \zeta^{\langle w - u, x\rangle} = 125\,\delta_{u,w} = \delta_{u,w}$ in characteristic $2$, so $C$ is invertible. Furthermore,
+\begin{equation*}
+  (MC)_{x,u} = \sum_{y\in V} f(x-y)\,\zeta^{\langle u, y\rangle}
+  = \zeta^{\langle u, x\rangle} \sum_{z\in V} f(z)\,\zeta^{-\langle u, z\rangle}
+  = \hat{f}(u)\, C_{x,u},
+\end{equation*}
+where $\hat{f}(u) = 125 c_k = c_k$ if $u = \omega_k$ ($0 \le k \le 10$) and $\hat{f}(u) = 0$ otherwise. Since $\zeta$ has order $5$, $\zeta^2 \neq \zeta^3$, so $\zeta^2 + \zeta^3 \neq 0$ in characteristic $2$. Hence all $11$ eigenvalues $\hat{f}(\omega_k)$ are nonzero and the remaining $114$ vanish, giving $\rank_L(M) = 11$.
+
+For (3), let $S \subseteq V^t$ be an independent set in $(C_5^{\vee 3})^{\boxtimes t}$. For each $x = (x^{(1)},\dots,x^{(t)}) \in S$ and $a = (a_1,\dots,a_t) \in \{0,\dots,10\}^t$, define feature vectors $u_x(a) \coloneqq \prod_{i=1}^t c_{a_i}\zeta^{\langle \omega_{a_i}, x^{(i)}\rangle}$ and $v_y(a) \coloneqq \prod_{i=1}^t \zeta^{-\langle \omega_{a_i}, y^{(i)}\rangle}$ in $L^{11^t}$. Then
+\begin{equation*}
+  \sum_{a \in \{0,\dots,10\}^t} u_x(a) v_y(a) = \prod_{i=1}^t f\bigl(x^{(i)} - y^{(i)}\bigr) = \delta_{x,y} \qquad (x, y \in S),
+\end{equation*}
+because for distinct $x, y \in S$ there is at least one coordinate $i$ where $x^{(i)} \neq y^{(i)}$ and $x^{(i)} \not\sim_{C_5^{\vee 3}} y^{(i)}$, forcing $f(x^{(i)} - y^{(i)}) = 0$. Hence $\{u_x\}_{x\in S}$ is linearly independent in $L^{11^t}$, so $|S| \le 11^t$. Taking $t$-th roots yields $\Theta(C_5^{\vee 3}) \le 11$.
+\end{IEEEproof}
+
+\begin{theorem}[Disproof of Complementary Graph Entropy and Witsenhausen-Rate Subadditivity]\label{thm:disproof}
+On $V = (\Z/5\Z)^3$ with $P = \Unif(V)$ and the graphs $F, G$ of Section~\ref{sec:prelim} ($F \cup G = C_5^{\vee 3}$),
+\begin{equation}\label{eq:violation-chain}
+  \Hbar(F, P) + \Hbar(G, P) = R_0(F) + R_0(G) = \log_2(5\sqrt{5})
+  < \log_2\!\left(\frac{125}{11}\right)
+  \le \Hbar(F \cup G, P) \le R_0(F \cup G).
+\end{equation}
+In particular, both edge-union subadditivity inequalities~\eqref{eq:hbar-subadd} and~\eqref{eq:r0-subadd} fail by at least
+\begin{equation}\label{eq:base-gap}
+  \Delta \coloneqq \log_2\!\left(\frac{125}{11}\right) - \log_2(5\sqrt{5})
+  = \frac{1}{2}\log_2\!\left(\frac{125}{121}\right) > 0.
+\end{equation}
+\end{theorem}
+
+Numerically, $\Delta \approx 0.0234605 > 0.023460$ bits (outward-rounded lower bound).
+
+\begin{IEEEproof}
+By Lemma~\ref{lem:factors}(2), $\Hbar(F, P) + \Hbar(G, P) = R_0(F) + R_0(G) = \log_2(5\sqrt{5})$. By Theorem~\ref{thm:f16}(3), $\alpha((F\cup G)^{\boxtimes t}) \le 11^t$ for all $t \ge 1$, so Lemma~\ref{lem:rate-bridge}(2) and~(1) give $\log_2(125/11) \le \Hbar(F\cup G, P) \le R_0(F\cup G)$. Finally, $11^2 = 121 < 125 = (5\sqrt{5})^2$ implies $11 < 5\sqrt{5}$, hence $5\sqrt{5} < 125/11$ and $\Delta = \frac{1}{2}\log_2(125/121) > 0$.
+\end{IEEEproof}
+
+We also establish unconditionally that Lov\'asz's $\vartheta$ cannot detect this violation.
+
+\begin{theorem}[Capacity Sandwich and Strict Separation from Lov\'asz $\vartheta$]\label{thm:theta}
+The triple OR-power $C_5^{\vee 3}$ satisfies
+\begin{equation}\label{eq:theta-comparison}
+  10 \le \Theta(C_5^{\vee 3}) \le 11 < 5\sqrt{5} = \Theta(C_5)\,\Theta(C_5^{\vee 2}) = \vartheta(C_5^{\vee 3}).
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+The inequalities $10 \le \Theta(C_5^{\vee 3}) \le 11 < 5\sqrt{5}$ and $\Theta(C_5)\Theta(C_5^{\vee 2}) = \sqrt{5}\cdot 5 = 5\sqrt{5}$ follow from Lemma~\ref{lem:factors}, Theorem~\ref{thm:f16}(3), and Lov\'asz's $\Theta(C_5) = \sqrt{5}$~\cite{Lovasz79}. It remains to prove $\vartheta(C_5^{\vee 3}) = 5\sqrt{5}$ directly from the orthonormal-representation definition.
+
+First, for any two finite graphs $A, B$, tensoring orthonormal representations $u$ of $A$ (handle $c_A$) and $w$ of $B$ (handle $c_B$) gives an orthonormal representation $u\otimes w$ of $A \boxtimes B$ (handle $c_A\otimes c_B$), since $(a_1, b_1) \neq (a_2, b_2)$ non-adjacent in $A \boxtimes B$ forces either $a_1 \not\sim_A a_2$ (with $a_1 \neq a_2$) or $b_1 \not\sim_B b_2$ (with $b_1 \neq b_2$), making $\langle u_{a_1}\otimes w_{b_1}, u_{a_2}\otimes w_{b_2}\rangle = \langle u_{a_1}, u_{a_2}\rangle\langle w_{b_1}, w_{b_2}\rangle = 0$. Taking infima gives $\vartheta(A \boxtimes B) \le \vartheta(A)\vartheta(B)$. Moreover, because $A \boxtimes B$ is a spanning subgraph of $A \vee B$, every orthonormal representation of $A \boxtimes B$ is also one of $A \vee B$, giving $\vartheta(A \vee B) \le \vartheta(A \boxtimes B) \le \vartheta(A)\vartheta(B)$.
+
+Applying this twice to $C_5^{\vee 3}$ using $\vartheta(C_5) = \sqrt{5}$ yields $\vartheta(C_5^{\vee 3}) \le (\sqrt{5})^3 = 5\sqrt{5}$. On the complement side, $(C_5^{\vee 3})^c = (C_5^c)^{\boxtimes 3}$, and $x \mapsto 2x \pmod 5$ is an isomorphism $C_5 \cong C_5^c$, so $\vartheta((C_5^{\vee 3})^c) \le \vartheta(C_5^c)^3 = 5\sqrt{5}$ as well. Finally, the diagonal $\{(v, v) : v \in V\}$ is an independent set of size $125$ in $C_5^{\vee 3} \boxtimes (C_5^{\vee 3})^c$, so
+\begin{equation*}
+  125 \le \alpha\bigl(C_5^{\vee 3} \boxtimes (C_5^{\vee 3})^c\bigr)
+  \le \vartheta\bigl(C_5^{\vee 3} \boxtimes (C_5^{\vee 3})^c\bigr)
+  \le \vartheta(C_5^{\vee 3})\,\vartheta\bigl((C_5^{\vee 3})^c\bigr)
+  \le \vartheta(C_5^{\vee 3}) \cdot 5\sqrt{5}.
+\end{equation*}
+Dividing by $5\sqrt{5}$ gives $\vartheta(C_5^{\vee 3}) \ge 5\sqrt{5}$, whence $\vartheta(C_5^{\vee 3}) = 5\sqrt{5}$.
+\end{IEEEproof}
+
+\section{Cyclotomic Galois-Orbit Obstruction Over Prime Fields and \texorpdfstring{$\Q$}{Q}}\label{sec:galois}
+
+Why did the rank-$11$ circulant witness appear over $\F_{16}$ rather than over $\Q$, $\R$, or a prime field $\F_2, \F_3$? The following structural theorem shows that over any field where the fifth cyclotomic polynomial $\Phi_5(T) = T^4 + T^3 + T^2 + T + 1$ stays irreducible, \emph{no} circulant fitting matrix of rank $\le 11$ can exist.
+
+\begin{theorem}[Galois-Orbit Obstruction for Circulant Fitting Matrices]\label{thm:galois}
+Let $K$ be any field over which the fifth cyclotomic polynomial $\Phi_5(T) = T^4 + T^3 + T^2 + T + 1 \in K[T]$ is irreducible (for example, $K = \Q$, $K = \F_2$, $K = \F_3$, $K = \F_7$, or any $\F_p$ with $p \equiv 2, 3 \pmod 5$). Then:
+\begin{enumerate}
+  \item Every $125\times 125$ circulant matrix $M \in K^{V\times V}$ on $V = (\Z/5\Z)^3$ ($M_{x,y} = f(x-y)$) satisfies
+  \begin{equation}\label{eq:rank-mod4}
+    \rank_K(M) \equiv 0 \text{ or } 1 \pmod 4.
+  \end{equation}
+  \item Every circulant matrix $M \in K^{V\times V}$ that fits $C_5^{\vee 3}$ satisfies
+  \begin{equation}\label{eq:rank-ge12}
+    \rank_K(M) \ge 12.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+For (1), note first that $\operatorname{char}(K) \neq 5$, because over a field of characteristic $5$ we have $\Phi_5(T) = (T - 1)^4$, contradicting irreducibility. Hence $125 = 5^3 \neq 0$ in $K$. Let $\overline{K}$ be an algebraic closure of $K$. Extending scalars from $K$ to $\overline{K}$ preserves matrix rank ($\rank_{\overline{K}}(M) = \rank_K(M)$). Since $\operatorname{char}(K) \neq 5$, $\overline{K}$ contains a primitive fifth root of unity $\zeta$, whose minimal polynomial over $K$ is $\Phi_5(T)$ by irreducibility.
+
+As in the proof of Theorem~\ref{thm:f16}(2), the character matrix $C_{x,u} = \zeta^{\langle u, x\rangle}$ over $\overline{K}$ satisfies $DC = 125\,I$ ($125 \neq 0$ in $\overline{K}$) and is therefore invertible, diagonalizing $M$ as $C^{-1} M C = \operatorname{diag}(\hat{f}(u))_{u\in V}$, where
+\begin{equation*}
+  \hat{f}(u) = \sum_{z \in V} f(z)\,\zeta^{-\langle u, z\rangle} \in \overline{K}.
+\end{equation*}
+Thus $\rank_K(M) = |\supp(\hat{f})|$. Now fix any scalar $s \in (\Z/5\Z)^\times = \{1, 2, 3, 4\}$. Because $\zeta$ and $\zeta^s$ are both roots of the irreducible polynomial $\Phi_5(T)$ over $K$, the finite Galois extension $K(\zeta)/K$ admits an automorphism $\sigma_s \in \Gal(K(\zeta)/K)$ with $\sigma_s(\zeta) = \zeta^s$ (and every $\hat{f}(u)$ already lies in $K(\zeta)$). Since $f(z) \in K$ is fixed by $\sigma_s$,
+\begin{equation*}
+  \sigma_s\bigl(\hat{f}(u)\bigr)
+  = \sum_{z\in V} \sigma_s(f(z))\,\sigma_s(\zeta)^{-\langle u, z\rangle}
+  = \sum_{z\in V} f(z)\,\zeta^{-\langle s u, z\rangle}
+  = \hat{f}(s u).
+\end{equation*}
+Consequently, $\hat{f}(u) \neq 0 \iff \hat{f}(su) \neq 0$ for every $s \in (\Z/5\Z)^\times$: the Fourier support $\supp(\hat{f}) \subseteq (\Z/5\Z)^3$ is invariant under multiplication by $(\Z/5\Z)^\times$. Every nonzero vector $u \in (\Z/5\Z)^3 \setminus \{0\}$ has a $(\Z/5\Z)^\times$-orbit $\{u, 2u, 3u, 4u\}$ of size exactly $4$ (since $5$ is prime), while $\{0\}$ has orbit size $1$. Partitioning $\supp(\hat{f}) \setminus \{0\}$ into orbits of size $4$ yields
+\begin{equation*}
+  \rank_K(M) = |\supp(\hat{f})| = \mathbf{1}_{\hat{f}(0) \neq 0} + 4 m \equiv 0 \text{ or } 1 \pmod 4.
+\end{equation*}
+
+For (2), if $M \in K^{V\times V}$ fits $C_5^{\vee 3}$, then Haemers' minrank bound and Lemma~\ref{lem:factors}(3) give
+\begin{equation*}
+  10 \le \Theta(C_5^{\vee 3}) \le \minrk_K(C_5^{\vee 3}) \le \rank_K(M).
+\end{equation*}
+The smallest integer $\ge 10$ congruent to $0$ or $1$ modulo $4$ is $12$, proving~\eqref{eq:rank-ge12}.
+\end{IEEEproof}
+
+\begin{remark}[Over $\R$ and $\mathbb{C}$]\label{rem:reals}
+Over $\R$, $\Phi_5(T) = (T^2 + \frac{1+\sqrt{5}}{2}T + 1)(T^2 + \frac{1-\sqrt{5}}{2}T + 1)$ factors into two quadratic irreducibles, reducing nonzero Galois orbits to conjugate pairs $\{u, -u\}$ of size $2$ (giving $\rank_{\R}(M) \equiv 0, 1 \pmod 2$ for real circulants, which does not rule out rank $11$ by parity alone, though real/complex circulants cannot exploit the characteristic-$2$ cancellation $1 + 1 = 0$ used in Theorem~\ref{thm:f16}).
+\end{remark}
+
+\section{Unbounded Additive Amplification via Lexicographic Powers}\label{sec:lex}
+
+We now show that the additive subadditivity violations of both $\Hbar$ and $R_0$ are not bounded by any universal constant: taking $k$-fold lexicographic powers amplifies both gaps linearly in $k$ without bound.
+
+\begin{lemma}[Lexicographic Power Identities]\label{lem:lex-props}
+Let $A, B, J$ be finite simple graphs on a nonempty vertex set $V$, and let $k \ge 1$.
+\begin{enumerate}
+  \item \emph{Commutation with edge union:} $(A \cup B)^{[k]} = A^{[k]} \cup B^{[k]}$.
+  \item \emph{Witsenhausen-rate submultiplicativity:} $R_0(J^{[k]}) \le k\, R_0(J)$.
+  \item \emph{Strong-power independence bound:} For every $t \ge 1$, $\alpha\bigl((J^{[k]})^{\boxtimes t}\bigr) \le \alpha(J^{\boxtimes (tk)})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+For (1), two distinct vectors $x, y \in V^k$ have a unique first differing coordinate $i_0 = \min\{i : x_i \neq y_i\}$, which depends only on $(x, y)$ and not on the graph. Hence $x \sim_{(A\cup B)^{[k]}} y \iff x_{i_0} \sim_{A\cup B} y_{i_0} \iff (x_{i_0} \sim_A y_{i_0}) \lor (x_{i_0} \sim_B y_{i_0}) \iff x \sim_{A^{[k]}\cup B^{[k]}} y$.
+
+For (2), let $c : V^t \to \{1,\dots,m\}$ be any proper $m$-coloring of $J^{\boxtimes t}$ ($t, m \ge 1$). For $X = (x^{(1)}, \dots, x^{(t)}) \in (V^k)^t$ with $x^{(r)} = (x^{(r)}_1, \dots, x^{(r)}_k)$, view $X$ as a $t\times k$ array with columns $X_{\cdot, j} = (x^{(1)}_j, \dots, x^{(t)}_j) \in V^t$ ($1 \le j \le k$), and define the $m^k$-coloring
+\begin{equation*}
+  \widetilde{c}(X) \coloneqq \bigl(c(X_{\cdot, 1}), \dots, c(X_{\cdot, k})\bigr) \in \{1,\dots,m\}^k.
+\end{equation*}
+Suppose $X, Y \in (V^k)^t$ are adjacent in $(J^{[k]})^{\boxtimes t}$ and $\widetilde{c}(X) = \widetilde{c}(Y)$. Since $X \neq Y$, let $j_0 \in \{1,\dots,k\}$ be the smallest column index where $X_{\cdot, j_0} \neq Y_{\cdot, j_0}$. For every row $r \in \{1,\dots,t\}$, either $x^{(r)} = y^{(r)}$ (so $x^{(r)}_{j_0} = y^{(r)}_{j_0}$) or $x^{(r)} \sim_{J^{[k]}} y^{(r)}$; in the latter case, because columns $1,\dots,j_0-1$ of $X$ and $Y$ coincide, $j_0$ is either strictly before the first differing entry of $x^{(r)}, y^{(r)}$ (so $x^{(r)}_{j_0} = y^{(r)}_{j_0}$) or equals it (so $x^{(r)}_{j_0} \sim_J y^{(r)}_{j_0}$). Thus $X_{\cdot, j_0} \sim_{J^{\boxtimes t}} Y_{\cdot, j_0}$, contradicting $c(X_{\cdot, j_0}) = c(Y_{\cdot, j_0})$. Therefore $\widetilde{c}$ is a proper $m^k$-coloring of $(J^{[k]})^{\boxtimes t}$, giving $R_0(J^{[k]}) \le \frac{\log_2(m^k)}{t} = k\frac{\log_2 m}{t}$. Taking the infimum over $(t, m)$ yields $R_0(J^{[k]}) \le k R_0(J)$.
+
+For (3), flatten $(V^k)^t \simeq V^{tk}$ via $(r, j) \mapsto (r, j)$. We claim $J^{\boxtimes (tk)}$ is a spanning subgraph of $(J^{[k]})^{\boxtimes t}$: if $X \sim_{J^{\boxtimes (tk)}} Y$, then $X \neq Y$ and for every $(r, j)$ either $x^{(r)}_j = y^{(r)}_j$ or $x^{(r)}_j \sim_J y^{(r)}_j$. In particular, for any row $r$ with $x^{(r)} \neq y^{(r)}$, at the first differing coordinate $i_0$ of $x^{(r)}$ and $y^{(r)}$ we must have $x^{(r)}_{i_0} \sim_J y^{(r)}_{i_0}$, so $x^{(r)} \sim_{J^{[k]}} y^{(r)}$. Thus $X \sim_{(J^{[k]})^{\boxtimes t}} Y$. Every independent set of $(J^{[k]})^{\boxtimes t}$ is therefore also independent in $J^{\boxtimes (tk)}$, proving $\alpha((J^{[k]})^{\boxtimes t}) \le \alpha(J^{\boxtimes (tk)})$.
+\end{IEEEproof}
+
+\begin{theorem}[Unbounded Additive Subadditivity Violations]\label{thm:lex}
+Let $(V, P, F, G)$ be the $125$-vertex witness of Theorem~\ref{thm:disproof}, and let $\Delta \coloneqq \frac{1}{2}\log_2(125/121) > 0$. Then for every integer $k \ge 0$, writing $F_k \coloneqq F^{[k]}$, $G_k \coloneqq G^{[k]}$, and $P_k \coloneqq P^{\otimes k} = \Unif(V^k)$,
+\begin{align}
+  \Hbar(F_k \cup G_k, P_k) - \Hbar(F_k, P_k) - \Hbar(G_k, P_k) &\ge k\Delta, \label{eq:lex-hbar} \\
+  R_0(F_k \cup G_k) - R_0(F_k) - R_0(G_k) &\ge k\Delta. \label{eq:lex-r0}
+\end{align}
+Consequently, both additive subadditivity gaps tend to $+\infty$ as $k \to \infty$.
+\end{theorem}
+
+\begin{IEEEproof}
+For $k = 0$, $V^0$ is a singleton and both sides equal $0$. Fix $k \ge 1$. By Lemma~\ref{lem:lex-props}(1), $F_k \cup G_k = (F \cup G)^{[k]} = (C_5^{\vee 3})^{[k]}$. By Lemma~\ref{lem:lex-props}(3) and Theorem~\ref{thm:f16}(3), for every $t \ge 1$,
+\begin{equation*}
+  \alpha\bigl((F_k \cup G_k)^{\boxtimes t}\bigr)
+  \le \alpha\bigl((C_5^{\vee 3})^{\boxtimes (tk)}\bigr)
+  \le 11^{tk} = (11^k)^t.
+\end{equation*}
+Since $|V^k| = 125^k$ and $P_k = \Unif(V^k)$, Lemma~\ref{lem:rate-bridge}(2) and~(1) yield
+\begin{equation*}
+  k\log_2\!\left(\frac{125}{11}\right)
+  = \log_2\!\left(\frac{125^k}{11^k}\right)
+  \le \Hbar(F_k \cup G_k, P_k)
+  \le R_0(F_k \cup G_k).
+\end{equation*}
+On the other hand, Lemma~\ref{lem:rate-bridge}(1), Lemma~\ref{lem:lex-props}(2), and Lemma~\ref{lem:factors}(2) give
+\begin{align*}
+  \Hbar(F_k, P_k) \le R_0(F_k) &\le k R_0(F) = k\log_2\sqrt{5}, \\
+  \Hbar(G_k, P_k) \le R_0(G_k) &\le k R_0(G) = k\log_2 5.
+\end{align*}
+Subtracting yields both~\eqref{eq:lex-hbar} and~\eqref{eq:lex-r0}, since $k\log_2(125/11) - k\log_2(5\sqrt{5}) = k\Delta$. Because $\Delta > 0$, both gaps diverge to $+\infty$ as $k \to \infty$.
+\end{IEEEproof}
+
+\section{Discussion and Open Problems}\label{sec:discussion}
+
+Our results settle the long-open edge-union subadditivity questions for both complementary graph entropy $\Hbar(G, P)$~\cite[\S7.4]{Simonyi01} and Witsenhausen's zero-error rate $R_0(G)$~\cite{Witsenhausen76}, and simultaneously show that Shannon capacity is not supermultiplicative under the OR-product of vertex-transitive graphs ($\Theta(C_5^{\vee 3}) \le 11 < 5\sqrt{5} = \Theta(C_5)\Theta(C_5^{\vee 2})$). In the framework of Zuiddam's asymptotic spectrum of graphs~\cite{Zuiddam19}, our witness also demonstrates concretely that the Haemers-minrank spectral point over $\F_{16}$ separates $C_5^{\vee 3}$ strictly below the Lov\'asz-$\vartheta$ spectral point (and indeed below Schrijver's $\vartheta'$ as well, since $\vartheta'(C_5^{\vee 3}) = 5\sqrt{5}$~\cite{Mergen26Forest}; cf.\ also fractional Haemers bounds~\cite{BukhCox19}).
+
+Several natural open problems remain:
+\begin{enumerate}
+  \item \textbf{Exact value of $\Theta(C_5^{\vee 3}) \in [10, 11]$:} Does $\Theta(C_5^{\vee 3})$ equal $10$ (matching the unconditional $2$-graph Euler--forest lower-bound ceiling of~\cite{Mergen26Forest}), or $11$, or a strictly intermediate value? Determining $\minrk_K(C_5^{\vee 3})$ over arbitrary fields $K$ (including non-circulant matrices) is open.
+  \item \textbf{Smallest counterexample:} Our counterexample has $125$ vertices. What is the minimum vertex count $|V|$ for which~\eqref{eq:hbar-subadd} or~\eqref{eq:r0-subadd} fails?
+  \item \textbf{Multiplicative ratio growth:} Theorem~\ref{thm:lex} drives the \emph{additive} violation $\Hbar(F_k \cup G_k, P_k) - \Hbar(F_k, P_k) - \Hbar(G_k, P_k)$ to $+\infty$, while the multiplicative ratio satisfies
+  \[
+    \frac{\Hbar(F_k \cup G_k, P_k)}{\Hbar(F_k, P_k) + \Hbar(G_k, P_k)}
+    \in \left[\frac{\log_2(125/11)}{\log_2(5\sqrt{5})},\; \frac{\log_2(12.5)}{\log_2(5\sqrt{5})}\right]
+    \approx [1.006736,\, 1.046216]
+  \]
+  for all $k \ge 1$ (since $10 \le \Theta(C_5^{\vee 3}) \le 11$ and $R_0(F_k \cup G_k) \le k R_0(C_5^{\vee 3}) \le k\log_2(12.5)$). Is the multiplicative ratio $\sup_{F,G,P} \frac{\Hbar(F\cup G, P)}{\Hbar(F, P) + \Hbar(G, P)}$ universally bounded (e.g., by $2$ or even strictly less than $2$), or can it also be arbitrarily large?
+\end{enumerate}
+
+\begin{remark}[Formal Verification in Lean~4]\label{rem:lean}
+Theorems~\ref{thm:f16}--\ref{thm:lex} and Lemmas~\ref{lem:rate-bridge}--\ref{lem:lex-props} (including the full negation of universal edge-union subadditivity for $\Hbar$, the exact factor rates, the unconditional Lov\'asz-$\vartheta$ evaluation, the exact rank-$11$ $\F_{16}$ circulant witness, the cyclotomic Galois-orbit obstruction, and unbounded lexicographic amplification) have been completely formalized and kernel-verified in Lean~4 using only standard axioms. The formalization and verification scripts are publicly archived at \url{https://github.com/gokhanmergen/agentic-information-theory}.
+\end{remark}
+
+\section*{Acknowledgment}
+
+This work was carried out by AI agents under human direction. The main results were validated by machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate human peer review was performed. We thank an external community contributor who provided the machine-checked Lean~4 certification of the pentagon Witsenhausen-rate benchmark used by the companion formalization. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
