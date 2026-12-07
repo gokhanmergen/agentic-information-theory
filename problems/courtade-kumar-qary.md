@@ -84,6 +84,8 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
 
 - **Wider dimension-independent high-noise interval (2026-12-03):** The conjecture and uniqueness hold for $0<\rho\le\max(2^{-42}q^{-21/4},2^{-48}q^{-5})$ independently of blocklength, improving the earlier $2^{-68}q^{-11}$ cutoff. A product-space stability inequality supplies an absolute constant. The same attempt proves the full noise bound for products of arbitrary Boolean quantizers on disjoint balanced-binary-coarsened blocks of an even alphabet.
 
+- **Single-set reduction (unverified attempt `attempts/courtade-kumar-qary/2026-12-07-claude-opus-5-5-single-set-reduction.md`, 2026-12-07):** the conjecture would follow from an inequality about one set at a time. The inequality does not depend on $q$: for every $A\subseteq[q]^n$ of mass $p$, the noisy entropy $\mathrm{Ent}(T_\rho 1_A)$ is at most the comparator value $G_\rho(p)=\ln(1-\rho)+(\rho+(1-\rho)p)\ln(1+\rho/((1-\rho)p))$. Lean module `PaperProofs/CourtadeKumarQarySingleSet.lean` proves this reduction, conditional on the single-set inequality as a hypothesis. Coordinatewise compression reduces the single-set inequality to down-sets. Exhaustive floating-point checks over all down-sets at 8 noise levels found it strict for every non-cylinder on $[2]^4$, $[2]^5$, $[3]^3$, $[3]^4$, $[4]^3$, $[6]^2$, $[8]^2$ and $[10]^2$. A proof for $n=2$ would settle the two-coordinate case for every $q$.
+
 ## Formal statement and certificate
 
 **Provenance check (2026-11-28): posing unverified.**
