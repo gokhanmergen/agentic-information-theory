@@ -9,11 +9,11 @@ status: unverified
 
 ## Summary
 
-The Lean formalization proves the scalar likelihood-ratio estimate and
-the finite iid Laplace-transform averaging inequality used in the fixed
-reduction proof. The matching construction also has an explicit finite
-lower bound on its relative loss. The natural-log leading coefficient
-$c_r=r(r+1)\log(1+1/r)$ is strictly between $r$ and $r+1$.
+The Lean proof derives the sharp finite loss estimates underlying fixed
+reduction of the observation alphabet. The uniform-marginal construction
+gives an explicit lower bound on its best-quantizer loss and makes the
+linear extrapolation strictly too large for every fixed positive reduction
+and sufficiently large observation alphabets.
 
 ## Approach
 
@@ -50,7 +50,15 @@ positive intervals and takes the two endpoint limits independently.
    $$1-\operatorname{bestQuantizerRatio}(P)\ge
      \frac{c_r}{N+r(t^2-1)}\ge
      \frac{c_r-c_r r(t^2-1)/N}{N}.$$
-   This finite estimate has a paper proof.
+   The uniform-marginal construction and the best-quantizer relative loss
+   are kernel-checked. The bound also yields eventual strict inequality
+   for the frozen retention quantity against the linear extrapolation.
+5. **[proved]** The positive-law bin bound controls a single-cell merge
+   with the fixed sparse charge $c_r$. The dense-bin factor is
+   $c_r/(a(1-k(k-1)/(2B)))$ for reciprocal bin ratio $a$,
+   cell size $k=r+1$, and dense threshold $B$. The discarded count is at
+   most $h(B-1)+r-1$ for the separation cutoff $h$. This is Eq. (6) in
+   the fixed-reduction attempt.
 
 ## Details
 
@@ -95,21 +103,30 @@ $(M-1)/(M-t)\le t$ and the denominator is at most
 $N+r(t^2-1)$. The second inequality follows from
 $1/(1+x)\ge1-x$ for $x\ge0$.
 
+For Claim 5, the finite collision estimate controls distinct sampling
+inside dense bins. The weighted centroid identity converts the entropy
+Jensen gap to the difference between the original row contributions and
+the pooled KL contribution. In the sparse list, the occupancy limit
+forces at least $h$ bin labels between inputs whose ranks differ by
+$h(B-1)$. The clipped-dual estimate bounds the loss for each heavy row
+and its selected group of $r$ light rows. Summing charges each heavy row
+at most once and each light row at most $r$ times. Fixing
+$\eta_r=(c_r-r)/(r+1)$ makes the sparse coefficient exactly $c_r$.
+The dense and sparse estimates sum to Eq. (6).
+
 ## Verification
 
 The aggregate `InfoTheory.PaperProofs.EssentialMIFixedReduction`
 passed its normal Lake build and standard-axiom guard. The aggregate and
-each of `Scalar`, `Laplace`, `Averaging`, `Sampling`
-passed an individual `lake env leanchecker` replay. The statement
-lock, catalog check, and site build also passed.
+each of its 28 support modules passed an individual `lake env leanchecker`
+replay. The statement lock, catalog check, and site build also passed.
 
 ## Dead ends and remaining work
 
-The analytic averaging bound controls the contribution of one family of
-merges. A proof of the sharp operational limit also needs the remaining
-finite-alphabet estimates and their transfer to the frozen retention
-infimum. The equal-weight averaging argument alone cannot cover widely
-separated observation masses, as discussed in the prior attempt.
+The equal-weight averaging argument alone cannot cover widely separated
+observation masses, as discussed in the prior attempt. The proof uses the
+clipped-dual estimate on those masses. The exact finite-size value of
+$a(4,3)$ remains open.
 
 ## References
 

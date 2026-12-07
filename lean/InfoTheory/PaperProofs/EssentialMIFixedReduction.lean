@@ -1,11 +1,16 @@
-import InfoTheory.PaperProofs.EssentialMIFixedReductionSupport.Averaging
-import InfoTheory.PaperProofs.EssentialMIFixedReductionSupport.Sampling
+import InfoTheory.PaperProofs.EssentialMIFixedReductionSupport.LowerConsequences
+import InfoTheory.PaperProofs.EssentialMIFixedReductionSupport.PositiveBinBound
+import InfoTheory.PaperProofs.EssentialMIFixedReductionSupport.Rate
+import InfoTheory.PaperProofs.EssentialMIFixedReductionSupport.Perturbation
 
 /-!
 # Fixed-reduction mutual-information loss
 
 The Laplace transform and a multiplicative lower bound for the KL generator
 control the average information loss when merging a fixed number of rows.
+Geometric mass bins and clipped KL absorption yield the finite single-merge bound.
+A uniform-observation witness supplies the matching finite lower bound
+against the frozen quantizer ratio.
 -/
 
 run_cmd do
@@ -18,7 +23,28 @@ run_cmd do
       ``InfoTheory.PaperProofs.EssentialMIFixedReduction.laplace_averaging,
       ``InfoTheory.PaperProofs.EssentialMIFixedReduction.iid_klJensen_gap_le,
       ``InfoTheory.PaperProofs.EssentialMIFixedReduction.iidInjectiveMass_uniform,
-      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.exists_injective_le_of_iid_average] do
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.exists_injective_le_of_iid_average,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.iidInjectiveMass_uniform_ge,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.weighted_kl_centroid,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.comparable_mass_bound,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.kl_absorption,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.small_group_merge_loss,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.ordered_sparse_bin_gap,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.dense_sparse_charge,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.fixed_reduction_rate_of_bin_bound,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.exists_single_merge_quantizer,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.bestQuantizerLoss_le_of_cell,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.fixedReductionWitness_relative_loss,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.exists_uniform_witness_loss_ge,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.essentialAvgMI_eventually_lt_linear,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.fixed_reduction_limits_of_quantizer_bounds,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.mutualInfo_loss_eq_weighted_cells,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.singleMergeLoss_eq_contributions,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.positive_bin_cell_bound,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.sparse_subset_charge,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.dense_bin_charge,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.exists_structured_single_merge_quantizer,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.exists_quantizer_bound_of_positive_pmf] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
