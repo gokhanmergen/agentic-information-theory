@@ -9,11 +9,12 @@ status: unverified
 
 ## Summary
 
-The Lean proof derives the sharp finite loss estimates underlying fixed
-reduction of the observation alphabet. The uniform-marginal construction
-gives an explicit lower bound on its best-quantizer loss and makes the
-linear extrapolation strictly too large for every fixed positive reduction
-and sufficiently large observation alphabets.
+Lean proves that reducing $N$ observation letters to $N-r$ cells at fixed
+$r\ge1$ loses a worst-case fraction
+$r(r+1)\log(1+1/r)/N+o(1/N)$ of the mutual information.
+The upper bound is uniform over finite target alphabets and uses one
+nonsingleton cell. The matching finite witness has uniform observation
+marginals.
 
 ## Approach
 
@@ -59,6 +60,13 @@ positive intervals and takes the two endpoint limits independently.
    cell size $k=r+1$, and dense threshold $B$. The discarded count is at
    most $h(B-1)+r-1$ for the separation cutoff $h$. This is Eq. (6) in
    the fixed-reduction attempt.
+
+6. **[proved]** For every fixed $r\ge1$ there is $C_r\ge0$ such that
+   for $N\ge r+1$ a quantizer with one nonsingleton cell of size $r+1$
+   always loses at most a fraction $(c_r+C_r N^{-1/3})/N$, for every
+   finite target alphabet and every law with positive mutual information.
+   Consequently $N(1-a(N,N-r))\to c_r$ for Abu-Mostafa's infimum and for
+   the infimum restricted to uniform observation marginals.
 
 ## Details
 
@@ -114,11 +122,20 @@ at most once and each light row at most $r$ times. Fixing
 $\eta_r=(c_r-r)/(r+1)$ makes the sparse coefficient exactly $c_r$.
 The dense and sparse estimates sum to Eq. (6).
 
+For Claim 6, take the inverse bin base $\beta=1+1/B$ with
+$B$ of order $N^{1/3}$. Bernoulli's inequality gives $\beta^B\ge2$,
+so a cutoff of the form $HB+1$ suffices for a fixed $H$ and discards
+$O_r(B^2)$ rows. The dense factor is $c_r+O_r(1/B)$, while the relative
+discard is $O_r(B^2/N)$. The estimate extends from positive joint
+masses by continuity over the finite family of structured quantizers.
+The matching finite estimate holds for the actual optimal quantizer,
+so the same squeeze applies to both retention infima.
+
 ## Verification
 
 The aggregate `InfoTheory.PaperProofs.EssentialMIFixedReduction`
 passed its normal Lake build and standard-axiom guard. The aggregate and
-each of its 28 support modules passed an individual `lake env leanchecker`
+each of its 29 support modules passed an individual `lake env leanchecker`
 replay. The statement lock, catalog check, and site build also passed.
 
 ## Dead ends and remaining work

@@ -208,4 +208,61 @@ theorem comparable_mass_bound {ι κ : Type*} [Fintype ι] [Nonempty ι] [Fintyp
   apply (le_div_iff₀ (show 0 < pmin * n * P by positivity)).mpr
   nlinarith only [hlow, hupp]
 
+/-- The comparable-mass bound on any finite target support. Columns which
+vanish throughout the group contribute no loss and can be omitted. -/
+theorem comparable_mass_bound_of_supported {ι κ : Type*} [Fintype ι] [Nonempty ι] [Fintype κ]
+    (p : ι → ℝ) (q : ι → κ → ℝ) (b : κ → ℝ) {pmin pmax : ℝ}
+    (hpmin : 0 < pmin) (hp : ∀ i, pmin ≤ p i ∧ p i ≤ pmax)
+    (hq : ∀ i c, 0 ≤ q i c) (hb : ∀ c, 0 ≤ b c)
+    (hsupport : ∀ c, b c = 0 → ∀ i, q i c = 0) {r : ℕ} (hr : 1 ≤ r)
+    (hdistinct : 0 < iidInjectiveMass (r + 1) (fun _ : ι => (Fintype.card ι : ℝ)⁻¹)) :
+    ∃ s : Fin (r + 1) → ι, Function.Injective s ∧ groupMergeLoss p q s ≤
+      cConst r * pmax / (pmin * (Fintype.card ι : ℝ) *
+        iidInjectiveMass (r + 1) (fun _ : ι => (Fintype.card ι : ℝ)⁻¹)) *
+        ∑ i, p i * ∑ c, klKernel (q i c) (b c) := by
+  classical
+  let S := (Finset.univ : Finset κ).filter fun c => 0 < ∑ i, q i c
+  let q' : ι → S → ℝ := fun i c => q i c.val
+  let b' : S → ℝ := fun c => b c.val
+  let i₀ : ι := Classical.choice inferInstance
+  have hpmax : 0 ≤ pmax := hpmin.le.trans ((hp i₀).1.trans (hp i₀).2)
+  have hq' (c : S) : 0 < ∑ i, q' i c := (Finset.mem_filter.mp c.property).2
+  have hb' (c : S) : 0 < b' c := by
+    by_contra! h
+    have hz : b c.val = 0 := le_antisymm h (hb _)
+    have hh := hq' c
+    simp only [q', hsupport _ hz, Finset.sum_const_zero] at hh
+    exact (lt_irrefl _ hh)
+  have hdead (c : κ) (hc : c ∉ S) (i : ι) : q i c = 0 := by
+    have h₁ : ¬ 0 < ∑ i, q i c := fun h => hc (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)
+    exact le_antisymm ((Finset.single_le_sum (fun j (_ : j ∈ Finset.univ) => hq j c)
+      (Finset.mem_univ i)).trans (le_of_not_gt h₁)) (hq i c)
+  obtain ⟨s, hs, hl⟩ := comparable_mass_bound p q' b' hpmin hp
+    (fun i c => hq i c.val) hb' hq' hr hdistinct
+  refine ⟨s, hs, ?_⟩
+  have hL : groupMergeLoss p q s = groupMergeLoss p q' s := by
+    unfold groupMergeLoss
+    change _ = ∑ c : S, weightedColumnGap (fun j => p (s j)) (fun j => q (s j) c.val)
+    rw [Finset.sum_coe_sort S (fun c =>
+      weightedColumnGap (fun j => p (s j)) (fun j => q (s j) c))]
+    symm
+    apply Finset.sum_subset (Finset.subset_univ _)
+    intro c _ hc
+    simp [weightedColumnGap, entropyMergeGap, hdead c hc]
+  have hsum (i : ι) : (∑ c : S, klKernel (q' i c) (b' c)) ≤ ∑ c, klKernel (q i c) (b c) := by
+    change (∑ c : S, klKernel (q i c.val) (b c.val)) ≤ _
+    rw [Finset.sum_coe_sort S (fun c => klKernel (q i c) (b c))]
+    refine Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) ?_
+    intro c _ _
+    rcases eq_or_lt_of_le (hb c) with hz | hz
+    · simp [← hz, hsupport _ hz.symm, klKernel]
+    · exact klKernel_nonnegative (hq i c) hz
+  rw [hL]
+  apply hl.trans
+  apply mul_le_mul_of_nonneg_left
+  · exact Finset.sum_le_sum fun i _ =>
+      mul_le_mul_of_nonneg_left (hsum i) (hpmin.le.trans (hp i).1)
+  · exact div_nonneg (mul_nonneg ((Nat.cast_nonneg r).trans (lt_cConst hr).le) hpmax)
+      (mul_nonneg (mul_nonneg hpmin.le (Nat.cast_nonneg _)) hdistinct.le)
+
 end InfoTheory.PaperProofs.EssentialMIFixedReduction
