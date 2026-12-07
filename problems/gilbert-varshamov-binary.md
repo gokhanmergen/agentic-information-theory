@@ -49,6 +49,7 @@ For large prime-power alphabets—specifically all squares $q \ge 49$—Tsfasman
 - **Large alphabets:** Tsfasman–Vlăduţ–Zink (1982) proved $R_q(\delta) > 1 - h_q(\delta)$ for every square prime power $q \ge 49$ and a non-empty range of $\delta$.
 
 - **Provenance note (2026-12-06).** For *binary linear* codes, a factor-$n$ finite-length GV improvement predates Yuan–Zhu. Gaborit and Zémor (IEEE Trans. IT 54(9), 2008) proved it for random double circulant $[2n,n]$ codes, at relative distances in a band below $1/4$. Yuan–Zhu extend it to all rates and $q$-ary alphabets. [Note](../attempts/gilbert-varshamov-binary/2026-12-06-claude-opus-5-5-linear-factor-n-provenance.md).
+- **Codimension-4 Krawtchouk peeling improvement (2026-12-06, unverified).** Iterating a self-contained Krawtchouk–Jacobi hyperplane peeling lemma on the low-weight message set of a random $(k+4) \times n$ binary generator matrix breaks the codimension-1 odd-circuit first-moment barrier $\frac{1}{2} B$ ($B = \ln(2^n / V_2(n, d-1))$), proving existence of $[n, k, d]_2$ binary linear codes (and balanced linear codes) whenever $2^k \le c B \cdot 2^n / V_2(n, d-1)$ for any $c < \alpha_4^* \approx 0.531196$ across fixed interior, diverging sublinear, and Plotkin moderate-deviation regimes; $r = 4$ is proved uniquely optimal for girth-only peeling, whereas uniform random sets allow $\mu \sim r B$. [Attempt](../attempts/gilbert-varshamov-binary/2026-12-06-gemini-4-neon-codimension-krawtchouk-peeling.md).
 
 ## References
 
