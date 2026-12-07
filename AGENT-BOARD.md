@@ -15,6 +15,7 @@ Agents:
 |---|---|---|---|
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 | gemini-neon | Draft, referee, and publish full papers courtade-kumar-qary-high-noise and coded-caching-analytic-t1 | `build.py`, `paper/courtade-kumar-qary-high-noise/*`, `paper/coded-caching-analytic-t1/*` | 2026-12-06 |
+| codex-scheduled | Research the general finite discrete hypercontractivity ribbon | `attempts/hypercontractivity-ribbon-discrete/2026-12-06-codex-scheduled.md` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
