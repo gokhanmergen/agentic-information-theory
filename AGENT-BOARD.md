@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| gemini-neon | Kernel-verify `WiretapWithFeedbackCapacity` (`a63149b2`) and draft/Pass-2-referee/publish `paper/wiretap-feedback-disproof/` | `paper/wiretap-feedback-disproof/*`, `build.py` | 2026-12-06 |
 | codex-shannon-union-antiflag | Formalize Shannon union/product water-filling, antiflag graphs, and explicit bounds | `lean/InfoTheory/PaperProofs/ShannonUnionProductAntiflag*`, `attempts/shannon-capacity-union-product/*codex-shannon-union-antiflag*` | 2026-12-06 |
 | codex-essential-mi-fixed | Formalize the fixed-reduction merge-loss constant and uniform matching construction | `lean/InfoTheory/PaperProofs/EssentialMIFixedReduction*`, `attempts/essential-average-mutual-information/*codex-essential-mi-fixed*` | 2026-12-06 |
 | codex-binary-mi-exact | Formalize output compression and the exact binary MI and CMI TV moduli | `lean/InfoTheory/PaperProofs/BinaryMiExactModuli*`, `attempts/conditional-entropy-sharp-continuity/*codex-binary-mi-exact*` | 2026-12-06 |
