@@ -1,7 +1,4 @@
-import InfoTheory.PaperProofs.EssentialMIFixedReductionSupport.LowerConsequences
-import InfoTheory.PaperProofs.EssentialMIFixedReductionSupport.PositiveBinBound
-import InfoTheory.PaperProofs.EssentialMIFixedReductionSupport.Rate
-import InfoTheory.PaperProofs.EssentialMIFixedReductionSupport.Perturbation
+import InfoTheory.PaperProofs.EssentialMIFixedReductionSupport.FinalAssembly
 
 /-!
 # Fixed-reduction mutual-information loss
@@ -10,7 +7,8 @@ The Laplace transform and a multiplicative lower bound for the KL generator
 control the average information loss when merging a fixed number of rows.
 Geometric mass bins and clipped KL absorption yield the finite single-merge bound.
 A uniform-observation witness supplies the matching finite lower bound
-against the frozen quantizer ratio.
+against the frozen quantizer ratio. The upper and lower estimates determine
+the exact normalized limits with and without uniform observation marginals.
 -/
 
 run_cmd do
@@ -44,7 +42,10 @@ run_cmd do
       ``InfoTheory.PaperProofs.EssentialMIFixedReduction.sparse_subset_charge,
       ``InfoTheory.PaperProofs.EssentialMIFixedReduction.dense_bin_charge,
       ``InfoTheory.PaperProofs.EssentialMIFixedReduction.exists_structured_single_merge_quantizer,
-      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.exists_quantizer_bound_of_positive_pmf] do
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.exists_quantizer_bound_of_positive_pmf,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.comparable_mass_bound_of_supported,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.exists_single_merge_fixed_reduction_bound,
+      ``InfoTheory.PaperProofs.EssentialMIFixedReduction.essentialAvgMI_fixed_reduction_limit] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
