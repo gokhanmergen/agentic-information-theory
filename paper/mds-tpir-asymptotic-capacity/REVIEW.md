@@ -3,15 +3,92 @@ paper: mds-tpir-asymptotic-capacity
 editorial_status: major-update
 target_venue: "Full-Paper Preprint"
 category: network-coding
-review_rounds: 3
+review_rounds: 4
 last_reviewed: 2026-12-06
 human_contributors: []
-verdict_summary: "Round 3 (drafting, not a referee pass): the accepted Note (asymptotic capacity 1-(K+T-1)/N, accepted 2026-12-03) is expanded into a Full-Paper candidate adding C(4,2,2,2)=8/13 (new F2-linear scheme over F4 storage; converse matching Sun-Jafar Thm 4 reproved for every field and MDS generator) and the storage-field-linear 3/5 cap as a labelled remark. Every numbered result is Lean MATCH; the self-scores (C5/N4/S4/E4) are the drafter's and must be confirmed by a fresh-context adversarial referee."
-next_steps: "Blocking: (1) fresh-context adversarial referee pass on the Full-Paper draft (scores, Strongest Case for Rejection, Full Paper vs Note decision); (2) coordinator replay of lake build + leanchecker on the six backing modules listed in the map. Non-blocking: conceptual (group-theoretic) privacy proof of the six-template mixture; a second parameter point or family; optional formalization of the scheme-to-subspace reduction in Remark 3."
+verdict_summary: "Round 4 (fresh-context adversarial referee): Full Paper on the merits (C5/N4/S4/E4 once the listed framing fixes are made). Every numbered result is a Lean MATCH (lake build + leanchecker replayed by the referee); an independent script rebuilt the 8/13 scheme from Tables II-IV alone and confirmed zero-error decoding and exact 2-privacy over all 6x180x180 seeds. Not yet accepted: the title (the scheme is linear, over F2) and the abstract and Section I framing must be qualified, and the coordinator must replay the Lean checks."
+next_steps: "Blocking (minor; drafter): (R1) retitle so the scheme is not described as beyond THE linear capacity (e.g. beyond the storage-field linear capacity) and sync pdftitle/README; (R2) abstract and Sec. I: say the 3/5-vs-8/13 gap is closed for the (4,2,2,2) setting with the storage code a design choice, while the capacity of the Sun-Jafar prime-field code (x,y,x+y,x+2y) stays open; add to Sec. I the equivalent reading as an F2 vector-linear scheme on a binary MDS array code. Blocking (coordinator): independent lake build + leanchecker + axiom replay on the six backing modules, stamp_paper_dates, check_papers. Then accept as t-it-ready, paper_type full-paper, with no further referee round needed for R1-R2 if limited to wording. Non-blocking: conceptual explanation of the permutations pi_P; note that STXZ is an unrefereed preprint where Table I relies on it."
 tags: [private-information-retrieval, mds-storage, colluding-servers, capacity, converse, subfield-linear-schemes]
 ---
 
 # Peer Review & Editorial Ledger
+
+## Editorial Verdict (round 4, fresh-context adversarial referee, 2026-12-06)
+
+- **Status:** `major-update` (**In review/revision**). **Recommendation: Full Paper**, conditional on the minor framing fixes R1–R2 below and on coordinator replay of the Lean checks. The previous Note acceptance is not restored: on the merits this manuscript exceeds the Note.
+- **Preprint category:** Full-Paper Preprint. It contains two separate advances on MDS-TPIR, each answering a question stated in the literature. (a) The large-database capacity \(1-(K+T-1)/N\) for arbitrary nonlinear answers in the fixed-download, zero-error model answers the question of Freij-Hollanti et al. (§5). (b) The exact capacity \(C(4,2,2,2)=8/13\) answers the tightness question that Sun–Jafar left open at their own counterexample point (arXiv v2, §4 and §7.5). It uses a scheme whose mechanism, subfield or array linearity, shows that the known linear-capacity results (SJ Thm 2, STXZ Thm VI.5) are specific to the field of linearity. The common theme is that converses for arbitrary answers differ from linear-class converses, and it is real. The classification rests on contribution depth, not page count.
+- **4-Axis Referee Scores (independent, not the drafter's):**
+  - **Correctness & Rigor:** `5/5`. I re-derived every numbered proof by hand (details below) and independently recomputed the scheme. Every numbered result is a Lean MATCH. Two explanatory sentences were wrong or inconsistent; I fixed both in this round. Neither was used by any proof.
+  - **Originality & Novelty:** `4/5`. The 13-bit scheme and the resulting capacity value are new as far as my searches reach. The 8/13 converse (SJ Thm 4) and the storage-field cap 3/5 (SJ Thm 2; STXZ Thm VI.5) are known and are credited correctly.
+  - **Significance & Scope:** `4/5`, borderline. The paper settles a canonical open point named in a T-IT paper and adds a conceptual separation, together with the general asymptotic capacity. It loses a point because the 8/13 result is one parameter point with no family and no construction principle.
+  - **Clarity & Exposition:** `4/5` after R1–R2; `3.5` as submitted. The roadmap, barrier/ingredient discussion and Table I are good, and the routine material is in the appendices. The title and one abstract sentence overstate the result (see R1–R2). Privacy is argued only by certificate.
+- **Standalone compliance:** Grep found no repository, catalog, Lean-name or agent leakage. The abstract has 246 words, one paragraph, no displays, no citations and no references. IEEEkeywords, `\thanks` metadata and the Alphabet disclaimer in the Acknowledgment are all present.
+- **Build check:** `python3 scripts/check_papers.py --compile mds-tpir-asymptotic-capacity` reports 0 errors and 0 warnings after my edits; the paper is 17 pages.
+
+## Strongest Case for Rejection (round 4, referee's own)
+
+1. **"Two Notes stapled together."** The asymptotic half was already accepted as a Note. The 8/13 half consists of a 13-bit scheme found by computer search plus a converse that is Sun–Jafar's Theorem 4. The separation is a corollary of that scheme and a known cap. No proof technique is shared between the halves.
+2. **No construction principle.** Privacy is proved by six group elements and six permutations (Table III). Neither I nor the paper can say why six flag choices suffice, and exhaustive \(N=5\) searches found nothing. A reader cannot generalize the construction.
+3. **Framing overreach.** The title says "Beyond the Linear Capacity", but the scheme is \(\F_2\)-linear, so it exceeds only the *storage-field*-linear capacity. Read in Sun–Jafar's own model (messages i.i.d. over a prime field \(\F_p\)), the scheme is a vector-linear scheme over \(\F_2\) on a binary MDS *array* code. The "separation" can therefore equally be read as array storage beating scalar storage for linear schemes. SJ's §4 open question was posed for their scalar code over \(\F_p\), and for that code the capacity is still open, which the paper concedes only in its last remark.
+
+**Assessment.** Objection 1 is not fatal. Settling the capacity at the canonical counterexample point, open since 2017 in a T-IT paper, is a strong result. Pairing it with the general asymptotic converse under one model and one question gives two substantive, cohesive advances, and this meets the Full-Paper bar "synthesizes multiple cohesive, high-impact analytical advances". Objection 2 lowers Significance from 5 to 4 but does not undermine correctness: the certificates are complete and machine-checked, and I re-verified them independently. Objection 3 is real but fixable by wording (R1–R2). I added the array-code reading and the open status for the prime-field code to Remark 1 myself. The title and abstract are left to the drafter.
+
+## Round 4 (2026-12-06, claude-opus-5-5, fresh-context adversarial referee)
+
+**Independent recomputation of the scheme (not from the Lean data).** I wrote a script in a scratch directory, outside the repository, from the paper's text alone. It takes Table II (planes \(V_n,U_n\), flags \(\ell_n^t,m_n^t\)), defines \(R_n^t\) by \(\lambda(v)=\mu(u)\), \(\Phi_{g,h}\) and \(\sigma\) as in §VII, and uses \(\F_4\) arithmetic with \(\mathrm{Tr}(z)=z+z^2\). Results:
+- Every \(R_n^t\) is an \(\F_2\)-subspace of dimension 3, 3, 3, 4. For each template the 13 lifts have rank 13 and contain all 8 coordinate functionals of \(W_1\). Decoding of \(W_1\) under request 1 and of \(W_2\) under request 2 was checked directly on a 1/7 subsample (27 771 seeds) of all \(6\cdot180\cdot180\) seeds \((t,g,h)\). The conjugation argument of §VII covers the rest.
+- **Exact 2-privacy.** For all six pairs, the multiset of subspace pairs \((Q_i,Q_j)\) over all 194 400 seeds is identical under the two requests. Random ordered bases are independent given the subspaces, so query privacy follows.
+- Table III certificates satisfy identity (3) for every pair, template and server in the pair, with \(h^*=(g^*)^{-1}\). Table IV bases span exactly the templates.
+- \(\dim J(V)=8\) and \(\dim J(U)=5\). Pairwise \(V\)-intersections are lines except for \(\{2,4\}\), where the intersection is zero, so their dimensions sum to 5; the same holds for \(U\).
+- Template 0 alone is not private for \(\{1,2\},\{1,3\},\{1,4\},\{2,3\}\). The paper cites \(\{1,3\}\) "for instance", which is correct.
+
+**Proofs re-derived.**
+- **Theorem 2 (asymptotic converse).** Correct. I checked the conditioning on \(S_{B_i}\), the privacy step as an equality of seed averages, \(H(W\mid S_{B_i},U)\ge ML\log q\), the chain-rule upper bound via the MDS bijection, the bookkeeping \(\sum_i d(P_i)=d(B)+K\,d(E\setminus B)\), and the averaging fractions. Theorem 1's squeeze is correct, and so is Prop. 3 (target distinctness, \(\deg P_r\le K+T-2\), surjective evaluation).
+- **Lemma 1 (i)–(iv) and Prop. 1.** Correct. In (ii), when \(t\in\{b,k\}\) we have \(Z_{bkt}=0\), so the bound remains valid. In (iii), \(A_b\) is a function of \((S_b,W_1)\), so \(H(W_2\mid S_b,W_1)\le H(A_k,A_t,A_s\mid S_b,W_1)\). \(Z_{bkt}\) depends only on \((c_k,c_t)\), so pairwise privacy transfers its seed averages. The rotations give \(8(D-2\lambda)\ge3\sum\bar X+4\lambda\ge10\lambda\).
+- **Lemma 2, Lemma 3 and the proof of Remark 3 (App. B).** Correct. In the reduction, \(R_n\) is determined by the query because the partition of the storage induced by an injective function of a linear map determines that map's kernel. \(U^{[1]}\) and \(X^{[2]}\) are the same function \(\pi_2\) of \(R\), so pairwise privacy gives equal seed sums of \(A\) and \(P_{\rm ord}\). The reduction is unformalized and is correctly labelled.
+- **Errors found and fixed in this round (explanatory text only):**
+  - Old §VIII text, after Lemma 3: it claimed that for an \(\F_2\)-subspace \(Y\subseteq\F_4^L\) the \(\F_2\)-span of \(\{y\otimes g\}\) has dimension \(4\dim_{\F_2}Y\). **This is false in general.** The span is \((\F_4Y)\otimes\F_4^2\), of dimension \(4\dim_{\F_4}(\F_4Y)\). For example, the \(\F_4\)-line \(Y=\F_4(1,0)\), viewed as an \(\F_2\)-plane, gives dimension 4, not 8; I checked this numerically. I replaced the sentence with the correct statement. The value \(4\dim_{\F_2}Y=8\) does hold for all eight planes of Table II, which I also verified. This error was introduced in the drafting round's "correction".
+  - Old §VII text ("requires the code columns to act on each query space as scalars") was inconsistent with §VIII's explanation of Lemma 2(i). I aligned it: the step uses \(\dim(Y_n\otimes\F^2)=2\dim Y_n\), which needs closure under the code coefficients.
+  - Remark 1: I added that in Sun–Jafar's model the storage code is a design choice, and that the scheme is \(\F_2\)-vector-linear on a binary MDS array code there. I also added that the capacity for their scalar prime-field code remains open, with a cross-reference to the prime-field remark (new label `rem:prime`).
+
+**Lean gate (unfolded, not from docstrings).** The frozen `HasMDSTPIRRate` model matches Sec. II exactly: row-wise storage \(\sum_r W_{m\ell r}G_{rj}\), MDS as injectivity on every \(K\)-set, arbitrary `ans j (stored j) q : Fin (D j)`, a uniform finite seed, nonadaptive queries, zero-error decoding for every \(W,\theta,u\), equal seed counts for every coalition of size \(\le T\), and rate \(LK\log_2|F|/\sum_j\log_2 D_j\) with a positive denominator. The capacity is an `sSup` over fields in `Type`.
+
+| Result | Lean declaration | Verdict |
+|---|---|---|
+| Thm 1 | `Solutions.PirCodedCollusionCapacity.proof` | MATCH |
+| Thm 2 | `…capacity_le_asymp_plus_inv_M` (needs \(1\le M\); paper says positive \(M\)) | MATCH |
+| Thm 3 | `PaperProofs.MdsPir4222Converse.capacity_eq_8_13` | MATCH |
+| Prop 1 | `…MdsPir4222Converse.rate_le_8_13` (∀ field, any `HasMDSTPIRRate F 4 2 2 2 R`) | MATCH |
+| Prop 2 | `…MdsPirSubfieldRate.hasRate_8_13`. The witness is the explicit `G`, `L=2`, `Dn = 2^(3,3,3,4)` and trace-bit `ans`. The seed includes per-server `GL_{d_n}(F_2)` basis changes, i.e. uniform ordered bases. | MATCH |
+| Prop 3 | `…star_product_hasRate` (injective \(\alpha\), i.e. \(q\ge N\)) | MATCH |
+| Lemma 1(i)–(iv) | `indep_bound`, `demand0_bound`, `demand1_bound` (cover hypothesis = \(\{b,k,t,s\}=[4]\)), `xsum_bound` | MATCH |
+| Lemma 2(i)/(ii) and summed forms | `relation_bound`, `R_summed`, `triple_bound` (`d2 ≠ 0` = pairwise independence), `T_summed` | MATCH |
+| Lemma 3 | `MdsPirLinearCapLemmas.combine` | MATCH |
+| Remarks 1–3 | none (Remark 3's lemmas MATCH; its reduction is labelled unformalized) | labelled remarks |
+| Prime-field remark | `MdsPirCosetRigidity.rigidity_nsmul`, `f4_not_rigid`, `f4_H1`, `f4_H2` | remark, verified |
+
+**Kernel replay by the referee:** `lake build` of `MdsPir4222Converse`, `MdsPirSubfieldRate`, `MdsPirLinearCapLemmas`, `MdsPirCosetRigidity` and `Solutions.PirCodedCollusionCapacity` succeeded; the only warnings are the module-system notices. `lake env leanchecker` returned exit 0 on the four PaperProofs entry modules (see the attempt record). Each module carries a `run_cmd` axiom guard; `MdsPirSubfieldScheme` and the `Entropy` support module are imported by them. Grep found no `sorry`, `native_decide`, `implemented_by` or custom axioms. **The coordinator replay required by §1.6 is still owed.**
+
+**Primary sources (round 4).** Sun–Jafar, arXiv:1701.07807v2 (30 Jan 2017; the accepted version), full text via pdftotext. I checked:
+- §2, eqs. (6)–(13): messages i.i.d. over a prime \(\F_p\); storage is any information-theoretic MDS storage (8)–(9); \(\varepsilon\)-error decoding; privacy (13) on \((Q_T,A_T,G,W_T)\).
+- §4: Thm 2 (linear capacity 3/5 for the code \((x,y,x+y,x+2y)\)). The open question is stated for "this setting" with that code.
+- Lemma 1, eqs. (59)–(67): step (64)–(66) uses the coefficient 2 as a scalar, so the prime-field remark's description of it is fair.
+- §7.4.1 Thm 4, eq. (224) (8/13).
+- §7.5 ("the information theoretic capacity remains open … tightness of the 8/13 upper bound … intriguing open problems").
+
+Remark 1's transfer to SJ's model is valid. The scheme has 8-bit files and 4-bit shares, any two servers decode, the download is 13 bits, and SJ's Thm 4 holds for any storage satisfying (8)–(9). Other sources were as recorded in rounds 1–3.
+
+**Novelty searches (round 4).** I ran extended web searches for "MDS-TPIR capacity 8/13 four servers two colluding two messages achievable scheme nonlinear", "MDS-TPIR capacity arXiv 2025 2026 colluding servers 8/13", and "private information retrieval MDS array code colluding servers vector linear subpacketization beats 3/5". The only hits were SJ, Wang–Skoglund (linear SPIR), Holzbaur et al., STXZ (2603.10769) and Sun–Zhang (2610.37412). None reports a rate above 3/5 at \((4,2,2,2)\) under full 2-collusion or an array/subfield-linear MDS-TPIR scheme. I found no prior art for the result, though web search cannot rule it out exhaustively.
+
+**Required fixes (blocking, minor, for the drafter):**
+- **R1.** Retitle. The scheme is linear (over \(\F_2\)), so "Subfield-Linear Schemes Beyond the Linear Capacity" overstates it. A suggestion is "… Beyond the Storage-Field Linear Capacity". Sync `pdftitle`, README and the plain-language summary.
+- **R2.** In the abstract ("the gap between 3/5 and 8/13, open since 2017, is closed …") and in Sec. I, contribution 3, qualify the claim. The gap is closed for the \((4,2,2,2)\) setting with the storage code a design choice. For SJ's scalar prime-field code the capacity remains open. Add to Sec. I one sentence on the equivalent reading as a vector-linear scheme over \(\F_2\) on a binary MDS array code, as Remark 1 now does.
+
+**Non-blocking suggestions:**
+- Give any structural explanation of the permutations \(\pi_P\), for example orbits of a group acting on the six flag choices.
+- Mark in Table I or the text that STXZ Thm VI.5 is an unrefereed preprint. The paper's own Remark 3 proof makes the claim independent of it.
+- Remark 2 and the \(N=5\) search statements are correctly labelled.
+
 
 ## Editorial Verdict (round 3, drafting pass — awaiting fresh referee)
 

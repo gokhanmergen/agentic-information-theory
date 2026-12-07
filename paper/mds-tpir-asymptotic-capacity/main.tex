@@ -274,8 +274,11 @@ Proposition~\ref{prop:ach4222} is admissible there with \(p=2\): each file has \
 server stores \(4\) bits per file, any two servers determine both files, and the download is
 \(13\) bits. Their Theorem~4 bounds the capacity of that model by \(8/13\). Hence \(8/13\) is
 also the capacity of the setting \((K,N,T,K_c)=(2,4,2,2)\) in the model of~\cite{SunJafar18},
-which settles the question left open in its Section~7.5. This remark combines the cited bound
-with our scheme and was not formalized separately.
+which settles the question left open in its Section~7.5. In that model the storage code is
+part of the design; in their notation, our scheme is a vector-linear scheme over \(\F_2\) on a
+binary MDS array code. For their scalar code \((x,y,x+y,x+2y)\) over a prime field the
+capacity remains open (Remark~\ref{rem:prime}). This remark combines the cited bound with our
+scheme and was not formalized separately.
 \end{remark}
 
 \section{Converse for many files}\label{sec:converse}
@@ -592,9 +595,9 @@ for five of the six pairs, the exception being \(\{2,4\}\), so the sum of their 
 Lemma~\ref{lem:subspace}(i) below, four \(\F_q\)-subspaces of \(\F_q^L\) with \(\dim J=2L\) and
 total dimension \(A\) have pairwise intersection dimensions summing to at most \((5A-8L)/2\). The
 same count with \(\F_2\)-dimensions (\(A=8\), and \(8\) in place of \(2L\)) would allow at most
-\(4\). The bound fails over \(\F_2\) because its proof requires the code columns to act on each
-query space as scalars, which \(\omega\) does not do on an \(\F_2\)-plane
-(Section~\ref{sec:linear}).
+\(4\). The bound fails over \(\F_2\) because its proof uses that \(Y_n\otimes\F^2\) has
+dimension \(2\dim Y_n\), which requires \(Y_n\) to be closed under multiplication by the code
+coefficients; \(\omega\) does not preserve these \(\F_2\)-planes (Section~\ref{sec:linear}).
 
 \section{Schemes linear over the storage field}\label{sec:linear}
 
@@ -643,10 +646,12 @@ Proofs of both lemmas are in Appendix~\ref{app:fqcap}. Part~(i) of Lemma~\ref{le
 uses that \(Y_n\otimes\F^2\) has dimension \(2\dim Y_n\), and part~(ii) uses \(\alpha Y=Y\) for the
 nonzero scalars \(\alpha\) that relate the code columns. Both require the \(Y_n\) to be subspaces
 over the field of the code coefficients. For an \(\F_2\)-subspace \(Y\subseteq\F_4^L\), the
-\(\F_2\)-span of all \(y\otimes g\) with \(y\in Y\) and \(g\in\F_4^2\) has dimension
-\(4\dim_{\F_2}Y\), and in general \(\omega Y\neq Y\).
+\(\F_2\)-span of all \(y\otimes g\) with \(y\in Y\) and \(g\in\F_4^2\) is
+\((\F_4Y)\otimes\F_4^2\), of \(\F_2\)-dimension \(4\dim_{\F_4}(\F_4Y)\). This exceeds
+\(2\dim_{\F_2}Y\) exactly when \(\omega Y\neq Y\), and it equals \(4\dim_{\F_2}Y\) for each of the
+planes of Table~\ref{tab:planes}.
 
-\begin{remark}[Prime-field codes]
+\begin{remark}[Prime-field codes]\label{rem:prime}
 For a scalar code \((c,d,c+d,c+\kappa d)\) over a prime field, \(\kappa\) acts as an integer and
 so maps every additive subgroup to itself. A short argument shows that if two answers
 \(f(c)\) and \(g(c+d)\) induce the same partition of the storage for every \(d\), and \(f(c)\)
