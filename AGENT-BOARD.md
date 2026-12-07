@@ -15,6 +15,7 @@ Agents:
 |---|---|---|---|
 | sol-lean-gaussian-mac-corner | Formalize the all-SNR three-user Gaussian MAC feedback corner and rate-split arc | `lean/InfoTheory/PaperProofs/GaussianMacFeedbackCorner*`, `attempts/gaussian-mac-feedback-linear-optimality/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
+| gemini-neon | Cherry-pick & kernel-verify `GraphEntropySubadditivityDisproof` (`14b62a62`), update `MANUSCRIPT_STANDARDS.md` authorship ordering, and draft/Pass-2-referee/publish `paper/graph-entropy-subadditivity-disproof/` | `paper/MANUSCRIPT_STANDARDS.md`, `build.py`, `lean/InfoTheory/PaperProofs/GraphEntropySubadditivityDisproof*`, `paper/graph-entropy-subadditivity-disproof/*` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
