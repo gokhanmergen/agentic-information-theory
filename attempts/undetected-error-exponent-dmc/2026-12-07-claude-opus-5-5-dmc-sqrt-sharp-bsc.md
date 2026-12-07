@@ -4,7 +4,7 @@ date: 2026-12-07
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: new-bound
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -14,8 +14,10 @@ This attempt proves two results on the zero-rate behaviour of $E_u$.
 1. **Every strictly positive DMC has deficit of exact order $\sqrt R$.** Let $W$ be a
    strictly positive DMC with two distinct rows, and put
    $F_W=\max_P\sum_{x,x'}P(x)P(x')D(W_x\|W_{x'})$ (Telatar's zero-rate value). Then
-   $F_W/\ln 2-E_u(W,R)=\Theta(\sqrt R)$ as $R\downarrow0$, with explicit constants. As a
-   corollary, $E_u(W,0^+)=F_W/\ln2$ for every such channel. The accepted Note proved this
+   $F_W/\ln 2-E_u(W,R)=\Theta(\sqrt R)$ as $R\downarrow0$, with explicit asymptotic constants
+   (the converse is a liminf statement; no explicit threshold $R_0(W)$ is given). As a
+   corollary, $E_u(W,0^+)=F_W/\ln2$ for every such channel; this recovers Telatar's zero-rate
+   value and is not new. The accepted Note proved this
    only for the BSC. Its referee listed the extension to asymmetric DMCs as the main missing
    piece. The "no Plotkin bound for $|\mathcal X|>2$" obstruction in
    [2026-12-06-claude-opus-5-5-zero-rate-sqrt.md](2026-12-06-claude-opus-5-5-zero-rate-sqrt.md),
@@ -27,7 +29,9 @@ This attempt proves two results on the zero-rate behaviour of $E_u$.
    \ \le\ \limsup_{R\downarrow0}\frac{J/2-E_u(\mathrm{BSC}_p,R)}{\sqrt R}\ \le\ L\sqrt{\tfrac{\ln2}{2}} .
    $$
    The upper/lower ratio $1/(2\sqrt{p(1-p)})$ tends to $1$ as $p\to1/2$. It is $1.67$ at
-   $p=0.1$. The Note's explicit constants differ by a factor of more than $10^4$.
+   $p=0.1$. The Note's explicit constants differ by a factor of more than $10^4$. (The Note's
+   constants hold uniformly for all $R\le R_0(p)$; the new ones are liminf/limsup constants, so
+   the comparison is between a non-asymptotic and an asymptotic statement.)
 
 The converses replace the exponential-weights minoration with a sharp minoration. That
 minoration combines the Sudakov–Fernique inequality with Lindeberg replacement of the channel
@@ -110,7 +114,9 @@ $d_W(x^n,x'^n)=\#\{k:W_{x_k}\neq W_{x'_k}\}$.
    family achieved a liminf constant below $L(1-2p)\sqrt{\ln2/2}$. Expurgating its typical
    messages would then give binary codes of rate $\rho$ and relative minimum distance
    $1/2-x$ with $\rho\ge(1+c)\,2x^2$ for some $c>0$, along a sequence $\rho\to0$. That
-   beats the Gilbert–Varshamov rate near $\delta=1/2$ by a constant factor, which is open.
+   beats the Gilbert–Varshamov rate near $\delta=1/2$ by a constant factor. Whether such binary
+   codes exist is open: none is known, and none is ruled out (the LP bound near $\delta=1/2$
+   allows rate $\Theta(x^2\log(1/x))$).
    - For $p<(2-\sqrt2)/4\approx0.146$ we have $2\sqrt{p(1-p)}<1-2p$. In that range, closing
      the gap of Claim 3 *downwards* to the lower constant would require such codes.
    - Closing it *upwards* to the random-coding constant needs a lower bound on code distance
@@ -147,8 +153,10 @@ explicit form.
 
 This is Telatar's positive-rate expression, as recorded in
 [2026-12-06-sol-lean-undetected-sqrt.md](2026-12-06-sol-lean-undetected-sqrt.md). The proof is
-included so that the statement is self-contained. It improves on the Note's coefficient
-$J\sqrt{\ln2/2}+L\sqrt{2\ln2}=(3-2p)L\sqrt{\ln2/2}$ by the factor $3-2p$. The reason is that
+included so that the statement is self-contained. It improves on the coefficient
+$J\sqrt{\ln2/2}+L\sqrt{2\ln2}=(3-2p)L\sqrt{\ln2/2}$ of Claim 1 of the 2026-12-06 attempt by the
+factor $3-2p$, and on the Note's coefficient $(3-2p)L\sqrt{\ln2}$ (its $C_p$ without the
+additive $1$) by the factor $(3-2p)\sqrt2$. The reason is that
 distance and noise combine in quadrature, $\sqrt{(1-2p)^2+\sigma^2}=1$, instead of additively.
 
 ### 2. Lemma M (Claim 2)
@@ -164,7 +172,10 @@ central moment is at most $2\|h\|_\infty^3$ in absolute value.
 **Lindeberg step.** Replace each $\zeta_k$ in turn by a centred Gaussian vector $\gamma_k$
 with the same covariance. Chatterjee's form of the Lindeberg principle gives
 $$|\mathbb EF_\beta(\zeta)-\mathbb EF_\beta(\gamma)|\le\tfrac{\beta^2}3\sum_k\big(\mathbb E\|\zeta_k\|_\infty^3+\mathbb E\|\gamma_k\|^3_\infty\big)\le C\beta^2n .$$
-[Chatterjee 2006, Thm 1.1; Mossel–O'Donnell–Oleszkiewicz 2010.]
+[Chatterjee 2006, Thm 1.1; Mossel–O'Donnell–Oleszkiewicz 2010.] Chatterjee's Theorem 1.1 is
+stated for scalar coordinates. The block (vector) swap used here follows by the same
+second-order Taylor argument, with the third-order remainder bounded as in the previous
+paragraph, so this step is in fact self-contained.
 
 **Gaussian step.** $G_i=V_i(\gamma)$ is a centred Gaussian process with
 $\mathbb E(G_i-G_{i'})^2=\mathbb E(V_i-V_{i'})^2\ge2\nu$. The Sudakov–Fernique inequality
@@ -347,7 +358,10 @@ The script does not check Claims 3 and 5, which are asymptotic.
   attempts. Novelty is claimed for Claims 3 and 5 and for the corollary that the Θ(√R) order
   holds for all strictly positive DMCs.
 
-**Independent review:** none yet.
+**Independent review:** adversarial referee report
+[2026-12-07-claude-opus-5-5-referee-dmc-sqrt.md](2026-12-07-claude-opus-5-5-referee-dmc-sqrt.md)
+(all claims checked; Lean module rebuilt and kernel-replayed; four labelling/attribution
+corrections applied in place; status set to `community-reviewed`).
 
 ## Dead ends
 
