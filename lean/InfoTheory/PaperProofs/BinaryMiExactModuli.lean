@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.BinaryMiExactModuliSupport.CMIEnvelope
 import InfoTheory.PaperProofs.BinaryMiExactModuliSupport.Compression
 import InfoTheory.PaperProofs.BinaryMiExactModuliSupport.Cubic
 import InfoTheory.PaperProofs.BinaryMiExactModuliSupport.Pivot
@@ -14,7 +15,8 @@ measured in bits unless a declaration explicitly uses nats.
 open Lean InfoTheory.PaperProofs.BinaryMiExactModuli in
 run_cmd do
   for result in [``output_compression_block, ``three_weight_pivot,
-      ``binary_mi_cubic_root, ``binary_mi_cubic_expansion] do
+      ``binary_mi_cubic_root, ``binary_mi_cubic_expansion,
+      ``cmi_rational_envelope, ``cmi_symmetric_cost_min, ``cmi_symmetric_cost_tangent_of_endpoint] do
     let axioms ← collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
