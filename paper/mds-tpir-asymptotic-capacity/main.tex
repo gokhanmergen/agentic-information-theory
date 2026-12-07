@@ -10,10 +10,10 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 \hypersetup{
-  pdftitle={Asymptotic Capacity of Zero-Error Private Information Retrieval from MDS-Coded Storage with Colluding Servers},
+  pdftitle={Private Information Retrieval from MDS-Coded Storage with Colluding Servers: Asymptotic Capacity and Subfield-Linear Schemes Beyond the Linear Capacity},
   pdfauthor={G\"okhan Mergen},
   pdfsubject={Information Theory Preprint},
-  pdfkeywords={Private information retrieval, coded storage, colluding servers, MDS codes, capacity, converse}
+  pdfkeywords={Private information retrieval, coded storage, colluding servers, MDS codes, capacity, converse, subfield-linear schemes}
 }
 
 % IEEEtran's native theorem styling: italic head, colon, roman body (do NOT load amsthm)
@@ -26,138 +26,196 @@
 \newtheorem{conjecture}{Conjecture}
 \newtheorem{example}{Example}
 
-\title{Asymptotic Capacity of Zero-Error Private Information Retrieval from MDS-Coded Storage with Colluding Servers}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\GL}{\mathrm{GL}}
+
+\title{Private Information Retrieval from MDS-Coded Storage with Colluding Servers: Asymptotic Capacity and Subfield-Linear Schemes Beyond the Linear Capacity}
 
 \author{G\"okhan Mergen%
 \thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
-The research, drafting and checking were carried out by AI agents under human direction; the main
-results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
-independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/mds-tpir-asymptotic-capacity.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~3, 2026} % PAPER-DATE
+Prepared with the assistance of AI research agents; the main results are validated by Lean~4
+proofs and cross-checked by independent agents.
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/mds-tpir-asymptotic-capacity.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape Draft of December~6, 2026} % PAPER-DATE
 }
 
-\markboth{Asymptotic Capacity of Zero-Error MDS-TPIR}{Asymptotic Capacity of Zero-Error MDS-TPIR}
+\markboth{Capacity of MDS-Coded PIR with Colluding Servers}{Capacity of MDS-Coded PIR with Colluding Servers}
 
 \begin{document}
 \maketitle
 \thispagestyle{plain}
 
 \begin{abstract}
-Private information retrieval from maximum distance separable coded storage
-must conceal the requested file index from coalitions of servers. We determine
-the large-database capacity for zero-error, nonadaptive retrieval with
-query-independent answer alphabets and row-wise linear storage. For \(N\)
-servers, storage dimension \(K\), and privacy against any \(T\) colluding servers,
-the capacity is \(1-(K+T-1)/N\) whenever \(K,T\geq 1\) and \(K+T-1<N\).
-The converse holds for arbitrary deterministic local answer maps and permits
-unequal download costs. For \(M\) files it bounds the rate by the asymptotic
-value plus \(KT/(NM)\). Conditioning on the data stored at \(K-1\) servers
-lets us apply privacy to the remaining \(T\) servers of a larger coalition.
-We then use the recoverability of each file from any \(K\) of its shares,
-which allows us to combine the resulting entropy inequalities without an
-additional factor of \(K\) on the download term. The established
-Reed--Solomon star-product construction attains the limiting rate for every
-file count.
+Private information retrieval from maximum distance separable (MDS) coded storage hides
+the requested file index from every coalition of up to \(T\) servers. For zero-error,
+one-round retrieval with fixed answer alphabets and row-wise linear storage, we prove two
+capacity results that hold for arbitrary, possibly nonlinear, server answers. First, with
+\(N\) servers, storage dimension \(K\) and \(M\) files, every scheme has rate at most
+\(1-(K+T-1)/N+KT/(NM)\). Together with the Reed--Solomon star-product construction, this
+determines the large-database capacity \(1-(K+T-1)/N\) whenever \(K+T-1<N\). Second, for
+four servers, \(K=T=2\) and two files, the setting in which Sun and Jafar disproved the
+conjecture of Freij-Hollanti et al., we show that the capacity equals \(8/13\). The converse
+matches the bound of Sun and Jafar and is reproved by a short entropy argument valid for every
+field and MDS generator. Achievability stores the files
+with the code \((a,b,a+b,a+\omega b)\) over the field with four elements and uses queries and
+answers that are linear over the binary subfield but not over the storage field. Schemes linear
+over the storage field cannot exceed \(3/5\) here, so the gap between \(3/5\) and \(8/13\),
+open since 2017, is closed by subfield-linear coding, and the linear capacity depends on the
+field of linearity. Privacy rests on a disguise:
+every pair of desired-file query planes is mapped onto the corresponding pair of interference
+planes by one common change of basis, while the interference planes of all four servers satisfy
+three linear relations that no colluding pair can observe.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Private information retrieval, coded storage, colluding servers, MDS codes,
-capacity, converse.
+Private information retrieval, coded storage, colluding servers, MDS codes, capacity,
+converse, subfield-linear schemes.
 \end{IEEEkeywords}
 
 \section{Introduction}
 
-\IEEEPARstart{P}{rivate} information retrieval (PIR) allows a user to
-download one file without disclosing its index to the servers that store
-the database~\cite{Chor98}. For replicated storage, Sun and Jafar
-determined the capacity without collusion~\cite{SunJafar17} and with
-privacy against any \(T\) colluding servers~\cite{SunJafar18TPIR}; Banawan
-and Ulukus determined the capacity for MDS-coded storage without
-collusion~\cite{BanawanUlukus18}. As the number \(M\) of files grows, these
-capacities tend to \(1-T/N\) and \(1-K/N\), respectively.
-An \((N,K)\) maximum distance separable (MDS) storage code
-reduces replication overhead while permitting any \(K\) servers to
-reconstruct each file. With privacy required against any \(T\) colluding
-servers, Freij-Hollanti \emph{et al.} constructed a star-product scheme of
-rate \(1-(K+T-1)/N\) for \(K+T-1<N\)~\cite{FreijHollanti17}.
+\IEEEPARstart{P}{rivate} information retrieval (PIR) allows a user to download one file
+without disclosing its index to the servers that store the database~\cite{Chor98}. For
+replicated storage, Sun and Jafar determined the capacity without
+collusion~\cite{SunJafar17} and with privacy against any \(T\) colluding
+servers~\cite{SunJafar18TPIR}. Banawan and Ulukus determined the capacity for storage
+encoded by an \((N,K)\) maximum distance separable (MDS) code without
+collusion~\cite{BanawanUlukus18}. As the number \(M\) of files grows, these capacities tend
+to \(1-T/N\) and \(1-K/N\), respectively. When both features are present (MDS-TPIR),
+Freij-Hollanti, Gnilke, Hollanti and Karpuk constructed a star-product scheme of rate
+\(1-(K+T-1)/N\) for \(K+T-1<N\), conjectured a geometric finite-file formula for the
+capacity, and asked whether their scheme is asymptotically optimal as
+\(M\to\infty\)~\cite{FreijHollanti17}.
 
-Their finite-file conjecture proposed a geometric rate formula, which
-Sun and Jafar disproved with a zero-error scheme of rate \(3/5\) at
-\((N,K,T,M)=(4,2,2,2)\), where the formula gave \(4/7\)~\cite{SunJafar18}.
-Freij-Hollanti \emph{et al.} separately asked whether their star-product
-rate is asymptotically optimal as the number of files grows~\cite[Sec.~5]{FreijHollanti17}.
-Tajeddine \emph{et al.} stated the corresponding asymptotic conjecture in
-a model also allowing Byzantine and unresponsive servers~\cite{Tajeddine19}.
-We study the case in which all servers respond truthfully.
+Sun and Jafar disproved the finite-file formula~\cite{SunJafar18}. At
+\((N,K,T,M)=(4,2,2,2)\), where the formula gives \(4/7\), they gave a zero-error scheme of
+rate \(3/5\) on the code \((x,y)\mapsto(x,y,x+y,x+2y)\) over a prime field, and proved that
+\(3/5\) is the largest rate of any scalar or vector linear scheme on that code (their
+Theorem~2). Their best information-theoretic upper bound was \(8/13\) (their Theorem~4,
+eq.~(224)), and they wrote that the information-theoretic capacity of this setting ``remains
+open''~\cite[Sec.~7.5]{SunJafar18}. They also showed that \(8/13\) is the capacity if only
+cyclically adjacent servers may collude. Subsequent work has characterized linear capacities.
+Holzbaur \emph{et al.} proved that the conjectured formula is the capacity of linear, full
+support-rank schemes~\cite{Holzbaur22}. Sun, Tao, Xu and Zhang showed that the linear capacity
+for \((M,N,T,K)=(2,N,2,2)\), with answers that are inner products over the storage field, is
+\((N^2-N)/(N^2+2N-4)\), which equals \(3/5\) at \(N=4\)~\cite{SunTaoXuZhang26}. Sun and Zhang
+extended the full support-rank characterization to robust and Byzantine
+servers~\cite{SunZhang26}. Tajeddine \emph{et al.} stated the asymptotic conjecture in a model
+that also allows Byzantine and unresponsive servers~\cite{Tajeddine19}.
 
-For general file counts, the information-theoretic converses of Sun and
-Jafar do not reach the star-product rate. At \((N,K,T)=(4,2,2)\) their upper
-bound tends to \(5/14\) as \(M\to\infty\), whereas the star-product rate is
-\(1/4\), and they note that asymptotic optimality remains
-open~\cite{SunJafar18}. Holzbaur \emph{et al.} proved that the conjectured
-finite-file formula is the capacity of linear, full support-rank schemes, so
-its limit \(1-(K+T-1)/N\) is the asymptotic capacity within that
-class~\cite{Holzbaur22}. The Sun--Jafar counterexample lies outside
-this class. More recent
-constructions improve achievable rates for small numbers of
-files~\cite{SunTaoXuZhang26}, and Sun and Zhang analyze retrieval
-with Byzantine and unresponsive servers under linearity and full
-support-rank conditions in the general coded, colluding case~\cite{SunZhang26}.
-We prove an asymptotically tight converse for arbitrary local answer maps
-in the zero-error, fixed-download model, which is the rate convention of the
-original star-product construction~\cite{FreijHollanti17}. For \(K=1\) or
-\(T=1\) it recovers the known limits. The result applies when all queries
-are chosen before any answer is received. It permits arbitrary fixed
-alphabet sizes for individual servers and optimizes achievability over the
-choice of MDS storage code.
+\subsection{Main contributions}
 
-Section~\ref{sec:model} specifies the model. Section~\ref{sec:capacity}
-states the main result. Sections~\ref{sec:converse} and~\ref{sec:achievability}
-give the converse and construction.
+We work in the zero-error, one-round model with a fixed answer alphabet at each server, which
+is the rate convention of the star-product construction~\cite{FreijHollanti17}. Server answers
+may be arbitrary functions of the stored data and the query. The capacity is a supremum over
+storage fields and MDS generators. Our results are as follows.
+\begin{enumerate}
+\item \emph{Asymptotic capacity.} For all \(N,K,T,M\) with \(K+T-1<N\), every scheme has rate
+at most \(1-(K+T-1)/N+KT/(NM)\) (Theorem~\ref{thm:finite}). Hence the large-database capacity
+equals \(1-(K+T-1)/N\) (Theorem~\ref{thm:capacity}). This answers the question
+of~\cite[Sec.~5]{FreijHollanti17} for schemes with arbitrary answers, which were not covered by
+the linear converses of~\cite{Holzbaur22,SunZhang26}.
+\item \emph{Exact two-file capacity.} At \((N,K,T,M)=(4,2,2,2)\) the capacity is \(8/13\)
+(Theorem~\ref{thm:4222}). The converse holds for every field, every MDS generator and arbitrary
+answers (Proposition~\ref{prop:conv4222}). It matches the bound of~\cite[Thm.~4]{SunJafar18},
+which we reprove by a short argument in our model. The achievability is new
+(Proposition~\ref{prop:ach4222}).
+\item \emph{Field dependence of linear capacity.} The scheme of
+Proposition~\ref{prop:ach4222} is \(\F_2\)-linear on \(\F_4\)-linear storage. Schemes that are
+linear over the storage field are limited to \(3/5\) at this point~\cite{SunJafar18,SunTaoXuZhang26}.
+Remark~\ref{rem:fqcap} and Appendix~\ref{app:fqcap} give a short self-contained proof of this
+limit for every \([4,2]\) code over every field. Its two linear-algebra inequalities, which
+are exactly the steps that fail over a subfield, are proved as Lemma~\ref{lem:subspace}.
+\end{enumerate}
+Table~\ref{tab:prior} compares the results with prior work.
+
+\begin{table}[t]
+\centering
+\caption{Rates for MDS-coded PIR with colluding servers}\label{tab:prior}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Setting and scheme class & Value & Reference \\
+\midrule
+\((4,2,2,2)\), star product (conjectured capacity) & \(4/7\) & \cite{FreijHollanti17} \\
+\((4,2,2,2)\), linear, full support-rank & \(4/7\) (capacity of class) & \cite{Holzbaur22} \\
+\((4,2,2,2)\), linear over \(\F_p\) on \((x,y,x+y,x+2y)\) & \(3/5\) (capacity of class) & \cite[Thms.~1--2]{SunJafar18} \\
+\((4,2,2,2)\), linear over the storage field & \(3/5\) (capacity of class) & \cite[Thm.~VI.5]{SunTaoXuZhang26} \\
+\((4,2,2,2)\), all schemes, upper bound & \(8/13\) & \cite[Thm.~4]{SunJafar18} \\
+\((4,2,2,2)\), all schemes & \(\mathbf{8/13}\) (capacity) & Theorem~\ref{thm:4222} \\
+\midrule
+\((4,2,2)\), \(M\to\infty\), all schemes, upper bound & \(5/14\) & \cite[Sec.~7.4.1]{SunJafar18} \\
+general, \(M\to\infty\), linear, full support-rank & \(1-\frac{K+T-1}{N}\) & \cite{Holzbaur22} \\
+general, \(M\to\infty\), all schemes & \(\mathbf{1-\frac{K+T-1}{N}}\) & Theorem~\ref{thm:capacity} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Barrier and new ingredient}
+
+For the asymptotic problem, the known converses are either specific to \((4,2,2)\), where the
+bound of~\cite{SunJafar18} tends to \(5/14\) rather than \(1/4\), or they assume linear,
+full support-rank schemes~\cite{Holzbaur22,SunZhang26}. Our converse conditions on the storage
+of \(K-1\) servers, which lets privacy act on the remaining \(T\) servers of a set of
+\(K+T-1\). It then uses recovery from \(K\) shares to combine the resulting inequalities
+without an extra factor of \(K\) on the download.
+
+At \((4,2,2,2)\) the obstacle was the opposite: all known schemes are linear over the storage
+field, and every such scheme is capped at \(3/5\). The proof of that cap uses that each code
+coefficient \(c\) maps every query space to itself, \(cY=Y\). This holds whenever queries are
+subspaces over the storage field. Shannon-type relaxations, on the other hand, give only
+\(8/13\). The new ingredient is to take queries that are subspaces over a proper subfield. On
+the code \((a,b,a+b,a+\omega b)\) over \(\F_4\), multiplication by \(\omega\) does not preserve
+\(\F_2\)-subspaces. Pairs of \(\F_2\)-planes then carry more invariants than their intersection
+dimension, and this permits a configuration in which all six server pairs look alike under the
+two requests, while the four-server interference configuration has three more linear relations
+than the desired-file configuration. The construction matches the converse exactly, so the
+result is sharp.
+
+\subsection{Organization}
+Section~\ref{sec:model} specifies the model. Section~\ref{sec:results} states the main results.
+Sections~\ref{sec:converse} and~\ref{sec:achievability} prove the asymptotic converse and
+recall the star-product construction. Section~\ref{sec:conv4222} proves the two-file converse
+and Section~\ref{sec:scheme} constructs the subfield-linear scheme.
+Section~\ref{sec:linear} discusses schemes that are linear over the storage field.
+Section~\ref{sec:conclusion} concludes. Finite data of the scheme and the proof of the
+storage-field-linear cap are in the appendices.
 
 \section{Model}\label{sec:model}
 
-Write \([a]=\{0,\ldots,a-1\}\) for a positive integer \(a\). The database
-consists of \(M\) files \(W=(W_m)_{m\in[M]}\), each an \(L\times K\)
-matrix over a finite field \(\mathbb F_q\), with \(L\geq 1\). A common
-matrix \(G\in\mathbb F_q^{K\times N}\) encodes each row of each file
-separately. Every \(K\)-column submatrix of \(G\) is invertible.
-The share of file \(m\) at server \(j\) is \(S_j^m=W_mG_j\), where \(G_j\)
-is column \(j\). Its local storage is \(S_j=(S_j^m)_{m\in[M]}\).
-For \(B\subseteq[N]\), write \(S_B=(S_j)_{j\in B}\) and
+Write \([a]=\{1,\ldots,a\}\) for a positive integer \(a\). The database consists of \(M\) files
+\(W=(W_m)_{m\in[M]}\), each an \(L\times K\) matrix over a finite field \(\F_q\), with
+\(L\geq1\). A common matrix \(G\in\F_q^{K\times N}\) encodes each row of each file separately.
+Every \(K\)-column submatrix of \(G\) is invertible. The share of file \(m\) at server \(j\) is
+\(S_j^m=W_mg_j\in\F_q^L\), where \(g_j\) is column \(j\) of \(G\). The local storage of server
+\(j\) is \(S_j=(S_j^m)_{m\in[M]}\). For \(B\subseteq[N]\), write \(S_B=(S_j)_{j\in B}\) and
 \(S_B^m=(S_j^m)_{j\in B}\).
 
-The user chooses an independent uniform seed \(U\) on a finite nonempty
-set. For request \(m\), the queries \(Q_j^{[m]}\) are deterministic
-functions of \(m,U\), with values in a finite alphabet. They can be
-vectors of subqueries with all components chosen before downloading.
-Server \(j\) returns \(A_j^{[m]}=a_j(S_j,Q_j^{[m]})\) for an arbitrary
-deterministic map \(a_j\) with values in a fixed alphabet of size \(D_j\geq 1\).
-For any \(B\), write \(A_B^{[m]}\) for the collection of answers from
-servers in \(B\). A deterministic decoder using \(m,U,A_{[N]}^{[m]}\)
-must recover \(W_m\) for every database and every seed. For each
-coalition \(B\) of size at most \(T\), the joint law of the queries received
-by \(B\) is the same for all requests. Since queries are independent of the
-database, this also makes the law of the coalition's storage, queries,
-and answers the same for all requests.
+The user draws a seed \(U\) uniformly from a finite nonempty set. For request \(m\), the queries
+\(Q_j^{[m]}\) are deterministic functions of \(m\) and \(U\), with values in a finite alphabet.
+All queries are chosen before any answer is received. Server \(j\) returns
+\(A_j^{[m]}=a_j(S_j,Q_j^{[m]})\), where \(a_j\) is an arbitrary deterministic map with values in
+a fixed alphabet of size \(D_j\geq1\). For \(B\subseteq[N]\), \(A_B^{[m]}\) denotes the answers
+of the servers in \(B\). A deterministic decoder using \(m,U,A_{[N]}^{[m]}\) must recover
+\(W_m\) for every database and every seed. For each coalition \(B\) with \(|B|\leq T\), the
+joint law of the queries received by \(B\) must be the same for all requests. Since queries are
+independent of the database, the joint law of the coalition's storage, queries and answers is
+then also the same for all requests.
 
 All entropies and logarithms are in bits. Define
 \[
- b=L K\log_2 q,\qquad d_j=\log_2 D_j,\qquad
- d(B)=\sum_{j\in B}d_j,\qquad D=d([N])>0.
+ b=LK\log_2q,\qquad d_j=\log_2D_j,\qquad d(B)=\sum_{j\in B}d_j,\qquad D=d([N])>0.
 \]
-A rate is achievable when it is at most \(b/D\) for some such scheme.
-The rate charges the full answer alphabet, independent of the query and
-of the actual answer. Define \(C_M=C_M(N,K,T)\) as the supremum of achievable
-rates over fields, MDS generators, stripe counts, and schemes. Define
-\(C_\infty=\inf_{M\geq 1}C_M\). The bounds below show that the infimum
-equals the limit as \(M\to\infty\).
+A rate is achievable when it is at most \(b/D\) for some such scheme. The rate charges the full
+answer alphabet, independently of the query and of the actual answer. Define
+\(C_M=C(N,K,T,M)\) as the supremum of achievable rates over fields, MDS generators, stripe
+counts and schemes, and \(C_\infty=\inf_{M\geq1}C_M\). The results below show that this
+infimum is also the limit as \(M\to\infty\).
 
-\section{Capacity and finite-file bound}\label{sec:capacity}
+\section{Main results}\label{sec:results}
 
 \begin{theorem}\label{thm:capacity}
-Let \(N,K,T\) be positive integers with \(K+T-1<N\). The asymptotic
-capacity of zero-error, nonadaptive MDS-coded PIR in the fixed
-answer-alphabet model is
+Let \(N,K,T\) be positive integers with \(K+T-1<N\). Then
 \[
  C_\infty=1-\frac{K+T-1}{N}.
 \]
@@ -166,186 +224,588 @@ answer-alphabet model is
 \begin{theorem}\label{thm:finite}
 Under the same conditions, for every positive integer \(M\),
 \[
- C_M\leq 1-\frac{K+T-1}{N}+\frac{KT}{NM}.
+ C_M\leq1-\frac{K+T-1}{N}+\frac{KT}{NM}.
 \]
 \end{theorem}
+
+\begin{theorem}\label{thm:4222}
+For \((N,K,T,M)=(4,2,2,2)\),
+\[
+ C(4,2,2,2)=\frac{8}{13}.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:4222} combines two propositions.
+
+\begin{proposition}[Converse]\label{prop:conv4222}
+At \((N,K,T,M)=(4,2,2,2)\), over every finite field and for every \([4,2]\) MDS generator,
+every scheme has rate at most \(8/13\).
+\end{proposition}
+
+\begin{proposition}[Subfield-linear achievability]\label{prop:ach4222}
+Let \(\F_4=\{0,1,\omega,\omega^2\}\) with \(\omega^2=\omega+1\), and let \(G\) have columns
+\((1,0)^{\mathsf T},(0,1)^{\mathsf T},(1,1)^{\mathsf T},(1,\omega)^{\mathsf T}\). With \(L=2\),
+there is a scheme at \((N,K,T,M)=(4,2,2,2)\) with answer alphabets of \(3,3,3,4\) bits and rate
+\(8/13\). Its answers are \(\F_2\)-linear functions of the stored data.
+\end{proposition}
 
 \begin{IEEEproof}[Proof of Theorem~\ref{thm:capacity}]
-The construction in Section~\ref{sec:achievability} attains
-\(1-(K+T-1)/N\) for each \(M\). For instance, fix any prime field of
-size at least \(N\), independently of \(M\). The upper bound in
-Theorem~\ref{thm:finite} exceeds this rate by \(KT/(NM)\), which tends
-to zero. Every \(C_M\) is thus at least the claimed value, and for each
-\(\varepsilon>0\) there is an \(M\) for which \(C_M\) is within
-\(\varepsilon\) of it. This proves the infimum and the limit have the
-claimed value.
+The construction of Section~\ref{sec:achievability} attains \(1-(K+T-1)/N\) for each \(M\), for
+instance over a fixed prime field of size at least \(N\). By Theorem~\ref{thm:finite}, \(C_M\)
+exceeds this value by at most \(KT/(NM)\), which tends to zero. Hence every \(C_M\) is at least
+the claimed value, and for each \(\varepsilon>0\) some \(C_M\) is within \(\varepsilon\) of it.
+This proves the claim for both the infimum and the limit.
 \end{IEEEproof}
 
-\section{Converse}\label{sec:converse}
-
-\begin{IEEEproof}[Proof of Theorem~\ref{thm:finite}]
-Fix any scheme and now take the database uniform, so the \(M\) files
-are independent and each has entropy \(b\).
-Choose \(E\subseteq[N]\) of size \(K+T-1\) and \(B\subseteq E\) of
-size \(K\). For \(i\in B\), set \(B_i=B\setminus\{i\}\) and
-\(P_i=E\setminus B_i\). The set \(P_i\) has size \(T\).
-
-Start by adding the full storage of \(B_i\) to the conditioning.
-Since this storage and the seed determine the answers of \(B_i\),
-\begin{align*}
- H(W_m\mid A_E^{[m]},S_{B_i}^m,U)
- &\geq H(W_m\mid A_E^{[m]},S_{B_i},U)\\
- &= H(W_m\mid A_{P_i}^{[m]},S_{B_i},U).
-\end{align*}
-The last conditional entropy averages over seeds. For a fixed seed,
-only the queries to \(P_i\) enter the answer maps for those servers.
-The privacy condition and independence from the database therefore give,
-for any fixed request \(m_0\),
-\[
- H(W_m\mid A_{P_i}^{[m]},S_{B_i},U)
- =H(W_m\mid A_{P_i}^{[m_0]},S_{B_i},U).
-\]
-Here \(U\) refers to the same seed law on both sides. This is an equality
-of averages, and need not hold at a specified seed.
-
-Sum the inequalities over \(m\). Conditional subadditivity and the
-chain rule give
-\begin{align*}
- \sum_{m\in[M]} H(W_m\mid A_E^{[m]},S_{B_i}^m,U)
- &\geq H(W\mid A_{P_i}^{[m_0]},S_{B_i},U)\\
- &\geq H(W\mid S_{B_i},U)-d(P_i).
-\end{align*}
-The storage \(S_{B_i}\) is a function of \(W\) and consists of
-\(M L(K-1)\) field symbols. Since \(U\) is independent of \(W\),
-\[
- H(W\mid S_{B_i},U)
- =H(W)-H(S_{B_i})\geq M L\log_2 q.
-\]
-Consequently,
-\begin{equation}\label{eq:individual}
- \sum_{m\in[M]} H(W_m\mid A_E^{[m]},S_{B_i}^m,U)
- \geq M L\log_2 q-d(P_i).
-\end{equation}
-
-For the other direction, fix \(m\) and set \(V_m=(A_E^{[m]},U)\).
-The MDS property makes \(W_m\) and \(S_B^m\) deterministic functions of
-each other. Thus, for each \(i\in B\),
-\[
- H(W_m\mid S_{B_i}^m,V_m)=H(S_i^m\mid S_{B_i}^m,V_m).
-\]
-In the chain rule for \(H(S_B^m\mid V_m)\), order the servers in \(B\)
-arbitrarily. Each term conditions on just the preceding shares.
-Conditioning on all the other shares can only decrease it. Hence
-\begin{align*}
- \sum_{i\in B}H(W_m\mid S_{B_i}^m,V_m)
- &\leq H(S_B^m\mid V_m)\\
- &= H(W_m\mid V_m)\\
- &\leq H(A_{[N]\setminus E}^{[m]}\mid V_m)
- \leq d([N]\setminus E).
-\end{align*}
-The penultimate inequality uses exact recovery after adjoining the
-answers from outside \(E\). Summing this upper bound over \(m\) and
-summing~\eqref{eq:individual} over \(i\) yields
-\begin{equation}\label{eq:pair}
- M b\leq M d([N]\setminus E)+d(B)+K\,d(E\setminus B),
-\end{equation}
-since \(P_i=(E\setminus B)\cup\{i\}\).
-Inequality~\eqref{eq:pair} holds for every pair \(B\subseteq E\) of the
-given sizes. Average it over all such pairs with equal weights. By symmetry,
-each server lies in \([N]\setminus E\), \(B\), and \(E\setminus B\) for
-fractions \((N-K-T+1)/N\), \(K/N\), and \((T-1)/N\) of the pairs,
-respectively.
-Therefore
-\[
- M b\leq
- \left(\frac{M(N-K-T+1)}{N}+\frac{KT}{N}\right)D.
-\]
-Dividing by \(MD>0\) bounds the rate of each scheme. Taking the
-supremum gives the stated bound.
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:4222}]
+Proposition~\ref{prop:ach4222} gives \(C(4,2,2,2)\geq8/13\), and
+Proposition~\ref{prop:conv4222} gives \(C(4,2,2,2)\leq8/13\).
 \end{IEEEproof}
 
-\begin{remark}
-The proof uses the seed only through its independence from the database.
-Hence the bound of Theorem~\ref{thm:finite} also holds when \(U\) has an
-arbitrary law on a finite set. This extension is a direct reading of the
-argument above and is not part of the formal verification.
+The bound of Theorem~\ref{thm:finite} is \(3/4\) at \((4,2,2,2)\), so the two-file converse
+needs a separate argument. For \(K=1\) or \(T=1\), Theorem~\ref{thm:capacity} recovers the known
+limits~\cite{SunJafar18TPIR,BanawanUlukus18}.
+
+\begin{remark}\label{rem:sjmodel}
+Sun and Jafar~\cite[Sec.~2]{SunJafar18} allow \(\varepsilon\)-error decoding, charge the
+expected download, and require only that the storage be information-theoretically MDS, with
+messages of i.i.d.\ symbols of a prime field \(\F_p\). The scheme of
+Proposition~\ref{prop:ach4222} is admissible there with \(p=2\): each file has \(8\) bits, each
+server stores \(4\) bits per file, any two servers determine both files, and the download is
+\(13\) bits. Their Theorem~4 bounds the capacity of that model by \(8/13\). Hence \(8/13\) is
+also the capacity of the setting \((K,N,T,K_c)=(2,4,2,2)\) in the model of~\cite{SunJafar18},
+which settles the question left open in its Section~7.5. This remark combines the cited bound
+with our scheme and was not formalized separately.
 \end{remark}
 
-\section{Achievability}\label{sec:achievability}
+\section{Converse for many files}\label{sec:converse}
 
-\begin{theorem}\label{thm:construction}
-Let \(K,T,M\geq 1\) and \(K+T-1<N\). Over any finite field
-\(\mathbb F_q\) with \(q\geq N\), a zero-error, nonadaptive scheme
-in the fixed answer-alphabet model attains rate \(1-(K+T-1)/N\).
-\end{theorem}
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:finite}]
+Fix any scheme and take the database uniform, so that the \(M\) files are independent and each
+has entropy \(b\). Choose \(E\subseteq[N]\) of size \(K+T-1\) and \(B\subseteq E\) of size \(K\).
+For \(i\in B\), set \(B_i=B\setminus\{i\}\) and \(P_i=E\setminus B_i\). The set \(P_i\) has size
+\(T\).
 
-\begin{IEEEproof}
-We give a Reed--Solomon star-product construction in the form of
-batched queries~\cite{FreijHollanti17}. Use \(s=N-(K+T-1)\) stripes per
-file and choose distinct points \(\alpha_j\in\mathbb F_q\), \(j\in[N]\).
-View stripe \(\ell\) of file \(m\) as the coefficients of a polynomial
-\(f_{m,\ell}\) of degree less than \(K\). Server \(j\) stores
-\(f_{m,\ell}(\alpha_j)\) for each \(m,\ell\).
-Interpolation from any \(K\) points gives the MDS property.
-
-For request \(\theta\), and for each \(r\in[K]\), \(m\in[M]\),
-and \(\ell\in[s]\), choose independently a uniform polynomial
-\(p_{r,m,\ell}\) of degree less than \(T\), including the zero polynomial.
-Let \(j(r,\ell)=(r+\ell)\bmod N\). The query component sent to server \(j\)
-is
+Add the full storage of \(B_i\) to the conditioning. Since this storage and the seed determine
+the answers of \(B_i\),
 \[
- p_{r,m,\ell}(\alpha_j)
-   + \mathbf{1}\{m=\theta,\ j=j(r,\ell)\}.
+ H(W_m\mid A_E^{[m]},S_{B_i}^m,U)\geq H(W_m\mid A_E^{[m]},S_{B_i},U)
+ =H(W_m\mid A_{P_i}^{[m]},S_{B_i},U).
 \]
-For each \(r\), the server returns the inner product of these components
-with its stored symbols. The \(K\) components form one answer.
-
-For any set of at most \(T\) servers, evaluation of a uniform
-degree-\(<T\) polynomial at their points is uniform on the product field,
-because the evaluation map is linear and surjective by interpolation.
-Each query component group is therefore uniform even after the
-deterministic shift dictated by \(\theta\). Independence across
-\(r,m,\ell\) proves joint privacy.
-
-For fixed \(r\) the answers are evaluations of
+The last conditional entropy is an average over seeds. For a fixed seed, only the queries to
+\(P_i\) enter the answer maps of those servers. Privacy and independence of the queries from
+the database therefore give, for any fixed request \(m_0\),
 \[
- P_r(x)=\sum_{m\in[M]}\sum_{\ell\in[s]}
-            p_{r,m,\ell}(x)\,f_{m,\ell}(x)
+ H(W_m\mid A_{P_i}^{[m]},S_{B_i},U)=H(W_m\mid A_{P_i}^{[m_0]},S_{B_i},U).
 \]
-plus the desired stored symbol at each \(j(r,\ell)\). These target
-servers are distinct as \(\ell\) varies, leaving \(K+T-1\) unshifted
-servers. Since \(\deg P_r<K+T-1\), their answers identify \(P_r\).
-Subtracting its evaluations from the \(s\) shifted answers gives
-\(f_{\theta,\ell}(\alpha_{j(r,\ell)})\) for each \(\ell\).
-For fixed \(\ell\), the \(K\) distinct indices \(j(r,\ell)\) then recover
-\(f_{\theta,\ell}\). This procedure works for every database and seed.
-The file contains \(Ks\) symbols and the user downloads \(KN\).
-Their ratio is \(s/N\), as claimed.
+This is an equality of averages over seeds and need not hold at a specified seed.
+
+Sum over \(m\). Conditional subadditivity and the chain rule give
+\[
+ \sum_{m\in[M]}H(W_m\mid A_E^{[m]},S_{B_i}^m,U)
+ \geq H(W\mid A_{P_i}^{[m_0]},S_{B_i},U)\geq H(W\mid S_{B_i},U)-d(P_i).
+\]
+The storage \(S_{B_i}\) is a function of \(W\) and consists of \(ML(K-1)\) field symbols. Since
+\(U\) is independent of \(W\), \(H(W\mid S_{B_i},U)=H(W)-H(S_{B_i})\geq ML\log_2q\). Therefore
+\begin{equation}\label{eq:individual}
+ \sum_{m\in[M]}H(W_m\mid A_E^{[m]},S_{B_i}^m,U)\geq ML\log_2q-d(P_i).
+\end{equation}
+
+For the other direction, fix \(m\) and set \(V_m=(A_E^{[m]},U)\). The MDS property makes
+\(W_m\) and \(S_B^m\) functions of each other. Thus, for each \(i\in B\),
+\(H(W_m\mid S_{B_i}^m,V_m)=H(S_i^m\mid S_{B_i}^m,V_m)\). In the chain rule for
+\(H(S_B^m\mid V_m)\), order the servers of \(B\) arbitrarily; each term conditions only on the
+preceding shares, and conditioning on all other shares can only decrease it. Hence
+\[
+ \sum_{i\in B}H(W_m\mid S_{B_i}^m,V_m)\leq H(S_B^m\mid V_m)=H(W_m\mid V_m)
+ \leq H(A_{[N]\setminus E}^{[m]}\mid V_m)\leq d([N]\setminus E),
+\]
+where the penultimate step uses exact recovery after adjoining the answers from outside \(E\).
+Summing this bound over \(m\) and summing~\eqref{eq:individual} over \(i\in B\) yields
+\begin{equation}\label{eq:pair}
+ Mb\leq M\,d([N]\setminus E)+d(B)+K\,d(E\setminus B),
+\end{equation}
+since \(P_i=(E\setminus B)\cup\{i\}\). Average~\eqref{eq:pair} with equal weights over all pairs
+\(B\subseteq E\) of the given sizes. By symmetry, each server lies in \([N]\setminus E\), \(B\)
+and \(E\setminus B\) for fractions \((N-K-T+1)/N\), \(K/N\) and \((T-1)/N\) of the pairs. Hence
+\[
+ Mb\leq\Bigl(\frac{M(N-K-T+1)}{N}+\frac{KT}{N}\Bigr)D.
+\]
+Dividing by \(MD>0\) bounds the rate of each scheme, and taking the supremum gives the claim.
 \end{IEEEproof}
 
-\section{Conclusion}
+\begin{remark}\label{rem:seed}
+The proof uses the seed only through its independence from the database, so the bound also
+holds when \(U\) has an arbitrary law on a finite set. This extension is a direct reading of the
+argument and was not formally verified.
+\end{remark}
 
-The finite-file bound identifies the limiting fixed-download capacity
-without linearity or rank conditions on answers. Its entropy
-argument uses the MDS property on only \(K\) storage shares at a time.
-The exact finite-file capacity remains open in general. Variants
-with answer-dependent download costs, adaptive queries, or decoding
-error fall outside the zero-error fixed-alphabet model considered here.
-In the expected-download, vanishing-error model of~\cite{SunJafar18}, the
-alphabet bounds would be replaced by expected answer lengths, which privacy
-makes request-independent server by server, together with Fano terms. This
-suggests that the same limit holds there. We have not carried out that
-extension, and it is not formally verified.
+\section{Star-product achievability}\label{sec:achievability}
 
-The capacity equality, finite-file converse and star-product
-achievability have been formalized in Lean~4. Supplementary
-verification code accompanies the publication.
+\begin{proposition}\label{prop:star}
+Let \(K,T,M\geq1\) and \(K+T-1<N\). Over any finite field \(\F_q\) with \(q\geq N\), a scheme in
+the model of Section~\ref{sec:model} attains rate \(1-(K+T-1)/N\).
+\end{proposition}
+
+\begin{IEEEproof}
+We give the Reed--Solomon star-product construction~\cite{FreijHollanti17} in the form of
+batched queries. Use \(s=N-(K+T-1)\) stripes per file and distinct points
+\(\alpha_1,\ldots,\alpha_N\in\F_q\). View stripe \(\ell\) of file \(m\) as the coefficient
+vector of a polynomial \(f_{m,\ell}\) of degree less than \(K\); server \(j\) stores
+\(f_{m,\ell}(\alpha_j)\). Interpolation from any \(K\) points gives the MDS property.
+
+For request \(\theta\), and for each \(r\in[K]\), \(m\in[M]\) and \(\ell\in[s]\), draw
+independently a uniform polynomial \(p_{r,m,\ell}\) of degree less than \(T\). Let
+\(j(r,\ell)\in[N]\) be the index congruent to \(r+\ell\) modulo \(N\). The query component sent
+to server \(j\) is \(p_{r,m,\ell}(\alpha_j)+\mathbf 1\{m=\theta,\ j=j(r,\ell)\}\). For each \(r\),
+the server returns the inner product of these components with its stored symbols; the \(K\)
+values form its answer.
+
+For any set of at most \(T\) servers, evaluation of a uniform polynomial of degree less than
+\(T\) at their points is uniform, since the evaluation map is linear and surjective. Each group
+of query components is therefore uniform even after the shift dictated by \(\theta\), and
+independence across \((r,m,\ell)\) gives joint privacy.
+
+For fixed \(r\), the answers are evaluations of
+\(P_r=\sum_{m,\ell}p_{r,m,\ell}f_{m,\ell}\) plus the desired stored symbol at each server
+\(j(r,\ell)\). These target servers are distinct as \(\ell\) varies, which leaves \(K+T-1\)
+unshifted servers. Since \(\deg P_r<K+T-1\), their answers identify \(P_r\). Subtracting its
+evaluations from the \(s\) shifted answers gives \(f_{\theta,\ell}(\alpha_{j(r,\ell)})\) for each
+\(\ell\). For fixed \(\ell\), the \(K\) distinct indices \(j(r,\ell)\) recover \(f_{\theta,\ell}\).
+The file has \(Ks\) symbols and the user downloads \(KN\), so the rate is \(s/N\).
+\end{IEEEproof}
+
+\section{The two-file converse at \texorpdfstring{\((4,2,2,2)\)}{(4,2,2,2)}}\label{sec:conv4222}
+
+Fix a field \(\F_q\), \(L\geq1\), a \([4,2]\) MDS generator with columns \(g_1,\ldots,g_4\), and a
+scheme. Let the database be uniform and write \(\lambda=L\log_2q\), the entropy of one share.
+Write \(S_b=W_2g_b\) for server \(b\)'s share of file~\(2\). Fix a query vector
+\(c=(c_1,\ldots,c_4)\); then every answer \(A_j=a_j(S_j,c_j)\) is a function of the database.
+Define
+\[
+ X_j(c_j)=H(A_j\mid W_1),\qquad Z_{bkt}(c_k,c_t)=H(A_t\mid A_k,S_b,W_1).
+\]
+The value \(X_j\) depends only on \(c_j\), and \(Z_{bkt}\) depends only on \((c_k,c_t)\). Let
+\(A=(A_1,\ldots,A_4)\), so that \(H(A)\leq D\).
+
+\begin{lemma}\label{lem:perseed}
+Let \(c\) be a query vector.
+\begin{enumerate}
+\item If \(b\neq k\), then \(H(A_k\mid S_b,W_1)\geq X_k\).
+\item If \(A\) determines \(W_1\) and \(b\neq k\), then, for every \(t\),
+\(H(A)\geq2\lambda+X_b+X_k+Z_{bkt}\).
+\item If \(A\) determines \(W_2\) and \(\{b,k,t,s\}=[4]\), then
+\(\lambda\leq X_k+Z_{bkt}+Z_{bks}\).
+\item If \(A\) determines \(W_2\), then \(2\lambda\leq X_1+X_2+X_3+X_4\).
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+(i) Given \(W_1\), the answer \(A_k\) is a function of the share \(W_2g_k\). By the MDS
+property, the pair of shares \((W_2g_b,W_2g_k)\) is an invertible linear image of the uniform
+file \(W_2\). The two shares are therefore independent of each other and of \(W_1\), and
+\(I(A_k;S_b\mid W_1)=0\).
+
+(ii) Since \(W_1\) is a function of \(A\),
+\(H(A)=H(W_1)+H(A\mid W_1)\geq2\lambda+H(A_b,A_k,A_t\mid W_1)\). By the chain rule this is
+\(2\lambda+X_b+H(A_k\mid A_b,W_1)+H(A_t\mid A_b,A_k,W_1)\). The answer \(A_b\) is a function of
+\((S_b,W_1)\), so conditioning on \((S_b,W_1)\) instead of \((A_b,W_1)\) can only decrease both
+terms. Part~(i) bounds the first by \(X_k\), and the second becomes \(Z_{bkt}\).
+
+(iii) The answer \(A_b\) is a function of \((S_b,W_1)\), so \((A_k,A_t,A_s,S_b,W_1)\) determines
+\(A\) and hence \(W_2\). Therefore
+\(\lambda\leq H(W_2\mid S_b)=H(W_2\mid S_b,W_1)\leq H(A_k,A_t,A_s\mid S_b,W_1)\), where the first
+step uses \(H(W_2)=2\lambda\) and \(H(S_b)\leq\lambda\). The chain rule and submodularity bound
+the last entropy by \(H(A_k\mid S_b,W_1)+H(A_t\mid A_k,S_b,W_1)+H(A_s\mid A_k,S_b,W_1)\leq
+X_k+Z_{bkt}+Z_{bks}\).
+
+(iv) \(2\lambda=H(W_2\mid W_1)\leq H(A\mid W_1)\leq\sum_jH(A_j\mid W_1)\).
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Proposition~\ref{prop:conv4222}]
+Let the seed take \(n\) values and write \(\bar X_j^{[m]}\) and \(\bar Z_{bkt}^{[m]}\) for the
+averages of \(X_j\) and \(Z_{bkt}\) over seeds, evaluated at the request-\(m\) queries. Privacy
+states that, for every set \(S\) of at most two servers, the number of seeds producing a given
+query tuple on \(S\) is the same for both requests. Hence the seed average of any function of
+the queries on \(S\) is the same for both requests. Since \(X_j\) depends on one query and
+\(Z_{bkt}\) on two, \(\bar X_j^{[1]}=\bar X_j^{[2]}=:\bar X_j\) and
+\(\bar Z_{bkt}^{[1]}=\bar Z_{bkt}^{[2]}=:\bar Z_{bkt}\).
+
+Average Lemma~\ref{lem:perseed}(ii) over the request-\(1\) seeds and parts (iii)--(iv) over the
+request-\(2\) seeds. For \(b\neq k\) and \(\{b,k,t,s\}=[4]\), adding (ii) for \(t\) and for \(s\)
+and inserting (iii) gives
+\[
+ 2(D-2\lambda)\geq2\bar X_b+2\bar X_k+\bar Z_{bkt}+\bar Z_{bks}\geq2\bar X_b+\bar X_k+\lambda.
+\]
+Apply this to the four cyclic rotations \((b,k,t,s)=(1,2,3,4),(2,3,4,1),(3,4,1,2),(4,1,2,3)\).
+Each server appears once as \(b\) and once as \(k\), so the sum is
+\(8(D-2\lambda)\geq3\sum_j\bar X_j+4\lambda\geq10\lambda\) by part~(iv). Hence \(D\geq13\lambda/4\),
+and the rate \(2\lambda/D\) is at most \(8/13\).
+\end{IEEEproof}
+
+The proof uses the MDS property only through part~(i), and it uses no symmetrization over servers
+or files. It is a fixed-download, zero-error counterpart of~\cite[eqs.~(209)--(224)]{SunJafar18},
+written so that every step holds for a single seed before averaging.
+
+\section{A subfield-linear scheme of rate \texorpdfstring{\(8/13\)}{8/13}}\label{sec:scheme}
+
+\subsection{Functionals over the binary subfield}
+
+Let \(\F_4\), \(G\) and \(L=2\) be as in Proposition~\ref{prop:ach4222}, and let
+\(\Tr(z)=z+z^2\) be the trace from \(\F_4\) to \(\F_2\). File \(m\in\{1,2\}\) is a matrix
+\(W_m\in\F_4^{2\times2}\) with rows indexed by stripes, and server \(n\) stores the two column
+vectors \(s_{m,n}=W_mg_n\in\F_4^2\). A \emph{server functional} is a pair \(f=(f_1,f_2)\) of row
+vectors in \(\F_4^2\); its value at server \(n\) is the bit
+\[
+ \langle f\rangle_n=\Tr(f_1s_{1,n}+f_2s_{2,n}).
+\]
+Since the trace form is nondegenerate, every \(\F_2\)-linear map from the storage of a server to
+\(\F_2\) is of this form for a unique \(f\). As a function of the database,
+\(\langle f\rangle_n=\sum_m\Tr\bigl(\sum_{\ell,r}(f_m)_\ell(g_n)_rW_{m,\ell r}\bigr)\). We call the
+matrix pair \((f_1^{\mathsf T}g_n^{\mathsf T},f_2^{\mathsf T}g_n^{\mathsf T})\) the \emph{lift} of \(f\)
+at server \(n\); the bit is the trace pairing of the database with the lift.
+
+A query to server \(n\) is an \(\F_2\)-subspace \(R\) of \(\F_4^2\times\F_4^2\) of dimension
+\(d_n\), presented by a uniformly random ordered basis. The server returns the values of the
+basis functionals, a vector of \(d_n\) bits. We use \(d=(3,3,3,4)\), so \(D=13\) bits.
+
+For \(g,h\in\GL_2(\F_4)\), define the maps \(\Phi_{g,h}(f_1,f_2)=(f_1g,f_2h)\) and
+\(\sigma(f_1,f_2)=(f_2,f_1)\). They satisfy \(\Phi_{g,h}\Phi_{g',h'}=\Phi_{g'g,h'h}\) and
+\(\sigma\Phi_{g,h}=\Phi_{h,g}\sigma\).
+
+\subsection{Templates}
+
+Table~\ref{tab:planes} lists \(\F_2\)-planes \(V_n,U_n\subseteq\F_4^2\), \(n\in[4]\), and six
+\emph{flag choices} \(t\in\{0,\ldots,5\}\) of nonzero vectors \(\ell_n^t\in V_n\) and
+\(m_n^t\in U_n\) for \(n\in[3]\). Let \(\lambda_n^t\) and \(\mu_n^t\) be the nonzero
+\(\F_2\)-linear forms on \(V_n\) and \(U_n\) that vanish at \(\ell_n^t\) and \(m_n^t\). The
+template subspaces for request~\(1\) are
+\[
+ R_n^t=\{(v,u)\in V_n\times U_n:\lambda_n^t(v)=\mu_n^t(u)\}\quad(n\in[3]),\qquad
+ R_4^t=V_4\times U_4 .
+\]
+They have dimensions \(3,3,3,4\). Server \(n\in[3]\) thus downloads the desired-file symbol
+along \(\ell_n^t\), the interference symbol along \(m_n^t\), and one mixed symbol, while server
+\(4\) downloads both planes. Explicit bases are listed in Table~\ref{tab:bases} of
+Appendix~\ref{app:data}.
+
+\begin{table}[t]
+\centering
+\caption{Query planes and flag choices (vectors are rows over \(\F_4\))}\label{tab:planes}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\(n\) & \(V_n\) (desired file) & \(U_n\) (interference) \\
+\midrule
+1 & \(\langle(1,0),(0,1)\rangle\) & \(\langle(1,0),(0,1)\rangle\) \\
+2 & \(\langle(1,0),(0,\omega)\rangle\) & \(\langle(1,0),(0,\omega)\rangle\) \\
+3 & \(\langle(1,1),(1,\omega)\rangle\) & \(\langle(1,0),(\omega,\omega^2)\rangle\) \\
+4 & \(\langle(\omega,0),(1,1)\rangle\) & \(\langle(0,1),(\omega,\omega)\rangle\) \\
+\bottomrule
+\end{tabular}
+\\[1.2ex]
+\begin{tabular}{@{}lll@{}}
+\toprule
+\(t\) & \((\ell_1^t,\ell_2^t,\ell_3^t)\) & \((m_1^t,m_2^t,m_3^t)\) \\
+\midrule
+0 & \((1,0),(1,0),(0,\omega^2)\) & \((0,1),(1,\omega),(1,0)\) \\
+1 & \((1,0),(0,\omega),(1,1)\) & \((0,1),(1,\omega),(\omega^2,\omega^2)\) \\
+2 & \((0,1),(1,\omega),(1,\omega)\) & \((1,0),(0,\omega),(\omega,\omega^2)\) \\
+3 & \((0,1),(1,\omega),(1,1)\) & \((1,0),(1,0),(\omega^2,\omega^2)\) \\
+4 & \((1,1),(1,0),(0,\omega^2)\) & \((1,1),(1,0),(1,0)\) \\
+5 & \((1,1),(0,\omega),(1,\omega)\) & \((1,1),(0,\omega),(\omega,\omega^2)\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The scheme}
+
+The seed is \((t,g,h)\), uniform on \(\{0,\ldots,5\}\times\GL_2(\F_4)\times\GL_2(\F_4)\), together
+with independent uniformly random ordered bases. Under request~\(1\), server \(n\) receives
+\(\Phi_{g,h}R_n^t\). Under request~\(2\), it receives \(\sigma\Phi_{g,h}R_n^t\), that is, the same
+subspace with the roles of the two files exchanged.
+
+\emph{Correctness.} Since \((f_1g)x=f_1(gx)\) and \(g(W_1g_n)=(gW_1)g_n\), the answers to
+\(\Phi_{g,h}R_n^t\) on the database \((W_1,W_2)\) are the answers to \(R_n^t\) on
+\((gW_1,hW_2)\), and \(W_1\) is recovered from \(gW_1\). It therefore suffices that, for each
+template \(t\), the answers to \((R_n^t)_{n\in[4]}\) determine \(W_1\). Answers are
+\(\F_2\)-linear in the database, so this holds exactly when the \(\F_2\)-span of the lifts of the
+\(13\) template functionals contains the eight coordinate functionals
+\(W\mapsto\Tr(xW_{1,\ell r})\), \(x\in\{1,\omega\}\). Appendix~\ref{app:data} verifies this
+for all six templates and explains it through three dimension counts. Request~\(2\) follows
+because its answers on \((W_1,W_2)\) are the request-\(1\) answers on \((W_2,W_1)\).
+
+\emph{Privacy.} For each pair \(P=\{i,j\}\) of servers, Table~\ref{tab:cert} gives
+\(g_P^*\in\GL_2(\F_4)\) and a permutation \(\pi_P\) of \(\{0,\ldots,5\}\) such that
+\begin{equation}\label{eq:cert}
+ \sigma R_n^t=\Phi_{g_P^*,(g_P^*)^{-1}}R_n^{\pi_P(t)}\qquad(n\in P,\ t=0,\ldots,5).
+\end{equation}
+Then the request-\(2\) subspaces at \(P\) under the seed \((t,g,h)\) are
+\[
+ \sigma\Phi_{g,h}R_n^t=\Phi_{h,g}\sigma R_n^t=\Phi_{h,g}\Phi_{g_P^*,(g_P^*)^{-1}}R_n^{\pi_P(t)}
+ =\Phi_{g_P^*h,\,(g_P^*)^{-1}g}R_n^{\pi_P(t)},
+\]
+which are the request-\(1\) subspaces at \(P\) under the seed
+\((\pi_P(t),g_P^*h,(g_P^*)^{-1}g)\). This map is a bijection of the seed set. The random bases
+are drawn independently given the subspaces, so the joint law of the queries at \(P\) is the same
+under both requests. Privacy for single servers follows.
+
+\emph{Rate.} Each file has \(LK\log_24=8\) bits and the answers have \(3+3+3+4=13\) bits.
+This proves Proposition~\ref{prop:ach4222}. \hfill\IEEEQED
+
+\begin{table}[t]
+\centering
+\caption{Privacy certificates: \(g_P^*\) and \(\pi_P=(\pi_P(0),\ldots,\pi_P(5))\)}\label{tab:cert}
+\begin{tabular}{@{}lll@{\qquad}lll@{}}
+\toprule
+\(P\) & \(g_P^*\) & \(\pi_P\) & \(P\) & \(g_P^*\) & \(\pi_P\) \\
+\midrule
+\(\{1,2\}\) & \(\left(\begin{smallmatrix}1&0\\0&1\end{smallmatrix}\right)\) & \((3,2,1,0,4,5)\) &
+\(\{2,3\}\) & \(\left(\begin{smallmatrix}0&\omega\\\omega^2&1\end{smallmatrix}\right)\) & \((5,1,4,3,2,0)\) \\
+\(\{1,3\}\) & \(\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)\) & \((1,0,5,4,3,2)\) &
+\(\{2,4\}\) & \(\left(\begin{smallmatrix}1&\omega\\\omega^2&0\end{smallmatrix}\right)\) & \((0,4,2,5,1,3)\) \\
+\(\{1,4\}\) & \(\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)\) & \((4,5,2,3,0,1)\) &
+\(\{3,4\}\) & \(\left(\begin{smallmatrix}0&\omega^2\\\omega&0\end{smallmatrix}\right)\) & \((0,2,1,5,4,3)\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why the scheme works}
+
+Projecting~\eqref{eq:cert} onto its first component gives \(U_n=V_ng_P^*\) for both servers
+\(n\in P\). Thus every pair of desired-file planes \((V_i,V_j)\) is mapped onto the pair of
+interference planes \((U_i,U_j)\) by a single element of \(\GL_2(\F_4)\), and a colluding pair
+cannot tell the desired file from the interfering one. For the pairs that contain server~1 the
+element lies in \(\GL_2(\F_2)\); for the other three pairs it has entries outside \(\F_2\).
+
+The four-server configurations nevertheless differ. Let \(J(Y)\) denote the \(\F_2\)-span of the
+lifts of \(Y_1,\ldots,Y_4\), a subspace of the \(8\)-dimensional space of functionals on one
+file. Then \(\dim J(V)=8\) while \(\dim J(U)=5\): the interference planes satisfy three linear
+relations that the desired planes do not. The download, \(8+5=13\) bits, is the sum of these
+two dimensions, which is the minimum allowed by Proposition~\ref{prop:conv4222}. The mixture of six flag
+choices is needed only to make the three downloaded symbols of servers~1--3 private. A single
+flag choice does not suffice; for instance, template~\(0\) alone violates privacy for the pair
+\(\{1,3\}\), as an exact enumeration shows.
+
+For the planes of Table~\ref{tab:planes} the pairwise intersections \(V_i\cap V_j\) are lines
+for five of the six pairs, the exception being \(\{2,4\}\), so the sum of their dimensions is
+\(5\). For subspaces over the storage field this is impossible: by
+Lemma~\ref{lem:subspace}(i) below, four \(\F_q\)-subspaces of \(\F_q^L\) with \(\dim J=2L\) and
+total dimension \(A\) have pairwise intersection dimensions summing to at most \((5A-8L)/2\). The
+same count with \(\F_2\)-dimensions (\(A=8\), and \(8\) in place of \(2L\)) would allow at most
+\(4\). The bound fails over \(\F_2\) because its proof requires the code columns to act on each
+query space as scalars, which \(\omega\) does not do on an \(\F_2\)-plane
+(Section~\ref{sec:linear}).
+
+\section{Schemes linear over the storage field}\label{sec:linear}
+
+Call a scheme \emph{\(\F_q\)-linear} if, for each server \(n\) and query \(c\), the answer
+\(a_n(\cdot,c)\) is an injective function of an \(\F_q\)-linear map of the stored data.
+Sun and Jafar proved that such schemes on the code \((x,y,x+y,x+2y)\) over a prime field have
+rate at most \(3/5\)~\cite[Thm.~2]{SunJafar18}, and Sun, Tao, Xu and Zhang extended the bound
+to every \([N,2]\) code over \(\F_q\) when \(M=T=2\)~\cite[Thm.~VI.5]{SunTaoXuZhang26}. The
+following remark records a short proof for \([4,2]\) codes and isolates where storage-field
+linearity enters.
+
+\begin{remark}[Storage-field-linear cap]\label{rem:fqcap}
+At \((N,K,T,M)=(4,2,2,2)\), every \(\F_q\)-linear scheme on a \([4,2]\) MDS code over \(\F_q\) has
+rate at most \(3/5\). The proof in Appendix~\ref{app:fqcap} reduces the scheme to four
+subspaces per seed and then applies Lemmas~\ref{lem:subspace} and~\ref{lem:combine}. The two
+lemmas are formally verified; the reduction is a routine argument that was not formally
+verified. Combined with Proposition~\ref{prop:ach4222}, the remark shows that the
+\(\F_2\)-linear scheme on \(\F_4\)-linear storage exceeds every \(\F_4\)-linear scheme on any
+\([4,2]\) code.
+\end{remark}
+
+For subspaces \(Y_1,\ldots,Y_4\) of \(\F^L\) and columns \(g_1,\ldots,g_4\in\F^2\), write
+\(J(Y)=\sum_nY_n\otimes g_n\subseteq\F^L\otimes\F^2\), \(a_n=\dim Y_n\), \(A=\sum_na_n\) and
+\(P_{\rm ord}=\sum_{n,m\in[4]}\dim(Y_n\cap Y_m)\), the sum over ordered pairs including \(n=m\).
+
+\begin{lemma}\label{lem:subspace}
+Let \(\F\) be a field.
+\begin{enumerate}
+\item For every \(n\) and every choice of columns,
+\(\dim J(Y)+\sum_{m}\dim(Y_n\cap Y_m)\leq A+2a_n\). Consequently
+\(4\dim J(Y)+P_{\rm ord}\leq6A\).
+\item If the columns are pairwise linearly independent, then for distinct \(i,j,k\),
+\(\dim J(Y)+\dim(Y_i\cap Y_j\cap Y_k)\geq a_i+a_j+a_k\). Consequently
+\(12\dim J(Y)+P_{\rm ord}\geq10A\).
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}\label{lem:combine}
+Let the columns be pairwise linearly independent and let \((U_u)_{u\in\mathcal S}\) and
+\((X_u)_{u\in\mathcal S}\) be finite families of four-tuples of subspaces of \(\F^L\). If
+\(\dim J(X_u)=2L\) for every \(u\), and the sums over \(u\) of \(A\) and of \(P_{\rm ord}\) agree
+for the two families, then \(3\sum_u\dim J(U_u)\geq4L|\mathcal S|\).
+\end{lemma}
+
+Proofs of both lemmas are in Appendix~\ref{app:fqcap}. Part~(i) of Lemma~\ref{lem:subspace}
+uses that \(Y_n\otimes\F^2\) has dimension \(2\dim Y_n\), and part~(ii) uses \(\alpha Y=Y\) for the
+nonzero scalars \(\alpha\) that relate the code columns. Both require the \(Y_n\) to be subspaces
+over the field of the code coefficients. For an \(\F_2\)-subspace \(Y\subseteq\F_4^L\), the
+\(\F_2\)-span of all \(y\otimes g\) with \(y\in Y\) and \(g\in\F_4^2\) has dimension
+\(4\dim_{\F_2}Y\), and in general \(\omega Y\neq Y\).
+
+\begin{remark}[Prime-field codes]
+For a scalar code \((c,d,c+d,c+\kappa d)\) over a prime field, \(\kappa\) acts as an integer and
+so maps every additive subgroup to itself. A short argument shows that if two answers
+\(f(c)\) and \(g(c+d)\) induce the same partition of the storage for every \(d\), and \(f(c)\)
+determines \(h(c+\kappa d)\) for every \(d\), then \(f(c)\) and \(g(c+d)\) jointly determine
+\(h(c+\kappa d)\), for arbitrary nonlinear \(f,g,h\). This is the exact-equality form of the step
+in which Theorem~2 of~\cite{SunJafar18} uses the coefficient \(2\) as a scalar. Over \(\F_4\) the
+same conclusion fails for \(\F_2\)-linear answers on \((c,d,c+d,c+\omega d)\), which is the
+mechanism behind Proposition~\ref{prop:ach4222}. Both facts were formally verified. Whether
+\(8/13\) is attainable on a prime-field code with nonlinear answers remains open.
+\end{remark}
+
+\section{Conclusion}\label{sec:conclusion}
+
+The general converse of Theorem~\ref{thm:finite} shows that the star-product rate is the
+large-database capacity of MDS-coded PIR with collusion, for arbitrary answer maps. At finite
+file counts, linearity over the storage field is a genuine restriction: at the parameters of
+the original counterexample, \(\F_2\)-linear queries on \(\F_4\)-linear storage reach the
+information-theoretic bound \(8/13\), whereas every storage-field-linear scheme stays at
+\(3/5\). Linear converses for this problem therefore characterize the capacity only together
+with the field over which linearity is imposed.
+
+Several questions remain open. The capacity of \((4,2,2,M)\) for \(M\geq3\) and of
+\((N,2,2,2)\) for \(N\geq5\) is unknown, as is a general construction principle for
+subfield-linear schemes. Exhaustive searches with \(L=1\) or \(L=2\) over small extension
+fields found no scheme at \(N=5\) above the storage-field-linear rate; these searches are
+evidence only and are not formally verified. Variants with answer-dependent download costs,
+adaptive queries or decoding error fall outside the model of Section~\ref{sec:model}, except
+for Remark~\ref{rem:sjmodel}, which uses the expected-download bound of~\cite{SunJafar18}.
+
+Theorems~\ref{thm:capacity}--\ref{thm:4222}, Propositions~\ref{prop:conv4222}--\ref{prop:star}
+and Lemmas~\ref{lem:perseed}--\ref{lem:combine} have been formalized in Lean~4 and checked by
+its kernel, including the decoding and privacy certificates of the scheme of
+Proposition~\ref{prop:ach4222}. The reduction in Remark~\ref{rem:fqcap}, Remarks~\ref{rem:sjmodel}
+and~\ref{rem:seed}, and the exact computations mentioned in Section~\ref{sec:scheme} and the appendices were not
+formalized. Supplementary verification code accompanies the publication.
+
+\appendices
+
+\section{Data and decodability of the scheme}\label{app:data}
+
+Table~\ref{tab:bases} lists the template bases. Each entry \((x_1,x_2\,|\,y_1,y_2)\)
+denotes the functional \(f=((x_1,x_2),(y_1,y_2))\). Its first component acts on the desired
+file under request~\(1\). For every \(t\), server~\(4\) uses the basis
+\[
+ (\omega,0\,|\,0,0),\quad(1,1\,|\,0,0),\quad(0,0\,|\,0,1),\quad(0,0\,|\,\omega,\omega).
+\]
+
+\begin{table}[t]
+\centering
+\caption{Template bases of servers 1--3}\label{tab:bases}
+\small
+\begin{tabular}{@{}cclll@{}}
+\toprule
+\(t\) & \(n\) & desired symbol & interference symbol & mixed symbol \\
+\midrule
+0 & 1 & $(1,0\,|\,0,0)$ & $(0,0\,|\,0,1)$ & $(0,1\,|\,1,0)$ \\
+0 & 2 & $(1,0\,|\,0,0)$ & $(0,0\,|\,1,\omega)$ & $(0,\omega\,|\,1,0)$ \\
+0 & 3 & $(0,\omega^2\,|\,0,0)$ & $(0,0\,|\,1,0)$ & $(1,1\,|\,\omega,\omega^2)$ \\
+1 & 1 & $(1,0\,|\,0,0)$ & $(0,0\,|\,0,1)$ & $(0,1\,|\,1,0)$ \\
+1 & 2 & $(0,\omega\,|\,0,0)$ & $(0,0\,|\,1,\omega)$ & $(1,0\,|\,1,0)$ \\
+1 & 3 & $(1,1\,|\,0,0)$ & $(0,0\,|\,\omega^2,\omega^2)$ & $(1,\omega\,|\,1,0)$ \\
+2 & 1 & $(0,1\,|\,0,0)$ & $(0,0\,|\,1,0)$ & $(1,0\,|\,0,1)$ \\
+2 & 2 & $(1,\omega\,|\,0,0)$ & $(0,0\,|\,0,\omega)$ & $(1,0\,|\,1,0)$ \\
+2 & 3 & $(1,\omega\,|\,0,0)$ & $(0,0\,|\,\omega,\omega^2)$ & $(1,1\,|\,1,0)$ \\
+3 & 1 & $(0,1\,|\,0,0)$ & $(0,0\,|\,1,0)$ & $(1,0\,|\,0,1)$ \\
+3 & 2 & $(1,\omega\,|\,0,0)$ & $(0,0\,|\,1,0)$ & $(1,0\,|\,0,\omega)$ \\
+3 & 3 & $(1,1\,|\,0,0)$ & $(0,0\,|\,\omega^2,\omega^2)$ & $(1,\omega\,|\,1,0)$ \\
+4 & 1 & $(1,1\,|\,0,0)$ & $(0,0\,|\,1,1)$ & $(1,0\,|\,1,0)$ \\
+4 & 2 & $(1,0\,|\,0,0)$ & $(0,0\,|\,1,0)$ & $(0,\omega\,|\,0,\omega)$ \\
+4 & 3 & $(0,\omega^2\,|\,0,0)$ & $(0,0\,|\,1,0)$ & $(1,1\,|\,\omega,\omega^2)$ \\
+5 & 1 & $(1,1\,|\,0,0)$ & $(0,0\,|\,1,1)$ & $(1,0\,|\,1,0)$ \\
+5 & 2 & $(0,\omega\,|\,0,0)$ & $(0,0\,|\,0,\omega)$ & $(1,0\,|\,1,0)$ \\
+5 & 3 & $(1,\omega\,|\,0,0)$ & $(0,0\,|\,\omega,\omega^2)$ & $(1,1\,|\,1,0)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Decodability.} Fix a template \(t\), and let \(\Lambda\) be the \(\F_2\)-span of the lifts
+of its \(13\) functionals, a subspace of the \(16\)-dimensional space of functionals on
+\((W_1,W_2)\). Three finite facts hold for every \(t\):
+\begin{enumerate}
+\item the lifts of \(V_1,\ldots,V_4\) span all \(8\) functionals of \(W_1\), that is,
+\(\dim J(V)=8\);
+\item \(\dim J(U)=5\);
+\item the five pure interference functionals, namely those along \(m_1^t,m_2^t,m_3^t\) and
+the two along \(U_4\), have linearly independent lifts.
+\end{enumerate}
+By~(iii) and~(ii), these five lifts span \(0\oplus J(U)\), which contains the
+interference part of every downloaded functional. Subtracting it from the three mixed symbols
+leaves their desired parts; together with the symbols along \(\ell_n^t\) and the plane
+\(V_4\), these span the lifts of \(V_1\oplus\cdots\oplus V_4\), hence all of \(W_1\) by~(i). So
+\(\Lambda\supseteq\F_2^8\oplus0\) and \(\dim\Lambda=13\). Facts~(i)--(iii) are checks of
+\(\F_2\)-ranks of at most \(13\) vectors of length \(16\). For each \(t\) and each coordinate
+functional of \(W_1\), we also recorded an explicit subset of the \(13\) downloads whose
+lifts sum to it. These decoding certificates and the identities~\eqref{eq:cert} are part of
+the formal verification. Facts~(i)--(iii), which explain the certificates, were checked by exact
+computation.
+
+\section{Proofs for Section~\ref{sec:linear}}\label{app:fqcap}
+
+\begin{IEEEproof}[Proof of Lemma~\ref{lem:subspace}]
+Let \(\Sigma:\prod_nY_n\to\F^L\otimes\F^2\) be \((y_n)\mapsto\sum_ny_n\otimes g_n\), so that
+\(\dim J(Y)=A-\dim\ker\Sigma\).
+
+(i) Fix \(n\) and restrict \(\Sigma\) to \(\prod_m(Y_n\cap Y_m)\). Its image lies in
+\(Y_n\otimes\F^2\), of dimension \(2a_n\), and its kernel lies in \(\ker\Sigma\). Hence
+\(\sum_m\dim(Y_n\cap Y_m)\leq2a_n+\dim\ker\Sigma=2a_n+A-\dim J(Y)\). Summing over \(n\) gives
+\(4\dim J(Y)+P_{\rm ord}\leq4A+2A\).
+
+(ii) Let \(l\) be the fourth index. The kernel of \(\Sigma\) restricted to tuples with
+\(y_l=0\) has dimension at least \(a_i+a_j+a_k-\dim J(Y)\). Write \(g_k=\alpha g_i+\beta g_j\);
+pairwise independence gives \(\alpha\beta\neq0\). A kernel element satisfies
+\(y_i=-\alpha y_k\) and \(y_j=-\beta y_k\), so it is determined by \(y_k\), and
+\(y_k\in Y_k\cap\alpha^{-1}Y_i\cap\beta^{-1}Y_j=Y_i\cap Y_j\cap Y_k\) because \(Y_i,Y_j\) are
+\(\F\)-subspaces. This proves the first claim. For the second, bound
+\(\dim(Y_i\cap Y_j\cap Y_k)\) by the average of the three pairwise intersection dimensions and
+sum over the four triples. Each \(a_n\) appears in three triples and each unordered pair in two,
+which gives \(4\dim J(Y)+\tfrac23P\geq3A\) with \(P=(P_{\rm ord}-A)/2\), that is,
+\(12\dim J(Y)+P_{\rm ord}\geq10A\).
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Lemma~\ref{lem:combine}]
+For each \(u\), Lemma~\ref{lem:subspace}(i) with \(\dim J(X_u)=2L\) gives
+\(P_{\rm ord}(X_u)\leq6A(X_u)-8L\), and \(A(X_u)\geq\dim J(X_u)=2L\). Lemma~\ref{lem:subspace}(ii)
+gives \(12\dim J(U_u)\geq10A(U_u)-P_{\rm ord}(U_u)\). Sum over \(u\) and use the equal sums:
+\(12\sum_u\dim J(U_u)\geq\sum_u(10A(X_u)-P_{\rm ord}(X_u))\geq\sum_u(4A(X_u)+8L)\geq16L|\mathcal S|\).
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Remark~\ref{rem:fqcap}]
+Write \(E=\F_q^L\otimes\F_q^2\) for the space of linear functionals on one file. Fix a seed
+and request~\(1\). Let \(R_n\subseteq\F_q^L\oplus\F_q^L\) be the row space of the linear map
+underlying server \(n\)'s answer, one component per file. It is a function of server \(n\)'s
+query. Put \(V_n=\pi_1R_n\) and \(U_n=\pi_2R_n\). The answer takes \(q^{\dim R_n}\) distinct
+values, so \(\log_qD_n\geq\dim R_n\).
+
+Let \(\Lambda=\sum_n\{(v\otimes g_n,u\otimes g_n):(v,u)\in R_n\}\subseteq E\oplus E\). If some
+functional \((\xi,0)\) were outside \(\Lambda\), some database annihilated by \(\Lambda\) would
+have \(\xi(W_1)\neq0\); it gives the same answers as the zero database but a different
+\(W_1\), contradicting correctness. Hence \(\Lambda\supseteq E\oplus0\), so
+\(\Lambda=E\oplus J(U)\) and
+\[
+ \sum_n\log_qD_n\geq\sum_n\dim R_n\geq\dim\Lambda=2L+\dim J(U).
+\]
+Under request~\(2\), the same argument with \(X_n=\pi_2R'_n\) gives \(J(X)=E\), so
+\(\dim J(X)=2L\). Privacy makes the law of \((R_i,R_j)\) under request~\(1\) equal to that of
+\((R'_i,R'_j)\) under request~\(2\) for every pair, so the seed sums of \(A\) and \(P_{\rm ord}\),
+which are sums of functions of one or two subspaces, agree for \(U\) under request~\(1\) and
+\(X\) under request~\(2\). The columns of an MDS generator are pairwise independent. Averaging
+the displayed bound over seeds and applying Lemma~\ref{lem:combine} gives
+\(\sum_n\log_qD_n\geq2L+4L/3=10L/3\), so the rate \(2L/\sum_n\log_qD_n\) is at most \(3/5\).
+\end{IEEEproof}
 
 \section*{Acknowledgment}
 This work was carried out by AI agents under human direction. The main results were validated by
-machine-checked Lean~4 proofs or certified numerical computation and were cross-checked by
-independent AI referee agents; no separate human review was performed.
-The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no
+separate human review was performed.
+The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of
+his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect
+those of his employer.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
