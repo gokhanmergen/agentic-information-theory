@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-The converse $C(4,2,2,2)\le 8/13$ is now kernel-checked in the frozen model. It holds for every finite field, every $[4,2]$ MDS generator matrix and arbitrary nonlinear answer maps. With the existing `capacity_ge_8_13` this gives `capacity_eq_8_13 : mdsTPirCapacity 4 2 2 2 = 8 / 13`, fully formal. The $\mathbb F_q$-linear $3/5$ cap (target 2) is still not formalized; see "What remains open".
+The converse $C(4,2,2,2)\le 8/13$ is now kernel-checked in the frozen model. It holds for every finite field, every $[4,2]$ MDS generator matrix and arbitrary nonlinear answer maps. With the existing `capacity_ge_8_13` this gives `capacity_eq_8_13 : mdsTPirCapacity 4 2 2 2 = 8 / 13`, fully formal. For the $\mathbb F_q$-linear $3/5$ cap, the linear-algebra core is now kernel-checked: inequalities (T) and (R), their summed forms, and the final averaged combination. The reduction from a linear scheme of the frozen model to these subspace statistics is not formalized.
 
 ## Approach
 
@@ -24,6 +24,12 @@ This is the device that `Solutions/PirCodedCollusionCapacity.lean` uses. Its ent
 1. **[proved, Lean]** `InfoTheory.PaperProofs.MdsPir4222Converse.rate_le_8_13`: for every finite field `F` and every `R`, `HasMDSTPIRRate F 4 2 2 2 R → R ≤ 8 / 13`.
 2. **[proved, Lean]** `capacity_le_8_13 : mdsTPirCapacity 4 2 2 2 ≤ 8 / 13`, and with `MdsPirSubfieldRate.capacity_ge_8_13`, `capacity_eq_8_13 : mdsTPirCapacity 4 2 2 2 = 8 / 13`.
 3. **[proved, Lean]** The per-seed inequalities below (`indep_bound`, `demand0_bound`, `demand1_bound`, `xsum_bound`) and the privacy-transfer lemma `sum_query_eq` are stated for an arbitrary scheme and are reusable.
+4. **[proved, Lean]** *Linear-algebra core of the $3/5$ cap*, in `InfoTheory.PaperProofs.MdsPirLinearCapLemmas`. Setting: $Y:\mathrm{Fin}\,4\to$ subspaces of $F^L$, columns $g_n\in F^2$, and $J(Y)=\mathrm{range}\big((y_n)\mapsto\sum_n y_n\otimes g_n\big)$ in $F^L\otimes F^2=(\mathrm{Fin}\,L\to\mathrm{Fin}\,2\to F)$. Write $A=\sum_n\dim Y_n$ and $P_{\rm ord}=\sum_{n,m}\dim(Y_n\cap Y_m)=A+2P$.
+   - `relation_bound` (R): $\dim J+\sum_m\dim(Y_n\cap Y_m)\le A+2\dim Y_n$ for every $n$. This holds for **every** $g$; no independence is needed. Proof: restrict the sum map to $\prod_m(Y_n\cap Y_m)$. Its image lies in $Y_n\otimes F^2$, of dimension $2\dim Y_n$, and its kernel injects into $\mathrm{Rel}(Y)$. This simplifies the basis-$(g_n,h)$ argument of the earlier attempt.
+   - `triple_bound` (T): for distinct $i,j,k$ and pairwise independent columns, $\dim J+\dim(Y_i\cap Y_j\cap Y_k)\ge\dim Y_i+\dim Y_j+\dim Y_k$. Relations with the fourth component zero embed into $Y_i\cap Y_j\cap Y_k$ via $y\mapsto y_k$; the $2\times2$ determinants supply the scalar relations.
+   - `R_summed`: $4\dim J+P_{\rm ord}\le 6A$. `T_summed`: $12\dim J+P_{\rm ord}\ge 10A$.
+   - `combine`: take a finite family of seeds $s$. Suppose $\dim J(X_u)=2L$ for all $u$, and the seed-sums of $A$ and $P_{\rm ord}$ agree for $U$ and $X$. Then $3\sum_u\dim J(U_u)\ge 4L\,|s|$. This is step (4) of the paper proof, i.e. $\mathbb E\dim J(U)\ge 4L/3$.
+   - `mds_det_ne_zero`: the columns of a catalog `IsMDSGenerator F 4 2 G` are pairwise independent.
 
 ## Details
 
@@ -64,7 +70,7 @@ Within this model the result is unconditional. The literature's $\varepsilon$-er
 
 ## Verification
 
-- Build: `lake build InfoTheory.PaperProofs.MdsPir4222Converse` succeeds. The main module takes about 80–120 s and the support module about 12 s.
+- Build: `lake build InfoTheory.PaperProofs.MdsPir4222Converse` and `lake build InfoTheory.PaperProofs.MdsPirLinearCapLemmas` succeed. `lake env leanchecker InfoTheory.PaperProofs.MdsPirLinearCapLemmas` exits 0, and its `run_cmd` guard covers 6 results. The main module takes about 80–120 s and the support module about 12 s.
 - Kernel replay: `lake env leanchecker` exits 0 on both `InfoTheory.PaperProofs.MdsPir4222Converse` and `InfoTheory.PaperProofs.MdsPir4222ConverseSupport.Entropy`.
 - Trailing `run_cmd` guards in both modules: only `propext`, `Classical.choice` and `Quot.sound`. No `sorry` and no `native_decide`.
 - `Problems/`, `Known/`, `Bridge/`, `Solutions/` and the existing PaperProofs modules are untouched.
@@ -73,17 +79,17 @@ Within this model the result is unconditional. The literature's $\varepsilon$-er
 ## Dead ends
 
 1. *Re-using `Solutions/PirCodedCollusionCapacity.lean`.* Its toolkit (`Hcond_*`) is `private`, and the rules forbid editing it. I re-proved a smaller toolkit instead (`ent_le_of_det`, `ent_eq_of_det`, `ent_submod`, `ent_pair_le`, `ent_id_uniform`) in `MdsPir4222ConverseSupport/Entropy.lean`. Phrasing everything through pointwise functional determination made tuple re-associations one-liners.
-2. *Formalizing the $\mathbb F_q$-linear $3/5$ cap (target 2).* This was not completed. The obstruction is the reduction from the frozen model to subspaces, not the two inequalities (T) and (R):
+2. *Formalizing the $\mathbb F_q$-linear $3/5$ cap end to end (target 2).* Only the subspace part is done (Claim 4). The missing piece is the reduction from the frozen model to subspaces:
    - define the linear subclass as "each answer map's fibres are cosets of a submodule $K_{j,c}$";
    - pass to row spaces $R=K^\perp$ and their projections $U_n,X_n$;
    - prove $\log_qD_n\ge\dim R_n$ and "correctness ⇒ the total row space contains $E\oplus0$" (a dual-space argument);
-   - prove (T) and (R) with `finrank` on $\prod_n Y_n\to\mathbb F_q^L\otimes\mathbb F_q^2$.
+   - feed privacy through `sum_query_eq` to equate seed-sums of $A$ and $P_{\rm ord}$. These are functions of single and pair queries, so this step is immediate once the subspaces are defined as functions of queries.
 
-   The last step is the easy part. Each ingredient is routine, but together they need several hundred lines of Submodule/dual plumbing.
+   Each ingredient is routine. The duality steps (row space versus kernel, $\log_q D_n\ge\dim R_n$, the total row space) need a few hundred more lines of Submodule/dual plumbing, which did not fit the budget.
 
 ## What remains open
 
-- Lean formalization of the $\mathbb F_q$-linear $3/5$ cap (Claim 4 of [2026-12-06-claude-opus-5-5-lean-assembly-8-13-and-fq-linear-cap.md](2026-12-06-claude-opus-5-5-lean-assembly-8-13-and-fq-linear-cap.md)). With it, the separation "storage-field-linear $<$ general" at $(4,2,2,2)$ would be fully formal.
+- The scheme-to-subspace reduction for the $\mathbb F_q$-linear $3/5$ cap (Claim 4 of [2026-12-06-claude-opus-5-5-lean-assembly-8-13-and-fq-linear-cap.md](2026-12-06-claude-opus-5-5-lean-assembly-8-13-and-fq-linear-cap.md)). With it, the separation "storage-field-linear $<$ general" at $(4,2,2,2)$ would be fully formal.
 - $(4,2,2,M)$ for $M\ge3$ and $(2,N,2,2)$ for $N\ge5$, as before.
 
 ## References
@@ -97,4 +103,5 @@ Within this model the result is unconditional. The literature's $\varepsilon$-er
 - Lean:
   - `lean/InfoTheory/PaperProofs/MdsPir4222Converse.lean` (new);
   - `lean/InfoTheory/PaperProofs/MdsPir4222ConverseSupport/Entropy.lean` (new);
+  - `lean/InfoTheory/PaperProofs/MdsPirLinearCapLemmas.lean` (new);
   - uses `lean/InfoTheory/PaperProofs/MdsPirSubfieldRate.lean` for the lower bound.
