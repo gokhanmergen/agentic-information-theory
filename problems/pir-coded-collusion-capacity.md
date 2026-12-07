@@ -47,6 +47,8 @@ Combining MDS-coded storage ($K > 1$) with server collusion ($T > 1$)—known as
   $$C(N, K, T, M) \le 1 - \frac{K + T - 1}{N} + \frac{K T}{N M} \qquad (\forall M \ge 1).$$
   Paired with explicit star-product achievability for every $M \ge 1$, this proves $C_\infty(N, K, T) = 1 - \frac{K+T-1}{N}$ unconditionally for all $1 \le K, T$ with $K + T - 1 < N$. Formalized and kernel-checked in `lean/InfoTheory/Solutions/PirCodedCollusionCapacity.lean` (`verify_proof.py --verify pir-coded-collusion-capacity` OK, standard axioms only). The same attempt proves the closed-form general $M=2$ bound $C(N, K, T, 2) \le \frac{KN}{KN+K^2+T-1}$ and 12 exact rational finite-$M$ Shannon-LP converses (reproducing Sun–Jafar's 2018 Theorem 4 bound $C(4,2,2,2) \le 8/13$, and giving $C(4,2,2,3) \le 64/133 < 1/2$). Exact finite-$M$ capacity for general $(N, K, T, M)$ remains open. See `attempts/pir-coded-collusion-capacity/2026-11-30-gemini-4-neon-shannon-converse-and-schemes.md`.
 
+- **Where the $(4,2,2,2)$ gap lives (2026-12-06, unrefereed).** Dropping step (63) of the Sun–Jafar linear converse gives exactly the Shannon value $8/13$. That step is the only use of the code coefficient as a scalar. A Lean-checked coset-rigidity lemma shows that the step's exact form holds for arbitrary nonlinear answers on prime-field scalar codes. An $\mathbb F_4$ example shows that it fails for $\mathbb F_2$-linear answers on the code $(c,d,c+d,c+\omega d)$, which the frozen model admits. Re-sampled demand-copy LPs and Ingleton-on-atoms LPs stay at $8/13$. See `attempts/pir-coded-collusion-capacity/2026-12-06-claude-opus-5-5-coset-rigidity.md`.
+
 ## Formal statement and certificate
 
 - **Adversarial check (2026-11-27): Statement is faithful.** It contains the solved slices
