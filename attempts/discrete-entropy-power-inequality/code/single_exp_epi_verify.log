@@ -1,0 +1,39 @@
+[1] Checking Theorem 1 (Entropic Chang / Gibbs-Fejer) inequalities...
+    OK: D0=0.9811, a=0.25, K0=97, greedy dissociated basis size=1 (large spec grid pts=59).
+[2] Checking Proposition 5(a) (Sharpness of exp(Omega(B/a)) large spectrum)...
+    OK: B=1.0, a=0.25 -> m=3, L=24, H(Z)=0.5661 <= B, |q_hat(j/m)|=0.2500 >= a/2.
+    OK: B=1.0, a=0.20 -> m=4, L=40, H(Z)=0.5875 <= B, |q_hat(j/m)|=0.2000 >= a/2.
+    OK: B=1.0, a=0.15 -> m=7, L=98, H(Z)=0.5912 <= B, |q_hat(j/m)|=0.1429 >= a/2.
+    OK: B=1.5, a=0.25 -> m=25, L=200, H(Z)=1.3138 <= B, |q_hat(j/m)|=0.2500 >= a/2.
+    OK: B=1.5, a=0.20 -> m=56, L=560, H(Z)=1.2826 <= B, |q_hat(j/m)|=0.2000 >= a/2.
+    OK: B=1.5, a=0.15 -> m=216, L=3024, H(Z)=1.1726 <= B, |q_hat(j/m)|=0.1429 >= a/2.
+    OK: B=2.0, a=0.25 -> m=186, L=1488, H(Z)=1.8589 <= B, |q_hat(j/m)|=0.2500 >= a/2.
+    OK: B=2.0, a=0.20 -> m=688, L=6880, H(Z)=1.8046 <= B, |q_hat(j/m)|=0.2000 >= a/2.
+    OK: B=2.0, a=0.15 -> m=6077, L=85078, H(Z)=1.6545 <= B, |q_hat(j/m)|=0.1429 >= a/2.
+[3] Checking Theorem 2 (Sharpened spatial bound & single-exponential threshold)...
+    OK: spatial chain 0.0273 <= 0.0299 <= 0.0413; sum ||mu_z||_2^2/pi_z = 0.01596 <= cm/|A| = 0.07500.
+    OK: max (log T_n(delta)) / (n / delta) = 7.5176 (bounded uniformly -> single exponential!).
+[4] Checking Theorem 3 (Hoeffding-localized shift-overlap bound)...
+    n=10, tau=0.0200: unlocalized=0.4796, Hoeffding-localized=0.6381
+    n=30, tau=0.0067: unlocalized=0.6868, Hoeffding-localized=0.4385
+    n=60, tau=0.0025: unlocalized=0.6166, Hoeffding-localized=0.2746
+    OK: Theorem 3 verified.
+[5] Checking Theorem 4(b) (All-order quantitative threshold & exponent)...
+    eta=1.000000: J=      2, eps0=1.25e-01, (j/delta_loc) / (log(2+1/eta)^1.5 / eta^3.5) = 2665.47
+    eta=0.500000: J=      4, eps0=3.12e-02, (j/delta_loc) / (log(2+1/eta)^1.5 / eta^3.5) = 2102.31
+    eta=0.100000: J=     20, eps0=1.25e-03, (j/delta_loc) / (log(2+1/eta)^1.5 / eta^3.5) = 1156.19
+    eta=0.010000: J=    200, eps0=1.25e-05, (j/delta_loc) / (log(2+1/eta)^1.5 / eta^3.5) = 725.73
+    eta=0.000100: J=  20000, eps0=1.25e-09, (j/delta_loc) / (log(2+1/eta)^1.5 / eta^3.5) = 488.68
+    eta=0.000001: J=2000000, eps0=1.25e-13, (j/delta_loc) / (log(2+1/eta)^1.5 / eta^3.5) = 414.17
+    OK: All-order exponent O(log(2+1/eta)^{3/2} / eta^{7/2}) verified.
+[6] Checking Proposition 5(b) (Exact Jacobi-theta discrete Gaussian identity)...
+    sigma=0.3: H(G)=0.0503, |inc - h2(w)/2|=1.04e-16, |half - b1|=2.78e-16, def/asymp=0.453772
+    sigma=0.5: H(G)=0.6701, |inc - h2(w)/2|=0.00e+00, |half - b1|=5.55e-17, def/asymp=0.962577
+    sigma=0.7: H(G)=1.0612, |inc - h2(w)/2|=5.55e-17, |half - b1|=5.55e-17, def/asymp=0.999664
+    sigma=1.0: H(G)=1.4189, |inc - h2(w)/2|=1.11e-16, |half - b1|=5.00e-16, def/asymp=1.000000
+    sigma=1.5: H(G)=1.8244, |inc - h2(w)/2|=2.78e-16, |half - b1|=2.78e-16, def/asymp=underflow
+    sigma=2.0: H(G)=2.1121, |inc - h2(w)/2|=8.33e-16, |half - b1|=5.00e-16, def/asymp=underflow
+    sigma=3.0: H(G)=2.5176, |inc - h2(w)/2|=5.00e-16, |half - b1|=5.55e-17, def/asymp=underflow
+    OK: Proposition 5(b) verified to machine precision.
+
+ALL VERIFICATION CHECKS PASSED (exit 0).
