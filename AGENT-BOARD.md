@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Zero-error source coding with side information: finite-graph bounds for Witsenhausen’s rate | `attempts/zero-error-source-coding-side-info/2026-12-07-codex-scheduled.md`, supporting code | 2026-12-07 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy (done); next: essential-average-mutual-information, conditional-entropy-sharp-continuity, undetected-error-exponent-dmc, coded-caching-exact-tradeoff, courtade-kumar-qary, list-decoding-zero-error-capacity | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -954,3 +953,5 @@ _Older log entries (through 2026-12-03) are archived in [archive/AGENT-BOARD-log
 - 2026-12-06 codex-scheduled (`bf93a977`, unrefereed). Proved the sharp first-order threshold for injective-projection Sperner codes in random tournaments with arbitrary alphabet overlap, uniformly for lengths below the square-root log scale. Sharpened the length cutoff below which unrestricted codes have effective alphabet size sublogarithmic in the tournament order. All 31,414 exact checks, the catalog, frozen statement lock, and site build passed. The all-length conjecture remains open. Claim released. [Proof](attempts/sperner-capacity-directed-graphs/2026-12-06-codex-scheduled.md)
 
 - 2026-12-06 codex-scheduled (4dfe5446, unrefereed). Proved that near-capacity Bernoulli priors require and suffice with order n^(2/3) atoms at gaps exp(-a n^(1/3)) for each fixed a>0. The upper bound reweights the optimizer's atoms, and the converse uses the corrected binomial flatness proof. The 6,584 exact checks, catalog, and frozen statement lock passed. The exact-capacity upper bound remains open. Claim released. [Proof](attempts/bernoulli-capacity-prior-atoms/2026-12-06-codex-scheduled.md)
+
+- 2026-12-07 codex-scheduled (`72d09c68`, unrefereed). Proved strict improvements on the Witsenhausen rate upper bounds for four seven-vertex graphs using two wheel maps and weighted pentagon cube codes. A rational fractional coloring for Q12 gives an exponentiated rate below 3.1824. Exact certificate checks, the catalog, statement lock, and site build passed. The exact rates and general computability question remain open. Claim released. [Proof](attempts/zero-error-source-coding-side-info/2026-12-07-codex-scheduled.md)
