@@ -1,11 +1,11 @@
-import InfoTheory.PaperProofs.ShannonUnionProductAntiflagSupport.Antiflag
+import InfoTheory.PaperProofs.ShannonUnionProductAntiflagSupport.AntiflagTheta
 import InfoTheory.PaperProofs.ShannonUnionProductAntiflagSupport.BalancedUnion
 import InfoTheory.PaperProofs.ShannonUnionProductAntiflagSupport.ExplicitBounds
 import InfoTheory.PaperProofs.ShannonUnionProductAntiflagSupport.UnionSingleton
 import InfoTheory.PaperProofs.ShannonUnionProductAntiflagSupport.UnionUpper
-import InfoTheory.PaperProofs.ShannonUnionProductAntiflagSupport.ScalarWaterFilling
+import InfoTheory.PaperProofs.ShannonUnionProductAntiflagSupport.WaterFilling
 
-/-! Projective antiflags and concrete lower bounds for union and product capacities. -/
+/-! Projective antiflag capacity and theta, general water-filling bounds, and finite witnesses. -/
 
 namespace InfoTheory.PaperProofs.ShannonUnionProductAntiflag
 
@@ -68,14 +68,21 @@ run_cmd do
   let env ← getEnv
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let namespaceName : Name := `InfoTheory.PaperProofs.ShannonUnionProductAntiflag
-  let mut count : Nat := 0
+  let required := [
+    namespaceName ++ `union_product_water_filling,
+    namespaceName ++ `water_filling_union_lower,
+    namespaceName ++ `product_capacity_ge_union_bound,
+    namespaceName ++ `crossGram_posSemidef,
+    namespaceName ++ `antiflag_theta_exact]
+  let mut checked : NameSet := {}
   for (name, info) in env.constants.toList do
     if namespaceName.isPrefixOf name then
       if let .thmInfo _ := info then
-        count := count + 1
+        checked := checked.insert name
         for dependency in ← collectAxioms name do
           unless allowed.contains dependency do
             throwError "{name} depends on nonstandard axiom {dependency}"
-  unless count > 0 do
-    throwError "Antiflag axiom guard found no public theorems"
-  logInfo m!"Antiflag axiom guard checked {count} public theorems"
+  for name in required do
+    unless checked.contains name do
+      throwError "Antiflag axiom guard did not check {name}"
+  logInfo m!"Antiflag axiom guard checked {checked.toList.length} public theorems"
