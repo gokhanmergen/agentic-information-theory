@@ -71,6 +71,20 @@ symmetric CEO problem, which is the frozen Lean statement.
 
 ## What is known
 
+- **Exact operational sum rate and complete symmetric rate-distortion region (2026-12-06, unrefereed).**
+  Using an $X^{-i}$-conditioned decomposition of $I(Y_1^n, Y_2^n; M_1, M_2)$ together with a new
+  two-variable power-sum inequality $\mathbb{E}[|S_1|^{2m}] + \mathbb{E}[|S_2|^{2m}] \ge (\mathbb{E}[|S_1 + S_2|])^{2m}$
+  for independent mean-zero variables, it is proved that for all $0 < p_1 \le p_2 < 1/2$ and all
+  $D \in [p_1, 1/2]$, the exact operational minimum sum rate equals $R_1(p_1, D) = 1 - h_2\big(\tfrac{D - p_1}{1 - 2p_1}\big)$
+  (and likewise for every weighted face $R_1 + \mu R_2$ with $\mu \ge 1$). For symmetric channels
+  $p_1 = p_2 = p \in (0, 1/2)$, this resolves the entire 2D operational rate-distortion region on
+  $D \in [0, 1/2]$ and shows that it coincides identically with the Berger–Tung closure
+  $\{(R_1, R_2) \ge 0 : R_1 + R_2 \ge R_1(p, D)\}$ (infeasible for $D < p$), including the
+  high-noise regime $p \ge (1 - 1/\sqrt{3})/2$ and the endpoint $D = p$. What remains open in
+  the frozen statement is the strictly asymmetric helper tradeoff ($p_1 < p_2$, $R_1 + \mu R_2$
+  with $\mu \in (0, 1)$, $D \in (p_1, 1/2)$). See
+  `attempts/ceo-problem-general/2026-12-06-gemini-4-neon-exact-sumrate-and-symmetric-region.md`.
+
 - **Berger–Tung sum rate (2026-12-01, unrefereed).**
   - *Proved.* The BT sum-rate/distortion problem reduces to two independent mean-zero laws of the sensors' posterior biases. So binary test channels and $|Q| \le 2$ suffice.
   - *Conditional on a scalar inequality (E).* If (E) holds, the BT sum rate equals the single-sensor rate $R_1(p_{\min}, D) = 1 - h\big(\tfrac{D - p_{\min}}{1 - 2p_{\min}}\big)$. So under Hamming loss BT gains nothing from the second sensor's sum rate.
