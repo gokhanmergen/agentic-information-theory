@@ -10,12 +10,13 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 \hypersetup{
-  pdftitle={Exact Zero-Rate Square-Root Scaling of the Undetected-Error Exponent on the Binary Symmetric Channel},
+  pdftitle={Square-Root Zero-Rate Behavior of the Undetected-Error Exponent of Discrete Memoryless Channels},
   pdfauthor={G\"okhan Mergen},
   pdfsubject={Information Theory Preprint},
-  pdfkeywords={Binary symmetric channel, undetected error exponent, erasure decoding, zero-rate asymptotics, Sudakov minoration, Gilbert-Varshamov bound}
+  pdfkeywords={Undetected error exponent, erasure decoding, zero-rate asymptotics, discrete memoryless channel, exponential weights, Sudakov minoration, Plotkin bound, Gilbert-Varshamov bound}
 }
 
+% IEEEtran's native theorem styling (no amsthm)
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
@@ -23,404 +24,580 @@
 \newtheorem{definition}{Definition}
 \newtheorem{remark}{Remark}
 
-\newcommand{\N}{\mathbb{N}}
+\emergencystretch=3em
+
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Prob}{\mathbb{P}}
 \newcommand{\BSC}{\mathrm{BSC}}
 \newcommand{\Eu}{E_u}
-\newcommand{\De}{D_e}
-\newcommand{\dH}{d_H}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\Ptot}{P_{\mathrm{tot}}}
+\newcommand{\Pund}{P_{\mathrm{u}}}
+\newcommand{\Dv}[2]{D(#1\,\|\,#2)}
 
-\title{Exact Zero-Rate Square-Root Scaling of the Undetected-Error Exponent on the Binary Symmetric Channel}
+\title{Square-Root Zero-Rate Behavior of the Undetected-Error Exponent of Discrete Memoryless Channels}
 
 \author{G\"okhan Mergen%
 \thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
 Prepared with the assistance of AI research agents; the main results are validated by Lean~4
 proofs and cross-checked by independent agents.
 Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/bsc-undetected-zero-rate-sqrt.html};
-source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape Draft of December~7, 2026} % PAPER-DATE
 }
 
-\markboth{Zero-Rate Square-Root Scaling of the BSC Undetected-Error Exponent}{Zero-Rate Square-Root Scaling of the BSC Undetected-Error Exponent}
+\markboth{Zero-Rate Behavior of the Undetected-Error Exponent}{Zero-Rate Behavior of the Undetected-Error Exponent}
 
 \begin{document}
 \maketitle
 \thispagestyle{plain}
 
 \begin{abstract}
-We determine the exact second-order behavior near zero rate of the undetected-error exponent $\Eu(\BSC_p, R)$ of the binary symmetric channel with crossover probability $p \in (0, 1/2)$ under maximal total error and maximal undetected error constraints. Letting $J := (1 - 2p)\log_2((1 - p)/p)$ denote the row divergence in bits, Telatar showed that $\lim_{R \to 0^+} \Eu(\BSC_p, R) = J/2$. We prove that for every $p \in (0, 1/2)$, there exist explicit positive constants $c_p, C_p > 0$ and a threshold $R_0(p) > 0$ such that $c_p \sqrt{R} \le J/2 - \Eu(\BSC_p, R) \le C_p \sqrt{R}$ for all $0 < R \le R_0(p)$. Classical distance-based converses built from the first linear-programming bound or spherical packing stall at the weaker deficit $\Theta(\sqrt{R / \log(1/R)})$ because of the Gilbert--Varshamov versus linear-programming distance gap near relative distance $1/2$. We bypass distance-packing limits altogether by analyzing the largest competitor likelihood ratio directly under the true channel noise. The key analytical tool is a self-contained finite Bernoulli Sudakov minoration proved via exponential-weights tilting on the binary noise cube, combined with Plotkin-type extraction of short-distance competitors. On the achievability side, Gilbert--Varshamov codebooks with pairwise likelihood tests yield the matching $O(\sqrt{R})$ deficit. All main theorems and explicit constants are formally verified in Lean~4.
+We study the undetected-error exponent of a discrete memoryless channel with an erasure option: the best exponential decay rate of the maximal undetected-error probability when the maximal total error probability, erasures included, is only required to vanish. Telatar showed that as the rate tends to zero this exponent converges to the largest average pairwise Kullback--Leibler divergence between channel rows under a common input distribution. We determine the order of this approach. For every strictly positive discrete memoryless channel with two distinct rows, the gap between Telatar's zero-rate value and the exponent at rate R lies between two positive constant multiples of the square root of R, uniformly for all sufficiently small rates. Previously known converses near zero rate give a gap only linear in the rate, and converses based on the minimum distance lose a logarithmic factor even for the binary symmetric channel. The converse rests on an elementary exponential-weights minoration for the maximum of sums of bounded, centered, independent, label-valued noise variables, combined with a Plotkin-type averaging bound for the quadratic form that defines Telatar's value. The achievability part uses a weighted Gilbert--Varshamov codebook with pairwise likelihood-ratio tests. For the binary symmetric channel we also record a sharper constant window that is not formally verified. All numbered results are formally verified in Lean~4.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Binary symmetric channel, erasure decoding, exponential weights, Gilbert--Varshamov bound, Sudakov minoration, undetected-error exponent, zero-rate asymptotics.
+Discrete memoryless channel, erasure decoding, error exponent, exponential weights, Gilbert--Varshamov bound, Plotkin bound, Sudakov minoration, undetected error, zero-rate asymptotics.
 \end{IEEEkeywords}
 
 \section{Introduction}
 \label{sec:intro}
 
-\IEEEPARstart{I}{n} channel coding with an erasure (rejection) option~\cite{Forney68,CsiszarKorner81,Telatar92}, a decoder maps each received sequence $y \in \mathcal{Y}^n$ either to a message estimate $\hat m \in \{1, \dots, M\}$ or to an erasure symbol $\bot$. Two error probabilities govern performance: the \emph{total error probability} (decoding to any wrong message or erasing) and the \emph{undetected error probability} (decoding to a wrong message $\hat m \neq m$). Requiring the maximal total error probability to vanish as $n \to \infty$ while maximizing the exponential decay rate of the maximal undetected error probability defines the \emph{undetected-error exponent} $\Eu(W, R)$ of a discrete memoryless channel (DMC) $W$ at rate $R > 0$.
+\IEEEPARstart{A}{} decoder with an erasure option maps each received block either to a message or to an erasure symbol~\cite{Forney68}. Two error probabilities then compete: the probability of an \emph{undetected} error, in which a wrong message is output, and the \emph{total} error probability, which also counts erasures. Erasure decoding is the natural model whenever a retransmission or a feedback request is cheaper than an undetected mistake, and its exponents have been studied since Forney's work~\cite{Forney68}; see also~\cite{CsiszarKorner81,Telatar92,Merhav08,SomekhBaruchMerhav11,WeinbergerMerhav17,HayashiTan15,NakibogluZheng12,MoeiniDalaiGuillen26}.
 
-For the binary symmetric channel $\BSC_p$ with crossover probability $p \in (0, 1/2)$, let
+We consider the most permissive version of the problem. For a discrete memoryless channel (DMC) $W$ and a rate $R>0$, let $\Eu(W,R)$ be the largest exponent $E$ such that codes with $\lceil 2^{nR}\rceil$ messages exist whose maximal undetected-error probability is at most $2^{-n(E-o(1))}$ while their maximal total error probability merely tends to zero (Definition~\ref{def:eu}). Even this exponent has no known single-letter characterization at positive rates. The achievable side is understood through Forney's random-coding bound, its refinements by Csisz\'ar and K\"orner, and the exact random-coding analyses of Merhav and Somekh-Baruch and Merhav~\cite{Forney68,CsiszarKorner81,Merhav08,SomekhBaruchMerhav11}, which concern the average performance of random codes rather than the optimal code. On the converse side, Telatar~\cite[Thm.~4.4]{Telatar92} determined the zero-rate value: for a strictly positive DMC,
 \begin{equation}
-  L_e \;:=\; \ln\!\left(\frac{1 - p}{p}\right) \;>\; 0, \qquad
-  J \;:=\; \frac{\De(p \| 1 - p)}{\ln 2} \;=\; \frac{(1 - 2p) L_e}{\ln 2} \;>\; 0,
+  \lim_{R\downarrow 0}\Eu(W,R)=\frac{F_W}{\ln 2},\qquad
+  F_W:=\max_{P}\sum_{x,x'}P(x)P(x')\,\Dv{W_x}{W_{x'}},
+  \label{eq:telatar}
 \end{equation}
-where $\De(a \| b) := a \ln(a/b) + (1 - a)\ln((1 - a)/(1 - b))$ denotes the binary KL divergence in nats. In his 1992 thesis, Telatar~\cite[Sec.~4.4.1, Thm.~4.4]{Telatar92} established the zero-rate limit $\lim_{R \to 0^+} \Eu(\BSC_p, R) = J/2$, and his positive-rate achievability formula already implies an $O(\sqrt{R})$ upper bound on the zero-rate deficit $J/2 - \Eu(\BSC_p, R)$. See also the positive-rate converse analysis of Moeini, Dalai, and Guill\'en i F\`abregas~\cite{MoeiniDalaiGuillen26}.
+where $W_x=W(\cdot\mid x)$, the maximum is over input distributions, and divergences are in nats. Recently, Moeini, Dalai, and Guill\'en i F\`abregas~\cite{MoeiniDalaiGuillen26} obtained a converse at positive rates, based on a list genie, that can strictly improve the straight-line bound.
 
-Determining the \emph{converse} rate at which $\Eu(\BSC_p, R)$ approaches $J/2$ as $R \to 0^+$ faces a classic coding-theoretic barrier. Any converse that passes solely through the minimum pairwise distance $\delta(R)$ of a rate-$R$ codebook---via a pairwise Stein test coupled with the McEliece--Rodemich--Rumsey--Welch (MRRW) first linear-programming bound~\cite{MRRW77} or the Kabatiansky--Levenshtein spherical packing bound~\cite{KabatianskyLevenshtein78,CohnZhao14}---inherits the asymptotic gap near relative distance $\delta = 1/2 - \Delta$: because $\delta(1 - \delta) = \frac{1}{4} - \Delta^2$ gives $h_2\!\bigl(\frac{1}{2} - \sqrt{\frac{1}{4} - \Delta^2}\bigr) = \Theta(\Delta^2 \log(1/\Delta))$, such distance-based converses can certify only a deficit of order $\Delta = \Theta\bigl(\sqrt{R / \log(1/R)}\bigr)$, missing the true $\Theta(\sqrt{R})$ behavior by a logarithmic factor.
+This paper studies \emph{how fast} $\Eu(W,R)$ approaches its zero-rate value. The question is the erasure-decoding counterpart of the classical study of error exponents at low rates, and it is where the zero-rate theory meets the positive-rate problem.
 
-\subsection{Main Contributions and Quantitative Positioning}
+\subsection{Prior Results Near Zero Rate}
 
-We resolve the exact zero-rate scaling of $J/2 - \Eu(\BSC_p, R)$, breaking the $\sqrt{R / \log(1/R)}$ distance-packing barrier by shifting from code-distance bounds to noise-side concentration. Table~\ref{tab:prior-art} summarizes prior bounds and our main theorem.
+Table~\ref{tab:prior-art} collects what is known about the deficit
+\begin{equation}
+  \Delta_W(R):=\frac{F_W}{\ln 2}-\Eu(W,R)\qquad\text{(bits)}.
+\end{equation}
+Upper bounds on $\Delta_W(R)$ come from achievability. For the binary symmetric channel $\BSC_p$, Telatar's positive-rate achievable bound~\cite[Sec.~4.4.1]{Telatar92}, in the form $\Eu(\BSC_p,R)\ge(\delta_{\mathrm{GV}}(R)-p)\log_2\frac{1-p}{p}$ with $1-h_2(\delta_{\mathrm{GV}}(R))=R$ (see~\cite[Eq.~(18)]{MoeiniDalaiGuillen26}), gives $\Delta_{\BSC_p}(R)\le\log_2\frac{1-p}{p}\,\sqrt{R\ln 2/2}$ by Pinsker's inequality. Lower bounds on $\Delta_W(R)$ come from converses and are much weaker. The straight-line bound, obtained from the argument of Nakibo\u{g}lu and Zheng~\cite{NakibogluZheng12} and Telatar's zero-rate converse, reads $\Eu(W,R)\le(1-R/C)F_W$ in nats~\cite[Eq.~(6)]{MoeiniDalaiGuillen26}, where $C$ is the capacity. The closed-form specialization of the list-genie bound reads $\Eu(W,R)\le F_W-R$ in nats~\cite[Eq.~(15)]{MoeiniDalaiGuillen26}. Both give a deficit that is only \emph{linear} in $R$. For the BSC one can do better through the minimum distance: a pair of codewords at Hamming distance $d$ forces an undetected-error probability of order $\exp(-d(1-2p)\ln\frac{1-p}{p})$, and the first linear-programming bound~\cite{MRRW77} caps the relative minimum distance of a rate-$R$ code at $\frac12-\Theta(\sqrt{R/\log(1/R)})$. The resulting converse therefore gives $\Delta_{\BSC_p}(R)=\Omega(\sqrt{R/\log(1/R)})$. A converse that uses only the minimum distance cannot reach order $\sqrt R$ unless the gap between the Gilbert--Varshamov and linear-programming bounds near relative distance $1/2$ is closed.
 
 \begin{table}[t]
 \centering
-\caption{Zero-Rate Behavior of $J/2 - \Eu(\BSC_p, R)$ on the Binary Symmetric Channel ($0 < p < 1/2$)}
+\caption{Behavior of the Zero-Rate Deficit $\Delta_W(R)=F_W/\ln 2-\Eu(W,R)$ as $R\downarrow 0$}
 \label{tab:prior-art}
 \footnotesize
-\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.7cm} >{\raggedright\arraybackslash}X @{}}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X @{}}
 \toprule
-Work / Method & Bound Direction & Core Technique & Zero-Rate Deficit $J/2 - \Eu(\BSC_p, R)$ \\
+Source & Channels & Type & Deficit $\Delta_W(R)$ \\
 \midrule
-Telatar~\cite[Sec.~4.4.1]{Telatar92} & Limit & Pairwise divergence + random coding & $o(1)$ (limit $J/2$; $O(\sqrt{R})$ achievability) \\
-MRRW / KL distance converses~\cite{MRRW77,KabatianskyLevenshtein78} & Converse (lower on deficit) & Closest-pair Stein test + LP/packing & $\Omega\bigl(\sqrt{R / \log(1/R)}\bigr)$ \\
-Moeini--Dalai--Guill\'en i F\`abregas~\cite{MoeiniDalaiGuillen26} & Converse ($R > 0$) & Conditional-list (list-genie) converse & Recovers $J/2$ limit; interior $R$ bounds \\
+Telatar~\cite[Thm.~4.4]{Telatar92} & strictly positive DMCs & limit & $\Delta_W(R)\to 0$ \\
+Telatar~\cite[Sec.~4.4.1]{Telatar92}, \cite[Eq.~(18)]{MoeiniDalaiGuillen26} & $\BSC_p$ & achievability & $\le \log_2\frac{1-p}{p}\sqrt{R\ln 2/2}$ \\
+Straight-line bound~\cite{NakibogluZheng12}, \cite[Eq.~(6)]{MoeiniDalaiGuillen26} & strictly positive DMCs & converse & $\ge (R/C)\,F_W/\ln 2$ \\
+List-genie bound~\cite[Eq.~(15)]{MoeiniDalaiGuillen26} & strictly positive DMCs & converse & $\ge R$ \\
+Minimum distance and first LP bound~\cite{MRRW77} & $\BSC_p$ & converse & $\Omega\bigl(\sqrt{R/\log(1/R)}\bigr)$ \\
 \midrule
-\textbf{Theorem~\ref{thm:main} (this work)} & \textbf{Two-sided sharp order} & \textbf{GV pairwise test + Bernoulli Sudakov minoration} & \textbf{$c_p\sqrt{R} \le J/2 - \Eu(\BSC_p, R) \le C_p\sqrt{R}$} \\
+\textbf{Theorem~\ref{thm:main} (this paper)} & \textbf{strictly positive DMCs with two distinct rows} & \textbf{both} & $\bm{c\sqrt R\le \Delta_W(R)\le C\sqrt R}$ \textbf{for} $\bm{0<R\le R_0}$ \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
+\subsection{Main Contributions}
+
 \begin{enumerate}
-\item \textbf{Exact two-sided square-root scaling (Theorem~\ref{thm:main}):} For every $p \in (0, 1/2)$, there exists $R_0(p) > 0$ such that for all $0 < R \le R_0(p)$,
-  \begin{equation}
-    c_p \sqrt{R} \;\le\; \frac{J}{2} - \Eu(\BSC_p, R) \;\le\; C_p \sqrt{R},
-    \label{eq:intro-main}
-  \end{equation}
-  with explicit positive constants
-  \begin{equation}
-    c_p \;=\; \frac{L_e}{\ln 2}\cdot \frac{p(1 - p)\sqrt{\ln 2 / 2}}{768},
-    \qquad
-    C_p \;=\; 1 + \frac{L_e}{\ln 2}(3 - 2p)\sqrt{\ln 2}.
-    \label{eq:explicit-consts}
-  \end{equation}
-\item \textbf{Self-contained finite Bernoulli Sudakov minoration (Theorem~\ref{thm:minoration}):} The conceptual mechanism behind the converse is the likelihood-ratio identity on the noise cube: even if every pair of codewords lies at Hamming distance $\approx n/2$, the \emph{maximum} over $m \approx 2^{nR}$ competitors of the centered noise correlation $X_i(Z) = \sum_{k \in S_i}(Z_k - p)$ ($Z \sim \mathrm{Bern}(p)^n$) scales as $\Omega(p(1-p)\sqrt{R}\, n)$. Rather than invoking general Rademacher/Bernoulli process machinery~\cite{Talagrand21,BednorzLatala14}, we prove a completely elementary, finite-blocklength Bernoulli minoration directly via exponential-weights tilting $w_i \propto e^{\lambda X_i}$ and Bernoulli integration by parts, yielding $\E[\max_i X_i] \ge p(1-p)\lambda n / 64$ whenever $m \ge 2 e^{\lambda^2 n}$ masks have pairwise Hamming distance at least $n/4$.
-\item \textbf{Plotkin short-competitor extraction and maximal-error converse (Lemma~\ref{lem:packing} and Theorem~\ref{thm:converse}):} Combining a Plotkin-style extraction of $\ge M/8$ well-separated competitors at distance $\le n(1/2 + 3\kappa)$ with bounded-difference variance concentration gives a finite-blocklength converse directly for maximal total error and maximal undetected error at the exact codebook size $M = \lceil 2^{nR} \rceil$.
+\item \emph{Exact order of the zero-rate deficit (Theorem~\ref{thm:main}).} For every strictly positive DMC $W$ with two distinct rows there are constants $c,C,R_0>0$ such that
+\begin{equation}
+  c\sqrt{R}\;\le\;\frac{F_W}{\ln 2}-\Eu(W,R)\;\le\;C\sqrt{R}\qquad\text{for all }R\in(0,R_0].
+  \label{eq:intro-main}
+\end{equation}
+The converse half improves the order of every converse in Table~\ref{tab:prior-art}: from linear in $R$ to $\sqrt R$ for general DMCs, and by a factor $\sqrt{\log(1/R)}$ over distance-based converses for the BSC. The achievability half shows that $\sqrt R$ is the correct order. As a corollary we recover Telatar's limit~\eqref{eq:telatar} by an independent argument (Corollary~\ref{cor:limit}).
+\item \emph{An exponential-weights minoration for label-valued noise (Theorem~\ref{thm:minoration}).} Let $V_i=\sum_k g_{ik}(Y_k)$, $i\in\cI$, be sums of bounded, centered functions of independent outputs, and suppose the increments are separated: $\sum_k\E(g_{ik}-g_{jk})^2\ge\delta n$ for $i\ne j$. If $|\cI|\ge 2e^{\lambda t}$, then $\E\max_i V_i\ge\min\{t/2,\ \lambda e^{-6\lambda A}\delta n/8\}$, where $A$ bounds the $g_{ik}$. This is a Sudakov-type minoration with explicit constants, proved by a cavity argument on Gibbs weights. It needs no Gaussian comparison and allows arbitrary, coordinate-dependent and non-identically distributed noise, which is what asymmetric channels require.
+\item \emph{A quadratic-form Plotkin step (Lemmas~\ref{lem:plotkin}--\ref{lem:near}).} The average of the pairwise divergence costs $\mu(x_i,x_j)=\sum_k\Dv{W_{x_{ik}}}{W_{x_{jk}}}$ over any set of codewords is at most $nF_W$. Thus the quadratic form in~\eqref{eq:telatar} plays the role that relative distance $1/2$ plays in Plotkin's bound, and no metric structure on the input alphabet is needed.
+\item \emph{The binary symmetric channel.} For $\BSC_p$, $F_W/\ln 2=J/2$ with $J=(1-2p)\log_2\frac{1-p}{p}$ (Proposition~\ref{prop:bsc}), so~\eqref{eq:intro-main} holds with this explicit endpoint (Corollary~\ref{cor:bsc}). Remark~\ref{rem:sharp-bsc} records a sharper constant window for the BSC, $\log_2\frac{1-p}{p}\sqrt{2p(1-p)\ln 2}\le\liminf\Delta/\sqrt R\le\limsup\Delta/\sqrt R\le\log_2\frac{1-p}{p}\sqrt{\ln 2/2}$, whose lower half relies on the Sudakov--Fernique inequality and is \emph{not} formally verified.
 \end{enumerate}
 
-\subsection{Formal Verification Scope}
+\subsection{Why Square Root, and the Idea of the Converse}
 
-Every numbered theorem, lemma, and explicit constant in this paper---including the operational definition of $\Eu(\BSC_p, R)$ with maximal total error, maximal undetected error, and $M = \lceil 2^{nR} \rceil$, the Gilbert--Varshamov achievability bound, the finite exponential-weights Bernoulli minoration, the Plotkin competitor extraction, bounded-difference variance concentration, and Theorem~\ref{thm:main} with constants \eqref{eq:explicit-consts}---is formally verified in Lean~4~\cite{MouraUllrich21} and Mathlib~\cite{Mathlib20} using only standard foundational axioms.
+Fix a code and a transmitted message $j$ with codeword $x_j$. For a competitor $x_i$, the log-likelihood ratio $\Lambda_{ji}(Y)=\ln\frac{W^n(Y\mid x_j)}{W^n(Y\mid x_i)}$ splits as
+\begin{equation}
+  \Lambda_{ji}(Y)=\mu(x_j,x_i)-V_i(Y),
+  \label{eq:split}
+\end{equation}
+where $\mu(x_j,x_i)$ is the divergence cost above and $V_i$ is a centered noise score: a sum over coordinates of bounded, centered, independent terms. A change of measure (Lemma~\ref{lem:com}) shows that the undetected-error probability is at least about $e^{-T}$ whenever, with non-vanishing probability under a positive fraction of messages, some competitor has $\Lambda_{ji}\le T$. Since a rate-$R$ code has only $e^{n\rho}$ messages, $\rho=R\ln 2$, the typical value of the \emph{smallest} margin $\min_i\Lambda_{ji}$ governs the exponent up to $O(\rho)$.
+
+Two mechanisms push this margin below $nF_W$. First, by the quadratic-form Plotkin bound, the divergence costs cannot all exceed $nF_W$ by much. Either many messages have a close competitor, with $\mu\le n(F_W-\kappa)$, or most messages have $e^{n\rho-O(1)}$ competitors with $\mu\le n(F_W+3\kappa)$ that are pairwise far apart. Second, in the latter case the noise scores $V_i$ of these far-apart competitors have increments of energy of order $n$. A family of $e^{n\rho}$ such scores has a maximum of order $n\sqrt{\rho}$, exactly as the maximum of $e^{n\rho}$ independent Gaussian variables of variance $n$ is about $n\sqrt{2\rho}$. Theorem~\ref{thm:minoration} makes this precise without Gaussian approximation. Balancing $\kappa\asymp\sqrt\rho$ shows that every code has a margin at most $n(F_W-c\sqrt\rho)$. On the achievability side, a codebook whose pairwise costs are all at least $n(F_W-O(\sqrt\rho))$ exists by a weighted Gilbert--Varshamov argument, and pairwise likelihood-ratio tests with slack $O(\sqrt\rho)\,n$ control the total error.
+
+The minimum-distance barrier is thus bypassed by analyzing the noise rather than the code: no bound on code distances near relative distance $1/2$ is needed, only the averaging inequality behind Plotkin's bound.
 
 \subsection{Organization}
 
-Section~\ref{sec:prelim} defines the operational undetected-error exponent $\Eu(\BSC_p, R)$ and binary likelihood ratios on the noise cube. Section~\ref{sec:achievability} proves the explicit Gilbert--Varshamov and pairwise-test achievability bound (Theorem~\ref{thm:achievability}). Section~\ref{sec:minoration} proves the finite exponential-weights Bernoulli Sudakov minoration (Theorem~\ref{thm:minoration}) and bounded-difference variance bound. Section~\ref{sec:converse} proves Plotkin short-competitor extraction (Lemma~\ref{lem:packing}), the finite and asymptotic noise-side converses (Theorem~\ref{thm:converse}), and the main two-sided scaling law (Theorem~\ref{thm:main}). Section~\ref{sec:conclusion} discusses open problems. Elementary binary KL and entropy estimates appear in Appendix~\ref{app:kl}.
+Section~\ref{sec:prelim} fixes the operational model and two basic tools. Section~\ref{sec:results} states the main results. Section~\ref{sec:minoration} proves the minoration. Section~\ref{sec:achievability} proves the achievability bound, and Section~\ref{sec:converse} proves the converse and Theorem~\ref{thm:main}. Section~\ref{sec:discussion} discusses constants and open problems. Routine estimates are collected in Appendix~\ref{app:routine}, and Appendix~\ref{app:sharp} sketches the argument behind Remark~\ref{rem:sharp-bsc}.
 
-\section{Preliminaries and Operational Model}
+\section{Preliminaries}
 \label{sec:prelim}
 
-Throughout, fix $p \in (0, 1/2)$, write $[n] := \{1, \dots, n\}$, and let $\mathcal{W}_n := \{0, 1\}^n$ denote the $n$-dimensional binary cube equipped with Hamming distance $\dH(x, y) := |\{k \in [n] : x_k \neq y_k\}|$ and coordinatewise XOR $x \oplus z$. Let $W_p := \BSC_p$ be the binary symmetric channel with transition probability $W_p^n(y \mid x) = p^{\dH(x, y)} (1 - p)^{n - \dH(x, y)}$.
+\subsection{Channel and Codes}
 
-An $(n, M)$ \emph{erasure code} consists of an encoder $\mathrm{enc} : [M] \to \mathcal{W}_n$ and a decoder $\mathrm{dec} : \mathcal{W}_n \to [M] \cup \{\bot\}$. Its \emph{maximal total error probability} and \emph{maximal undetected error probability} are
-\begin{align}
-  P_{\mathrm{tot}}(\mathrm{enc}, \mathrm{dec}) &\;:=\; \max_{i \in [M]} W_p^n\bigl(\{y \in \mathcal{W}_n : \mathrm{dec}(y) \neq i\} \mid \mathrm{enc}(i)\bigr), \\
-  P_{\mathrm{und}}(\mathrm{enc}, \mathrm{dec}) &\;:=\; \max_{i \in [M]} W_p^n\bigl(\{y \in \mathcal{W}_n : \mathrm{dec}(y) \in [M] \setminus \{i\}\} \mid \mathrm{enc}(i)\bigr).
-\end{align}
+Let $\cX$ and $\cY$ be finite sets and $W$ a DMC from $\cX$ to $\cY$ with rows $W_x=W(\cdot\mid x)$. We call $W$ \emph{strictly positive} if $W(y\mid x)>0$ for all $x,y$. Strict positivity is the standard assumption~\cite{Telatar92,MoeiniDalaiGuillen26}: without it the undetected-error exponent can be infinite at low rates. Logarithms are natural unless written $\log_2$, and rates $R$ and exponents $\Eu$ are in bits; we write $\rho:=R\ln 2$ for the rate in nats.
 
-\begin{definition}[Undetected-Error Exponent]
-\label{def:eu}
-A real number $E \ge 0$ is an \emph{achievable undetected-error exponent} at rate $R > 0$ if for every $\varepsilon > 0$ there exists $N \in \N$ such that for all $n \ge N$, setting $M_n := \lceil 2^{nR} \rceil$, there exists an $(n, M_n)$ erasure code $(\mathrm{enc}, \mathrm{dec})$ satisfying
+For $s,t\in\cX$ and $y\in\cY$ put
 \begin{equation}
-  P_{\mathrm{tot}}(\mathrm{enc}, \mathrm{dec}) \;\le\; \varepsilon
-  \qquad \text{and} \qquad
-  P_{\mathrm{und}}(\mathrm{enc}, \mathrm{dec}) \;\le\; 2^{-n(E - \varepsilon)}.
+  \ell_{s,t}(y):=\ln\frac{W(y\mid s)}{W(y\mid t)},\qquad
+  \Dv{s}{t}:=\Dv{W_s}{W_t}=\sum_{y}W(y\mid s)\,\ell_{s,t}(y).
 \end{equation}
-The \emph{undetected-error exponent} $\Eu(\BSC_p, R)$ (in bits) is the supremum of all achievable exponents $E \ge 0$ (with the convention $\sup \emptyset = 0$).
+For a strictly positive channel we fix a constant $B\ge 1$ with $|\ell_{s,t}(y)|\le B$ for all $s,t,y$. For words $a,b\in\cX^n$ and $y\in\cY^n$ we write
+\begin{equation}
+  \mu(a,b):=\sum_{k=1}^n\Dv{a_k}{b_k},\qquad
+  \Lambda_{a,b}(y):=\sum_{k=1}^n\ell_{a_k,b_k}(y_k)=\ln\frac{W^n(y\mid a)}{W^n(y\mid b)} .
+\end{equation}
+Under $W^n(\cdot\mid a)$, $\mu(a,b)-\Lambda_{a,b}(Y)=\sum_k\bigl(\Dv{a_k}{b_k}-\ell_{a_k,b_k}(Y_k)\bigr)$ is a sum of independent, centered terms bounded by $2B$ in absolute value. This is the decomposition~\eqref{eq:split}.
+
+An $(n,M)$ erasure code is a pair $(f,g)$ of an encoder $f:\{1,\dots,M\}\to\cX^n$ and a decoder $g:\cY^n\to\{1,\dots,M\}\cup\{\bot\}$. We write $x_m=f(m)$ and $P_m=W^n(\cdot\mid x_m)$. Its maximal total and undetected error probabilities are
+\begin{equation}
+  \Ptot(f,g):=\max_m P_m\bigl(g(Y)\ne m\bigr),\qquad
+  \Pund(f,g):=\max_m P_m\bigl(g(Y)\in\{1,\dots,M\}\setminus\{m\}\bigr).
+\end{equation}
+
+\begin{definition}[Undetected-error exponent]
+\label{def:eu}
+A number $E\ge 0$ is an achievable undetected-error exponent at rate $R>0$ if for every $\varepsilon>0$ there is $N$ such that for every $n\ge N$, with $M_n=\lceil 2^{nR}\rceil$, some $(n,M_n)$ erasure code satisfies $\Ptot\le\varepsilon$ and $\Pund\le 2^{-n(E-\varepsilon)}$. The undetected-error exponent $\Eu(W,R)$ is the supremum of all achievable exponents, with $\sup\emptyset=0$.
 \end{definition}
 
-For any subset (mask) $S \subseteq [n]$ and binary noise vector $z \in \mathcal{W}_n$, define the centered noise score
+This is, up to inessential differences in how the message count grows, the exponent studied in~\cite{Telatar92,MoeiniDalaiGuillen26}: maximal error probabilities, vanishing total error, and the optimal code. It is not the exponent of a random-coding ensemble.
+
+\begin{definition}[Telatar's zero-rate value]
+For a probability vector $P$ on $\cX$ put $F_P:=\sum_{x,x'}P(x)P(x')\Dv{x}{x'}$, and let $F_W:=\sup_P F_P$ (in nats).
+\end{definition}
+
+The supremum is attained by compactness, so $F_W$ agrees with~\eqref{eq:telatar}. If two rows of a strictly positive $W$ differ, then $F_W>0$ (Lemma~\ref{lem:Fpos}).
+
+\subsection{Two Basic Tools}
+
+All probabilities below are on finite product spaces $\cY^n$ with a product law $Q=\prod_k q_k$, where each $q_k$ is a probability vector on $\cY$. Under the output law $P_m$ we have $q_k=W_{x_{mk}}$.
+
+\begin{lemma}[Chernoff bound]
+\label{lem:chernoff}
+Let $Z_k:\cY\to\R$ satisfy $|Z_k|\le A$ and $\sum_y q_k(y)Z_k(y)=0$, $k=1,\dots,n$, with $n\ge 1$ and $A>0$. If $0\le a\le 2nA$, then
 \begin{equation}
-  X_S(z) \;:=\; \sum_{k \in S} (z_k - p),
+  Q\Bigl(\sum_{k}Z_k(Y_k)\ge a\Bigr)\le\exp\Bigl(-\frac{a^2}{4nA^2}\Bigr)
+  \quad\text{and}\quad
+  Q\Bigl(\sum_{k}Z_k(Y_k)\le -a\Bigr)\le\exp\Bigl(-\frac{a^2}{4nA^2}\Bigr).
 \end{equation}
-where $z_k \in \{0, 1\}$. When $Z \sim \mathrm{Bern}(p)^n$, $\E[X_S(Z)] = 0$. For any two codewords $x, v \in \mathcal{W}_n$, let $S(x, v) := \{k \in [n] : x_k \neq v_k\}$ be their difference mask (so $|S(x, v)| = \dH(x, v)$). At the noisy output $y = x \oplus z$, we have $\dH(x, y) = \sum_k z_k$ and $\dH(v, y) = \sum_{k \notin S(x, v)} z_k + \sum_{k \in S(x, v)} (1 - z_k)$, giving the exact log-likelihood ratio identity
+\end{lemma}
+
+The proof uses $\E e^{sZ_k}\le 1+s^2A^2$ for $0\le sA\le 1$ and is given in Appendix~\ref{app:routine}.
+
+\begin{lemma}[Change of measure]
+\label{lem:com}
+\begin{enumerate}
+\item For words $a,b\in\cX^n$ and $T\in\R$: $W^n\bigl(\Lambda_{a,b}(Y)\ge T\mid b\bigr)\le e^{-T}$.
+\item Let $(f,g)$ be an $(n,M)$ erasure code with $M\ge 1$, let $p_0,T\in\R$, and suppose $\Ptot(f,g)\le p_0/2$. If a set $\mathcal G$ of at least $M/4$ messages satisfies
 \begin{equation}
-  \ln \frac{W_p^n(x \oplus z \mid x)}{W_p^n(x \oplus z \mid v)}
-  \;=\; L_e \Bigl[(1 - 2p)\,\dH(x, v) - 2 X_{S(x, v)}(z)\Bigr].
-  \label{eq:llr-identity}
+  P_j\bigl(\exists\, i\ne j:\ \Lambda_{x_j,x_i}(Y)\le T\bigr)\ge p_0\qquad\text{for every }j\in\mathcal G,
+  \label{eq:good-rows}
 \end{equation}
-Consequently, whenever $L_e[(1 - 2p)\,\dH(x, v) - 2 X_{S(x, v)}(z)] \le t$, we have $W_p^n(x \oplus z \mid v) \ge e^{-t} W_p^n(x \oplus z \mid x)$.
+then $\Pund(f,g)\ge\frac{p_0}{8}\,e^{-T}$.
+\end{enumerate}
+\end{lemma}
 
-\section{Gilbert--Varshamov Pairwise-Test Achievability}
-\label{sec:achievability}
-
-Let $h_2(d) := -d \log_2 d - (1 - d)\log_2(1 - d)$ denote binary entropy in bits.
-
-\begin{theorem}[Explicit GV Pairwise-Test Achievability]
-\label{thm:achievability}
-Let $0 < p < a < 1/2$, $0 < d < 1/2$, and $R > 0$. Assume the Gilbert--Varshamov condition $R \le 1 - h_2(d)$ and the total-error condition $R \ln 2 < d\,\De(a \| p)$. Then
+\begin{IEEEproof}
+Part 1: $W^n(y\mid b)\ge e^{-T}W^n(y\mid a)$ wherever $\Lambda_{a,b}(y)\ge T$; sum over this set. Part 2: for $j\in\mathcal G$ the event $\{g(Y)=j\}\cap\{\exists i\ne j:\Lambda_{x_j,x_i}\le T\}$ has $P_j$-probability at least $p_0-p_0/2=p_0/2$. For each $y$ in it there is $i\ne j$ with $W^n(y\mid x_i)\ge e^{-T}W^n(y\mid x_j)$. Hence $\sum_{i\ne j}P_i(g(Y)=j)\ge e^{-T}p_0/2$. Summing over $j\in\mathcal G$ and exchanging the order of summation,
 \begin{equation}
-  \Eu(\BSC_p, R) \;\ge\; \frac{d\,\De(a \| 1 - p) - R \ln 2}{\ln 2}.
-  \label{eq:ach-bound}
+  \frac{M}{4}\cdot\frac{p_0}{2}e^{-T}\le\sum_{j}\sum_{i\ne j}P_i(g(Y)=j)
+  =\sum_i P_i\bigl(g(Y)\in\{1,\dots,M\}\setminus\{i\}\bigr)\le M\,\Pund(f,g).
+\end{equation}
+\end{IEEEproof}
+
+\section{Main Results}
+\label{sec:results}
+
+\begin{theorem}[Square-root zero-rate behavior]
+\label{thm:main}
+Let $W$ be a strictly positive DMC with two distinct rows, $W_a\ne W_b$. There exist constants $c>0$, $C>0$, and $R_0>0$ such that for every $R\in(0,R_0]$,
+\begin{equation}
+  c\sqrt{R}\;\le\;\frac{F_W}{\ln 2}-\Eu(W,R)\;\le\;C\sqrt{R}.
+  \label{eq:main}
 \end{equation}
 \end{theorem}
 
-\begin{IEEEproof}
-Fix $n \ge 1$ and $M = \lceil 2^{nR} \rceil$. Because the Hamming ball of radius $\lfloor dn \rfloor$ in $\mathcal{W}_n$ has cardinality at most $2^{n h_2(d)}$, greedy sphere packing (the Gilbert--Varshamov volume bound) yields a codebook $\mathrm{enc} : [M] \to \mathcal{W}_n$ with pairwise Hamming distance $\dH(\mathrm{enc}(i), \mathrm{enc}(j)) \ge dn$ for all $i \neq j$ whenever $M - 1 < 2^n / 2^{n h_2(d)}$ (which holds since $R \le 1 - h_2(d)$ and $2^{nR} \le 2^{n(1 - h_2(d))}$ implies $\lceil 2^{nR} \rceil - 1 < 2^{n(1 - h_2(d))}$).
-
-Define the pairwise-test decoder $\mathrm{dec}(y)$ as follows: say candidate $j \in [M]$ \emph{passes} on received word $y \in \mathcal{W}_n$ if for every $i \neq j$, the fraction of positions in the difference mask $S_{j, i} := S(\mathrm{enc}(j), \mathrm{enc}(i))$ where $y$ agrees with $\mathrm{enc}(i)$ is at most $a$:
+The constants depend only on $W$. The proof (Section~\ref{sec:converse}) takes
 \begin{equation}
-  \bigl|\{k \in S_{j, i} : y_k = \mathrm{enc}(i)_k\}\bigr| \;\le\; a\, |S_{j, i}|.
+  c=\frac{\min\{1/4,\ vF_W/64\}}{14\sqrt{\ln 2}},\qquad
+  C=\frac{2+24B}{\sqrt{\ln 2}},\qquad
+  R_0=\frac{\min\{1/2,\ 1/(12B),\ 14F_W\}^2}{\ln 2},
+  \label{eq:consts}
 \end{equation}
-No two distinct candidates $j \neq i$ can pass simultaneously: on the nonempty mask $S_{j, i}$ (since $|S_{j, i}| \ge dn > 0$), every coordinate of $y$ agrees with either $\mathrm{enc}(j)$ or $\mathrm{enc}(i)$, so the two agreement fractions sum to $1$, whereas $2a < 1$. Set $\mathrm{dec}(y) = j$ if a unique $j$ passes, and $\mathrm{dec}(y) = \bot$ otherwise.
+where $B\ge 1$ bounds $|\ell_{s,t}|$ and $v>0$ is the constant of Lemma~\ref{lem:var}. These values are far from optimal (Section~\ref{sec:discussion}).
 
-Fix any transmitted message $j \in [M]$ and write $y = \mathrm{enc}(j) \oplus Z$ with $Z \sim \mathrm{Bern}(p)^n$:
-\begin{itemize}
-\item \emph{Total error:} Candidate $j$ fails its test against $i \neq j$ iff $\sum_{k \in S_{j,i}} Z_k > a |S_{j,i}|$. Since $p < a < 1$ and $|S_{j,i}| \ge dn$, the binary Chernoff bound (Lemma~\ref{lem:kl-aux}(3) in Appendix~\ref{app:kl}) gives failure probability at most $\exp(-|S_{j,i}| \De(a \| p)) \le \exp(-dn\,\De(a \| p))$. A union bound over the $M - 1 \le 2 \cdot 2^{nR}$ competitors yields
-  \begin{equation}
-    P_{\mathrm{tot}}(\mathrm{enc}, \mathrm{dec}) \;\le\; 2 \exp\!\bigl(-n\bigl(d\,\De(a \| p) - R \ln 2\bigr)\bigr) \;\to\; 0.
-  \end{equation}
-\item \emph{Undetected error:} Accepting a wrong candidate $i \neq j$ requires $i$ to pass its test against the true codeword $j$, i.e., $\sum_{k \in S_{j,i}} (1 - Z_k) \le a |S_{j,i}|$, equivalently $\sum_{k \in S_{j,i}} Z_k \ge (1 - a)|S_{j,i}|$. Since $p < 1/2 < 1 - a < 1$ and $\De(1 - a \| p) = \De(a \| 1 - p)$, the same Chernoff bound and union bound over $i \neq j$ give
-  \begin{equation}
-    P_{\mathrm{und}}(\mathrm{enc}, \mathrm{dec}) \;\le\; 2 \exp\!\bigl(-n\bigl(d\,\De(a \| 1 - p) - R \ln 2\bigr)\bigr).
-  \end{equation}
-\end{itemize}
-For any $\varepsilon > 0$, the prefactor $2$ is absorbed into $2^{n\varepsilon}$ for all sufficiently large $n$, while $P_{\mathrm{tot}} \le \varepsilon$ since $d\,\De(a \| p) - R \ln 2 > 0$. Moreover, $a, p < 1/2$ implies $\De(a \| 1 - p) > \De(a \| p)$ (by Lemma~\ref{lem:kl-aux}(2)), so the target exponent $(d\,\De(a \| 1 - p) - R\ln 2)/\ln 2$ is strictly positive. This proves \eqref{eq:ach-bound}.
+\begin{corollary}[Telatar's zero-rate value]
+\label{cor:limit}
+Under the hypotheses of Theorem~\ref{thm:main}, $\Eu(W,R)\to F_W/\ln 2$ as $R\downarrow 0$.
+\end{corollary}
+
+\begin{IEEEproof}
+Squeeze~\eqref{eq:main} as $R\downarrow 0$.
 \end{IEEEproof}
 
-\section{Finite Bernoulli Sudakov Minoration via Exponential Weights}
+Corollary~\ref{cor:limit} is Telatar's theorem~\cite[Thm.~4.4]{Telatar92}; it is included to show that Theorem~\ref{thm:main} reproves it, for the operational exponent of Definition~\ref{def:eu}.
+
+\begin{proposition}[Binary symmetric channel]
+\label{prop:bsc}
+For $\BSC_p$ with $0<p<1/2$, $F_W/\ln 2=J/2$ with $J:=(1-2p)\log_2\frac{1-p}{p}$.
+\end{proposition}
+
+\begin{IEEEproof}
+Here $\Dv{x}{x'}=(1-2p)\ln\frac{1-p}{p}$ for $x\ne x'$ and $0$ otherwise. Hence $F_P=2P(0)P(1)(1-2p)\ln\frac{1-p}{p}$, which is maximized at the uniform input with value $\frac12(1-2p)\ln\frac{1-p}{p}=\frac{\ln 2}{2}J$.
+\end{IEEEproof}
+
+\begin{corollary}[BSC]
+\label{cor:bsc}
+For every $p\in(0,1/2)$ there exist $c,C,R_0>0$ such that $c\sqrt{R}\le J/2-\Eu(\BSC_p,R)\le C\sqrt{R}$ for all $R\in(0,R_0]$.
+\end{corollary}
+
+\begin{IEEEproof}
+Apply Theorem~\ref{thm:main} and Proposition~\ref{prop:bsc}; the two rows of $\BSC_p$ differ and are strictly positive.
+\end{IEEEproof}
+
+\begin{remark}[Sharper BSC constants; not formally verified in Lean~4]
+\label{rem:sharp-bsc}
+For $\BSC_p$, $0<p<1/2$, write $L:=\log_2\frac{1-p}{p}$ and $\Delta(R):=J/2-\Eu(\BSC_p,R)$. Then
+\begin{equation}
+  L\sqrt{2p(1-p)\ln 2}\;\le\;\liminf_{R\downarrow 0}\frac{\Delta(R)}{\sqrt R}\;\le\;\limsup_{R\downarrow 0}\frac{\Delta(R)}{\sqrt R}\;\le\;L\sqrt{\frac{\ln 2}{2}} .
+  \label{eq:sharp-window}
+\end{equation}
+The upper bound follows from Telatar's achievable bound~\cite[Sec.~4.4.1]{Telatar92} as explained before Table~\ref{tab:prior-art}. The lower bound replaces Theorem~\ref{thm:minoration} by the Sudakov--Fernique comparison inequality~\cite{Fernique75,Chatterjee05} after a Lindeberg replacement~\cite{Chatterjee06} of the channel noise by Gaussian noise. Appendix~\ref{app:sharp} gives the argument as a sketch. This remark is \emph{not} formally verified in Lean~4, and it is not used anywhere else in the paper. The ratio of the two constants is $1/(2\sqrt{p(1-p)})$, which tends to $1$ as $p\to 1/2$ and equals $5/3$ at $p=0.1$.
+\end{remark}
+
+\section{An Exponential-Weights Minoration}
 \label{sec:minoration}
 
-We now prove the self-contained finite Bernoulli minoration that drives the converse.
-
-\begin{theorem}[Finite Bernoulli Mask Minoration]
-\label{thm:minoration}
-Let $p \in [0, 1]$, $\lambda \in (0, 1]$, $n \ge 1$, and let $S_1, \dots, S_m \subseteq [n]$ ($m \ge 1$) be indicator masks with pairwise symmetric-difference distance $|S_i \triangle S_j| \ge n/4$ for all $i \neq j$. If $m \ge 2 e^{\lambda^2 n}$, then for $Z \sim \mathrm{Bern}(p)^n$,
+Let $\cI$ be a finite nonempty index set, $Q=\prod_k q_k$ a product law on $\cY^n$, and $g_{ik}:\cY\to\R$ functions ($i\in\cI$, $1\le k\le n$). Put
 \begin{equation}
-  \E\!\left[\max_{1 \le i \le m} X_{S_i}(Z)\right] \;\ge\; \frac{p(1 - p)\,\lambda\, n}{64}.
+  V_i(y):=\sum_{k=1}^n g_{ik}(y_k),\qquad V^*(y):=\max_{i\in\cI}V_i(y).
+\end{equation}
+
+\begin{theorem}[Minoration for label-valued product noise]
+\label{thm:minoration}
+Let $A\ge 0$, $\lambda,t>0$, and $\delta\ge 0$. Assume that, for all $i,j\in\cI$ and all $k$,
+\begin{enumerate}
+\item (boundedness) $|g_{ik}(y)|\le A$ for all $y$;
+\item (centering) $\sum_y q_k(y)g_{ik}(y)=0$;
+\item (separation) $\sum_{k=1}^n\sum_y q_k(y)\bigl(g_{ik}(y)-g_{jk}(y)\bigr)^2\ge\delta n$ whenever $i\ne j$;
+\item (size) $|\cI|\ge 2e^{\lambda t}$.
+\end{enumerate}
+Then
+\begin{equation}
+  \E_Q\,V^*(Y)\;\ge\;\min\Bigl\{\frac t2,\ \frac{\lambda e^{-6\lambda A}\,\delta\, n}{8}\Bigr\}.
   \label{eq:minoration}
 \end{equation}
 \end{theorem}
 
-\begin{IEEEproof}
-Write $X_i(z) := X_{S_i}(z) = \sum_{k \in S_i}(z_k - p)$, $Y(z) := \max_{1 \le i \le m} X_i(z)$, and $\bar X(z) := \frac{1}{m}\sum_{i=1}^m X_i(z)$. Because $\E[\bar X(Z)] = 0$ and $Y(z) - \bar X(z) \ge 0$ pointwise, if $\E[Y(Z)] \ge \lambda n / 2$ then \eqref{eq:minoration} holds immediately (as $p(1-p)/64 \le 1/256 < 1/2$). Assume henceforth that $\E[Y(Z)] < \lambda n / 2$.
+For Gaussian processes, Sudakov's minoration gives a bound of the same shape~\cite{Talagrand21}. For Bernoulli processes the corresponding statements are deep~\cite{Talagrand21,BednorzLatala14}. Theorem~\ref{thm:minoration} is weaker in generality, since it uses a uniform bound $A$ and is effective only at the scale $\lambda A\lesssim 1$. That is exactly the scale needed at low rates, where $\lambda\asymp\sqrt\rho$. In return it has a short, elementary proof with explicit constants, and it allows the noise law and the score functions to vary from coordinate to coordinate.
 
-Define the exponential-weights probability distribution on $\{1, \dots, m\}$ at temperature $\lambda^{-1}$:
+The proof uses the Gibbs weights at inverse temperature $\lambda$,
 \begin{equation}
-  w_i(z) \;:=\; \frac{e^{\lambda X_i(z)}}{\sum_{j=1}^m e^{\lambda X_j(z)}}, \qquad
-  a_k(z) \;:=\; \sum_{i : k \in S_i} w_i(z) \;\in\; [0, 1].
+  w_i(y):=\frac{e^{\lambda V_i(y)}}{\sum_{j\in\cI}e^{\lambda V_j(y)}},
 \end{equation}
-Since $\sum_i w_i(z) X_i(z) \le Y(z)$ pointwise, linearity of expectation together with the identity $\sum_i w_i(z) X_i(z) = \sum_{k=1}^n (z_k - p) a_k(z)$ yields
+and one elementary inequality (Lemma~\ref{lem:tilt} in Appendix~\ref{app:routine}). For a probability vector $\pi$ on $\cI$ and numbers $|f_i|\le A$, the tilted vector $\tilde\pi_i:=\pi_ie^{\lambda f_i}/\sum_j\pi_je^{\lambda f_j}$ satisfies
 \begin{equation}
-  \E[Y(Z)] \;\ge\; \sum_{k=1}^{n} \E\bigl[(Z_k - p)\, a_k(Z)\bigr].
-  \label{eq:ibp-start}
+  \sum_i\tilde\pi_if_i-\sum_i\pi_if_i\;\ge\;\frac{\lambda e^{-2\lambda A}}{2}\sum_{i,j}\pi_i\pi_j(f_i-f_j)^2 .
+  \label{eq:tilt}
 \end{equation}
-Fix coordinate $k \in [n]$, and let $a_k^{(0)}(z)$ and $a_k^{(1)}(z)$ denote the values of $a_k$ when $z_k$ is fixed to $0$ and $1$, respectively. Conditioning on all coordinates other than $k$ yields Bernoulli integration by parts:
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:minoration}]
+\emph{Step 1: a lower bound by the Gibbs average.} Since $\sum_iw_iV_i\le V^*$ pointwise,
 \begin{equation}
-  \E\bigl[(Z_k - p)\, a_k(Z)\bigr]
-  \;=\; p(1 - p)\, \E\bigl[a_k^{(1)}(Z) - a_k^{(0)}(Z)\bigr].
-  \label{eq:bernoulli-ibp}
+  \E V^*\;\ge\;\sum_{k=1}^n\E\Bigl[\sum_iw_i(Y)\,g_{ik}(Y_k)\Bigr].
+  \label{eq:step1}
 \end{equation}
-Flipping $z_k$ from $0$ to $1$ multiplies $e^{\lambda X_i}$ by $e^\lambda$ if $k \in S_i$ and leaves it unchanged if $k \notin S_i$; therefore
+
+\emph{Step 2: the gain from one coordinate.} Fix $k$, condition on the other coordinates $Y_{-k}=z$, and write $c$ for the value of $Y_k$. Let $U_i:=\sum_{m\ne k}g_{im}(z_m)$ and let $\pi_i\propto e^{\lambda U_i}$ be the \emph{cavity} weights, which do not depend on $c$. Then $w_i$ is the tilt of $\pi$ by $f_i:=g_{ik}(c)$. By~\eqref{eq:tilt},
 \begin{equation}
-  a_k^{(1)} \;=\; \frac{e^\lambda a_k^{(0)}}{1 + (e^\lambda - 1) a_k^{(0)}},
-  \qquad
-  a_k^{(1)} - a_k^{(0)} \;=\; \frac{(e^\lambda - 1) a_k^{(0)} (1 - a_k^{(0)})}{1 + (e^\lambda - 1) a_k^{(0)}}.
+  \sum_iw_ig_{ik}(c)\;\ge\;\sum_i\pi_ig_{ik}(c)+\frac{\lambda e^{-2\lambda A}}{2}\sum_{i,j}\pi_i\pi_j\bigl(g_{ik}(c)-g_{jk}(c)\bigr)^2 .
 \end{equation}
-Because $1 + (e^\lambda - 1) a_k^{(0)} \le e^\lambda$, we have $a_k^{(1)} - a_k^{(0)} \ge (1 - e^{-\lambda}) a_k^{(0)}(1 - a_k^{(0)})$; symmetrically, writing $a_k^{(0)} = e^{-\lambda} a_k^{(1)} / (1 - (1 - e^{-\lambda}) a_k^{(1)})$ gives $a_k^{(1)} - a_k^{(0)} \ge (1 - e^{-\lambda}) a_k^{(1)}(1 - a_k^{(1)})$. Hence $a_k^{(1)}(z) - a_k^{(0)}(z) \ge (1 - e^{-\lambda})\, a_k(z)(1 - a_k(z))$ for every $z \in \mathcal{W}_n$ regardless of the value of $z_k$. Substituting into \eqref{eq:ibp-start}--\eqref{eq:bernoulli-ibp} and using $1 - e^{-\lambda} \ge \lambda / 2$ for $\lambda \in (0, 1]$ yields
+Average over $c\sim q_k$. The first term vanishes by centering, because $\pi$ does not depend on $c$. The second becomes $\frac{\lambda e^{-2\lambda A}}{2}\sum_{i,j}\pi_i\pi_j\,e_k(i,j)$ with the deterministic increment energy $e_k(i,j):=\sum_cq_k(c)(g_{ik}(c)-g_{jk}(c))^2$. Finally, $w_i\le e^{2\lambda A}\pi_i$ for every value of $c$, because the tilt factor lies in $[e^{-\lambda A},e^{\lambda A}]$. Hence $\pi_i\pi_j\ge e^{-4\lambda A}w_iw_j$, and
 \begin{equation}
-  \E[Y(Z)] \;\ge\; \frac{p(1 - p)\,\lambda}{2}\, \E\!\left[\sum_{k=1}^{n} a_k(Z)\bigl(1 - a_k(Z)\bigr)\right].
-  \label{eq:ak-lower}
+  \E\Bigl[\sum_iw_i(Y)\,g_{ik}(Y_k)\Bigr]\;\ge\;\frac{\lambda e^{-6\lambda A}}{2}\,\E\Bigl[\sum_{i,j}w_i(Y)w_j(Y)\,e_k(i,j)\Bigr].
 \end{equation}
-Now observe the exact distance identity for any probability vector $w$ on $\{1, \dots, m\}$:
+
+\emph{Step 3: summing over coordinates.} By~\eqref{eq:step1} and the separation hypothesis,
 \begin{equation}
-  2 \sum_{k=1}^{n} a_k(1 - a_k)
-  \;=\; \sum_{i, j = 1}^{m} w_i w_j |S_i \triangle S_j|
-  \;\ge\; \frac{n}{4}\!\left(1 - \sum_{i=1}^{m} w_i^2\right)
-  \;\ge\; \frac{n}{4}\bigl(1 - \max_i w_i\bigr).
-  \label{eq:weight-dist}
+  \E V^*\;\ge\;\frac{\lambda e^{-6\lambda A}}{2}\,\E\Bigl[\sum_{i\ne j}w_iw_j\sum_ke_k(i,j)\Bigr]
+  \;\ge\;\frac{\lambda e^{-6\lambda A}\,\delta n}{2}\,\E\Bigl[1-\sum_iw_i^2\Bigr].
+  \label{eq:step3}
 \end{equation}
-By Jensen's inequality, $\sum_{j=1}^m e^{\lambda X_j(z)} \ge m e^{\lambda \bar X(z)}$, so on the event $G := \{z : Y(z) - \bar X(z) \le \lambda n\}$ we have for every $i$,
+
+\emph{Step 4: the Gibbs weights are spread out.} If $\E V^*\ge t/2$ we are done, so assume $\E V^*<t/2$. Let $\bar V:=|\cI|^{-1}\sum_iV_i$; then $\E\bar V=0$ by centering, and $V^*-\bar V\ge 0$ has mean $\E V^*<t/2$. By Markov's inequality the event $G:=\{V^*-\bar V\le t\}$ has probability at least $1/2$. By Jensen's inequality $\sum_je^{\lambda V_j}\ge|\cI|e^{\lambda\bar V}$, so on $G$
 \begin{equation}
-  w_i(z) \;\le\; \frac{e^{\lambda Y(z)}}{m e^{\lambda \bar X(z)}}
-  \;\le\; \frac{e^{\lambda^2 n}}{m} \;\le\; \frac{1}{2},
+  w_i\le\frac{e^{\lambda V^*}}{|\cI|\,e^{\lambda\bar V}}\le\frac{e^{\lambda t}}{|\cI|}\le\frac12
 \end{equation}
-whence $\sum_{k=1}^n a_k(z)(1 - a_k(z)) \ge n/16$ on $G$ by \eqref{eq:weight-dist}. Finally, since $Y - \bar X \ge 0$ has mean $\E[Y] < \lambda n / 2$, Markov's inequality gives $\Prob(G) \ge 1 - \E[Y]/(\lambda n) \ge 1/2$. Combining with \eqref{eq:ak-lower} yields $\E[Y(Z)] \ge \frac{p(1-p)\lambda}{2} \cdot \frac{1}{2} \cdot \frac{n}{16} = \frac{p(1-p)\lambda n}{64}$.
+for every $i$, and therefore $1-\sum_iw_i^2\ge 1-\max_iw_i\ge\frac12$. Thus $\E[1-\sum_iw_i^2]\ge\frac14$, and~\eqref{eq:step3} gives $\E V^*\ge\lambda e^{-6\lambda A}\delta n/8$.
 \end{IEEEproof}
 
-\begin{lemma}[Bounded-Difference Variance Bound]
-\label{lem:variance}
-Let $f : \mathcal{W}_n \to \R$ satisfy $|f(z) - f(z')| \le 1$ whenever $\dH(z, z') = 1$. Then for $Z \sim \mathrm{Bern}(p)^n$ ($p \in [0, 1]$), $\mathrm{Var}(f(Z)) \le n$.
+\section{Achievability}
+\label{sec:achievability}
+
+The achievability construction has two parts. A codebook is drawn greedily from the typical set of an i.i.d.\ input law $P$ so that every ordered pair has divergence cost close to $nF_P$. The decoder then accepts a message only if it beats every competitor by the expected margin minus a slack.
+
+\begin{proposition}[Weighted Gilbert--Varshamov codebook]
+\label{prop:codebook}
+Let $W$ be strictly positive, $B\ge 1$ with $|\ell_{s,t}|\le B$, $P$ a probability vector on $\cX$, $n\ge 1$, $M\ge 0$, and $0<t\le 8B$ with $t<F_P$. If
+\begin{equation}
+  2(M+1)\exp\Bigl(-\frac{nt^2}{64B^2}\Bigr)<1,
+\end{equation}
+then there are words $x_1,\dots,x_M\in\cX^n$ with $\mu(x_i,x_j)\ge n(F_P-t)$ for all $i\ne j$.
+\end{proposition}
+
+\begin{IEEEproof}
+Let $\phi_{\mathrm{out}}(a):=\sum_xP(x)\Dv{a}{x}$ and $\phi_{\mathrm{in}}(a):=\sum_xP(x)\Dv{x}{a}$, so that both have mean $F_P$ under $P$ and are bounded by $B$ in absolute value. Call $c\in\cX^n$ \emph{typical} if $\sum_k\phi_{\mathrm{out}}(c_k)\ge n(F_P-t/2)$ and $\sum_k\phi_{\mathrm{in}}(c_k)\ge n(F_P-t/2)$, and call a pair $(c,w)$ \emph{good} if $\mu(c,w)\ge n(F_P-t)$ and $\mu(w,c)\ge n(F_P-t)$. Put $\varepsilon:=e^{-nt^2/(64B^2)}$. By Lemma~\ref{lem:chernoff} with $A=2B$ and $a=nt/2$, a $P^n$-random word is atypical with probability at most $2\varepsilon$. For a fixed typical $c$, the costs $\mu(c,W')$ and $\mu(W',c)$ of a $P^n$-random word $W'$ have means at least $n(F_P-t/2)$, so the same bound shows that $(c,W')$ fails to be good with probability at most $2\varepsilon$. Choose typical words one at a time, each good with all previous ones. After $m<M$ choices, the excluded mass is at most $2\varepsilon+2m\varepsilon\le 2(M+1)\varepsilon<1$, so a next word exists. It differs from the previous ones because $\mu(c,c)=0<n(F_P-t)$.
+\end{IEEEproof}
+
+\begin{lemma}[Pairwise-threshold decoder]
+\label{lem:decoder}
+Let $W$ be strictly positive, $B\ge 1$ with $|\ell_{s,t}|\le B$, $n\ge 1$, and let $x_1,\dots,x_M\in\cX^n$ satisfy $\mu(x_i,x_j)\ge nG$ for all $i\ne j$. If $0<\eta\le 4B$ and $\eta<G$, there is a decoder $g$ with
+\begin{equation}
+  \Ptot\le M\exp\Bigl(-\frac{n\eta^2}{16B^2}\Bigr),\qquad
+  \Pund\le M\exp\bigl(-n(G-\eta)\bigr).
+\end{equation}
 \end{lemma}
 
 \begin{IEEEproof}
-Induct on $n$. At $n = 0$, $f$ is constant and $\mathrm{Var} = 0$. For $n + 1$, condition on $Z_1 \sim \mathrm{Bern}(p)$ via the law of total variance: $\mathrm{Var}(f(Z)) = (1 - p)\mathrm{Var}(f_0) + p\,\mathrm{Var}(f_1) + p(1 - p)(\E[f_1] - \E[f_0])^2$, where $f_b(z') := f(b, z')$. By the induction hypothesis, both conditional variances are at most $n$, while $|f_1(z') - f_0(z')| \le 1$ implies $|\E[f_1] - \E[f_0]| \le 1$ and $p(1 - p) \le 1/4 \le 1$, giving $\mathrm{Var}(f(Z)) \le n + 1$.
+Say that $j$ is \emph{accepted} at $y$ if $\Lambda_{x_j,x_i}(y)\ge\mu(x_j,x_i)-\eta n$ for every $i\ne j$. Two distinct messages $i,j$ cannot both be accepted. Otherwise $\Lambda_{x_j,x_i}(y)\ge n(G-\eta)>0$ and $\Lambda_{x_i,x_j}(y)\ge n(G-\eta)>0$, contradicting $\Lambda_{x_i,x_j}=-\Lambda_{x_j,x_i}$. Let $g(y)$ be the accepted message if there is one, and $\bot$ otherwise. Under $P_j$, the message $j$ fails the test against $i$ only if the centered sum $\mu(x_j,x_i)-\Lambda_{x_j,x_i}(Y)$ exceeds $\eta n$. By Lemma~\ref{lem:chernoff} with $A=2B$ and $a=\eta n\le 4Bn$, this has probability at most $e^{-n\eta^2/(16B^2)}$; a union bound over $i$ gives the total-error bound. Under $P_i$, decoding to $j\ne i$ requires $\Lambda_{x_j,x_i}\ge\mu(x_j,x_i)-\eta n\ge n(G-\eta)$, which by Lemma~\ref{lem:com}(1) has probability at most $e^{-n(G-\eta)}$; a union bound over $j$ finishes the proof.
 \end{IEEEproof}
 
-In particular, both a single score $X_S$ and the maximum score $Y = \max_i X_{S_i}$ change by at most $1$ when a single coordinate of $z$ is flipped, so both have variance at most $n$.
+\begin{theorem}[Achievability]
+\label{thm:ach}
+Let $W$ be strictly positive and $B\ge 1$ with $|\ell_{s,t}|\le B$. For every $R>0$ with $\rho=R\ln 2\le 1/4$,
+\begin{equation}
+  \ln 2\cdot\Eu(W,R)\;\ge\;F_W-(1+24B)\sqrt{\rho}-\rho .
+  \label{eq:ach}
+\end{equation}
+\end{theorem}
 
-\section{Plotkin Competitor Extraction, Converse, and Main Theorem}
+\begin{IEEEproof}
+Let $s:=\sqrt\rho\le 1/2$ and pick $P$ with $F_P>F_W-s$. Put $t:=16Bs\le 8B$, $\eta:=8Bs\le 4B$, and $E:=(F_P-t-\eta-\rho)/\ln 2$. If $E\le 0$, then~\eqref{eq:ach} holds because $\Eu\ge 0$. Otherwise $F_P-t-\eta>\rho>0$, so $t<F_P$ and $\eta<F_P-t$. Let $M_n=\lceil 2^{nR}\rceil$, so that $e^{n\rho}\le M_n\le 2e^{n\rho}$. Since $t^2/(64B^2)=\eta^2/(16B^2)=4\rho$, for all large $n$ Proposition~\ref{prop:codebook} supplies a codebook with all pairwise costs at least $n(F_P-t)$. Lemma~\ref{lem:decoder} with $G=F_P-t$ then gives
+\begin{equation}
+  \Ptot\le 2e^{-3n\rho}\to 0,\qquad
+  \Pund\le 2e^{-n(F_P-t-\eta-\rho)}=2\cdot 2^{-nE}.
+\end{equation}
+Hence $E$ is achievable, and $\ln 2\cdot\Eu(W,R)\ge F_P-24Bs-\rho>F_W-(1+24B)s-\rho$.
+\end{IEEEproof}
+
+\begin{remark}
+Theorem~\ref{thm:ach} gives $\Delta_W(R)=O(\sqrt R)$ with a crude constant. For the BSC, Telatar's achievable bound gives the better constant in~\eqref{eq:sharp-window}. We do not claim that the order $O(\sqrt R)$ of the achievability half is new: it plausibly follows from Telatar's positive-rate construction~\cite[Sec.~4.4]{Telatar92} for general DMCs. We include a self-contained proof so that Theorem~\ref{thm:main} rests on a single, formally verified argument.
+\end{remark}
+
+\section{Converse}
 \label{sec:converse}
 
-\begin{lemma}[Plotkin Short-Competitor Extraction]
-\label{lem:packing}
-Let $n \ge 1$, $\kappa \in (0, 1/4]$, and let $x : s \to \mathcal{W}_n$ be a set of codewords with $|s| \ge 4 + 1/\kappa$ satisfying $\dH(x_i, x_j) \ge n(1/2 - \kappa)$ for all distinct $i, j \in s$. Then there exists a subset $s' \subseteq s$ with $|s'| \ge |s|/2$ such that every $i \in s'$ has at least $|s|/4$ competitors $j \in s \setminus \{i\}$ with $\dH(x_i, x_j) \le n(1/2 + 3\kappa)$.
+\subsection{Combinatorics of Divergence Costs}
+
+\begin{lemma}[Quadratic-form Plotkin bound]
+\label{lem:plotkin}
+Let $D:\cX\times\cX\to\R$ and $F\in\R$ satisfy $\sum_{x,x'}P(x)P(x')D(x,x')\le F$ for every probability vector $P$ on $\cX$. Then for every nonempty finite family of words $(w_i)_{i\in s}$ in $\cX^n$,
+\begin{equation}
+  \sum_{i\in s}\sum_{j\in s}\sum_{k=1}^nD(w_{ik},w_{jk})\;\le\;n\,|s|^2F .
+\end{equation}
 \end{lemma}
 
 \begin{IEEEproof}
-For each coordinate $k \in [n]$, if $a_k$ codewords in $s$ have bit $1$ at coordinate $k$, the number of ordered pairs differing at coordinate $k$ is $2 a_k (|s| - a_k) \le |s|^2 / 2$; summing over $k \in [n]$ gives Plotkin's inequality $\sum_{i, j \in s} \dH(x_i, x_j) \le n |s|^2 / 2$. Subtracting $n(1/2 - \kappa)$ from each of the $|s|(|s| - 1)$ off-diagonal pairs (where every shifted entry $\Delta_{ij} := \dH(x_i, x_j) - n(1/2 - \kappa)$ is nonnegative) gives
-\begin{equation}
-  \sum_{i \in s} \sum_{j \in s \setminus \{i\}} \Delta_{ij}
-  \;\le\; \frac{n |s|^2}{2} - n\left(\frac{1}{2} - \kappa\right)|s|(|s| - 1)
-  \;\le\; n |s|\!\left(\frac{1}{2} + \kappa |s|\right).
-\end{equation}
-By Markov's inequality, the set $s'$ of rows $i \in s$ with row sum $\sum_{j \neq i} \Delta_{ij} \le n(1 + 2\kappa |s|)$ satisfies $|s'| \ge |s|/2$. For any $i \in s'$, each competitor $j \in s \setminus \{i\}$ with $\dH(x_i, x_j) > n(1/2 + 3\kappa)$ contributes $\Delta_{ij} > 4\kappa n$, so the number of such far competitors is strictly less than $\frac{n(1 + 2\kappa |s|)}{4\kappa n} = \frac{|s|}{2} + \frac{1}{4\kappa}$. Removing the diagonal and far competitors leaves at least $|s| - 1 - \bigl(\frac{|s|}{2} + \frac{1}{4\kappa}\bigr) = \frac{|s|}{2} - 1 - \frac{1}{4\kappa} \ge \frac{|s|}{4}$ short competitors (since $|s| \ge 4 + 1/\kappa$).
+For each coordinate $k$, let $P_k$ be the empirical distribution of $(w_{ik})_{i\in s}$. Then $\sum_{i,j}D(w_{ik},w_{jk})=|s|^2\sum_{x,x'}P_k(x)P_k(x')D(x,x')\le|s|^2F$. Sum over $k$.
 \end{IEEEproof}
 
-Define for $p \in (0, 1/2)$ and $\lambda \in (0, 1]$ the gain and threshold (in nats):
-\begin{equation}
-  g(p, \lambda) \;:=\; \frac{p(1 - p)\,\lambda}{128},
-  \qquad
-  \theta(p, \lambda) \;:=\; L_e\!\left(\frac{1 - 2p}{2} - \frac{g(p, \lambda)}{6}\right).
-  \label{eq:gain-thresh}
-\end{equation}
+With $D(x,x')=\Dv{x}{x'}$ and $F=F_W$, Lemma~\ref{lem:plotkin} says that the average divergence cost over all ordered pairs of any codebook is at most $nF_W$. For the BSC this is Plotkin's averaging bound on Hamming distances.
 
-\begin{theorem}[Noise-Side Likelihood-Ratio Converse]
-\label{thm:converse}
-Let $p \in (0, 1/2)$, $\lambda \in (0, 1]$, $g := g(p, \lambda)$, $\theta := \theta(p, \lambda)$, and $\kappa := \frac{g}{3(1 - 2p)} \le 1/4$.
-\begin{enumerate}
-\item \textbf{Finite-blocklength converse:} For any $n \ge 1$ and $M \in \N$ obeying $4 + 1/\kappa \le M/2$, $2 e^{\lambda^2 n} \le M/8$, and $n / (g n / 12)^2 \le 1/4$, every $(n, M)$ erasure code $(\mathrm{enc}, \mathrm{dec})$ satisfying $P_{\mathrm{tot}}(\mathrm{enc}, \mathrm{dec}) \le 1/4$ obeys
-  \begin{equation}
-    P_{\mathrm{und}}(\mathrm{enc}, \mathrm{dec}) \;\ge\; \frac{1}{8}\, e^{-n \theta}.
-    \label{eq:finite-converse}
-  \end{equation}
-\item \textbf{Asymptotic converse:} If additionally $\lambda^2 < R \ln 2$ and $\theta \ge 0$, then
-  \begin{equation}
-    \Eu(\BSC_p, R) \;\le\; \frac{\theta}{\ln 2}
-    \;=\; \frac{J}{2} - \frac{L_e}{\ln 2}\cdot \frac{p(1 - p)\,\lambda}{768}.
-    \label{eq:asymp-converse}
-  \end{equation}
-\end{enumerate}
+\begin{lemma}[Many near competitors]
+\label{lem:near}
+Let $D$ and $F\ge 0$ be as in Lemma~\ref{lem:plotkin} with, in addition, $D(x,x)=0$ for all $x$, and let $n\ge 1$ and $\kappa>0$. Let $(w_i)_{i\in s}$ be a finite family of words with $\sum_kD(w_{ik},w_{jk})\ge n(F-\kappa)$ for all distinct $i,j\in s$. Then there is $\mathcal G\subseteq s$ with $|\mathcal G|\ge|s|/2$ such that every $i\in\mathcal G$ has at least
+\begin{equation}
+  \frac{|s|}{2}-1-\frac{F}{2\kappa}
+\end{equation}
+indices $j\in s\setminus\{i\}$ with $\sum_kD(w_{ik},w_{jk})<n(F+3\kappa)$.
+\end{lemma}
+
+\begin{IEEEproof}
+Write $\mu_{ij}=\sum_kD(w_{ik},w_{jk})$ and $r_i=\sum_{j\ne i}(\mu_{ij}-n(F-\kappa))\ge 0$. By Lemma~\ref{lem:plotkin} and $\mu_{ii}=0$,
+\begin{equation}
+  \sum_ir_i\le n|s|^2F-n(F-\kappa)|s|(|s|-1)\le|s|\bigl(nF+n\kappa|s|\bigr).
+\end{equation}
+By Markov's inequality, at least half of the indices satisfy $r_i\le 2(nF+n\kappa|s|)$. For such $i$, each $j$ with $\mu_{ij}\ge n(F+3\kappa)$ contributes at least $4n\kappa$ to $r_i$, so there are at most $\frac{F}{2\kappa}+\frac{|s|}{2}$ of them. The remaining $j\ne i$ number at least $|s|-1-\frac{|s|}{2}-\frac{F}{2\kappa}$.
+\end{IEEEproof}
+
+\begin{lemma}[Positivity]
+\label{lem:Fpos}
+If $W$ is strictly positive and $W_a\ne W_b$, then $F_W>0$.
+\end{lemma}
+
+\begin{IEEEproof}
+Take $P$ uniform on $\{a,b\}$: $F_P=\frac14(\Dv{a}{b}+\Dv{b}{a})>0$, because the divergence between distinct distributions is positive.
+\end{IEEEproof}
+
+\subsection{Noise Scores}
+
+\begin{lemma}[Increment energy]
+\label{lem:var}
+Let $W$ be strictly positive. There is $v>0$ such that for all $a,s,s'\in\cX$ and $c\in\R$,
+\begin{equation}
+  v\,\Dv{s}{s'}\;\le\;\sum_yW(y\mid a)\bigl(c-\ell_{s,s'}(y)\bigr)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+The right side is at least the variance of $\ell_{s,s'}$ under $W_a$. If $\Dv{s}{s'}>0$, then $\ell_{s,s'}$ is not constant, because a constant log-ratio forces $W_s=W_{s'}$. As $W_a$ has full support, this variance is then positive. Let $v$ be the minimum, over the finitely many triples $(a,s,s')$ with $\Dv{s}{s'}>0$, of the variance divided by $\Dv{s}{s'}$; if there are no such triples, let $v=1$. Triples with $\Dv{s}{s'}\le 0$ satisfy the inequality trivially.
+\end{IEEEproof}
+
+For a codeword pair, define the centered noise score of competitor $x_i$ under the true word $x_j$:
+\begin{equation}
+  V^{(j)}_i(y):=\sum_{k=1}^n\bigl(\Dv{x_{jk}}{x_{ik}}-\ell_{x_{jk},x_{ik}}(y_k)\bigr)=\mu(x_j,x_i)-\Lambda_{x_j,x_i}(y).
+\end{equation}
+Under $P_j$ its summands are independent, centered, and bounded by $2B$. For two competitors $i,i'$, the difference of their $k$-th summands equals a constant plus $\ell_{x_{ik},x_{i'k}}(y_k)$. Therefore, by Lemma~\ref{lem:var}, the increment energy of $(V^{(j)}_i,V^{(j)}_{i'})$ under $P_j$ is at least $v\,\mu(x_i,x_{i'})$.
+
+\begin{lemma}[A close competitor]
+\label{lem:close}
+Let $B\ge 1$ bound $|\ell_{s,t}|$, $n\ge 1$, $0<\kappa\le 8B$, and $F\in\R$. If two codewords satisfy $\mu(x_j,x_i)\le n(F-\kappa)$, then
+\begin{equation}
+  P_j\Bigl(\exists\,i'\ne j:\ \Lambda_{x_j,x_{i'}}(Y)\le n\bigl(F-\tfrac{\kappa}{2}\bigr)\Bigr)\;\ge\;1-\exp\Bigl(-\frac{n\kappa^2}{64B^2}\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+If $\Lambda_{x_j,x_i}>n(F-\kappa/2)$, then $V^{(j)}_i=\mu(x_j,x_i)-\Lambda_{x_j,x_i}<-n\kappa/2$. Apply the lower-tail bound of Lemma~\ref{lem:chernoff} with $A=2B$ and $a=n\kappa/2\le 4Bn$.
+\end{IEEEproof}
+
+\begin{lemma}[Many far-apart near competitors]
+\label{lem:far}
+Let $W$ be strictly positive, $B\ge 1$ bound $|\ell_{s,t}|$, and let $v$ be as in Lemma~\ref{lem:var}. Let $n\ge 1$, $F>0$, $\lambda,\theta>0$, $0<\kappa\le F/2$, and
+\begin{equation}
+  c_1:=\min\Bigl\{\frac{\theta}{2},\ \frac{\lambda e^{-12\lambda B}vF}{16}\Bigr\},\qquad 7\kappa\le c_1 .
+\end{equation}
+Let $j$ be a message and $\mathcal N$ a set of messages not containing $j$, with $|\mathcal N|\ge 2e^{\lambda\theta n}$, such that
+$\mu(x_i,x_{i'})\ge n(F-\kappa)$ for distinct $i,i'\in\mathcal N$ and $\mu(x_j,x_i)<n(F+3\kappa)$ for $i\in\mathcal N$. Then
+\begin{equation}
+  P_j\Bigl(\exists\,i\ne j:\ \Lambda_{x_j,x_i}(Y)\le n\bigl(F-\tfrac{\kappa}{2}\bigr)\Bigr)\;\ge\;\frac{c_1}{4B}.
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Apply Theorem~\ref{thm:minoration} under $P_j$ to the scores $V^{(j)}_i$, $i\in\mathcal N$, with $A=2B$, $t=\theta n$, and $\delta=vF/2$. Separation holds because the increment energy is at least $v\mu(x_i,x_{i'})\ge vn(F-\kappa)\ge vnF/2$. Hence $\E_j\max_{i\in\mathcal N}V^{(j)}_i\ge c_1n$. Since $\max_iV^{(j)}_i\le 2Bn$, a reverse Markov inequality gives $P_j\bigl(\max_iV^{(j)}_i\ge c_1n/2\bigr)\ge\frac{c_1n/2}{2Bn}=\frac{c_1}{4B}$. On this event the maximizing $i$ satisfies
+\begin{equation}
+  \Lambda_{x_j,x_i}=\mu(x_j,x_i)-V^{(j)}_i<n(F+3\kappa)-\frac{c_1n}{2}\le n\Bigl(F+3\kappa-\frac{7\kappa}{2}\Bigr)=n\Bigl(F-\frac{\kappa}{2}\Bigr).
+\end{equation}
+\end{IEEEproof}
+
+\subsection{Finite-Blocklength and Asymptotic Converses}
+
+\begin{theorem}[Finite-blocklength converse]
+\label{thm:finite}
+Let $W$ be strictly positive with $F_W>0$, let $B\ge 1$ bound $|\ell_{s,t}|$, and let $v$ be as in Lemma~\ref{lem:var}. Let $n,M\ge 1$, $\lambda,\theta>0$, and $0<\kappa\le F_W/2$, and put
+\begin{equation}
+  c_1:=\min\Bigl\{\frac{\theta}{2},\ \frac{\lambda e^{-12\lambda B}vF_W}{16}\Bigr\},\qquad p_0:=\frac{c_1}{4B}.
+\end{equation}
+Assume $7\kappa\le c_1$, $p_0\le 1/2$, $e^{-n\kappa^2/(64B^2)}\le 1/2$, and
+\begin{equation}
+  2e^{\lambda\theta n}\le\frac M4-1-\frac{F_W}{2\kappa}.
+  \label{eq:card}
+\end{equation}
+Then every $(n,M)$ erasure code with $\Ptot\le p_0/2$ satisfies
+\begin{equation}
+  \Pund\;\ge\;\frac{p_0}{8}\exp\Bigl(-n\Bigl(F_W-\frac{\kappa}{2}\Bigr)\Bigr).
+  \label{eq:finite}
+\end{equation}
 \end{theorem}
 
 \begin{IEEEproof}
-\emph{Part (1).} Call a message $j \in [M]$ \emph{near-neighbor covered} if there exists $i \neq j$ with $\dH(\mathrm{enc}(j), \mathrm{enc}(i)) < n(1/2 - \kappa)$, and let $S_{\mathrm{near}}$ be the set of such messages. We show that in both cases below there exists a subset $G \subseteq [M]$ of size $|G| \ge M/4$ such that for every $j \in G$, the noise event
-\begin{equation}
-  \mathcal{A}_j \;:=\; \Bigl\{ z \in \mathcal{W}_n : \exists i \neq j,\; L_e\bigl[(1 - 2p)\,\dH(\mathrm{enc}(j), \mathrm{enc}(i)) - 2 X_{S(\mathrm{enc}(j), \mathrm{enc}(i))}(z)\bigr] \le n\theta \Bigr\}
-\end{equation}
-has probability $\Prob(\mathcal{A}_j) \ge 3/4$:
-\begin{itemize}
-\item \textbf{Case 1 ($|S_{\mathrm{near}}| \ge M/2$):} Take $G := S_{\mathrm{near}}$. For each $j \in G$, pick a neighbor $i \neq j$ with $\dH(\mathrm{enc}(j), \mathrm{enc}(i)) < n(1/2 - \kappa)$. Since $X_{S(\mathrm{enc}(j), \mathrm{enc}(i))}$ has mean $0$ and variance at most $n$ (Lemma~\ref{lem:variance}), Chebyshev's inequality gives $X_{S(\mathrm{enc}(j), \mathrm{enc}(i))}(Z) \ge -gn/12$ with probability at least $1 - n/(gn/12)^2 \ge 3/4$. On that event,
-  \begin{align}
-    (1 - 2p)\,\dH(\mathrm{enc}(j), \mathrm{enc}(i)) - 2 X_{S(\mathrm{enc}(j), \mathrm{enc}(i))}(Z)
-    &\;\le\; (1 - 2p)n\!\left(\frac{1}{2} - \kappa\right) + \frac{gn}{6} \nonumber \\
-    &\;=\; n\!\left(\frac{1 - 2p}{2} - \frac{g}{6}\right),
-  \end{align}
-  since $(1 - 2p)\kappa = g/3$. Multiplying by $L_e$ yields $\Prob(\mathcal{A}_j) \ge 3/4$.
-\item \textbf{Case 2 ($|S_{\mathrm{near}}| < M/2$):} Let $s := [M] \setminus S_{\mathrm{near}}$, so $|s| \ge M/2 \ge 4 + 1/\kappa$ and every distinct pair in $s$ has distance at least $n(1/2 - \kappa) \ge n/4$. By Lemma~\ref{lem:packing}, there exists $G \subseteq s$ with $|G| \ge |s|/2 \ge M/4$ such that every $j \in G$ has a set $C_j \subseteq s \setminus \{j\}$ of $|C_j| \ge |s|/4 \ge M/8 \ge 2 e^{\lambda^2 n}$ short competitors at distance $\le n(1/2 + 3\kappa)$. Because the difference masks $\{S(\mathrm{enc}(j), \mathrm{enc}(i)) : i \in C_j\}$ have pairwise symmetric-difference distance equal to $\dH(\mathrm{enc}(i), \mathrm{enc}(i')) \ge n/4$, Theorem~\ref{thm:minoration} guarantees $\E[Y_j(Z)] \ge 2 gn$, where $Y_j := \max_{i \in C_j} X_{S(\mathrm{enc}(j), \mathrm{enc}(i))}$. By Lemma~\ref{lem:variance}, $\mathrm{Var}(Y_j(Z)) \le n$, so Chebyshev's inequality gives $\Prob(Y_j(Z) \ge gn) \ge 1 - n/(gn)^2 \ge 1 - n/(gn/12)^2 \ge 3/4$. On $\{Y_j(Z) \ge gn\}$, the maximizing competitor $i \in C_j$ satisfies
-  \begin{align}
-    &(1 - 2p)\,\dH(\mathrm{enc}(j), \mathrm{enc}(i)) - 2 X_{S(\mathrm{enc}(j), \mathrm{enc}(i))}(Z) \nonumber \\
-    &\quad\le\; (1 - 2p)n\!\left(\frac{1}{2} + 3\kappa\right) - 2gn
-    \;=\; n\!\left(\frac{1 - 2p}{2} - g\right)
-    \;\le\; n\!\left(\frac{1 - 2p}{2} - \frac{g}{6}\right),
-  \end{align}
-  so again $\Prob(\mathcal{A}_j) \ge 3/4$.
-\end{itemize}
+By Lemma~\ref{lem:com}(2) with $T=n(F_W-\kappa/2)$, it suffices to find at least $M/4$ messages satisfying~\eqref{eq:good-rows}. Let $\mathcal G_0$ be the set of messages $j$ with $\mu(x_j,x_i)>n(F_W-\kappa)$ for all $i\ne j$.
 
-Now fix any $j \in G$. Because $P_{\mathrm{tot}}(\mathrm{enc}, \mathrm{dec}) \le 1/4$, the correct-decoding noise event $\mathcal{B}_j := \{z : \mathrm{dec}(\mathrm{enc}(j) \oplus z) = j\}$ satisfies $\Prob(\mathcal{B}_j) \ge 3/4$, hence $\Prob(\mathcal{A}_j \cap \mathcal{B}_j) \ge 1/2$. On $\mathcal{A}_j \cap \mathcal{B}_j$, the likelihood-ratio identity \eqref{eq:llr-identity} gives $\sum_{i \neq j} W_p^n(\mathrm{enc}(j) \oplus z \mid \mathrm{enc}(i)) \ge e^{-n\theta} W_p^n(\mathrm{enc}(j) \oplus z \mid \mathrm{enc}(j))$. Summing over $z \in \mathcal{A}_j \cap \mathcal{B}_j$ yields
-\begin{equation}
-  \sum_{i \neq j} W_p^n\bigl(\{y : \mathrm{dec}(y) = j\} \mid \mathrm{enc}(i)\bigr)
-  \;\ge\; e^{-n\theta}\,\Prob(\mathcal{A}_j \cap \mathcal{B}_j)
-  \;\ge\; \frac{1}{2}\, e^{-n\theta}.
-\end{equation}
-Summing over all $j \in G$ ($|G| \ge M/4$) and swapping the order of summation gives
-\begin{align}
-  \frac{M}{8}\, e^{-n\theta}
-  &\;\le\; \sum_{j=1}^{M} \sum_{i \neq j} W_p^n\bigl(\{y : \mathrm{dec}(y) = j\} \mid \mathrm{enc}(i)\bigr) \nonumber \\
-  &\;=\; \sum_{i=1}^{M} W_p^n\bigl(\{y : \mathrm{dec}(y) \in [M] \setminus \{i\}\} \mid \mathrm{enc}(i)\bigr)
-  \;\le\; M\, P_{\mathrm{und}}(\mathrm{enc}, \mathrm{dec}),
-\end{align}
-proving \eqref{eq:finite-converse}.
+\emph{Case $|\mathcal G_0|<M/2$.} More than $M/2$ messages have a competitor with $\mu(x_j,x_i)\le n(F_W-\kappa)$. One has $\kappa\le F_W/2\le 8B$, since $F_W\le B$ by $|\ell_{s,t}|\le B$. For each such $j$, Lemma~\ref{lem:close} gives~\eqref{eq:good-rows} with probability at least $1-e^{-n\kappa^2/(64B^2)}\ge\frac12\ge p_0$.
 
-\emph{Part (2).} Because $M_n = \lceil 2^{nR} \rceil \ge e^{n R \ln 2}$ and $R \ln 2 > \lambda^2$, all three finite-blocklength side conditions of Part~(1) hold for all sufficiently large $n$. Taking an arbitrary achievable exponent $E$ with tolerance $\varepsilon := \min(1/4, (E - \theta/\ln 2)/2)$ yields an immediate contradiction if $E > \theta/\ln 2$, establishing \eqref{eq:asymp-converse}.
+\emph{Case $|\mathcal G_0|\ge M/2$.} Lemma~\ref{lem:near}, applied to $s=\mathcal G_0$ with $D(x,x')=\Dv{x}{x'}$ and $F=F_W$, yields a set $\mathcal G\subseteq\mathcal G_0$ with $|\mathcal G|\ge M/4$. Every $j\in\mathcal G$ has a set $\mathcal N_j\subseteq\mathcal G_0\setminus\{j\}$ of at least $M/4-1-F_W/(2\kappa)\ge 2e^{\lambda\theta n}$ competitors with $\mu(x_j,x_i)<n(F_W+3\kappa)$, by~\eqref{eq:card}. Pairs in $\mathcal N_j\subseteq\mathcal G_0$ satisfy $\mu(x_i,x_{i'})>n(F_W-\kappa)$. Lemma~\ref{lem:far} with $F=F_W$ gives~\eqref{eq:good-rows} with probability at least $c_1/(4B)=p_0$.
 \end{IEEEproof}
 
-\begin{theorem}[Exact Zero-Rate Square-Root Scaling on $\BSC_p$]
-\label{thm:main}
-For every $p \in (0, 1/2)$, with the explicit positive constants $c_p, C_p > 0$ defined in \eqref{eq:explicit-consts}, there exists $R_0(p) > 0$ such that for every rate $0 < R \le R_0(p)$,
+\begin{theorem}[Asymptotic converse]
+\label{thm:asym}
+Let $W$, $B$, $v$, $\lambda$, $\theta$, $\kappa$, $c_1$, and $p_0$ be as in Theorem~\ref{thm:finite}, with $7\kappa\le c_1$ and $p_0\le 1/2$, and let $R>0$ satisfy $\lambda\theta\le\rho/4$, where $\rho=R\ln 2$. Then
 \begin{equation}
-  c_p \sqrt{R} \;\le\; \frac{J}{2} - \Eu(\BSC_p, R) \;\le\; C_p \sqrt{R}.
-  \label{eq:main-scaling}
+  \ln 2\cdot\Eu(W,R)\;\le\;F_W-\frac{\kappa}{2}.
 \end{equation}
 \end{theorem}
 
 \begin{IEEEproof}
-Set $q := \sqrt{\ln 2}$, $q' := \sqrt{(\ln 2)/2}$, $u := \min\bigl(1/(4q),\, (1/2 - p)/(4q)\bigr) > 0$, and $R_0(p) := \min(1, u^2) > 0$. Fix any rate $R \in (0, R_0(p)]$ and put $s := \sqrt{R} \in (0, \min(1, u)]$. Define $v := q s = \sqrt{R \ln 2} \in (0, \min(1/4, (1/2 - p)/4)]$, $d := 1/2 - v \in [1/4, 1/2)$, $a := p + 2v \in (p, 1/2)$, and $\lambda := q' s = \sqrt{(R \ln 2)/2} \in (0, 1]$.
-
-\emph{Converse (left inequality).} We have $\lambda^2 = \frac{1}{2} R \ln 2 < R \ln 2$. Moreover, $g(p, \lambda) = p(1 - p)\lambda / 128 \le \lambda \le v \le (1 - 2p)/8 < (1 - 2p)/4$, so $\kappa = g/(3(1 - 2p)) \le 1/12 < 1/4$ and $\theta(p, \lambda) \ge 0$. Applying Theorem~\ref{thm:converse}(2) directly yields
-\begin{equation}
-  \frac{J}{2} - \Eu(\BSC_p, R)
-  \;\ge\; \frac{L_e}{\ln 2}\cdot \frac{p(1 - p)\,\lambda}{768}
-  \;=\; c_p \sqrt{R}.
-\end{equation}
-
-\emph{Achievability (right inequality).} By Lemma~\ref{lem:kl-aux}(1) in Appendix~\ref{app:kl}, $(1 - h_2(d))\ln 2 \ge 2(d - 1/2)^2 = 2 v^2 = 2 R \ln 2 \ge R \ln 2$, so $R \le 1 - h_2(d)$. By Pinsker's inequality (Lemma~\ref{lem:kl-aux}(2)), $\De(a \| p) \ge 2(a - p)^2 = 8 v^2 = 8 R \ln 2$; since $d \ge 1/4$, we obtain $d\,\De(a \| p) \ge 2 R \ln 2 > R \ln 2$. Theorem~\ref{thm:achievability} therefore applies and gives
-\begin{equation}
-  \Eu(\BSC_p, R) \;\ge\; \frac{d\,\De(a \| 1 - p)}{\ln 2} - R.
-\end{equation}
-Using the exact KL identity $\De(a \| 1 - p) = \De(a \| p) + (1 - 2a) L_e \ge (1 - 2a) L_e$ (Lemma~\ref{lem:kl-aux}(2)), together with
-\begin{equation}
-  \frac{1 - 2p}{2} - d(1 - 2a)
-  \;=\; \frac{1 - 2p}{2} - \left(\frac{1}{2} - v\right)(1 - 2p - 4v)
-  \;=\; (3 - 2p) v - 4 v^2 \;\le\; (3 - 2p) v
-\end{equation}
-and $R \le \sqrt{R}$ (since $R \le 1$), we obtain
-\begin{equation}
-  \frac{J}{2} - \Eu(\BSC_p, R)
-  \;\le\; \frac{L_e}{\ln 2}\bigl((3 - 2p) v\bigr) + R
-  \;\le\; \left(1 + \frac{L_e}{\ln 2}(3 - 2p)\sqrt{\ln 2}\right)\!\sqrt{R}
-  \;=\; C_p \sqrt{R}.
-\end{equation}
+If no exponent is achievable, $\Eu(W,R)=0\le(F_W-\kappa/2)/\ln 2$. Otherwise suppose that some achievable $E$ exceeds $u:=(F_W-\kappa/2)/\ln 2$, and let $\varepsilon:=\min\{p_0/2,(E-u)/2\}$. For all large $n$, a code with $M_n=\lceil 2^{nR}\rceil\ge e^{n\rho}$ messages has $\Ptot\le\varepsilon\le p_0/2$ and $\Pund\le 2^{-n(E-\varepsilon)}$. The side conditions of Theorem~\ref{thm:finite} hold for all large $n$: since $\lambda\theta\le\rho/4$, the left side of~\eqref{eq:card} grows at most like $e^{n\rho/4}$ while $M_n\ge e^{n\rho}$, and $e^{-n\kappa^2/(64B^2)}\to 0$. Hence $\frac{p_0}{8}e^{-n(F_W-\kappa/2)}\le 2^{-n(E-\varepsilon)}=e^{-n(E-\varepsilon)\ln 2}$ for all large $n$. This is impossible, because $(E-\varepsilon)\ln 2\ge\frac{E+u}{2}\ln 2>u\ln 2=F_W-\kappa/2$.
 \end{IEEEproof}
 
-\section{Conclusion and Open Problems}
-\label{sec:conclusion}
+\subsection{Proof of Theorem~\ref{thm:main}}
 
-Theorem~\ref{thm:main} establishes that the undetected-error exponent of $\BSC_p$ approaches Telatar's zero-rate limit $J/2$ at the exact order $\Theta_p(\sqrt{R})$, resolving the logarithmic gap left by classical linear-programming and spherical-packing distance converses. The proof highlights a general principle for low-rate error exponents: even when all pairwise code distances sit near the Plotkin ceiling $n/2$, exponential-weights tilting on the channel noise extracts an $\Omega(\sqrt{R}\, n)$ collective fluctuation from any large competitor set.
+Fix $B\ge 1$ with $|\ell_{s,t}|\le B$ and $v$ from Lemma~\ref{lem:var}; by Lemma~\ref{lem:Fpos}, $F:=F_W>0$. Let $s_0:=\min\{1/2,1/(12B),14F\}$ and $R_0:=s_0^2/\ln 2$. Fix $R\in(0,R_0]$, so that $s:=\sqrt{\rho}\le s_0$, where $\rho=R\ln 2$.
 
-Two natural open questions follow directly:
+\emph{Converse.} Take $\lambda=\theta=s/2$, so that $\lambda\theta=\rho/4$. Since $12\lambda B=6sB\le 1/2$, we have $e^{-12\lambda B}\ge e^{-1/2}\ge 1/2$, hence
+\begin{equation}
+  c_1=\min\Bigl\{\frac s4,\ \frac{s\,e^{-12\lambda B}vF}{32}\Bigr\}\;\ge\;s\,c_2,\qquad c_2:=\min\Bigl\{\frac14,\ \frac{vF}{64}\Bigr\}.
+\end{equation}
+Let $\kappa:=c_1/7$. Then $\kappa\le s/28\le F/2$ because $s\le 14F$, and $p_0=c_1/(4B)\le s/(16B)\le 1/2$. Theorem~\ref{thm:asym} gives $F-\ln 2\cdot\Eu(W,R)\ge\kappa/2=c_1/14\ge s\,c_2/14$. Dividing by $\ln 2$ and using $s=\sqrt{R}\sqrt{\ln 2}$ yields the left inequality in~\eqref{eq:main} with $c=c_2/(14\sqrt{\ln 2})$.
+
+\emph{Achievability.} Since $\rho\le s_0^2\le 1/4$, Theorem~\ref{thm:ach} gives $F-\ln 2\cdot\Eu(W,R)\le(1+24B)s+\rho\le(2+24B)s$, because $\rho=s^2\le s$. Dividing by $\ln 2$ yields the right inequality with $C=(2+24B)/\sqrt{\ln 2}$.\hfill$\IEEEQED$
+
+\section{Discussion and Open Problems}
+\label{sec:discussion}
+
+\subsection{What Determines the Constant}
+
+Theorem~\ref{thm:main} settles the order of the zero-rate deficit but not its constant. The constants~\eqref{eq:consts} are crude for three reasons. The minoration of Theorem~\ref{thm:minoration} loses absolute factors and the factor $e^{-6\lambda A}$. The variance constant $v$ of Lemma~\ref{lem:var} is a worst case over input triples. The case split of Theorem~\ref{thm:finite} keeps only a fixed fraction $M/4$ of the messages. For the BSC, Remark~\ref{rem:sharp-bsc} shows how much is lost. A Gaussian comparison replaces the minoration and gives a lower constant within the factor $1/(2\sqrt{p(1-p)})$ of Telatar's achievable constant. The comparison requires the Sudakov--Fernique inequality, which we have not formalized.
+
+\begin{remark}[The exact BSC constant and Gilbert--Varshamov-type questions; heuristic]
+\label{rem:gv}
+The upper constant $L\sqrt{\ln 2/2}$ in~\eqref{eq:sharp-window} is the value of random coding. There, the drift $(1-2p)\,\delta$ coming from the distance and the noise fluctuation combine in quadrature, and $(1-2p)^2+4p(1-p)=1$. Suppose that a family of codes beat it, achieving a deficit constant below $(1-2p)L\sqrt{\ln 2/2}$. Discarding atypical messages would then plausibly yield binary codes of rate $\rho$ and relative minimum distance $\frac12-x$ with $\rho\ge(1+c)\,2x^2$ for some $c>0$, along a sequence $\rho\to 0$. Such codes would beat the Gilbert--Varshamov bound near relative distance $1/2$ by a constant factor. Their existence is neither known nor ruled out, since the first linear-programming bound allows rates of order $x^2\log(1/x)$~\cite{MRRW77}. Thus, for $p<(2-\sqrt2)/4$, where $2\sqrt{p(1-p)}<1-2p$, closing the window~\eqref{eq:sharp-window} from above appears to be as hard as a Gilbert--Varshamov-type question near distance $1/2$. This remark is a heuristic and is not formally verified.
+\end{remark}
+
+\subsection{Open Problems}
+
 \begin{enumerate}
-\item \emph{Sharp leading constant $\lim_{R \to 0^+} (J/2 - \Eu(\BSC_p, R)) / \sqrt{R}$:} Theorem~\ref{thm:main} pins down the exact $\sqrt{R}$ scaling with explicit constants $c_p < C_p$, where $c_p$ scales linearly in $p(1 - p)$ as $p \to 0^+$ (whereas Rademacher-thinning minoration~\cite{Talagrand21} yields a $\sqrt{p}$ prefactor). Determining the exact leading constant as a function of $p$ (and whether Gilbert--Varshamov random coding achieves it) remains open.
-\item \emph{General discrete memoryless channels:} Extending the exponential-weights noise-side minoration beyond symmetric binary channels to arbitrary asymmetric DMCs $W$ (where optimal zero-rate input distributions may be non-uniform and competitors may have asymmetric divergence profiles) is an attractive direction for future work.
+\item \emph{Exact constants.} Determine $\lim_{R\downarrow 0}\Delta_W(R)/\sqrt R$, if it exists, first for the BSC and then for general DMCs. A natural conjecture is that the random-coding constant is exact, at least for $p$ close to $1/2$. Remark~\ref{rem:gv} indicates the coding-theoretic difficulty for small $p$.
+\item \emph{Sharp general-DMC converse.} The Gaussian-comparison argument behind Remark~\ref{rem:sharp-bsc} appears to extend to label-valued noise, which would give a general-DMC lower constant in terms of the increment variances of $\ell_{s,s'}$ and the divergence costs. Making this rigorous, optimizing the constant, and comparing it with the random-coding value are open.
+\item \emph{Positive rates.} The method controls the deficit only to first order in $\sqrt R$. Whether noise-side minoration improves the list-genie converse~\cite{MoeiniDalaiGuillen26} at fixed positive rates, and in particular whether it can be combined with the auxiliary-channel construction there, is open.
 \end{enumerate}
 
-\appendix
+\subsection{Formal Verification}
 
-\section{Binary Divergence, Entropy, and Chernoff Bounds}
-\label{app:kl}
+Every numbered definition, lemma, proposition, theorem, and corollary in Sections~\ref{sec:prelim}--\ref{sec:converse} and Appendix~\ref{app:routine} has been formally verified in Lean~4~\cite{MouraUllrich21} with Mathlib~\cite{Mathlib20}, against the operational definitions of Section~\ref{sec:prelim}, using only the standard axioms. This includes the minoration of Theorem~\ref{thm:minoration}, the finite-blocklength converse, and Theorem~\ref{thm:main} with the constants~\eqref{eq:consts}. Remarks~\ref{rem:sharp-bsc} and~\ref{rem:gv} and Appendix~\ref{app:sharp} are not formally verified. The verification code is archived with the supplementary material at the repository listed on the first page.
 
-\begin{lemma}[Auxiliary Binary Divergence and Chernoff Bounds]
-\label{lem:kl-aux}
-For all $a, p, d \in (0, 1)$:
+\appendices
+
+\section{Routine Estimates}
+\label{app:routine}
+
+\begin{IEEEproof}[Proof of Lemma~\ref{lem:chernoff}]
+For $|u|\le 1$ we have $e^u\le 1+u+u^2$. Hence, for $0\le s$ with $sA\le 1$, centering gives $\E e^{sZ_k}\le 1+s^2\E Z_k^2\le 1+s^2A^2\le e^{s^2A^2}$. By independence and Markov's inequality, $Q(\sum_kZ_k\ge a)\le\exp(ns^2A^2-sa)$. The choice $s=a/(2nA^2)$ satisfies $sA\le 1$ because $a\le 2nA$, and it gives $\exp(-a^2/(4nA^2))$. The lower tail follows by applying this to $-Z_k$.
+\end{IEEEproof}
+
+\begin{lemma}[Tilt inequality]
+\label{lem:tilt}
+Let $\lambda\ge 0$ and $A\ge 0$.
 \begin{enumerate}
-\item $(1 - h_2(d))\ln 2 \ge 2(d - 1/2)^2$.
-\item $\De(a \| p) \ge 2(a - p)^2$ and $\De(a \| 1 - p) = \De(a \| p) + (1 - 2a)\ln\frac{1 - p}{p}$.
-\item If $0 < p < a < 1$, $S \subseteq [n]$, and $Z \sim \mathrm{Bern}(p)^n$, then
-  \begin{equation}
-    \Prob\!\left(\sum_{k \in S} Z_k \ge a|S|\right) \;\le\; \exp\bigl(-|S|\,\De(a \| p)\bigr).
-  \end{equation}
+\item If $|a|,|b|\le A$, then $(e^{\lambda a}-e^{\lambda b})(a-b)\ge\lambda e^{-\lambda A}(a-b)^2$.
+\item If $\pi$ is a probability vector on a finite set $\cI$ and $|f_i|\le A$ for all $i$, then~\eqref{eq:tilt} holds.
 \end{enumerate}
 \end{lemma}
 
 \begin{IEEEproof}
-For Part~(2), set $f(a) := \De(a \| p) - 2(a - p)^2$; then $f(p) = f'(p) = 0$ and $f''(a) = \frac{1}{a(1 - a)} - 4 = \frac{(1 - 2a)^2}{a(1 - a)} \ge 0$, proving Pinsker's inequality $\De(a \| p) \ge 2(a - p)^2$. Part~(1) is the specialization $p = 1/2$ since $\De(d \| 1/2) = (1 - h_2(d))\ln 2$. The change-of-measure identity holds by expanding $\De(a \| 1 - p) - \De(a \| p) = a\ln\frac{p}{1 - p} + (1 - a)\ln\frac{1 - p}{p} = (1 - 2a)\ln\frac{1 - p}{p}$. For Part~(3), apply Markov's inequality to $\exp\bigl(t \sum_{k \in S} Z_k\bigr)$ at the optimal tilt $t := \ln\frac{a(1 - p)}{p(1 - a)} > 0$:
-\begin{align}
-  \Prob\!\left(\sum_{k \in S} Z_k \ge a|S|\right)
-  &\;\le\; e^{-t a |S|}\bigl(1 - p + p e^t\bigr)^{|S|} \nonumber \\
-  &\;=\; \left(\left(\frac{p}{a}\right)^a \left(\frac{1 - p}{1 - a}\right)^{1 - a}\right)^{|S|}
-  \;=\; \exp\bigl(-|S|\,\De(a \| p)\bigr).
-\end{align}
+Part 1: assume $a\ge b$. Then $e^{\lambda a}-e^{\lambda b}\ge e^{\lambda b}\lambda(a-b)\ge e^{-\lambda A}\lambda(a-b)$, by $e^u\ge 1+u$ and $b\ge -A$. Part 2: let $Z:=\sum_j\pi_je^{\lambda f_j}\in[e^{-\lambda A},e^{\lambda A}]$. Then
+\begin{equation}
+  \sum_i\tilde\pi_if_i-\sum_i\pi_if_i=\frac1Z\sum_i\pi_i\bigl(e^{\lambda f_i}-Z\bigr)f_i
+  =\frac{1}{2Z}\sum_{i,j}\pi_i\pi_j\bigl(e^{\lambda f_i}-e^{\lambda f_j}\bigr)(f_i-f_j),
+\end{equation}
+and Part 1 together with $1/Z\ge e^{-\lambda A}$ gives~\eqref{eq:tilt}.
 \end{IEEEproof}
+
+\section{Sketch of Remark~\ref{rem:sharp-bsc} (Not Formally Verified)}
+\label{app:sharp}
+
+We outline the lower bound in~\eqref{eq:sharp-window}; the upper bound was derived in Section~\ref{sec:intro}. Throughout, $\rho=R\ln 2\to 0$, and terms $o(\sqrt\rho)$ are suppressed.
+
+\emph{Sharp minoration.} Let $\zeta_1,\dots,\zeta_n$ be independent centered random vectors in $\R^{\mathcal S}$, $\mathcal S$ finite, with $\|\zeta_k\|_\infty\le A$, and let $V_i=\sum_k\zeta_{k,s(i,k)}$ for a labelling $s$. Suppose $\E(V_i-V_{i'})^2\ge 2\nu$ for all $i\ne i'$ among $m$ indices. Smooth the maximum by $F_\beta=\beta^{-1}\ln\sum_ie^{\beta V_i}$, which lies within $\beta^{-1}\ln m$ of $\max_iV_i$. Its third derivatives along one block are $O(\beta^2A^3)$. A blockwise Lindeberg replacement~\cite{Chatterjee06} of each $\zeta_k$ by a Gaussian vector with the same covariance therefore changes $\E F_\beta$ by $O(\beta^2n)$. The Sudakov--Fernique inequality~\cite{Fernique75,Chatterjee05} then compares the resulting Gaussian process with $m$ independent $N(0,\nu)$ variables. This gives $\E\max_iV_i\ge\sqrt\nu\,\E\max_{i\le m}g_i-O(\beta^2n)-\beta^{-1}\ln m$. With $m=e^{n\rho-O(1)}$ and $\beta=\rho^{1/3}$, the error terms are $O(n\rho^{2/3})=o(n\sqrt\rho)$.
+
+\emph{Application to the BSC.} Use $\pm1$ notation and write $a_{ji}=\langle x_i,x_j\rangle/n$. Under message $j$, the margins are $\Lambda_{x_j,x_i}=\frac{L_e}{2}\bigl(\langle x_j,y\rangle-\langle x_i,y\rangle\bigr)$ with $L_e=\ln\frac{1-p}{p}$. Moreover, $\langle x_i,y\rangle=(1-2p)a_{ji}n+\langle x_i\circ x_j,\eta\rangle$, where $\eta$ is centered noise of variance $\sigma^2=4p(1-p)$. Fix $\epsilon>0$ and threshold $\kappa=\sigma\sqrt{2\rho}/(1-2p)$. If half of the messages have a competitor with $a_{ji}\ge\kappa$, the margin is at most $\frac{L_e}{2}n(1-2p-\sigma\sqrt{2\rho})$. Otherwise, positive semidefiniteness of the Gram matrix bounds the row sums $\sum_ia_{ji}$ from below on the remaining messages. Averaging then yields a fraction $c(\epsilon,p)>0$ of messages, each with $e^{n\rho-O(1)}$ competitors satisfying $a_{ji}\ge-\epsilon\sqrt\rho$ and pairwise correlations below $\kappa$. Their noise increments have $\E(\cdot)^2\ge 2\sigma^2n(1-\kappa)$, and the sharp minoration with McDiarmid concentration gives $\max_i\langle x_i,y\rangle\ge n\sigma\sqrt{2\rho}(1-\epsilon)-(1-2p)\epsilon\sqrt\rho\,n-o(n\sqrt\rho)$ with high probability. In both cases Lemma~\ref{lem:com} yields $\ln 2\cdot\Eu\le\frac{L_e}{2}(1-2p-\sigma\sqrt{2\rho})+O(\epsilon\sqrt\rho)+o(\sqrt\rho)$. Letting $\rho\to 0$ and then $\epsilon\to 0$ gives the lower constant $\frac{L_e}{2}\sigma\sqrt2/\ln 2\cdot\sqrt{\ln 2}=L\sqrt{2p(1-p)\ln 2}$ per $\sqrt R$. Because a fraction $c(\epsilon,p)$ that does not depend on $n$ or $\rho$ costs nothing in the exponent, the drift penalty can be made $O(\epsilon\sqrt\rho)$.
 
 \section*{Acknowledgment}
 This work was carried out by AI agents under human direction. The main results were validated by
