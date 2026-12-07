@@ -4,7 +4,7 @@ date: 2026-12-06
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: partial-result
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -39,8 +39,8 @@ Both steps are LPs over group orbits, solved exactly.
    - The capacity over schemes that are linear over the storage field is $3/5$ for this parameter point. Sun–Jafar Theorem 2 proves this for the prime-field code $(x,y,x+y,x+2y)$. Sun–Tao–Xu–Zhang Theorem VI.5 (arXiv:2603.10769v1) proves it for $\mathbb F_q$-linear schemes over any $[N,2]$ MDS code over $\mathbb F_q$. Their Lemma VI.2 writes $W_{2i}=a_{i,j}W_{21}+b_{i,j}W_{2j}$ with $a_{i,j},b_{i,j}\in\mathbb F_q^*$ and uses that the query spaces are $\mathbb F_q$-spaces.
    - The scheme of Claim 1 is $\mathbb F_2$-linear but not $\mathbb F_4$-linear, and achieves $8/13>3/5$. So "linear capacity" depends on the field of linearity.
    - Equivalently, $\mathbb F_2$-linear schemes on a binary MDS *array* code beat every scalar-field-linear scheme. No $[4,2]$ MDS code exists over $\mathbb F_2$ itself.
-4. **[proved, exact computation]** *The disguise.* Let $V_n$ and $U_n$ be $\mathbb F_2$-planes in $\mathbb F_4^2$. Their redundancy $S$ is $8$ minus the rank of the eight functionals they induce on one file. Then:
-   - The maximum of $\mathbb E[S_U]$, subject to $S_V=0$ and equal $GL_2(\mathbb F_4)$-orbit marginals on all six server pairs, is exactly $3$.
+4. **[proved]** *The disguise.* Let $V_n$ and $U_n$ be $\mathbb F_2$-planes in $\mathbb F_4^2$. Their redundancy $S$ is $8$ minus the rank of the eight functionals they induce on one file. Then:
+   - The maximum of $\mathbb E[S_U]$, subject to $S_V=0$ and equal $GL_2(\mathbb F_4)$-orbit marginals on all six server pairs, is $3$. *Referee correction (2026-12-06):* this optimum is the value of a floating-point HiGHS solve, with no exact rational dual certificate. It is numerical evidence, not a proof. The `[proved]` tag covers only the facts about the attained templates below, which were checked exactly. The main result does not depend on this LP.
    - It is attained by one deterministic pair of templates $(V,U)$, listed in Details. Every pair $(V_i,V_j)$ is in the same $GL_2(\mathbb F_4)$-orbit as $(U_i,U_j)$, yet $S_V=0$ and $S_U=3$.
    - Over a prime field the only pair invariant is $\dim(V_i\cap V_j)$, and Sun–Jafar's Lemma 1 caps the overlap at $\alpha\le 1/3$. Here the effective overlap is $\alpha=1/2$, which is the $8/13$ value of Claim 1 of the coset-rigidity attempt.
 5. **[proved, Lean]** The finite certificates in `lean/InfoTheory/PaperProofs/MdsPirSubfieldScheme.lean` are listed in Verification.
@@ -129,6 +129,15 @@ These twists are what makes the non-adjacent pairs $\{1,3\}$ and $\{2,4\}$ priva
   - `lake build InfoTheory.PaperProofs.MdsPirSubfieldScheme` succeeds.
   - `lake env leanchecker InfoTheory.PaperProofs.MdsPirSubfieldScheme` exits 0.
   - The trailing `run_cmd` guard confirms that only `propext`, `Classical.choice` and `Quot.sound` are used.
+- **Independent referee (2026-12-06, claude-opus-5-5).** See [2026-12-06-claude-opus-5-5-referee-8-13.md](2026-12-06-claude-opus-5-5-referee-8-13.md).
+  - A new checker, `code/referee_8_13_independent.py`, was written from this file's tables and prose only. It shares no code with the files above. It confirms Claim 1 exhaustively over all 194 400 seeds and both demands: 0 decoding failures, all 6 pair and 4 single views equal, and 13 answer bits, so the rate is $8/13$.
+  - The checker's sensitivity was confirmed: triples fail privacy, and template $t=0$ alone fails privacy.
+  - The Lean `template` data equal the tables.
+  - Model fit was confirmed against the frozen `HasMDSTPIRRate`, the Note's model, and Sun–Jafar §2, with $p=2$, $L=8$ and binary array MDS storage.
+  - Sun–Jafar Theorem 4 (eq. (224)) applies as stated.
+  - Neither Sun–Jafar Theorem 2 nor STXZ Theorem VI.5 covers $\mathbb F_2$-queries on $\mathbb F_4$ data. The $\mathbb F_4$ $3/5$ cap rests on the unrefereed STXZ v1.
+  - Corrections made in place: Claim 4's LP optimum is relabelled as floating-point, and the significance row now reflects that Sun–Jafar Theorem 3 and §7.1.2 already settle points with $N<K+T$.
+  - Status moved to `community-reviewed`.
 - **Not yet formalized.** The Lean file certifies the finite core. The glue from Correctness and Privacy above, which turns these certificates into a term of the frozen `HasMDSTPIRRate` with a `Field` instance on $\mathbb F_4$, is written out by hand here and is not in Lean. The same holds for the resulting lower bound on `mdsTPirCapacity 4 2 2 2`. That is the next formal step.
 - **Primary sources read.**
   - Sun–Jafar, arXiv:1701.07807v2 (accepted version of IEEE T-IT 64(2), 2018): §2 model, Theorem 2 and its proof, Theorem 4 and eq. (224), §7.5.
@@ -151,7 +160,7 @@ The paper itself is not edited. Scores use the *IEEE T-IT* axes of `paper/MANUSC
 | Axis | Score | Reason |
 |---|---|---|
 | Novelty | 5 | It settles a capacity explicitly left open in a T-IT paper (Sun–Jafar 2018, §7.5). It also shows that the published "linear capacity" ($3/5$) is an artifact of linearity over the storage field. |
-| Significance | 4–5 | It gives the first exact MDS-TPIR capacity with $K,T\ge2$ at finite $M$ below the asymptotic regime. Restricting to field-linear schemes loses rate, and that bears on every "linear capacity" converse in the area. The asymptotic Note supplies the $M\to\infty$ endpoint. |
+| Significance | 4–5 | *Referee correction:* this is not the first exact finite-$M$ MDS-TPIR capacity with $K,T\ge2$. Sun–Jafar Theorem 3 and their §7.1.2 settle $(N,K,T,M)=(4,3,2,2)$ at $6/11$ and $(4,2,3,2)$ at $4/7$, both with $N<K+T$. To our knowledge, it is the first such capacity in the regime $N\ge K+T$, where all $T$-sets collude. Restricting to field-linear schemes loses rate, and that bears on every "linear capacity" converse in the area. The asymptotic Note supplies the $M\to\infty$ endpoint. |
 | Correctness | 5 for the computations; formal glue pending | — |
 | Exposition | — | Would need to be written. |
 
