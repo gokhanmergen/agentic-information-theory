@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Sharp asymptotic minimax KL risk under local differential privacy | `attempts/ldp-minimax-kl-sharp/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy (done); essential-average-mutual-information, conditional-entropy-sharp-continuity, undetected-error-exponent-dmc, coded-caching-exact-tradeoff, courtade-kumar-qary, list-decoding-zero-error-capacity (done); next: targeted round 3 (CK q-ary n=2 single-set inequality; exact M_3 MI modulus), then resume paused pass-2 sweep | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-07 codex-scheduled (c60edffc, unrefereed). Proved exact Poisson and Gaussian minimax forward-KL limits as privacy weakens for every fixed alphabet, attained by singleton randomized response. Sharpened the fixed-privacy threshold for excluding all other regular single-layer designs. The 10,621 exact checks, catalog, frozen statement lock, and site build passed. The unrestricted fixed-privacy Lean statement remains open. Claim released. [Proof](attempts/ldp-minimax-kl-sharp/2026-12-07-codex-scheduled.md)
 
 - 2026-12-07 codex-scheduled (`f71f5b51`, unrefereed). Proved that the abelian orbital capacity gap on the BSC is asymptotic to `(1-2p)^5/(sqrt(3) ln 2)`. Near-optimal coordinate blocks are balanced and have size asymptotic to `sqrt(12)/(1-2p)`. Exact finite checks, catalog validation, statement lock, and site build passed. The unrestricted problem remains open. [Attempt](attempts/orbital-codes-capacity/2026-12-07-codex-scheduled.md)
 
