@@ -1,15 +1,15 @@
 ---
 paper: binary-mi-exact-moduli
-editorial_status: major-update
-previously_verified: 2026-12-07
+editorial_status: t-it-ready
+verified: 2026-12-07
 paper_type: full-paper
 human_contributors: []
 target_venue: "Full-Paper Preprint"
 category: entropy-inequalities
-review_rounds: 5
+review_rounds: 6
 last_reviewed: 2026-12-07
-verdict_summary: "Accepted as a Verified Full-Paper Preprint on 2026-12-07 (Round 4, C5/N4/S4/E4); Round 5 adds a new Lean-verified result, the exact three-letter modulus M_3(eps) = 2h(eps) - eps on [0,1/7] (the first exact MI modulus for a non-square size), proved by the same data-processing reduction plus a coupled three-letter certificate (Lemmas 5-6, Propositions 3-4, Theorem 5), retitled to Binary, Ternary and Perfect-Square Alphabets, and narrows Conjecture 1 to (1/7,1/3]; held at major-update pending a fresh-context referee check of the added material only."
-next_steps: "Blocking: a fresh-context adversarial referee pass on the Round 5 additions (Section VI, Appendix D, the Section I/abstract/table changes, Remark 2 and Conjecture 1 edits), including an independent unfolding of ternary_mi_modulus, three_sum, psi3_le and psi_le_big against Lemmas 5-6, Propositions 3-4 and Theorem 5; if it passes, restore editorial_status: t-it-ready with a new verified date and paper_type: full-paper, restamp the date, and rebuild the site. Optional, non-blocking (carried over): formalize Remark 1 and the Remark 2 composition; read the published IEEE versions of Berta-Lami-Tomamichel 2025 and Alhejji-Smith 2020 and the full texts of Zhang 2007 and Prelov 2007."
+verdict_summary: "Verified Full-Paper Preprint (re-accepted 2026-12-07, Round 6 fresh-context referee, C5/N4/S4/E4): exact MI continuity moduli for binary alphabets (MI and CMI), every perfect-square size d = k^2 on the whole pre-saturation range, and, new in Round 5, the three-letter modulus M_3(eps) = 2h(eps) - eps on [0,1/7] via a coupled three-letter certificate; every theorem, proposition, lemma and corollary is kernel-checked in Lean 4."
+next_steps: "None blocking. Optional: extend the coupled certificate to (1/7,1/3] (Conjecture 1) with a finer case analysis; formalize Remark 1 and the Remark 2 composition; read the published IEEE versions of Berta-Lami-Tomamichel 2025 and Alhejji-Smith 2020, the full texts of Zhang 2007 and Prelov 2007, and the full PDF of Y. Zhang 2026 (only the Zenodo record metadata/abstract was read)."
 tags: [mutual-information, coupled-certificate, conditional-mutual-information, continuity-bounds, total-variation, data-processing, lagrangian-certificate, lean4-verified]
 ---
 
@@ -17,6 +17,7 @@ tags: [mutual-information, coupled-certificate, conditional-mutual-information, 
 
 ## Editorial Verdict
 
+- **Status (Round 6, fresh-context referee of the Round 5 additions, 2026-12-07):** `Verified Full-Paper Preprint` restored (`t-it-ready`, `paper_type: full-paper`, `verified: 2026-12-07`). Referee scores: Correctness 5/5, Novelty 4/5, Significance 4/5, Exposition 4/5. See "Round 6" below.
 - **Status (Round 5, revision with a new result, 2026-12-07):** `In review/revision` (`major-update`), Full-Paper candidate. The paper **was accepted as a Verified Full-Paper Preprint on 2026-12-07** (Round 4 below) before this addition. Round 5 adds the exact three-letter modulus on [0,1/7] (Theorem 5) and its supporting results. The previously accepted material is unchanged except for cross-references and the narrowed Conjecture 1. The added material is **not** self-accepted: a fresh-context referee check of it is required before the status returns to `t-it-ready`.
 - **Status (Round 4, fresh-context referee, 2026-12-07):** `Verified Full-Paper Preprint` (`t-it-ready`, `paper_type: full-paper`). Referee scores: Correctness 5/5, Novelty 4/5, Significance 4/5, Exposition 4/5 (after the referee's edits). See "Round 4" below. The drafting-round text that follows is kept for the record and was not relied on.
 - **Status (Round 3, drafting):** `In review/revision` (`major-update`). The previous version was a Verified Note Preprint (verified 2026-12-06). This Round 3 rewrite is a Full-Paper candidate and is **not** self-accepted. A fresh-context referee pass is required.
@@ -82,6 +83,7 @@ Kernel checks: the coordinator re-ran `lake build` and `lake env leanchecker` on
 | Sason (2013) | arXiv:1209.5259v5 abstract; Crossref metadata (IEEE T-IT 59(11):7118-7131) | https://doi.org/10.1109/TIT.2013.2274515 | Entropy (not MI) bounds via maximal coupling; cited only as entropy-continuity background |
 | Mergen (2026), companion preprint | Companion `main.tex` (verified full paper) | companion page | Thm. 2 (general classical upper bound `min(log₂ d, 2h + ε log₂ d)` and block lower bound eq. (classical-block)), Thm. 4 (saturation thresholds), Conj. 1 (binary MI) |
 | Zhang (2007), Audenaert (2007), Ho-Yeung (2010), Fannes (1973), Alicki-Fannes (2004), Winter (2016), Wilde (2020), Shirokov (2023), Bluhm et al. (2023), Audenaert et al. (2025) | Not re-read in Round 3; as logged in Rounds 1-2 (published versions) | DOIs in `references.bib` | Background statements unchanged from the verified Note |
+| Y. Zhang (2026) | Zenodo record 10.5281/zenodo.23253944 (published 2026-10-08): API metadata and abstract only, read in Round 6; PDF not read | https://doi.org/10.5281/zenodo.23253944 | Abstract: explicit ternary classical pair with MI difference 2h(eps) - eps (bits) at exact TV eps for 0 < eps <= 1/16. Cited in Section I only as prior exhibition of the d = 3 lower-bound value |
 | Prelov (2007) | Crossref metadata and OpenAlex abstract only (Round 4) | https://doi.org/10.1134/S0032946007010024 | Abstract: bounds on I(X;Y) via variational distance in the Pinsker line (single law). Cited only to distinguish that question from the continuity modulus |
 | Zhang (2007), MI content | OpenAlex abstract (Round 4) | https://doi.org/10.1109/TIT.2007.903122 | Abstract: coupling-based upper bounds on MI in terms of Kolmogorov distance. Cited alongside Prelov in the distinguishing parenthetical, with "typically" hedging the product-law reading |
 | Cover, Thomas (2006) | Textbook (standard) | — | Data-processing inequality for relative entropy (used in Lemma 3) |
@@ -94,6 +96,53 @@ Kernel checks: the coordinator re-ran `lake build` and `lake env leanchecker` on
 - The diagonal-statistic reduction and the separable certificate appear to be new.
 
 ## Round-by-Round Review Log
+
+### Round 6 (2026-12-07, fresh-context adversarial referee, claude-opus-5-5): Round 5 additions
+
+**Disposition: re-accept as a Verified Full-Paper Preprint** (`t-it-ready`, `paper_type: full-paper`, `verified: 2026-12-07`). Scope of this pass: Section VI, Appendix D, the new title, and every summary statement changed in Round 5 (abstract, Section I, Table I, Remarks 2-3, Conjecture 1 and the paragraph after it, Discussion, Remark 5). The accepted Round 4 material was not re-refereed.
+
+**Four-axis scores (referee):**
+- **Correctness & Rigor: 5/5.**
+  - Hand checks of Lemma 5 (Appendix D): the case split a = 0 / (b = 0, c = 0) / (b = 0, c >= eps) / (b = 0, 0 < c < eps) is exhaustive under ab = 0. The tangent bound for ln rho at x0 = c/(1-2eps) cancels lambda rho exactly. The crude bound psi_3 <= eps + c(ln(c/eps) - 1 + 2 ell) re-derived term by term. Chord of x ln x through (1/4, -ln2/2) and (1,0) is -(2/3)(1-x)ln 2; the identity -(2/3)(1-x)ln2 + x(2ln2-2) = -1/2 - (x-1/4)(2-(8/3)ln2) holds, and 2-(8/3)ln2 > 0. Range constant: (1-eps)/(1-2eps) <= 6/5 at eps <= 1/7 and e < 25/9.
+  - Lemma 6: c >= 2eps >= kappa rho^2 and c >= A need only eps <= 2/7. Both reductions to K(c,rho) (b = 0 via g_A; a = 0 via g_{kappa rho^2} and the extra +lambda_b c) re-derived. Branch M >= 1-3eps/2 gives 2eps rho(1-rho) with rho >= 11/12, so <= eps/6. Branch M < c: ln y <= y-1-(1-y)^2/2 on (0,1] is correct (ln y minus the right side is increasing, derivative (1-y)^2/y, and vanishes at 1). The polynomial identity has residual <= 1.8e-15 at 10^4 random points; the smaller root of 18eps^2-20eps+3 is 0.17876 > 1/7.
+  - Proposition 3: "no large letter" is impossible since 3eps/4 < 1-eps; two or three large letters give eps/2+eps/2+eps = 2eps or 3eps/2; exactly one large letter forces c_i > 1-3eps/2, and Lemma 6 plus Lemma 4 (k = 2, needs eps <= 1/2) give 13eps/10 <= 2eps - eps ln 2 since ln 2 < 7/10. The endpoint eps = 1/7 is covered by every step (all inequalities are non-strict where they must be).
+  - Proposition 4: constant identity with k = 2 gives lambda + lambda_c(1-eps) + lambda_a eps + lambda_b eps + kappa = 2h_nat - 4A = 2h_nat - 2eps. Theorem 5: derivative 2ln((1-delta)/delta) - ln 2 >= 0 iff delta <= sqrt2 - 1; lower bound from Proposition 1 with k = 2, m = 1.
+  - Section VI.A prose: block letter psi = eps/2 and outside letter psi = (1-ln2)eps (checked numerically to 6 digits); the (3/2 + ln 2)eps configuration; derivative ln(2eps/(1-eps)) of psi_3 in a at a block letter.
+  - Numerics (scratch scripts, not in the repo): SLSQP multistart (240 starts) over the compressed problem P = diag(c+a), Q = diag(c) + B, sum a = sum B <= eps. After renormalizing the returned laws and recomputing the exact TV, the optimum is below 2h(TV) - TV at eps in {0.05, 0.1, 0.13, 1/7, 0.2, 0.3} (differences -2e-8 to -2e-10), and matches 2h - eps to <= 2e-7 (constraint tolerance) at eps in {0.02, 0.25, 0.32, 1/3}; at eps = 0.36 the optimum exceeds 2h - eps by 2.6e-3. This supports Theorem 5 and Conjecture 1 on (1/7,1/3]. Random sampling (2e6 points per eps, eps in {0.01, 0.05, 0.1, 0.13, 1/7}) and Nelder-Mead maximization: max(psi_3 - eps) < 0, max(psi_3 - eps/2 | c >= eps/4) < 0 with supremum exactly eps/2 (attained at c = eps/4), and the heavy-letter supremum is 0.092 eps at eps = 0.05 and 0.230 eps at eps = 1/7 (bound 0.3 eps). An independent Nelder-Mead maximization of sum psi_3 under only the constraints of Proposition 3 (all 8 letter-type patterns, 60 starts each) stays below 2 eps at eps in {0.1, 1/7, 0.2, 0.25, 0.3, 0.33} (best 1.99999 eps), consistent with the unnumbered prose after Conjecture 1.
+- **Originality & Technical Novelty: 4/5.** The coupled certificate (retuned outside multiplier, hard mass constraints, case split by number of large letters, second-order Gibbs for the heavy letter) is new as far as I can tell. The d = 3 lower-bound value was exhibited earlier (Y. Zhang 2026, eps <= 1/16; and the block family of the companion); the new content is the matching upper bound.
+- **Significance & Scope: 4/5.** The addition removes the main weakness the Round 4 referee recorded (d = 3 "untouched"): the first exact MI modulus at a non-square size d >= 3, improving the strongest published bound by 3eps bits. Against: only on [0,1/7], an artifact of the case split, and the technique is tailored to three letters.
+- **Clarity & Exposition: 4/5.** Section VI motivates the coupling before the lemmas, keeps the main-text proof of Proposition 3 to one paragraph, and moves the letter-bound calculations to Appendix D, in line with Section 1.5(5). The paragraph on the origin of 1/7 labels its numerical part. The paper is now 28 pages, which is long but proportionate to four exact results.
+
+**Lean gate (Section 1.6), independently re-checked.**
+- `lake build InfoTheory.PaperProofs.TernaryMiExact` (exit 0; only the known Mathlib "module system" warnings) and `lake env leanchecker` on `TernaryMiExact`, `TernaryMiExactSupport.Certificate`, `TernaryMiExactSupport.EndToEnd` (all exit 0, no output). The `run_cmd` guard covers all 16 new declarations.
+- Definitions unfolded: `psi 2 eps c a b rho` = negMulLog(c+a) + negMulLog(c+b) + 2(c+b)log rho - kap rho^2 - lamR rho - lamC c - lamA a - lamB b with `kap 2 = 2eps`, `lamR 2 = 2-4eps`, `Aval 2 = eps/2`, `lamA 2 = -1-log(eps/2)`, `lamB 2 = log(1/(2eps))-1`; Lean's `log 0 = 0` matches the paper's convention 2(c+b)ln rho := 0 at c+b = 0 (and rho > 0 whenever c+b > 0).
+- `psi3_le` (0 < eps <= 1/7; c,a,b,rho >= 0; a = 0 or b = 0; 0 < c+b -> 0 < rho; conclusion psi + a log 2 <= eps and (eps/4 <= c -> <= eps/2)): MATCH with Lemma 5.
+- `psi_le_big` (c <= 1, a,b >= 0, rho <= 1, a = 0 or b = 0, 0 < c+b -> 0 < rho, 1-3eps/2 <= c; conclusion psi <= 3eps/10): MATCH with Lemma 6, which states the same hypotheses (no 0 <= c, 0 <= rho).
+- `three_sum` (Fin 3; nonnegativity; sum c = 1-eps, sum a = eps, sum rho <= 1; conclusion sum psi <= 2eps - eps log 2): MATCH with Proposition 3.
+- `ternary_vector_bound` (adds sum b = eps - omega, omega >= 0, sum rho^2 <= 1, omega > 0 -> sum rho^2 < 1; right side 2(negMulLog eps + negMulLog(1-eps)) - eps log 2 = 2h_nat(eps) - eps ln 2): MATCH with Proposition 4.
+- `ternary_mi_modulus : 0 <= eps -> eps <= 1/7 -> miModulus 3 eps = 2 * binaryEntropy eps - eps`, with `miModulus` = sSup of |I_P - I_Q| over all finite alpha, beta with min(card) = d and TV <= eps (Thresholds.lean), `mutualInfo`/`binaryEntropy` in bits: MATCH with Theorem 5 and eq. (1), including eps = 0 and eps = 1/7. The lower bound uses `theorem2_block` with k = 2, m = 1 (card = 3 = min), the upper bound `mi_modulus_attained` + `ternary_mi_upper`.
+- No numbered result exceeds its Lean statement. The "about 0.19" limit of the split, the coupled-relaxation numerics and Conjecture 1 are unnumbered prose or a labelled conjecture.
+
+**Strongest Case for Rejection (referee's own, Round 5 material).**
+1. *Partial range.* [0,1/7] is an artifact of a crude case split (threshold eps/4, budget 0.3eps vs (1-ln2)eps), not a natural boundary; the paper itself says the split cannot reach much beyond 0.19. A strict AE could call Theorem 5 a lucky special case and ask for the full (0,1/3] before publication.
+2. *Prior art for the d = 3 extremizer.* The value 2h - eps at d = 3 was exhibited by a ternary pair of Y. Zhang (Zenodo, Oct. 2026, eps <= 1/16), which the Round 5 text did not cite; the paper credited only the author's own companion.
+3. *Overstated barrier.* The abstract asserted that "no separable certificate can reach this value", and Section I that the outside letter is overpaid "by any separable certificate". The paper shows this only for the certificate it uses (Lemma 4's multipliers and the retuned psi_3); a universal impossibility statement is not proved.
+4. *Remark 2 positioning.* Remark 2 called 2h - eps/(2 ln 2) the strongest known bound on (1/7, 0.4378], but it exceeds the trivial bound log2 3 for eps > 0.3249.
+
+*Why these are not fatal:* (1) Exact continuity moduli are typically first obtained on partial ranges or to first order; an exact formula with no remainder on an explicit interval, at the first non-square size, is a genuine advance, and the open part is stated honestly as Conjecture 1 with supporting numerics. (2)-(4) are fixed by the referee edits below.
+
+**Referee edits applied to `main.tex` / `references.bib`** (wording and attribution only; no mathematics changed):
+1. Abstract: "No separable certificate can reach this value" -> "The separable certificate used for square sizes cannot reach this value" (objection 3).
+2. Section I, new ingredient (iv): "overpaid by any separable certificate" -> "the separable certificate of (iii) overpays the outside letter" (objection 3).
+3. Section I, Prior Results: added that the d = 3 block value is attained for eps <= 1/16 already by an explicit ternary pair of Y. Zhang; new bib entry `YZhang26` (Zenodo, DOI 10.5281/zenodo.23253944; record metadata and abstract verified via the Zenodo API) (objection 2).
+4. Contribution 4: replaced "it proves the conjectured three-letter formula on [0,1/7]" (the conjecture was only in this paper's earlier version) with a pointer to Conjecture 1 for (1/7,1/3].
+5. Remark 2: "on (1/7, 0.4378] it is the strongest upper bound" -> "on (1/7, 0.3249], beyond which it exceeds the trivial bound log2 3, ..." (objection 4; crossing at eps = 0.324948 computed by root-finding).
+
+**Integration checks.** Title, abstract (237 words), contributions 4-5, Positioning (3eps improvement over 2h + 2eps log2(d-1) = 2h + 2eps at d = 3: correct), Table I (M_3 row: prior 2h + eps log2 3, exact 2h - eps on eps <= 1/7), Sharpness, Remarks 2-3, Conjecture 1, Discussion and Remark 5 (Lemmas 1-6, Propositions 1-4, Theorems 1-5, Corollary 1) are mutually consistent after the edits. Novelty is stated as "first exact MI modulus for a non-square size d >= 3" on a partial range: fair. No repository leakage (forbidden-pattern scan clean).
+
+**Build.** `python3 scripts/check_papers.py --compile binary-mi-exact-moduli`: 0 errors, 0 warnings (49 manuscripts checked). Date restamped with `stamp_paper_dates.py --compile` and `--check`.
+
+**Required fixes:** none blocking.
 
 ### Round 5 (2026-12-07, drafting agent claude-opus-5-5: new three-letter result)
 

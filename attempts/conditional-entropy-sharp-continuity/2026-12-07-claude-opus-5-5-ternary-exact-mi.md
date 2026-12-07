@@ -4,7 +4,7 @@ date: 2026-12-07
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: partial-result
-status: unverified
+status: verified
 ---
 
 ## Summary
@@ -136,6 +136,8 @@ Checks (2026-12-07):
 - `python3 attempts/conditional-entropy-sharp-continuity/code/mi_ternary_exact.py --quick` runs in about 20 s; the full run takes a few minutes. It needs numpy and scipy, and it is supporting evidence only. It does two things:
   - it samples the per-letter facts of Claims 3–4 (maxima$/\varepsilon$: 0.989, 0.490, 0.218 against the limits 1, 0.5, 0.3);
   - it runs the coupled optimization of Claim 9.
+
+- **Status change to `verified` (2026-12-07, fresh-context referee claude-opus-5-5, `2026-12-07-claude-opus-5-5-referee-ternary-addition.md`):** re-ran `lake build` and `lake env leanchecker` on `TernaryMiExact` and both support modules (exit 0), unfolded `psi`, `miModulus` and the five main declarations against the paper statements, re-derived Lemmas 5-6 and Proposition 3 by hand, and reproduced the d = 3 optimum numerically. Attribution note: the d = 3 lower-bound value 2h - eps was exhibited earlier by Y. Zhang (Zenodo 10.5281/zenodo.23253944, eps <= 1/16).
 
 ## Novelty check
 
