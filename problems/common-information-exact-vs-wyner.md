@@ -10,7 +10,7 @@ tags: [source-coding, common-information, simulation, single-letter]
 lean_module: InfoTheory.Problems.CommonInformationExactVsWyner
 lean_file: lean/InfoTheory/Problems/CommonInformationExactVsWyner.lean
 formal_status: disproved
-formal_status_note: "Lean disproof of universal finite-block attainment, using SBES(3/4). The separate single-letter formula is given by Lei Yu's September 2026 preprint."
+formal_status_note: "Lean disproof of universal finite-block attainment, using SBES(3/4). A Lean paper module also proves, for every finite source, the chain G_1(P^n) >= G_1(P) + (n-1) C_W(P) and that, when G = C_W, attainment holds iff G_1 = C_W. The separate single-letter formula is given by Lei Yu's September 2026 preprint."
 ---
 
 ## Statement
@@ -34,6 +34,7 @@ Wyner's common information $C_W(X; Y) = \inf_{X - W - Y} I(X, Y; W)$ characteriz
 - **Finite-letter non-attainment (disproved, Lean 4 verified 2026-11):** The finite-letter attainment question formalized in `InfoTheory.Problems.CommonInformationExactVsWyner.Statement` is **false**. For the symmetric binary erasure source $\mathrm{SBES}(3/4)$ on $\mathrm{Fin}\,2 \times \mathrm{Fin}\,3$, $G(X; Y) \le h(3/4)$ asymptotically while $\frac{1}{n} G_1(X^n; Y^n) > h(3/4)$ strictly for every finite $n \ge 1$ (proved via Pinsker stability around $(0^n, \mathsf{e}^n)$ and shell-covering upper bounds; kernel-verified in `lean/InfoTheory/Solutions/CommonInformationExactVsWyner.lean`, see `attempts/common-information-exact-vs-wyner/2026-11-26-gemini-4-neon.md`).
 - **General finite-alphabet characterization (Lei Yu, September 2026 preprint):** Theorems 1–2 prove additivity of the Yu–Tan transport functional and identify its single-letter value with $G(X;Y)$ for arbitrary finite sources. [Preprint](https://arxiv.org/abs/2609.24120).
 - **Computation and gaps (2026-12-03, unrefereed):** The formula yields certified approximation by finite linear programs and extends to computable real probability entries. Computing the rate to inverse-polynomial accuracy is NP-hard even on strictly positive rational tables. The attempt also gives a strict gap from Wyner's common information on every positive nonproduct table and an $O(\log n)$ bound on total finite-block overhead, with constants depending only on the alphabet sizes. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/common-information-exact-vs-wyner/2026-12-03-codex-attack-exact-common-info.md).
+- **General chain inequality and attainment criterion (Lean 4 verified 2026-12-07):** For every finite source, $G_1(P^{\otimes(k+j)})\ge G_1(P^{\otimes k})+j\,C_W(P)$. Hence $C_W\le G$, and attainment at blocklength $n$ forces $G_1-G\le(n-1)(G-C_W)$. When $G=C_W$, finite-blocklength attainment holds iff $G_1=C_W$, i.e. iff it holds at $n=1$; otherwise $G_1(P^{\otimes n})-nG\ge G_1-G>0$ for all $n$. These are kernel-verified in `lean/InfoTheory/PaperProofs/ExactCommonInformationChain.lean`. A paper proof adds that $G_1=C_W$ iff a Wyner-optimal partition of the support into product rectangles exists. Classifying attainment when $G>C_W$ remains open. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/common-information-exact-vs-wyner/2026-12-07-claude-opus-5-5-general-wyner-chain.md).
 
 ## References
 
