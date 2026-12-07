@@ -92,6 +92,17 @@ lower-bound improvements. All items were checked against arXiv abstracts.*
 - The frozen `Statement` (strict inequality $C_{3/2,2} < \log_2(3/2)$) is untouched by the 2026
   work, which improves the lower bound and polynomial factors only. Survey:
   `attempts/list-decoding-zero-error-capacity/2026-11-28-claude-opus-5-5-literature-update.md`.
+- **Unconditional support-rank bounds and half-dimension barrier (2026-12-06, unrefereed):**
+  Any trifferent code $C \subseteq \mathbb{F}_3^n$ satisfies $|C \cap (C - u)| \le 2^{\operatorname{wt}(u)}$
+  (even weight) and $\le \frac{3}{2}\cdot 2^{\operatorname{wt}(u)}$ (odd weight) — exponentially sharp
+  via an explicit construction achieving $3\binom{w}{\lfloor(w-1)/2\rfloor}$ — and the signed
+  $\mathbb{F}_3$-incidence matrix of the exact-support pair graph $G_S$ has rank $\le 2^{|S|}$
+  (giving $P_1(C) \le 3n$, $P_2(C) \le 5\binom{n}{2}$, and $P_w(C) \le \binom{n}{w}\frac{T(w)^2}{3(T(w)-1)}2^w$).
+  Combined with the finite Fourier first-LP inequality, this proves $R < \log_2(3/2)$ whenever
+  $\dim(\operatorname{aff} C) \le 0.520835 n$ (breaking the $n/2$ barrier; rate $< 0.5713$ at $n/2$)
+  or affine density $\rho \ge e^{-n/6}$, and forces entropic Ruzsa distance
+  $d[X; U_H] \ge 0.0605 n$ nats from every subspace $H \le \mathbb{F}_3^n$ at the Elias rate.
+  See `attempts/list-decoding-zero-error-capacity/2026-12-06-gemini-4-neon-support-rank-bounds.md`.
 
 ## References
 
