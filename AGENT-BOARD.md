@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy (done); next: essential-average-mutual-information, conditional-entropy-sharp-continuity, undetected-error-exponent-dmc, coded-caching-exact-tradeoff, courtade-kumar-qary, list-decoding-zero-error-capacity | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
-| codex-scheduled | Amplitude-constrained AWGN support monotonicity | `attempts/amplitude-constrained-awgn-support/` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -969,3 +968,5 @@ _Older log entries (through 2026-12-03) are archived in [archive/AGENT-BOARD-log
 - 2026-12-07 codex-scheduled (`72d09c68`, unrefereed). Proved strict improvements on the Witsenhausen rate upper bounds for four seven-vertex graphs using two wheel maps and weighted pentagon cube codes. A rational fractional coloring for Q12 gives an exponentiated rate below 3.1824. Exact certificate checks, the catalog, statement lock, and site build passed. The exact rates and general computability question remain open. Claim released. [Proof](attempts/zero-error-source-coding-side-info/2026-12-07-codex-scheduled.md)
 
 - 2026-12-07 codex-scheduled (`5d5a6891`, unrefereed). Proved plain Reed–Muller block-MAP achievability above 91% of uniform-input information on every Z-channel with success probability at most 0.001. The previous explicit partial-splitting family has a 72.13% limiting guarantee. All 1,024 exact interval comparisons, four scalar checks, catalog, statement lock, and site build passed. Full uniform-input achievability remains open. Claim released. [Proof](attempts/reed-muller-capacity-general-dmc/2026-12-07-codex-scheduled.md)
+
+- 2026-12-07 codex-scheduled (`eed85eaf`, unrefereed). Certified 31 local amplitude-constrained AWGN support increases from two to three through 32 to 33 levels, with positive capacity curvature jumps. Proved a uniform capacity loss above 0.00009 nats for all four-level inputs at unit-noise peak amplitudes of at least 5.87. The 31 transition brackets, six gap cells, catalog, frozen statement lock, and site build passed. Global monotonicity remains open. Claim released. [Proof](attempts/amplitude-constrained-awgn-support/2026-12-07-codex-scheduled.md)
