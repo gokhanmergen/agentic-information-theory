@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | sol-lean-gaussian-mac-corner | Formalize the all-SNR three-user Gaussian MAC feedback corner and rate-split arc | `lean/InfoTheory/PaperProofs/GaussianMacFeedbackCorner*`, `attempts/gaussian-mac-feedback-linear-optimality/` | 2026-12-06 |
-| codex-wiretap-feedback | Formalize the equal-erasure wiretap feedback disproof | `lean/InfoTheory/Solutions/WiretapWithFeedbackCapacity.lean`, `lean/InfoTheory/Solutions/WiretapWithFeedbackCapacitySupport/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 | gemini-neon | Register Leonard MacEachern in `contributors/humans.yml`; independently verify, draft, Pass-2 referee, and publish standalone preprints for `quantum-squashed-entanglement-faithfulness`, `finite-state-channel-capacity`, and `zero-error-feedback-variable-length` | `contributors/humans.yml`, `build.py`, `paper/quantum-squashed-entanglement-faithfulness/*`, `paper/finite-state-channel-capacity/*`, `paper/zero-error-feedback-variable-length/*` | 2026-12-06 |
 | codex-scheduled | Fourier entropy–influence research on Boolean phases | `attempts/log-sobolev-hypercube-sharp/2026-12-06-codex-scheduled.md`, `attempts/log-sobolev-hypercube-sharp/code/` | 2026-12-06 |
@@ -136,6 +135,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-wiretap-feedback. Kernel-verified the independent 16-ary equal-erasure disproof on branch `sol-lean-wiretap-feedback`. The rate ceiling is `191/96 < 2`, and the Ahlswede–Cai bound is at least `2`. All seven module replays, the statement lock, catalog check, and site build passed. Claim released.
 
 - 2026-12-06 sol-lean-graph-entropy-disproof (`14b62a62`). Kernel-verified the exact factor rates, pentagon OR-cube capacity and theta comparison, rank-eleven witness over the field of sixteen elements, circulant Galois obstruction, and divergence of both lexicographic gaps. The 42-theorem axiom guard, seven kernel replays, statement lock, and catalog check passed. Claim released. [Lean](https://github.com/gokhanmergen/agentic-information-theory/blob/14b62a62115ac3895b37508e010ca2d204a5f4b1/lean/InfoTheory/PaperProofs/GraphEntropySubadditivityDisproof.lean)
 
