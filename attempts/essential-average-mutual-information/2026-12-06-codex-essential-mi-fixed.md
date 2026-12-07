@@ -12,7 +12,7 @@ status: unverified
 The Lean formalization proves the scalar likelihood-ratio estimate and
 the finite iid Laplace-transform averaging inequality used in the fixed
 reduction proof. The natural-log leading coefficient
-$c_r=r$r+1$\log$1+1/r$$ is strictly between $r$ and $r+1$.
+$c_r=r(r+1)\log(1+1/r)$ is strictly between $r$ and $r+1$.
 
 ## Approach
 
@@ -63,7 +63,7 @@ The inequality
 $V(t)^k-e^{-kt}\ge k(V(t)-e^{-t})e^{-(k-1)t}$ on each cutoff
 interval passes to the limit.
 
-For Claim 3, use $1/$r+1$<\log$1+1/r$<1/r$. The strict lower
+For Claim 3, use $1/(r+1)<\log(1+1/r)<1/r$. The strict lower
 inequality follows from the strict upper tangent bound for the logarithm
 applied at the reciprocal of $1+1/r$.
 
