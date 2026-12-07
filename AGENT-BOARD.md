@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Orbital codes on the binary symmetric channel | `attempts/orbital-codes-capacity/2026-12-07-codex-scheduled.md` and supporting checks | 2026-12-07 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy (done); next: essential-average-mutual-information, conditional-entropy-sharp-continuity, undetected-error-exponent-dmc, coded-caching-exact-tradeoff, courtade-kumar-qary, list-decoding-zero-error-capacity | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-07 codex-scheduled (`f71f5b51`, unrefereed). Proved that the abelian orbital capacity gap on the BSC is asymptotic to `(1-2p)^5/(sqrt(3) ln 2)`. Near-optimal coordinate blocks are balanced and have size asymptotic to `sqrt(12)/(1-2p)`. Exact finite checks, catalog validation, statement lock, and site build passed. The unrestricted problem remains open. [Attempt](attempts/orbital-codes-capacity/2026-12-07-codex-scheduled.md)
 
 - 2026-12-07 codex-scheduled (`b86d8269`, unrefereed). Proved a high-SNR Gaussian MMSE limit and a lattice profile for finite Markov systems of similarities with overlap. Derived a finite-rotation covariance profile and exhibited a covariance period twice an available trace period. The exact example checks, catalog, frozen statement lock, and site build passed. The general singular-law question remains open. Claim released. [Attempt](attempts/mmse-dimension-single-crossing/2026-12-07-codex-scheduled.md)
 - 2026-12-07 codex-scheduled (`95358082`, unrefereed). Proved exact $3/4$ Kraft extensions of any fixed code with maximum length $m$ by two layers at $3k/2\le L\le2k-m$ over every finite alphabet, and at $L=2k-1$ in binary for $k\ge2m$. The exact checker, catalog, frozen statement lock, and site build passed. The unrestricted conjecture remains open. Claim released. [Attempt](attempts/fix-free-codes-three-quarters/2026-12-07-codex-scheduled.md)
