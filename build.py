@@ -618,6 +618,7 @@ PAPER_PROBLEMS = {
     "cantor-mmse-midpoint-disproof": ["mmse-dimension-single-crossing"],
     "cascade-rate-distortion": ["cascade-rate-distortion-side-info"],
     "catalog-methodology": [],
+    "ceo-symmetric-exact-region": ["ceo-problem-general"],
     "chong-motani-relay-suboptimality": ["relay-channel", "relay-without-delay"],
     "coded-caching-analytic-t1": ["coded-caching-exact-tradeoff"],
     "compound-wiretap-single-letter-disproof": ["wiretap-channel-compound-secrecy"],

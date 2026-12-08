@@ -1,0 +1,787 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={The Exact Rate-Distortion Region of the Two-Agent Symmetric Binary CEO Problem Under Hamming Distortion},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={CEO problem, multiterminal source coding, binary symmetric channel, Hamming distortion, Berger-Tung region, rate-distortion theory, moment inequalities}
+}
+
+% IEEEtran native theorem styling (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\BSC}{\mathrm{BSC}}
+\newcommand{\Bern}{\mathrm{Bern}}
+\newcommand{\Rone}{R_{\text{1-agent}}}
+\newcommand{\ind}{\mathbf{1}}
+
+\title{The Exact Rate-Distortion Region of the Two-Agent Symmetric Binary CEO Problem Under Hamming Distortion}
+
+\author{G\"okhan Mergen%
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+Prepared with the assistance of AI research agents; the main results are validated by Lean~4
+proofs and cross-checked by independent agents.
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/ceo-symmetric-exact-region.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~7, 2026} % PAPER-DATE
+}
+
+\markboth{Exact Rate-Distortion Region of the Symmetric Binary CEO Problem}{Exact Rate-Distortion Region of the Symmetric Binary CEO Problem}
+
+\emergencystretch=1.5em
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We determine the exact operational sum-rate distortion function of the two-agent binary symmetric CEO problem under Hamming distortion for all crossover pairs $0<p_1\le p_2<1/2$, and we completely characterize the two-dimensional operational rate-distortion region in the symmetric regime $p_1=p_2=p\in(0,1/2)$ for every distortion $D\le 1/2$. For any $0<p_1\le p_2<1/2$, no distortion strictly below $p_1$ is achievable, and every operationally achievable rate-distortion triple $(R_1,R_2,D)$ with $D\le 1/2$ satisfies $R_1+R_2\ge 1-h_2((D-p_1)/(1-2p_1))$, matching the single-sensor noisy rate-distortion function of the cleaner observation alone. The same distortion floor and sum-rate lower bound hold throughout the closure of the Berger--Tung inner bound. In the symmetric case $p_1=p_2=p$, the operational rate-distortion region coincides everywhere with the Berger--Tung inner bound (witnessed by binary time-sharing and binary auxiliaries), reducing for $p\le D\le 1/2$ to the closed half-space $R_1\ge 0$, $R_2\ge 0$, $R_1+R_2\ge 1-h_2((D-p)/(1-2p))$ achieved by time-sharing point-to-point noisy source codes. Unlike both the logarithmic-loss relaxation and the classical Berger--Tung outer bound---each of which becomes strictly loose on parts of the symmetric slice---our converse conditions coordinate-wise on the remaining hidden source bits to preserve the single-letter long Markov chain and invokes a new Two-Variable Power-Sum Inequality, $(\mathbb{E}[|X+Y|])^{2m}\le \mathbb{E}[|X|^{2m}]+\mathbb{E}[|Y|^{2m}]$ for independent mean-zero random variables and every integer $m\ge 1$, whose positive even power-series sum cancels the Fano entropy term identically.
+\end{abstract}
+
+\begin{IEEEkeywords}
+CEO problem, multiterminal source coding, binary symmetric channel, Hamming distortion, Berger--Tung region, rate-distortion theory, moment inequalities.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+\IEEEPARstart{I}{n} the chief executive officer (CEO) problem of Berger, Zhang, and Viswanathan~\cite{BergerZhangViswanathan1996}, a hidden memoryless source $X^n$ is observed independently by $L$ non-communicating agents through noisy memoryless channels $W_1,\dots,W_L$; each agent sends a rate-limited description to a fusion center (the CEO), which reconstructs $X^n$ under a fidelity criterion. The CEO problem sits at the core of multiterminal source coding~\cite{Berger1978,Tung1978,ElGamalKim2011}, unifying single-terminal noisy source coding~\cite{DobrushinTsybakov1962,WolfZiv1970} with source coding with side information~\cite{Wyner1975,AhlswedeKorner1975,WynerZiv1976}.
+
+Despite three decades of intensive research, exact single-letter characterizations of the operational CEO rate-distortion region remain rare. For the quadratic Gaussian CEO problem, Viswanathan and Berger~\cite{ViswanathanBerger1997} and Oohama~\cite{Oohama1998} determined the sum-rate distortion function, and Prabhakaran, Tse, and Ramchandran~\cite{PrabhakaranTseRamchandran2004} and Oohama~\cite{Oohama2005} established the complete rate-distortion region, showing that the Berger--Tung inner bound~\cite{Berger1978,Tung1978} is tight (see also Chen and Berger~\cite{ChenBerger2008}). Under logarithmic loss, Courtade and Weissman~\cite{CourtadeWeissman2014} proved that the Berger--Tung inner bound is tight for arbitrary discrete memoryless observations (with subsequent binary and vector-Gaussian analyses in~\cite{NangirEtAl2018,UgurAguerriZaidi2020}). Conversely, for general discrete memoryless sources and distortion measures, structured linear coding in the spirit of K\"orner and Marton~\cite{KornerMarton1979} can strictly beat the Berger--Tung inner bound~\cite{ElGamalKim2011}.
+
+The canonical discrete model under Hamming distortion---the \emph{two-agent binary symmetric CEO problem}, where $X\sim\Bern(1/2)$ is observed through independent binary symmetric channels $W_1=\BSC(p_1)$ and $W_2=\BSC(p_2)$ with $0<p_1\le p_2<1/2$---has remained open since~\cite{BergerZhangViswanathan1996}. Prior Hamming-distortion analyses (e.g., He \emph{et al.}~\cite{HeEtAl2016}) developed outer bounds and joint source-channel trade-offs, but determining the exact operational sum-rate distortion function and the exact two-dimensional symmetric rate-distortion region across all crossover probabilities $p\in(0,1/2)$ and distortions $D\in[p,1/2]$ remained open.
+
+\subsection{Why Standard Converse Architectures Fail}\label{sec:why-fail}
+
+In the symmetric two-agent binary CEO problem ($p_1=p_2=p\in(0,1/2)$), whenever the two observations disagree ($Y_1\neq Y_2$), the posterior distribution of $X$ given $(Y_1,Y_2)$ is uniform $\Bern(1/2)$. Hence even an unrestricted \emph{centralized} estimator observing $(Y_1,Y_2)$ jointly cannot achieve Hamming distortion strictly below $p$, since its optimal error is $p^2+p(1-p)=p$. Nevertheless, a centralized encoder \emph{does} obtain a strict rate saving: it needs to transmit a description only on agreement slots $Y_1=Y_2$ (which occur with probability $1-2p(1-p)$), achieving distortion $D\in[p,1/2]$ at the centralized rate
+\begin{equation}\label{eq:centralized-rate}
+R_{\mathrm{central}}(p,D) = \bigl(1-2p(1-p)\bigr)\,\Rone(p,D),
+\qquad
+\Rone(p,D) := 1 - h_2\!\left(\frac{D-p}{1-2p}\right),
+\end{equation}
+where $h_2(x):=-x\log_2 x-(1-x)\log_2(1-x)$ is the binary entropy function (with $h_2(0)=h_2(1)=0$) and $\Rone(p,D)$ is the Dobrushin--Tsybakov single-sensor noisy rate-distortion function~\cite{DobrushinTsybakov1962}. Proving that \emph{distributed} encoders gain zero sum-rate reduction below $\Rone(p,D)$ therefore requires separating distributed coding from centralized coding by the exact multiplicative penalty $1/(1-2p(1-p))$ (approaching $2$ as $p\to 1/2^-$).
+
+Both standard multiterminal converse tools fail strictly on substantial portions of the symmetric slice (see Remark~\ref{rem:contextual-gaps} in Section~\ref{sec:discussion} for explicit calculations):
+\begin{itemize}
+\item \emph{Fano plus logarithmic-loss relaxation~\cite{CourtadeWeissman2014}:} Replacing Hamming distortion $\E[d_H(X,\hat{X})]\le D$ by the log-loss bound $H(X\mid U_1,U_2)\le h_2(D)$ lets two symmetric binary test channels of small bias $b$ achieve a strictly smaller sum rate than $\Rone(p,D)$ near $D=1/2$ for every $p\ge p_*$, where $p_*:=(1-1/\sqrt{3})/2\approx 0.2113$. Log-loss scores posterior biases via the entropy deficit $\psi(s):=1-h_2((1+s)/2)$, over-valuing two equal descriptions whose biases cancel half the time and double half the time relative to the $L^1$ Hamming advantage.
+\item \emph{Classical Berger--Tung outer bound~\cite{Berger1978,Tung1978,WagnerAnantharam2008}:} Relaxing the long Markov chain $U_1-Y_1-X-Y_2-U_2$ to the short Markov chains $U_1-Y_1-(X,Y_2)$ and $U_2-Y_2-(X,Y_1)$ permits correlated auxiliary outputs that coordinate on agreement events $Y_1=Y_2$. At the minimum-distortion boundary $D=p$ (where $\Rone(p,p)=1$), this outer bound admits sum rate $\frac{3}{2}\log_2 3 - 1 - 2p(1-p)<1$ whenever $p > p_{\mathrm{BT}}$, where $p_{\mathrm{BT}} := (1-\sqrt{5-3\log_2 3})/2\approx 0.2525$.
+\end{itemize}
+
+\subsection{Positioning and Main Contributions}\label{sec:contributions}
+
+This paper resolves the operational sum-rate distortion function for all $0<p_1\le p_2<1/2$ and completely determines the two-dimensional operational and Berger--Tung rate-distortion regions in the symmetric regime $p_1=p_2=p\in(0,1/2)$. Table~\ref{tab:comparison} situates our results alongside the canonical CEO benchmarks. Our four main contributions are:
+
+\begin{enumerate}
+\item \emph{Exact asymmetric sum-rate converse and distortion floor (Theorem~\ref{thm:sum-rate}):} For every ordered crossover pair $0<p_1\le p_2<1/2$ and every $D\le 1/2$, we prove that any operationally achievable triple $(R_1,R_2,D)$---and likewise any triple in the closure of the Berger--Tung inner bound---satisfies $D\ge p_1$ and
+\begin{equation}\label{eq:intro-sum-rate}
+R_1 + R_2 \ge \Rone(p_1,D) = 1 - h_2\!\left(\frac{D-p_1}{1-2p_1}\right).
+\end{equation}
+Because single-sensor noisy source coding on $Y_1^n$ alone achieves $(\Rone(p_1,D),0,D)$ for every $D\in[p_1,1/2]$, distributed coding yields zero sum-rate savings over relying on the cleaner sensor alone across the entire parameter space $0<p_1\le p_2<1/2$.
+\item \emph{Complete characterization of the symmetric two-agent binary CEO region (Theorem~\ref{thm:symmetric-region}):} On the symmetric slice $p_1=p_2=p\in(0,1/2)$, combining Theorem~\ref{thm:sum-rate} with block time-sharing of point-to-point Dobrushin--Tsybakov noisy source codes (and a binary-cardinality Berger--Tung inner witness with $|\cQ|=|\cU_1|=|\cU_2|=2$) proves that for every $D\le 1/2$, the operational rate-distortion region, the Berger--Tung inner bound, and its closure coincide identically: empty for $D<p$, and equal to the closed half-space $\{(R_1,R_2)\in\R_{\ge 0}^2 : R_1+R_2\ge \Rone(p,D)\}$ for $p\le D\le 1/2$. Neither Slepian--Wolf binning nor structured linear coding improves upon time-sharing point-to-point codes anywhere on the symmetric slice.
+\item \emph{A new Two-Variable Power-Sum Inequality and Separable Bias Inequality (Lemma~\ref{lem:scalar}, Theorem~\ref{thm:power-sum}, Proposition~\ref{prop:bias-cost}):} The analytical core is a standalone probabilistic inequality: for every integer $m\ge 1$ and all independent finite-support mean-zero real random variables $X$ and $Y$,
+\begin{equation}\label{eq:intro-power-sum}
+\bigl(\E[|X+Y|]\bigr)^{2m} \le \E\bigl[|X|^{2m}\bigr] + \E\bigl[|Y|^{2m}\bigr].
+\end{equation}
+We prove~\eqref{eq:intro-power-sum} by reducing to two-atom centered laws via supporting-tangent linearization and bilinear averaging, and resolving the two-atom case via H\"older's inequality and a sharp scalar inequality $\Phi(y,2m-1)\ge 2$ (Lemma~\ref{lem:scalar}). Summing~\eqref{eq:intro-power-sum} term-by-term over the nonnegative even power series of $g_\rho(s):=\psi(s)-\psi(\rho s)$ yields the \emph{Separable Bias Inequality} (Proposition~\ref{prop:bias-cost}), bounding $g_{\rho_1}(\E[|X+(\rho_2/\rho_1)Y|])$ by $\E[g_{\rho_1}(X)]+\E[g_{\rho_2}(Y)]$.
+\item \emph{Long-Markov-preserving coordinate single-letterization with exact Fano cancellation (Theorems~\ref{thm:single-letter} and~\ref{thm:block-converse}):} Inspired by the hidden-variable conditioning of Wagner and Anantharam~\cite{WagnerAnantharam2008}, we condition each coordinate $i\in\{1,\dots,n\}$ on the complementary source bits $X^{-i}$. This preserves the exact single-letter long Markov chain $M_1-Y_{1,i}-X_i-Y_{2,i}-M_2$ given $X^{-i}$ while decoupling the two encoders ($M_1\perp M_2\mid X^n$). Averaging the resulting coordinate-wise bias cost $G_{p_1}(D)$ and combining with Fano's bound $H(X^n\mid M_1,M_2)\le n h_2(D)$ produces the exact algebraic cancellation $1-h_2(D)+G_{p_1}(D)=\Rone(p_1,D)$, proving the finite-block inequality $n\,\Rone(p_1,D)\le H(M_1,M_2)$ directly for every blocklength $n\ge 1$.
+\end{enumerate}
+
+\begin{table}[!t]
+\centering
+\caption{Canonical Two-Agent CEO Models and Positioning of Present Results}
+\label{tab:comparison}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Model \& distortion & Exact region status & Distributed vs.\ single-sensor & Key converse tool \\
+\midrule
+Quadratic Gaussian, MSE~\cite{Oohama1998,PrabhakaranTseRamchandran2004,Oohama2005} & Exact (all $\sigma_1,\sigma_2,D$) & Strict gain (BT tight) & Entropy power inequality \\
+Discrete memoryless, log-loss~\cite{CourtadeWeissman2014,NangirEtAl2018} & Exact (all $W_1,W_2,D$) & Strict gain (BT tight) & Chain rule \& cond.\ indep. \\
+Centralized binary, Hamming~\cite{DobrushinTsybakov1962} & Exact (all $p,D$) & $(1-2p(1-p))\Rone(p,D)$ & Point-to-point remote $R(D)$ \\
+Distributed binary, Hamming & Exact sum rate ($p_1\le p_2$); & Zero sum-rate gain; sym.\ & $X^{-i}$-conditioning, Power-Sum \\
+\quad (this paper) & exact 2D region ($p_1=p_2$) & region = time-sharing = BT & (Thm.~\ref{thm:power-sum}), Fano cancellation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Organization}\label{sec:org}
+
+Section~\ref{sec:formulation} establishes notation, operational and Berger--Tung definitions, and our two main theorems (Theorems~\ref{thm:sum-rate} and~\ref{thm:symmetric-region}). Section~\ref{sec:power-sum} proves the scalar inequality (Lemma~\ref{lem:scalar}), the centered $L^1$ bound (Lemma~\ref{lem:abs-sum}), and the Two-Variable Power-Sum Inequality (Theorem~\ref{thm:power-sum}). Section~\ref{sec:single-letter} derives the even power series of the bias cost $g_\rho$, proves the Separable Bias Inequality (Proposition~\ref{prop:bias-cost}), and establishes the single-letter converse (Theorem~\ref{thm:single-letter}). Section~\ref{sec:main-proofs} lifts the single-letter bound to the finite-block converse (Theorem~\ref{thm:block-converse}), proves Theorem~\ref{thm:sum-rate}, and constructs the symmetric operational and Berger--Tung achievability schemes proving Theorem~\ref{thm:symmetric-region}. Section~\ref{sec:discussion} discusses prior-art breakdown thresholds, the distributed rate-loss factor, the open asymmetric individual-rate tradeoff, and formal verification. Appendix~\ref{app:certificates} states the rational interval certification criterion (Lemma~\ref{lem:cert-interval}) and tabulates all $28$ exact rational certificates covering odd exponents $3\le r\le 27$.
+
+\section{Problem Formulation and Main Results}\label{sec:formulation}
+
+All logarithms $\log_2$ are base~$2$, $\ln$ denotes the natural logarithm, and all entropies and mutual informations are measured in bits. For $x\in[0,1]$, $h_2(x):=-x\log_2 x-(1-x)\log_2(1-x)$ with $0\log_2 0:=0$, and for $s\in[-1,1]$ we define the binary entropy deficit
+\begin{equation}\label{eq:psi-def}
+\psi(s) := 1 - h_2\!\left(\frac{1+s}{2}\right).
+\end{equation}
+The binary alphabet is $\{0,1\}$ equipped with Hamming distortion $d_H(x,\hat{x}):=\ind\{x\neq\hat{x}\}$. For $p\in[0,1]$, $\BSC(p)$ denotes the binary symmetric channel with transition probabilities $W_p(y\mid x)=1-p$ if $y=x$ and $W_p(y\mid x)=p$ if $y\neq x$.
+
+\subsection{The Two-Agent Binary Symmetric CEO Model}\label{sec:model}
+
+Fix crossover probabilities $p_1,p_2\in(0,1/2)$. The hidden source $X^n=(X_1,\dots,X_n)$ consists of i.i.d.\ $\Bern(1/2)$ bits. Conditioned on $X^n$, the two sensors observe memoryless outputs $Y_1^n$ and $Y_2^n$ through independent channels $W_1=\BSC(p_1)$ and $W_2=\BSC(p_2)$:
+\begin{equation}\label{eq:joint-block}
+P_{X^n,Y_1^n,Y_2^n}(x^n,y_1^n,y_2^n) = \prod_{i=1}^n \frac{1}{2}\, W_{p_1}(y_{1,i}\mid x_i)\, W_{p_2}(y_{2,i}\mid x_i).
+\end{equation}
+For a blocklength $n\ge 1$ and message cardinalities $M_1,M_2\ge 1$, a deterministic $(n,M_1,M_2)$ CEO code consists of local encoders $e_1:\{0,1\}^n\to\{1,\dots,M_1\}$ and $e_2:\{0,1\}^n\to\{1,\dots,M_2\}$ together with a fusion decoder $\mathrm{dec}:\{1,\dots,M_1\}\times\{1,\dots,M_2\}\to\{0,1\}^n$. Its expected per-letter Hamming distortion is
+\[
+D(e_1,e_2,\mathrm{dec}) := \E\!\left[\frac{1}{n}\sum_{i=1}^n d_H\bigl(X_i,\; \mathrm{dec}(e_1(Y_1^n),e_2(Y_2^n))_i\bigr)\right].
+\]
+
+\emph{Operational achievability.} A rate-distortion triple $(R_1,R_2,D)\in\R^3$ is \emph{operationally achievable} at $(p_1,p_2)$ if $R_1\ge 0$, $R_2\ge 0$, and for every $\varepsilon>0$ there exists $N\ge 1$ such that for all $n\ge N$, with message sizes $M_j:=\max\!\bigl(1,\lfloor 2^{n(R_j+\varepsilon)}\rfloor\bigr)$ ($j=1,2$), there exists an $(n,M_1,M_2)$ code $(e_1,e_2,\mathrm{dec})$ satisfying $D(e_1,e_2,\mathrm{dec})\le D+\varepsilon$. Let $\mathcal{R}_{\mathrm{op}}(p_1,p_2,D)$ denote the set of operationally achievable rate pairs $(R_1,R_2)$ at distortion $D$.
+
+\emph{Berger--Tung inner bound and its closure.} A triple $(R_1,R_2,D)\in\R^3$ lies in the \emph{Berger--Tung inner bound} at $(p_1,p_2)$~\cite{Berger1978,Tung1978,ElGamalKim2011} if $R_1\ge 0$, $R_2\ge 0$, and there exist finite auxiliary alphabets $\cQ,\cU_1,\cU_2$, a time-sharing law $P_Q$ on $\cQ$, local test channels $P_{U_1\mid Y_1,Q}$ and $P_{U_2\mid Y_2,Q}$, and a deterministic estimator $g:\cU_1\times\cU_2\times\cQ\to\{0,1\}$ such that under the joint law
+\begin{equation}\label{eq:bt-joint}
+\begin{aligned}
+P_{Q,X,Y_1,Y_2,U_1,U_2}(q,x,y_1,y_2,u_1,u_2)
+&= P_Q(q)\,\frac{1}{2}\,W_{p_1}(y_1\mid x)\,W_{p_2}(y_2\mid x) \\
+&\quad \times P_{U_1\mid Y_1,Q}(u_1\mid y_1,q)\,P_{U_2\mid Y_2,Q}(u_2\mid y_2,q)
+\end{aligned}
+\end{equation}
+we have $\E[d_H(X,g(U_1,U_2,Q))]\le D$ and
+\begin{align}
+R_1 &\ge I(Y_1; U_1 \mid U_2, Q), \label{eq:bt-r1}\\
+R_2 &\ge I(Y_2; U_2 \mid U_1, Q), \label{eq:bt-r2}\\
+R_1 + R_2 &\ge I(Y_1, Y_2; U_1, U_2 \mid Q). \label{eq:bt-sum}
+\end{align}
+A triple $(R_1,R_2,D)$ belongs to the \emph{closure of the Berger--Tung inner bound} if for every $\varepsilon>0$, the perturbed triple $(R_1+\varepsilon,R_2+\varepsilon,D+\varepsilon)$ lies in the Berger--Tung inner bound. Let $\mathcal{R}_{\mathrm{BT}}(p_1,p_2,D)$ and $\overline{\mathcal{R}}_{\mathrm{BT}}(p_1,p_2,D)$ denote the corresponding rate regions at distortion $D$.
+
+For any $p\in(0,1/2)$ and $D\in[p,1/2]$, recall the single-sensor noisy rate-distortion function
+\begin{equation}\label{eq:rone-def}
+\Rone(p,D) := 1 - h_2\!\left(\frac{D-p}{1-2p}\right),
+\end{equation}
+which is continuous and nonincreasing on $[p,1/2]$, with $\Rone(p,p)=1$ and $\Rone(p,1/2)=0$.
+
+\subsection{Main Theorems}\label{sec:main-theorems}
+
+\begin{theorem}[Exact Asymmetric Sum-Rate Converse and Distortion Floor]\label{thm:sum-rate}
+Let $0 < p_1 \le p_2 < 1/2$ and $D \le 1/2$.
+\begin{enumerate}
+\item If $(R_1,R_2)\in\mathcal{R}_{\mathrm{op}}(p_1,p_2,D)$, then $D \ge p_1$ and
+\[
+R_1 + R_2 \ge \Rone(p_1, D) = 1 - h_2\!\left(\frac{D - p_1}{1 - 2p_1}\right).
+\]
+\item If $(R_1,R_2)\in\overline{\mathcal{R}}_{\mathrm{BT}}(p_1,p_2,D)$, then $D \ge p_1$ and
+\[
+R_1 + R_2 \ge \Rone(p_1, D) = 1 - h_2\!\left(\frac{D - p_1}{1 - 2p_1}\right).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Rate-Distortion Region of the Symmetric Binary CEO Problem]\label{thm:symmetric-region}
+Let $p\in(0,1/2)$, $D\le 1/2$, and $R_1,R_2\in\R$. The following four statements are equivalent:
+\begin{enumerate}
+\item $(R_1,R_2)\in\mathcal{R}_{\mathrm{op}}(p,p,D)$;
+\item $(R_1,R_2)\in\overline{\mathcal{R}}_{\mathrm{BT}}(p,p,D)$;
+\item $(R_1,R_2)\in\mathcal{R}_{\mathrm{BT}}(p,p,D)$;
+\item $D\ge p$, $R_1\ge 0$, $R_2\ge 0$, and $R_1+R_2\ge \Rone(p,D)$.
+\end{enumerate}
+In particular, $\mathcal{R}_{\mathrm{op}}(p,p,D)=\overline{\mathcal{R}}_{\mathrm{BT}}(p,p,D)=\mathcal{R}_{\mathrm{BT}}(p,p,D)$ for every $p\in(0,1/2)$ and every $D\le 1/2$: the region is empty for $D<p$, and equals the closed half-space $\{(R_1,R_2)\in\R_{\ge 0}^2 : R_1+R_2\ge \Rone(p,D)\}$ for $p\le D\le 1/2$.
+\end{theorem}
+
+As shown in the constructive proof of $(4)\Rightarrow(3)$ in Section~\ref{sec:proof-thm2}, every achievable pair $(R_1,R_2)\in\mathcal{R}_{\mathrm{BT}}(p,p,D)$ is witnessed by binary auxiliary alphabets $|\cQ|=|\cU_1|=|\cU_2|=2$. The proofs of Theorems~\ref{thm:sum-rate} and~\ref{thm:symmetric-region} are established across Sections~\ref{sec:power-sum}--\ref{sec:main-proofs}.
+
+\section{A Scalar Inequality and the Two-Variable Power-Sum Inequality}\label{sec:power-sum}
+
+The analytical engine behind Theorem~\ref{thm:sum-rate} is an elementary even-moment inequality comparing the $2m$-th power of $\E[|X+Y|]$ to the sum of the $2m$-th moments of independent mean-zero random variables $X$ and $Y$. We begin with the one-dimensional scalar inequality governing the extremal two-atom case.
+
+\subsection{The Scalar Inequality}\label{sec:scalar}
+
+For $y>0$ and $r>0$, define the secant drop and the scalar function
+\begin{equation}\label{eq:phi-def}
+s(y,r) := \frac{1 - (1+y)^{-1/r}}{y}, \qquad
+\Phi(y,r) := \bigl(1 + s(y,r)\bigr)^r (1 + y^r).
+\end{equation}
+Clearly $s(y,r)\ge 0$ for all $y,r>0$. Moreover, $s(\cdot,r)$ is nonincreasing on $(0,\infty)$: for $0<y\le z$, let $a:=y/z\in(0,1]$. By concavity of $\ln$ on $(0,\infty)$, $\ln(1+y)=\ln((1-a)\cdot 1 + a(1+z))\ge a\ln(1+z)$, hence $(-1/r)\ln(1+y)\le a((-1/r)\ln(1+z))$. Applying $\exp$ and using convexity of $\exp$ gives
+\[
+(1+y)^{-1/r} \le \exp\!\bigl(a\ln((1+z)^{-1/r})\bigr) \le (1-a) + a(1+z)^{-1/r},
+\]
+which rearranges directly to $(1-(1+z)^{-1/r})/z \le (1-(1+y)^{-1/r})/y$, i.e., $s(z,r)\le s(y,r)$.
+
+\begin{lemma}[Scalar Inequality]\label{lem:scalar}
+For every $y\in(0,1]$ and every odd positive integer $r$,
+\[
+\Phi(y,r) = \left(1 + \frac{1-(1+y)^{-1/r}}{y}\right)^r (1 + y^r) \ge 2.
+\]
+\end{lemma}
+
+\begin{IEEEproof}
+We divide into three cases: $r=1$, odd $3\le r\le 27$, and $r\ge 28$.
+
+\emph{Case 1 ($r=1$).} Direct algebra gives $s(y,1)=(1-(1+y)^{-1})/y=(1+y)^{-1}$, whence
+\[
+\Phi(y,1) = \left(1+\frac{1}{1+y}\right)(1+y) = 2 + y \ge 2.
+\]
+
+\emph{Case 2 ($r\ge 28$).} We prove that $\Phi(y,r)\ge 2$ for every real $r\ge 28$ and $y\in(0,1]$. First we establish a quadratic logarithmic lower bound: for any $y\in(0,1]$ and $r>0$, setting $L(y):=\ln(1+y)/y\ge 0$ and $z:=\ln(1+y)/r\ge 0$, we have
+\begin{equation}\label{eq:log-lower}
+r\ln\bigl(1 + s(y,r)\bigr) \ge L(y) - \frac{L(y)^2}{r}.
+\end{equation}
+Indeed, for all $x\ge 0$, $e^x\ge 1+x+x^2/2$ implies $e^{-x}\le (1+x+x^2/2)^{-1}\le 1-x+x^2/2$ (since $(1+x+x^2/2)(1-x+x^2/2)=1+x^4/4\ge 1$), while $e^{-x}\ge 1-x$. Writing $s(y,r)=(1-e^{-z})/y$ and using $z/y=L(y)/r$ and $z^2/y=y(L(y)/r)^2\le (L(y)/r)^2$, we obtain
+\[
+\frac{L(y)}{r} - \frac{1}{2}\left(\frac{L(y)}{r}\right)^2 \le s(y,r) \le \frac{L(y)}{r}.
+\]
+Furthermore, $\ln(1+u)\ge \frac{2u}{u+2}\ge u - u^2/2$ for all $u\ge 0$ (as $(u-u^2/2)(u+2)=2u-u^3/2\le 2u$). Applying this to $u=s(y,r)$ yields
+\[
+r\ln\bigl(1+s(y,r)\bigr) \ge r\left(s(y,r) - \frac{s(y,r)^2}{2}\right) \ge r\left(\frac{L(y)}{r} - \left(\frac{L(y)}{r}\right)^2\right) = L(y) - \frac{L(y)^2}{r},
+\]
+proving~\eqref{eq:log-lower}.
+
+Now let $r\ge 28$, set $b:=1-\frac{7}{2r}\in[7/8,1)$, and recall $\frac{69}{100}\le \ln 2\le \frac{7}{10}$. We show $\ln\Phi(y,r)=r\ln(1+s(y,r))+\ln(1+y^r)\ge \ln 2$ in two subcases:
+\begin{itemize}
+\item \emph{Subcase 2a ($0<y\le b$).} Set $L:=L(b)=\ln(1+b)/b$. Since $b\ge 7/8$, we have $1/(1+b)\le 8/15$. By $\ln u\ge 1-u^{-1}$ at $u=(1+b)/2$,
+\[
+\ln(1+b) - \ln 2 \ge 1 - \frac{2}{1+b} = -\frac{1-b}{1+b} \ge -\frac{8}{15}(1-b).
+\]
+Using $\ln 2\ge \frac{69}{100}$ and $1-b\ge 0$, we verify
+\begin{align*}
+\ln(1+b) - b\left(\ln 2 + \frac{47}{300}(1-b)\right)
+&\ge (1-b)\left(\ln 2 - \frac{8}{15} - \frac{47}{300}b\right) \\
+&= (1-b)\left(\ln 2 - \frac{69}{100} + \frac{47}{300}(1-b)\right) \ge 0,
+\end{align*}
+so $L\ge \ln 2 + \frac{47}{300}(1-b)=\ln 2 + \frac{47}{300}\cdot\frac{7}{2r}$. On the other hand, $\ln((1+b)/2)\le (1+b)/2-1=-(1-b)/2$ together with $\ln 2\le 7/10$ and $b\ge 7/8$ gives $\ln(1+b)\le \frac{7}{10}-\frac{1-b}{2}\le \frac{51}{70}b$, hence $L\le \frac{51}{70}$. Consequently,
+\[
+L^2 \le \left(\frac{51}{70}\right)^2 = \frac{2601}{4900} < \frac{329}{600} = \frac{47}{300}\cdot\frac{7}{2},
+\]
+which implies $L - L^2/r \ge \ln 2$. Because $s(\cdot,r)$ is nonincreasing, $s(y,r)\ge s(b,r)$; combining with~\eqref{eq:log-lower} at $b$ and $\ln(1+y^r)\ge 0$ gives
+\[
+\ln\Phi(y,r) \ge r\ln\bigl(1+s(b,r)\bigr) \ge L - \frac{L^2}{r} \ge \ln 2.
+\]
+\item \emph{Subcase 2b ($b\le y\le 1$).} Set $a:=28/r\in(0,1]$, so $b=(1-a)\cdot 1 + a\cdot(7/8)$. By concavity of $\ln$ on $(0,\infty)$, $\ln b\ge a\ln(7/8)$, hence $r\ln b\ge 28\ln(7/8)$ and
+\[
+y^r \ge b^r \ge \left(\frac{7}{8}\right)^{28} > \frac{1}{50},
+\]
+where $(7/8)^{28}>1/50$ holds by exact integer arithmetic ($50\cdot 7^{28} > 8^{28}$). Therefore $\ln(1+y^r)\ge \ln(51/50)\ge 1-\frac{50}{51}=\frac{1}{51}$. Meanwhile, since $s(y,r)\ge s(1,r)$, applying~\eqref{eq:log-lower} at $y=1$ (where $L(1)=\ln 2$) yields
+\[
+r\ln\bigl(1+s(y,r)\bigr) \ge \ln 2 - \frac{(\ln 2)^2}{r} \ge \ln 2 - \frac{(7/10)^2}{28} = \ln 2 - \frac{7}{400} > \ln 2 - \frac{1}{51}.
+\]
+Summing the two lower bounds gives $\ln\Phi(y,r)\ge \ln 2$.
+\end{itemize}
+
+\emph{Case 3 (odd $r\in\{3,5,\dots,27\}$).} For each odd $r\in\{3,5,\dots,27\}$, Appendix~\ref{app:certificates} partitions $(0,1]$ into two or three intervals $[a,b]$ and exhibits an explicit rational constant $c>0$ satisfying the exact polynomial inequalities $1+b-bc\ge 0$, $c^r(1+a^r)\ge 2$, and $(1+b-bc)^r(1+b)\ge 1$ (Table~\ref{tab:certificates}). By Lemma~\ref{lem:cert-interval} (Appendix~\ref{app:certificates}), $\Phi(y,r)\ge 2$ holds on every subinterval.
+\end{IEEEproof}
+
+\subsection{The Centered \texorpdfstring{$L^1$}{L1} Bound and Two-Variable Power-Sum Inequality}\label{sec:power-sum-proof}
+
+We first record an elementary $L^1$ bound ensuring that the combined bias in Proposition~\ref{prop:bias-cost} never exceeds $1$.
+
+\begin{lemma}[Centered $L^1$ Bound]\label{lem:abs-sum}
+Let $X$ and $Y$ be independent finite-support real random variables taking values in $[-1,1]$ with $\E[Y]=0$. Then $\E[|X+Y|]\le 1$.
+\end{lemma}
+
+\begin{IEEEproof}
+For all $x,y\in[-1,1]$, $1+xy-(x+y)=(1-x)(1-y)\ge 0$ and $1+xy+(x+y)=(1+x)(1+y)\ge 0$, so $|x+y|\le 1+xy$. Taking expectations over the independent pair $(X,Y)$ gives $\E[|X+Y|]\le 1+\E[X]\,\E[Y]=1$.
+\end{IEEEproof}
+
+\begin{theorem}[Two-Variable Power-Sum Inequality]\label{thm:power-sum}
+Let $m\ge 1$ be a positive integer, and let $X$ and $Y$ be independent finite-support real random variables with $\E[X]=\E[Y]=0$. Then
+\[
+\bigl(\E[|X+Y|]\bigr)^{2m} \le \E\bigl[|X|^{2m}\bigr] + \E\bigl[|Y|^{2m}\bigr].
+\]
+\end{theorem}
+
+\begin{IEEEproof}
+Set $r:=2m-1$ (an odd positive integer), $q:=r+1=2m$, and $q':=1+1/r$, so $1/q+1/q'=1$. We proceed in four steps.
+
+\emph{Step 1 (Dual beta bounds).} For $p\in(0,1)$, define
+\begin{equation}\label{eq:dual-beta}
+W(p,r) := p^{-r} + (1-p)^{-r}, \qquad
+\beta(p,r) := 2p(1-p)\left(\frac{2}{p^r+(1-p)^r}\right)^{1/r}.
+\end{equation}
+We verify the exact identity and two upper bounds:
+\begin{align}
+\left(\frac{2}{W(p,r)^{1/q}}\right)^{q'} &= \beta(p,r), \label{eq:beta-id}\\
+\beta(p,r) &\le 1, \label{eq:beta-one}\\
+\beta(p,r) &\le 2\bigl(1 - p^{q'}\bigr). \label{eq:beta-lin}
+\end{align}
+For~\eqref{eq:beta-id}, note that $W(p,r)=(p^r+(1-p)^r)/(p(1-p))^r$ and $q'/q=1/r$, so
+\[
+\left(\frac{2}{W(p,r)^{1/q}}\right)^{q'} = \frac{2^{1+1/r}}{W(p,r)^{1/r}} = 2\cdot 2^{1/r}\cdot \frac{p(1-p)}{(p^r+(1-p)^r)^{1/r}} = \beta(p,r).
+\]
+For~\eqref{eq:beta-one}, convexity of $u\mapsto u^r$ ($r\ge 1$) on $[0,\infty)$ yields $\frac{1}{2}p^r+\frac{1}{2}(1-p)^r\ge (1/2)^r$, i.e., $2/(p^r+(1-p)^r)\le 2^r$, so $(2/(p^r+(1-p)^r))^{1/r}\le 2$ and $\beta(p,r)\le 4p(1-p)=1-(2p-1)^2\le 1$.
+
+For~\eqref{eq:beta-lin}, first assume $p\in[1/2,1)$ and set $y:=(1-p)/p\in(0,1]$. Then $1+y=p^{-1}$, $(1+y)^{-1/r}=p^{1/r}$, and $p^r+(1-p)^r=p^r(1+y^r)$, so
+\[
+\beta(p,r) = 2(1-p)\left(\frac{2}{1+y^r}\right)^{1/r}.
+\]
+By Lemma~\ref{lem:scalar}, $\Phi(y,r)=(1+s(y,r))^r(1+y^r)\ge 2$, which rearranges to $(2/(1+y^r))^{1/r}\le 1+s(y,r)$. Multiplying by $2(1-p)=2py$ yields
+\[
+\beta(p,r) \le 2(1-p) + 2p\bigl(1-p^{1/r}\bigr) = 2\bigl(1 - p^{1+1/r}\bigr) = 2(1-p^{q'}).
+\]
+If instead $p\in(0,1/2)$, symmetry $\beta(p,r)=\beta(1-p,r)$ and monotonicity $p^{q'}\le (1-p)^{q'}$ give $\beta(p,r)=\beta(1-p,r)\le 2(1-(1-p)^{q'})\le 2(1-p^{q'})$.
+
+\emph{Step 2 (Weighted H\"older bound).} We claim that for all $p,t\in(0,1)$ and $x,z\ge 0$,
+\begin{equation}\label{eq:weighted-holder}
+\bigl(2(tx+pz)\bigr)^q \le W(p,r)\,x^q + W(t,r)\,z^q.
+\end{equation}
+Set $A:=W(p,r)^{1/q}>0$ and $B:=W(t,r)^{1/q}>0$. By H\"older's inequality with conjugate exponents $(q,q')$,
+\[
+2(tx+pz) = (Ax)\left(\frac{2t}{A}\right) + (Bz)\left(\frac{2p}{B}\right)
+\le \bigl(W(p,r)x^q + W(t,r)z^q\bigr)^{1/q} \left(\left(\frac{2t}{A}\right)^{q'} + \left(\frac{2p}{B}\right)^{q'}\right)^{1/q'}.
+\]
+By~\eqref{eq:beta-id}, $(2t/A)^{q'}+(2p/B)^{q'} = t^{q'}\beta(p,r) + p^{q'}\beta(t,r)$. Let $a:=p^{q'}\in[0,1]$, $b:=t^{q'}\in[0,1]$, $c:=\beta(p,r)$, and $d:=\beta(t,r)$. By~\eqref{eq:beta-one}--\eqref{eq:beta-lin}, $c\le\min(1,2(1-a))$ and $d\le\min(1,2(1-b))$. Checking the four quadrants of $(a,b)$ relative to $(1/2,1/2)$ immediately gives $bc+ad\le 1$:
+\begin{itemize}
+\item if $a\le 1/2$ and $b\le 1/2$, then $bc+ad\le b+a\le 1$;
+\item if $a\le 1/2$ and $b>1/2$, then $bc+ad\le b + 2a(1-b) = 1 - (1-2a)(1-b)\le 1$;
+\item if $a>1/2$ and $b\le 1/2$, symmetrically $bc+ad\le 2b(1-a)+a = 1 - (1-a)(1-2b)\le 1$;
+\item if $a>1/2$ and $b>1/2$, then $bc+ad\le 2b(1-a)+2a(1-b) = 1 - 4(a-1/2)(b-1/2)\le 1$.
+\end{itemize}
+Raising H\"older's bound to the $q$-th power proves~\eqref{eq:weighted-holder}.
+
+\emph{Step 3 (Two-atom centered pairs).} For $p\in(0,1)$ and $x\ge 0$, define the two-atom centered expectation operator
+\[
+\mathcal{P}_{p,x}[f] := p\,f\!\left(-\frac{x}{p}\right) + (1-p)\,f\!\left(\frac{x}{1-p}\right).
+\]
+Observe that $\mathcal{P}_{p,x}[u\mapsto u]=0$, $\mathcal{P}_{p,x}[u\mapsto |u|]=2x$, and $\mathcal{P}_{p,x}[u\mapsto |u|^q]=W(p,r)x^q$. Moreover, by Jensen's inequality on $u\mapsto u^q$, $(2x)^q\le \mathcal{P}_{p,x}[|u|^q]$.
+
+Let $p,t\in(0,1)$ and $x,z\ge 0$, and put $a:=x/p$, $b:=x/(1-p)$, $c:=z/t$, $d:=z/(1-t)$ (all nonnegative). Then
+\[
+E := \mathcal{P}_{p,x}\bigl[u\mapsto \mathcal{P}_{t,z}[v\mapsto |u+v|]\bigr]
+= p\bigl(t(a+c)+(1-t)|d-a|\bigr) + (1-p)\bigl(t|b-c|+(1-t)(b+d)\bigr).
+\]
+Evaluating $E$ across the four sign combinations of $(d-a,b-c)$ using $pa=(1-p)b=x$ and $tc=(1-t)d=z$ yields:
+\begin{enumerate}
+\item if $a\le d$ and $c\le b$, then $E = 2(tx+pz)$, so~\eqref{eq:weighted-holder} gives $E^q\le W(p,r)x^q+W(t,r)z^q$;
+\item if $a\le d$ and $c>b$, then $E = 2z$, so Jensen gives $E^q=(2z)^q\le W(t,r)z^q\le W(p,r)x^q+W(t,r)z^q$;
+\item if $a>d$ and $c\le b$, then $E = 2x$, so Jensen gives $E^q=(2x)^q\le W(p,r)x^q\le W(p,r)x^q+W(t,r)z^q$;
+\item if $a>d$ and $c>b$, then $E = 2((1-t)x+(1-p)z)$, so~\eqref{eq:weighted-holder} applied to $(1-p,1-t)$ (using $W(1-u,r)=W(u,r)$) gives $E^q\le W(p,r)x^q+W(t,r)z^q$.
+\end{enumerate}
+Hence in every case,
+\begin{equation}\label{eq:pair-power-sum}
+\Bigl(\mathcal{P}_{p,x}\bigl[u\mapsto \mathcal{P}_{t,z}[v\mapsto |u+v|]\bigr]\Bigr)^q
+\le \mathcal{P}_{p,x}\bigl[|u|^q\bigr] + \mathcal{P}_{t,z}\bigl[|v|^q\bigr].
+\end{equation}
+
+\emph{Step 4 (Bilinear reduction from arbitrary finite support).} First note that if a function $f:\R\to\R$ satisfies $\mathcal{P}_{p,x}[f]\ge 0$ for all $p\in(0,1)$ and $x\ge 0$, then $\E[f(X)]\ge 0$ for every finite-support mean-zero random variable $X$. Indeed, taking $p=1/2,x=0$ gives $f(0)\ge 0$. Partition the support of $X$ into negative values $\{x_i<0\}$, positive values $\{x_j>0\}$, and $\{x_k=0\}$ with weights $w_i,w_j,w_k\ge 0$, and let $T_+:=\sum_{x_j>0} w_j x_j = \sum_{x_i<0} w_i(-x_i)$ (by $\E[X]=0$). If $T_+=0$, then $X=0$ almost surely and $\E[f(X)]=f(0)\ge 0$. If $T_+>0$, then for each negative $x_i=-a_i<0$ and positive $x_j=b_j>0$, setting $p_{ij}:=\frac{b_j}{a_i+b_j}\in(0,1)$ and $t_{ij}:=\frac{a_i b_j}{a_i+b_j}>0$ gives $-t_{ij}/p_{ij}=x_i$, $t_{ij}/(1-p_{ij})=x_j$, and the exact identity
+\[
+\E[f(X)] = \sum_{x_k=0} w_k f(0) + \frac{1}{T_+}\sum_{x_i<0}\sum_{x_j>0} w_i w_j (a_i+b_j)\,\mathcal{P}_{p_{ij},t_{ij}}[f] \ge 0.
+\]
+
+Now let $X$ and $Y$ be independent finite-support centered random variables, and set $T:=\E[|X+Y|]\ge 0$. Because $u\mapsto u^q$ is convex on $[0,\infty)$ with derivative $q u^r$, its supporting tangent at $T$ satisfies
+\[
+u^q \ge q T^r u - r T^q \qquad \text{for all } u\ge 0.
+\]
+Define $F(u,v) := |u|^q + |v|^q - q T^r |u+v| + r T^q$. By~\eqref{eq:pair-power-sum} and the tangent inequality applied to $u=\mathcal{P}_{p,x}[\mathcal{P}_{t,z}[|\cdot+\cdot|]]$, we have $\mathcal{P}_{p,x}[u\mapsto \mathcal{P}_{t,z}[v\mapsto F(u,v)]]\ge 0$ for all $p,t\in(0,1)$ and $x,z\ge 0$. Applying the centered-expectation principle first in $v$ (for each fixed $p,x$) gives $\mathcal{P}_{p,x}[u\mapsto \E_Y[F(u,Y)]]\ge 0$, and applying it a second time in $u$ gives
+\[
+0 \le \E[F(X,Y)] = \E\bigl[|X|^q\bigr] + \E\bigl[|Y|^q\bigr] - q T^r \E[|X+Y|] + r T^q
+= \E\bigl[|X|^q\bigr] + \E\bigl[|Y|^q\bigr] - T^q,
+\]
+since $q-r=1$ and $\E[|X+Y|]=T$. Thus $(\E[|X+Y|])^{2m} \le \E[|X|^{2m}] + \E[|Y|^{2m}]$.
+\end{IEEEproof}
+
+\section{Separable Bias Inequality and Single-Letter Converse}\label{sec:single-letter}
+
+We now connect Theorem~\ref{thm:power-sum} to binary entropy through the even power series of the bias cost function, and apply it to any single-letter two-agent CEO observation model.
+
+\subsection{Even Power Series and the Separable Bias Inequality}\label{sec:bias-series}
+
+For $\rho\in[0,1]$ and $s\in[-1,1]$, define the \emph{bias cost}
+\begin{equation}\label{eq:bias-cost}
+g_\rho(s) := \psi(s) - \psi(\rho s) = h_2\!\left(\frac{1+\rho s}{2}\right) - h_2\!\left(\frac{1+s}{2}\right),
+\end{equation}
+which measures the entropy deficit lost when a binary bias $s$ passes through a $\BSC((1-\rho)/2)$ channel.
+
+\begin{proposition}[Monotonicity, Convexity, and Separable Bias Inequality]\label{prop:bias-cost}
+Let $\psi$ and $g_\rho$ be defined by~\eqref{eq:psi-def} and~\eqref{eq:bias-cost}.
+\begin{enumerate}
+\item For every $\rho\in[0,1]$, $g_\rho$ is nondecreasing and convex on $[0,1]$.
+\item Let $0<\rho_2\le \rho_1<1$, and let $X$ and $Y$ be independent finite-support real random variables taking values in $[-1,1]$ with $\E[X]=\E[Y]=0$. Then
+\begin{equation}\label{eq:sep-bias}
+g_{\rho_1}\!\left(\E\!\left[\left|X + \frac{\rho_2}{\rho_1} Y\right|\right]\right)
+\le \E\bigl[g_{\rho_1}(X)\bigr] + \E\bigl[g_{\rho_2}(Y)\bigr].
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+First we establish the uniform even power-series expansion of $\psi$ on $[-1,1]$:
+\begin{equation}\label{eq:psi-series}
+\psi(s) = \frac{1}{\ln 2}\sum_{k=0}^\infty \frac{s^{2k+2}}{(2k+1)(2k+2)}, \qquad |s|\le 1.
+\end{equation}
+For $|s|<1$, combining the Mercator series $s\ln\frac{1+s}{1-s} = 2\sum_{k=0}^\infty \frac{s^{2k+2}}{2k+1}$ and $-\ln(1-s^2)=\sum_{k=0}^\infty \frac{s^{2k+2}}{k+1}$ gives
+\begin{align*}
+\ln 2 - h_2\!\left(\frac{1+s}{2}\right)\ln 2
+&= \frac{1+s}{2}\ln(1+s) + \frac{1-s}{2}\ln(1-s) \\
+&= \frac{1}{2}\left(s\ln\frac{1+s}{1-s} + \ln(1-s^2)\right)
+= \sum_{k=0}^\infty \frac{s^{2k+2}}{(2k+1)(2k+2)}.
+\end{align*}
+Because $|s^{2k+2}/((2k+1)(2k+2))|\le 1/(k+1)^2$ on $[-1,1]$ and $\sum_{k=0}^\infty 1/(k+1)^2<\infty$, the series converges uniformly on $[-1,1]$ to a continuous function that agrees with $\psi(s)\ln 2$ on $(-1,1)$ and therefore on all of $[-1,1]$ by continuity. Dividing by $\ln 2$ gives~\eqref{eq:psi-series}.
+
+Since $|\rho s|\le 1$ for $\rho\in[0,1]$ and $|s|\le 1$, subtracting~\eqref{eq:psi-series} at $\rho s$ from~\eqref{eq:psi-series} at $s$ yields
+\begin{equation}\label{eq:grho-series}
+g_\rho(s) = \sum_{k=0}^\infty C_k(\rho)\, s^{2k+2}, \qquad
+C_k(\rho) := \frac{1 - \rho^{2k+2}}{(2k+1)(2k+2)\ln 2} \ge 0.
+\end{equation}
+\emph{Part~1.} For every $k\ge 0$, $C_k(\rho)\ge 0$ and $s\mapsto s^{2k+2}$ is nondecreasing and convex on $[0,1]$. Summing term-by-term over $k\ge 0$ implies that $g_\rho$ is nondecreasing and convex on $[0,1]$.
+
+\emph{Part~2.} Let $\lambda:=\rho_2/\rho_1\in(0,1]$ and define $Z:=\lambda Y$. Then $Z$ is independent of $X$, satisfies $\E[Z]=0$ and $|Z|\le 1$, so by Lemma~\ref{lem:abs-sum},
+\[
+t := \E[|X + Z|] = \E\!\left[\left|X + \frac{\rho_2}{\rho_1} Y\right|\right] \in [0,1].
+\]
+For every $k\ge 0$, write $q_k:=2(k+1)$. Because $X$ and $Z$ are independent finite-support mean-zero random variables, Theorem~\ref{thm:power-sum} with $m=k+1$ gives
+\[
+t^{q_k} \le \E\bigl[|X|^{q_k}\bigr] + \E\bigl[|Z|^{q_k}\bigr] = \E\bigl[X^{q_k}\bigr] + \lambda^{q_k}\E\bigl[Y^{q_k}\bigr].
+\]
+Moreover, since $\rho_1\lambda=\rho_2$ and $\lambda^{q_k}\le 1$, the coefficients satisfy the exact scaling inequality
+\[
+C_k(\rho_1)\lambda^{q_k} = \frac{\lambda^{q_k} - (\rho_1\lambda)^{q_k}}{(2k+1)(2k+2)\ln 2}
+= \frac{\lambda^{q_k} - \rho_2^{q_k}}{(2k+1)(2k+2)\ln 2}
+\le \frac{1 - \rho_2^{q_k}}{(2k+1)(2k+2)\ln 2} = C_k(\rho_2).
+\]
+Multiplying the $q_k$-th moment inequality by $C_k(\rho_1)\ge 0$ and applying $C_k(\rho_1)\lambda^{q_k}\le C_k(\rho_2)$ yields
+\[
+C_k(\rho_1) t^{q_k} \le \E\bigl[C_k(\rho_1) X^{q_k}\bigr] + \E\bigl[C_k(\rho_2) Y^{q_k}\bigr]
+\]
+for every $k\ge 0$. Summing over $k=0,1,\dots$ and using~\eqref{eq:grho-series} (with finite-support linearity of expectation) establishes~\eqref{eq:sep-bias}.
+\end{IEEEproof}
+
+\subsection{The Single-Letter Converse}\label{sec:single-letter-proof}
+
+Let $0<p_1\le p_2<1/2$, with channel reliabilities $\rho_1:=1-2p_1$ and $\rho_2:=1-2p_2$, so $0<\rho_2\le\rho_1<1$. Consider a single-letter model with $X\sim\Bern(1/2)$, independent observations $Y_1\sim W_{p_1}(\cdot\mid X)$ and $Y_2\sim W_{p_2}(\cdot\mid X)$, and independent local stochastic encoders (channels) $K_1:\{0,1\}\to\Delta(\cM_1)$ and $K_2:\{0,1\}\to\Delta(\cM_2)$ producing messages $M_1,M_2$ over finite alphabets $\cM_1,\cM_2$, so that $M_1-Y_1-X-Y_2-M_2$ forms a Markov chain. Let $\mathrm{dec}:\cM_1\times\cM_2\to\{0,1\}$ be any deterministic estimator, and let $d:=\Prob[\mathrm{dec}(M_1,M_2)\neq X]$ be its Hamming error probability. Define the \emph{distortion cost function}
+\begin{equation}\label{eq:dist-cost}
+G_{p_1}(D) := g_{1-2p_1}\!\left(\frac{\max(1-2D,0)}{1-2p_1}\right).
+\end{equation}
+
+\begin{theorem}[Single-Letter Converse]\label{thm:single-letter}
+For any $0<p_1\le p_2<1/2$, any finite alphabets $\cM_1,\cM_2$, any local channels $K_1:\{0,1\}\to\Delta(\cM_1)$ and $K_2:\{0,1\}\to\Delta(\cM_2)$, and any estimator $\mathrm{dec}:\cM_1\times\cM_2\to\{0,1\}$, the Hamming error $d=\Prob[\mathrm{dec}(M_1,M_2)\neq X]$ satisfies
+\begin{equation}\label{eq:single-letter-converse}
+p_1 \le d \qquad \text{and} \qquad G_{p_1}(d) \le I(Y_1; M_1 \mid X) + I(Y_2; M_2 \mid X).
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+For each $m_1\in\cM_1$, define the marginal message weight and signed $Y_1$-bias
+\[
+w_1(m_1) := \frac{K_1(m_1\mid 1)+K_1(m_1\mid 0)}{2}, \qquad
+s_1(m_1) := \frac{K_1(m_1\mid 1)-K_1(m_1\mid 0)}{K_1(m_1\mid 1)+K_1(m_1\mid 0)}
+\]
+(with $s_1(m_1):=0$ whenever $w_1(m_1)=0$), and define $w_2(m_2), s_2(m_2)$ analogously for $K_2$. Then $w_j$ is a probability mass function on $\cM_j$, $|s_j(m_j)|\le 1$, $\sum_{m_j} w_j(m_j)s_j(m_j)=0$, and
+\[
+K_j(m_j\mid 1) = w_j(m_j)\bigl(1+s_j(m_j)\bigr), \qquad
+K_j(m_j\mid 0) = w_j(m_j)\bigl(1-s_j(m_j)\bigr).
+\]
+Passing $K_j$ through $\BSC(p_j)$ leaves the marginal weight unchanged and attenuates the signed bias by $\rho_j=1-2p_j$:
+\begin{equation}\label{eq:channel-bias}
+P_{M_j\mid X}(m_j\mid 1) = w_j(m_j)\bigl(1+\rho_j s_j(m_j)\bigr), \qquad
+P_{M_j\mid X}(m_j\mid 0) = w_j(m_j)\bigl(1-\rho_j s_j(m_j)\bigr).
+\end{equation}
+
+\emph{Step 1 (Bias representation of conditional mutual information).} Because $Y_j\sim\Bern(1/2)$ unconditionally and $X-Y_j-M_j$ is a Markov chain, we have $H(M_j\mid X,Y_j)=H(M_j\mid Y_j)$, hence
+\[
+I(Y_j;M_j\mid X) = H(M_j\mid X) - H(M_j\mid Y_j).
+\]
+For any channel $K:\{0,1\}\to\Delta(\cM)$ with weights $w(m)$ and biases $s(m)$, expanding $K(m\mid 1)=2w(m)\frac{1+s(m)}{2}$ and $K(m\mid 0)=2w(m)\frac{1-s(m)}{2}$ gives the exact identity
+\[
+\frac{H(K(\cdot\mid 1))+H(K(\cdot\mid 0))}{2} = H(w) - \sum_{m\in\cM} w(m)\,\psi(s(m)).
+\]
+Applying this identity to $P_{M_j\mid X}$ (biases $\rho_j s_j$) and to $K_j=P_{M_j\mid Y_j}$ (biases $s_j$), the $H(w_j)$ terms cancel identically and we obtain
+\begin{equation}\label{eq:cmi-bias}
+I(Y_j;M_j\mid X) = \sum_{m_j\in\cM_j} w_j(m_j)\, g_{\rho_j}\bigl(s_j(m_j)\bigr) = \E\bigl[g_{\rho_j}(S_j)\bigr],
+\end{equation}
+where $S_1\sim (w_1,s_1)$ and $S_2\sim (w_2,s_2)$ are independent finite-support centered random variables in $[-1,1]$.
+
+\emph{Step 2 (Bayes advantage bound).} For each message pair $(m_1,m_2)$, write $A(m_1,m_2):=P_{M_1\mid X}(m_1\mid 1)P_{M_2\mid X}(m_2\mid 1)$ and $B(m_1,m_2):=P_{M_1\mid X}(m_1\mid 0)P_{M_2\mid X}(m_2\mid 0)$. Since $M_1\perp M_2\mid X$ and $X\sim\Bern(1/2)$,
+\[
+d = \sum_{m_1,m_2} \frac{1}{2}\Bigl(\ind\{\mathrm{dec}(m_1,m_2)=1\} B(m_1,m_2) + \ind\{\mathrm{dec}(m_1,m_2)=0\} A(m_1,m_2)\Bigr).
+\]
+Using $\sum_{m_1,m_2} A(m_1,m_2)=\sum_{m_1,m_2} B(m_1,m_2)=1$, we compute the Hamming advantage:
+\begin{align*}
+1 - 2d
+&= \sum_{m_1,m_2} \left(\frac{A(m_1,m_2)+B(m_1,m_2)}{2} - \bigl(\ind\{\mathrm{dec}=1\}B + \ind\{\mathrm{dec}=0\}A\bigr)\right) \\
+&\le \sum_{m_1,m_2} \left|\frac{A(m_1,m_2)-B(m_1,m_2)}{2}\right|.
+\end{align*}
+Substituting~\eqref{eq:channel-bias} into $(A-B)/2$ cancels both the constant and product terms $1$ and $\rho_1\rho_2 s_1 s_2$, leaving the exact linear form
+\[
+\frac{A(m_1,m_2)-B(m_1,m_2)}{2} = w_1(m_1)w_2(m_2)\bigl(\rho_1 s_1(m_1) + \rho_2 s_2(m_2)\bigr).
+\]
+Factoring out $\rho_1>0$ therefore gives
+\begin{equation}\label{eq:advantage-bound}
+1 - 2d \le \rho_1\,\E\!\left[\left|S_1 + \frac{\rho_2}{\rho_1} S_2\right|\right].
+\end{equation}
+
+\emph{Step 3 (Distortion floor and bias cost inequality).} Let $t:=\E[|S_1+(\rho_2/\rho_1)S_2|]$. Since $|(\rho_2/\rho_1)S_2|\le 1$ and $\E[(\rho_2/\rho_1)S_2]=0$, Lemma~\ref{lem:abs-sum} yields $0\le t\le 1$. Thus~\eqref{eq:advantage-bound} implies $1-2d\le \rho_1 = 1-2p_1$, proving the distortion floor $p_1\le d$. Moreover,
+\[
+0 \le \frac{\max(1-2d,0)}{\rho_1} \le t \le 1.
+\]
+By Proposition~\ref{prop:bias-cost} (monotonicity of $g_{\rho_1}$ on $[0,1]$ followed by the Separable Bias Inequality~\eqref{eq:sep-bias}) and~\eqref{eq:cmi-bias},
+\begin{align*}
+G_{p_1}(d) &= g_{\rho_1}\!\left(\frac{\max(1-2d,0)}{\rho_1}\right)
+\le g_{\rho_1}(t) \\
+&\le \E\bigl[g_{\rho_1}(S_1)\bigr] + \E\bigl[g_{\rho_2}(S_2)\bigr]
+= I(Y_1;M_1\mid X) + I(Y_2;M_2\mid X),
+\end{align*}
+completing the proof.
+\end{IEEEproof}
+
+\section{Multi-Letter Operational Converse, Achievability, and Berger--Tung Equivalence}\label{sec:main-proofs}
+
+We now lift Theorem~\ref{thm:single-letter} to arbitrary blocklength-$n$ CEO codes and to the Berger--Tung inner bound, proving Theorems~\ref{thm:sum-rate} and~\ref{thm:symmetric-region}.
+
+\subsection{Convexity and Exact Fano Cancellation}\label{sec:cancel}
+
+Two elementary properties of the distortion cost $G_p(D)=g_{1-2p}(\max(1-2D,0)/(1-2p))$ drive the multi-letter converse:
+\begin{itemize}
+\item \emph{Convexity on $[p,1]$:} For $p\in[0,1/2)$, the map $f(D):=\max(1-2D,0)/(1-2p)$ is convex on $[p,1]$ and maps $[p,1]$ into $[0,1]$. Since $g_{1-2p}$ is nondecreasing and convex on $[0,1]$ (Proposition~\ref{prop:bias-cost}, Part~1), the composition $G_p = g_{1-2p}\circ f$ is convex on $[p,1]$.
+\item \emph{Exact Fano cancellation on $[p,1/2]$:} For $p\in[0,1/2)$ and $D\in[p,1/2]$, we have $\max(1-2D,0)=1-2D$ and $(1-2D)/(1-2p)\in[0,1]$, so
+\[
+G_p(D) = \psi\!\left(\frac{1-2D}{1-2p}\right) - \psi(1-2D).
+\]
+Observing that $\frac{1+(1-2D)}{2}=1-D$ gives $\psi(1-2D)=1-h_2(1-D)=1-h_2(D)$, while $\frac{1+(1-2D)/(1-2p)}{2}=1-\frac{D-p}{1-2p}$ gives $\psi((1-2D)/(1-2p))=1-h_2((D-p)/(1-2p))=\Rone(p,D)$. Hence
+\begin{equation}\label{eq:fano-cancel}
+1 - h_2(D) + G_p(D) = \Rone(p, D) \qquad \text{for all } p\in[0,1/2),\; D\in[p,1/2].
+\end{equation}
+\end{itemize}
+
+\subsection{Finite-Block Operational Converse}\label{sec:block-converse}
+
+\begin{theorem}[Finite-Block Operational Converse]\label{thm:block-converse}
+Let $0<p_1\le p_2<1/2$ and $n\ge 1$. For any finite alphabets $\cM_1,\cM_2$ and any deterministic blocklength-$n$ CEO code $(e_1,e_2,\mathrm{dec})$ with messages $M_1=e_1(Y_1^n)$, $M_2=e_2(Y_2^n)$ and average Hamming distortion $D:=D(e_1,e_2,\mathrm{dec})$, we have
+\[
+p_1 \le D, \qquad \text{and whenever } D\le \frac{1}{2}, \quad n\,\Rone(p_1, D) \le H(M_1, M_2).
+\]
+\end{theorem}
+
+\begin{IEEEproof}
+Let $d_i:=\Prob[\mathrm{dec}(M_1,M_2)_i\neq X_i]$ be the $i$-th coordinate error probability, so $D=\frac{1}{n}\sum_{i=1}^n d_i$. For each coordinate $i\in\{1,\dots,n\}$ and each complementary source vector $z\in\{0,1\}^{n-1}$ (representing $X^{-i}$), define the induced local encoder channels $K_{1,i,z}:\{0,1\}\to\Delta(\cM_1)$ and $K_{2,i,z}:\{0,1\}\to\Delta(\cM_2)$ by
+\[
+K_{j,i,z}(m_j\mid y_i) := \Prob\bigl[e_j(Y_j^n)=m_j \mid Y_{j,i}=y_i,\; X^{-i}=z\bigr] \qquad (j=1,2).
+\]
+Because $(X^n,Y_1^n,Y_2^n)$ is memoryless and $Y_1^n\perp Y_2^n\mid X^n$, conditioned on $X^{-i}=z$ the tuple $(X_i,Y_{1,i},Y_{2,i},M_1,M_2)$ obeys the exact single-letter CEO model of Theorem~\ref{thm:single-letter}: $X_i\sim\Bern(1/2)$, $Y_{j,i}\sim\BSC(p_j)(\cdot\mid X_i)$ independently, and $M_1-Y_{1,i}-X_i-Y_{2,i}-M_2$ with local channels $K_{1,i,z}$ and $K_{2,i,z}$. Let $\delta_{i,z}:=\Prob[\mathrm{dec}(M_1,M_2)_i\neq X_i\mid X^{-i}=z]$, so $d_i=\E_{X^{-i}}[\delta_{i,X^{-i}}]$.
+
+Applying Theorem~\ref{thm:single-letter} to each $(i,z)$ yields $p_1\le \delta_{i,z}$ and
+\begin{equation}\label{eq:coord-local}
+G_{p_1}(\delta_{i,z}) \le I(Y_{1,i}; M_1 \mid X_i, X^{-i}=z) + I(Y_{2,i}; M_2 \mid X_i, X^{-i}=z).
+\end{equation}
+Averaging $p_1\le\delta_{i,z}$ over $z$ gives $d_i\in[p_1,1]$, and averaging over $i$ proves the distortion floor $p_1\le D$.
+
+Now assume $D\le 1/2$. First, applying the chain rule (conditioning reduces entropy), the binary Fano inequality $H(X_i\mid M_1,M_2)\le h_2(d_i)$, and concavity of $h_2$ on $[0,1]$ yields
+\begin{equation}\label{eq:block-fano}
+H(X^n \mid M_1, M_2) \le \sum_{i=1}^n H(X_i \mid M_1, M_2) \le \sum_{i=1}^n h_2(d_i) \le n\, h_2(D).
+\end{equation}
+Second, applying Jensen's inequality twice to the convex function $G_{p_1}$ on $[p_1,1]$ (first over $i$, then over $z\sim X^{-i}$) and inserting~\eqref{eq:coord-local} gives
+\begin{equation}\label{eq:block-cost-1}
+\begin{aligned}
+n\,G_{p_1}(D) &\le \sum_{i=1}^n G_{p_1}(d_i) \le \sum_{i=1}^n \E_{X^{-i}}\bigl[G_{p_1}(\delta_{i,X^{-i}})\bigr] \\
+&\le \sum_{i=1}^n I(Y_{1,i}; M_1 \mid X^n) + \sum_{i=1}^n I(Y_{2,i}; M_2 \mid X^n).
+\end{aligned}
+\end{equation}
+For each fixed $x^n\in\{0,1\}^n$, the observation vector $Y_j^n$ has independent coordinates under $P_{Y_j^n\mid X^n=x^n}$ and $M_j=e_j(Y_j^n)$ is a deterministic function of $Y_j^n$. Therefore, by subadditivity of conditional entropy $H(Y_j^n\mid M_j, X^n=x^n)\le \sum_{i=1}^n H(Y_{j,i}\mid M_j, X^n=x^n)$ and product-law additivity $H(Y_j^n\mid X^n=x^n)=\sum_{i=1}^n H(Y_{j,i}\mid X^n=x^n)$,
+\begin{align*}
+\sum_{i=1}^n I(Y_{j,i}; M_j \mid X^n=x^n)
+&= \sum_{i=1}^n \bigl(H(Y_{j,i}\mid X^n=x^n) - H(Y_{j,i}\mid M_j, X^n=x^n)\bigr) \\
+&\le H(Y_j^n\mid X^n=x^n) - H(Y_j^n\mid M_j, X^n=x^n) \\
+&= I(Y_j^n; M_j \mid X^n=x^n) = H(M_j \mid X^n=x^n).
+\end{align*}
+Averaging over $X^n$ yields $\sum_{i=1}^n I(Y_{j,i}; M_j\mid X^n)\le H(M_j\mid X^n)$ for $j=1,2$, so~\eqref{eq:block-cost-1} becomes
+\begin{equation}\label{eq:block-cost-2}
+n\,G_{p_1}(D) \le H(M_1\mid X^n) + H(M_2\mid X^n).
+\end{equation}
+Finally, because $M_1\perp M_2\mid X^n$ and $H(X^n)=n$, the joint entropy decomposes exactly as
+\[
+H(X^n, M_1, M_2) = H(X^n) + H(M_1, M_2 \mid X^n) = n + H(M_1\mid X^n) + H(M_2\mid X^n).
+\]
+Writing $H(M_1,M_2) = H(X^n,M_1,M_2) - H(X^n\mid M_1,M_2)$ and substituting~\eqref{eq:block-fano}, \eqref{eq:block-cost-2}, and the exact cancellation~\eqref{eq:fano-cancel} gives
+\begin{align*}
+H(M_1, M_2) &= n + H(M_1\mid X^n) + H(M_2\mid X^n) - H(X^n\mid M_1,M_2) \\
+&\ge n\bigl(1 - h_2(D) + G_{p_1}(D)\bigr) = n\,\Rone(p_1, D).
+\end{align*}
+\end{IEEEproof}
+
+\subsection{Proof of Theorem~\ref{thm:sum-rate}}\label{sec:proof-thm1}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:sum-rate}]
+\emph{Part~1 (Operational converse).} Suppose $(R_1,R_2)\in\mathcal{R}_{\mathrm{op}}(p_1,p_2,D)$ with $0<p_1\le p_2<1/2$ and $D\le 1/2$. For any $\varepsilon>0$, operational achievability yields an integer $N$ and, at blocklength $n:=N+1\ge 1$, a code $(e_1,e_2,\mathrm{dec})$ with message sizes $M_j=\max(1,\lfloor 2^{n(R_j+\varepsilon)}\rfloor)$ and average distortion $d:=D(e_1,e_2,\mathrm{dec})\le D+\varepsilon$. Note that $\log_2 M_j \le n(R_j+\varepsilon)$ (since $R_j+\varepsilon>0$ implies $2^{n(R_j+\varepsilon)}\ge 1$), so
+\[
+H(M_1,M_2) \le \log_2(M_1 M_2) = \log_2 M_1 + \log_2 M_2 \le n(R_1 + R_2 + 2\varepsilon).
+\]
+By Theorem~\ref{thm:block-converse}, $p_1\le d\le D+\varepsilon$, and whenever $d\le 1/2$, dividing $n\,\Rone(p_1,d)\le n(R_1+R_2+2\varepsilon)$ by $n$ yields $\Rone(p_1,d)\le R_1+R_2+2\varepsilon$.
+
+Since $p_1\le D+\varepsilon$ holds for every $\varepsilon>0$, we obtain $p_1\le D$. If $D=1/2$, then $\Rone(p_1,1/2)=0\le R_1+R_2$ trivially from $R_1,R_2\ge 0$. If $D<1/2$, then for every $\varepsilon\in(0,1/2-D)$, we have $d\le D+\varepsilon<1/2$ and $d\in[p_1,1/2]$; because $\Rone(p_1,\cdot)$ is nonincreasing on $[p_1,1/2]$,
+\[
+\Rone(p_1, D+\varepsilon) \le \Rone(p_1, d) \le R_1 + R_2 + 2\varepsilon.
+\]
+Letting $\varepsilon\to 0^+$ and using continuity of $\Rone(p_1,\cdot)$ on $[p_1,1/2]$ gives $\Rone(p_1,D)\le R_1+R_2$.
+
+\emph{Part~2 (Berger--Tung closure converse).} First consider any pair $(R_1',R_2')\in\mathcal{R}_{\mathrm{BT}}(p_1,p_2,D')$ witnessed by $(Q,U_1,U_2,g)$ satisfying~\eqref{eq:bt-joint}--\eqref{eq:bt-sum}, and let $\bar{d}:=\E[d_H(X,g(U_1,U_2,Q))]\le D'$ be its expected distortion. For each $q\in\cQ$, let $d_q:=\Prob[g(U_1,U_2,q)\neq X\mid Q=q]$, so $\bar{d}=\sum_q P_Q(q) d_q$. Conditioned on $Q=q$, $(X,Y_1,Y_2,U_1,U_2)$ obeys the exact single-letter CEO model of Theorem~\ref{thm:single-letter}, so $p_1\le d_q$ and
+\[
+G_{p_1}(d_q) \le I(Y_1; U_1 \mid X, Q=q) + I(Y_2; U_2 \mid X, Q=q).
+\]
+Averaging $p_1\le d_q$ over $Q$ yields $p_1\le \bar{d}\le D'$. Moreover, for each $q$, the Markov chain $U_1-Y_1-X-Y_2-U_2$ given $Q=q$ gives
+\begin{align*}
+I(Y_1,Y_2; U_1,U_2 \mid Q=q)
+&= I(X,Y_1,Y_2; U_1,U_2 \mid Q=q) \\
+&= I(X; U_1,U_2 \mid Q=q) + I(Y_1,Y_2; U_1,U_2 \mid X, Q=q) \\
+&= 1 - H(X \mid U_1,U_2, Q=q) \\
+&\quad + I(Y_1; U_1 \mid X, Q=q) + I(Y_2; U_2 \mid X, Q=q) \\
+&\ge 1 - h_2(d_q) + G_{p_1}(d_q),
+\end{align*}
+where the last inequality uses binary Fano's inequality $H(X\mid U_1,U_2,Q=q)\le h_2(d_q)$ and Theorem~\ref{thm:single-letter}. Averaging over $Q$, applying concavity of $h_2$ and convexity of $G_{p_1}$, and invoking~\eqref{eq:bt-sum} yields, whenever $D'\le 1/2$ (so $\bar{d}\le D'\le 1/2$),
+\[
+R_1' + R_2' \ge I(Y_1,Y_2; U_1,U_2 \mid Q) \ge 1 - h_2(\bar{d}) + G_{p_1}(\bar{d}) = \Rone(p_1,\bar{d}) \ge \Rone(p_1, D'),
+\]
+using~\eqref{eq:fano-cancel} and antitonicity of $\Rone(p_1,\cdot)$ on $[p_1,1/2]$.
+
+Now let $(R_1,R_2)\in\overline{\mathcal{R}}_{\mathrm{BT}}(p_1,p_2,D)$ with $D\le 1/2$. For every $\varepsilon>0$, $(R_1+\varepsilon,R_2+\varepsilon)\in\mathcal{R}_{\mathrm{BT}}(p_1,p_2,D+\varepsilon)$, hence $p_1\le D+\varepsilon$; letting $\varepsilon\to 0^+$ gives $p_1\le D$. If $D=1/2$, then $R_1+\varepsilon\ge 0$ and $R_2+\varepsilon\ge 0$ for all $\varepsilon>0$ imply $R_1+R_2\ge 0=\Rone(p_1,1/2)$. If $D<1/2$, then for all $\varepsilon\in(0,1/2-D)$ we have $D+\varepsilon\le 1/2$ and hence $\Rone(p_1,D+\varepsilon)\le R_1+R_2+2\varepsilon$; letting $\varepsilon\to 0^+$ by continuity of $\Rone(p_1,\cdot)$ yields $\Rone(p_1,D)\le R_1+R_2$.
+\end{IEEEproof}
+
+\subsection{Symmetric Achievability and Proof of Theorem~\ref{thm:symmetric-region}}\label{sec:proof-thm2}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:symmetric-region}]
+Fix $p\in(0,1/2)$, $D\le 1/2$, and $R_1,R_2\in\R$. We prove $(1)\Rightarrow(4)$, $(2)\Rightarrow(4)$, $(4)\Rightarrow(1)$, and $(4)\Rightarrow(3)\Rightarrow(2)$.
+
+\emph{$(1)\Rightarrow(4)$ and $(2)\Rightarrow(4)$.} If $(R_1,R_2)\in\mathcal{R}_{\mathrm{op}}(p,p,D)$, then $R_1,R_2\ge 0$ by definition, and Theorem~\ref{thm:sum-rate} (Part~1, at $p_1=p_2=p$) gives $D\ge p$ and $R_1+R_2\ge \Rone(p,D)$. If $(R_1,R_2)\in\overline{\mathcal{R}}_{\mathrm{BT}}(p,p,D)$, then $R_1+\varepsilon\ge 0$ and $R_2+\varepsilon\ge 0$ for every $\varepsilon>0$ imply $R_1\ge 0$ and $R_2\ge 0$, and Theorem~\ref{thm:sum-rate} (Part~2) gives $D\ge p$ and $R_1+R_2\ge \Rone(p,D)$.
+
+\emph{$(4)\Rightarrow(1)$ (Operational achievability via block time-sharing).} Assume $p\le D\le 1/2$, $R_1\ge 0$, $R_2\ge 0$, and $R_1+R_2\ge \Rone(p,D)$. Fix $\varepsilon>0$, and set $r:=\Rone(p,D)+\varepsilon/2 > 0$. Recall the Dobrushin--Tsybakov surrogate distortion~\cite{DobrushinTsybakov1962} for a single sensor observing $Y\sim\BSC(p)(\cdot\mid X)$ with $X\sim\Bern(1/2)$:
+\[
+\tilde{d}_p(y,\hat{x}) := \E\bigl[d_H(X,\hat{x}) \mid Y=y\bigr] = p + (1-2p)\,d_H(y,\hat{x}).
+\]
+For any blocklength $k\ge 1$ and any deterministic single-sensor code $g:\{0,1\}^k\to\{0,1\}^k$ applied to $Y_1^k$ (or symmetrically to $Y_2^k$), the law of total expectation yields
+\[
+\E\!\left[\frac{1}{k}\sum_{i=1}^k d_H\bigl(X_i, g(Y_j^k)_i\bigr)\right]
+= \E\!\left[\frac{1}{k}\sum_{i=1}^k \tilde{d}_p\bigl(Y_{j,i}, g(Y_j^k)_i\bigr)\right] \qquad (j=1,2),
+\]
+where $Y_j^k$ is i.i.d.\ $\Bern(1/2)$. Taking the point-to-point test channel $Q$ given by $Y\sim\Bern(1/2)$ and $\hat{X}\mid Y\sim\BSC(\tau)$ with $\tau:=(D-p)/(1-2p)\in[0,1/2]$, we have $\E[\tilde{d}_p(Y,\hat{X})]=p+(1-2p)\tau=D$ and $I(Y;\hat{X})=1-h_2(\tau)=\Rone(p,D)<r$. By Shannon's point-to-point rate-distortion achievability theorem applied to $(\Bern(1/2),\tilde{d}_p)$, there exists $N_0\in\N$ such that for every blocklength $k\ge N_0$, there exists a deterministic code $(e^{(k)},g^{(k)})$ with message size $m(k,r):=\max(1,\lfloor 2^{kr}\rfloor)$ achieving expected surrogate distortion (and hence expected true Hamming distortion on either sensor) at most $D+\varepsilon$.
+
+Now define the strictly interior time-sharing fraction
+\[
+\alpha := \frac{R_1 + \varepsilon/4}{R_1 + R_2 + \varepsilon/2} \in (0,1).
+\]
+Because $R_1+R_2\ge \Rone(p,D)$, we have $r = \Rone(p,D)+\varepsilon/2 \le R_1+R_2+\varepsilon/2$, and therefore
+\[
+\alpha r \le R_1 + \frac{\varepsilon}{4}, \qquad (1-\alpha)r \le R_2 + \frac{\varepsilon}{4}.
+\]
+Choose $N$ large enough that for all $n\ge N$, setting $k:=\lfloor \alpha n\rfloor$ and $\ell:=n-k$ satisfies: (i) $k\ge N_0$ and $\ell\ge N_0$; (ii) $kr \le n(R_1+\varepsilon)$ (immediate since $k\le\alpha n$ and $\alpha r\le R_1+\varepsilon/4$); and (iii) $\ell r \le n(R_2+\varepsilon)$ (since $\ell\le (1-\alpha)n+1$, so $\ell r\le n(R_2+\varepsilon/4)+r\le n(R_2+\varepsilon)$ once $n\ge 4r/(3\varepsilon)$).
+
+For every $n\ge N$, split the $n$-bit block into its first $k$ coordinates and its last $\ell$ coordinates. Sensor~$1$ applies $(e^{(k)},g^{(k)})$ to the first $k$ bits of $Y_1^n$ (using $m(k,r)\le M_1=\max(1,\lfloor 2^{n(R_1+\varepsilon)}\rfloor)$ messages); Sensor~$2$ applies $(e^{(\ell)},g^{(\ell)})$ to the last $\ell$ bits of $Y_2^n$ (using $m(\ell,r)\le M_2=\max(1,\lfloor 2^{n(R_2+\varepsilon)}\rfloor)$ messages); and the fusion center concatenates the two reconstructions. Because $(X^n,Y_1^n,Y_2^n)$ is i.i.d.\ across coordinates, the overall per-letter Hamming distortion is at most $\frac{k}{n}(D+\varepsilon)+\frac{\ell}{n}(D+\varepsilon)=D+\varepsilon$. Hence $(R_1,R_2)\in\mathcal{R}_{\mathrm{op}}(p,p,D)$.
+
+\emph{$(4)\Rightarrow(3)\Rightarrow(2)$ (Exact binary Berger--Tung witness).} Assume $p\le D\le 1/2$, $R_1,R_2\ge 0$, and $R_1+R_2\ge R:=\Rone(p,D)$. Let $\tau:=(D-p)/(1-2p)\in[0,1/2]$, so $R=1-h_2(\tau)\ge 0$. Choose a mixing weight $a\in[0,1]$ such that $aR\le R_1$ and $(1-a)R\le R_2$ (specifically, $a=0$ if $R=0$, $a=1$ if $0<R\le R_1$, and $a=R_1/R$ otherwise). Define binary alphabets $\cQ=\cU_1=\cU_2=\{0,1\}$ with $Q\sim\Bern(a)$ and local test channels:
+\begin{itemize}
+\item when $Q=1$ (probability $a$): $U_1\mid Y_1\sim\BSC(\tau)$ and $U_2\equiv 0$ (deterministic constant);
+\item when $Q=0$ (probability $1-a$): $U_1\equiv 0$ (deterministic constant) and $U_2\mid Y_2\sim\BSC(\tau)$.
+\end{itemize}
+Let the fusion estimator be $g(u_1,u_2,q):=u_1$ if $q=1$ and $u_2$ if $q=0$. Under either phase $q\in\{0,1\}$, the active auxiliary is obtained from $X$ by cascading $\BSC(p)$ and $\BSC(\tau)$, so $\Prob[g(U_1,U_2,q)\neq X\mid Q=q]=p(1-\tau)+(1-p)\tau=p+(1-2p)\tau=D$, giving $\E[d_H(X,g(U_1,U_2,Q))]=D$. Moreover:
+\begin{itemize}
+\item when $Q=1$, $I(Y_1;U_1\mid U_2,Q=1)=I(Y_1;U_1\mid Q=1)=R$, $I(Y_2;U_2\mid U_1,Q=1)=0$, and $I(Y_1,Y_2;U_1,U_2\mid Q=1)=R$;
+\item when $Q=0$, $I(Y_1;U_1\mid U_2,Q=0)=0$, $I(Y_2;U_2\mid U_1,Q=0)=R$, and $I(Y_1,Y_2;U_1,U_2\mid Q=0)=R$.
+\end{itemize}
+Averaging over $Q\sim\Bern(a)$ gives
+\begin{align*}
+I(Y_1;U_1\mid U_2,Q) &= aR \le R_1, \\
+I(Y_2;U_2\mid U_1,Q) &= (1-a)R \le R_2, \\
+I(Y_1,Y_2;U_1,U_2\mid Q) &= R \le R_1+R_2.
+\end{align*}
+Hence $(R_1,R_2)\in\mathcal{R}_{\mathrm{BT}}(p,p,D)$ with $|\cQ|=|\cU_1|=|\cU_2|=2$, proving $(4)\Rightarrow(3)$. Finally, $(3)\Rightarrow(2)$ is immediate because any witness for $(R_1,R_2,D)$ automatically satisfies~\eqref{eq:bt-r1}--\eqref{eq:bt-sum} and the distortion bound for $(R_1+\varepsilon,R_2+\varepsilon,D+\varepsilon)$ for every $\varepsilon>0$.
+\end{IEEEproof}
+
+\section{Discussion, Open Regimes, and Formal Verification}\label{sec:discussion}
+
+We conclude by detailing the prior-art breakdown thresholds mentioned in Section~\ref{sec:why-fail}, interpreting the distributed rate-loss penalty, recording the open strictly asymmetric individual-rate regime, and summarizing our formal verification artifacts.
+
+\begin{remark}[Contextual Comparison with Prior Converse Tools and Centralized Coding]\label{rem:contextual-gaps}
+The following analytical observations contextualize Theorems~\ref{thm:sum-rate} and~\ref{thm:symmetric-region} against prior benchmarks (these contextual calculations are not part of the formal Lean~4 development):
+\begin{enumerate}
+\item \emph{Exact log-loss relaxation failure for $p\ge p_*=(1-1/\sqrt{3})/2\approx 0.2113$:} Consider two symmetric binary test channels $U_j\mid Y_j\sim\BSC((1-b)/2)$ of small bias $b\in(0,1)$ with $\rho=1-2p$. Under the long Markov chain $U_1-Y_1-X-Y_2-U_2$, one computes $\Prob[U_1=U_2]=(1+\rho^2 b^2)/2$, and on $U_1=U_2$ the posterior bias of $X$ is $2\rho b/(1+\rho^2 b^2)$ (while on $U_1\neq U_2$ it is $0$). Thus the log-loss information is $I(X;U_1,U_2)=\frac{1+\rho^2 b^2}{2}\psi(\frac{2\rho b}{1+\rho^2 b^2})$, and the sum rate is $R_{\mathrm{sum}}^{\mathrm{LL}}=I(X;U_1,U_2)+2g_\rho(b)$. Comparing against $\Rone(p,D_{\mathrm{eff}})=\psi(s_1/\rho)$ at the matched Fano log-loss distortion $\psi(s_1)=I(X;U_1,U_2)$, Taylor expansion yields
+\[
+\bigl(R_{\mathrm{sum}}^{\mathrm{LL}} - \Rone(p,D_{\mathrm{eff}})\bigr)\ln 2
+= \frac{1}{6}(1-\rho^2)(3\rho^2-1)\,b^4 + O(b^6).
+\]
+For $\rho^2<1/3$ (i.e., $p>p_*=(1-1/\sqrt{3})/2\approx 0.211325$), the $b^4$ coefficient is strictly negative; at $\rho^2=1/3$ ($p=p_*$), the $b^4$ term vanishes and the $b^6$ coefficient is $-\frac{32}{405}<0$. Hence Fano plus the Courtade--Weissman log-loss characterization~\cite{CourtadeWeissman2014} strictly underestimates the true Hamming sum rate near $D=1/2$ for every $p\ge p_*$.
+\item \emph{Exact classical Berger--Tung outer bound failure at $D=p$ for $p>p_{\mathrm{BT}}\approx 0.2525$:} Under the classical outer bound~\cite{Berger1978,Tung1978,WagnerAnantharam2008} retaining only the short Markov chains $U_j-Y_j-(X,Y_{3-j})$, define a joint auxiliary law $(U_1,U_2)\in\{0,1\}^2$ given $(Y_1,Y_2)$ as follows: output $(0,0)$ deterministically when $(Y_1,Y_2)=(0,0)$; output $(0,0)$ or $(0,1)$ with probability $1/2$ each when $(0,1)$; output $(0,0)$ or $(1,0)$ with probability $1/2$ each when $(1,0)$; and output $(0,1)$ or $(1,0)$ with probability $1/2$ each when $(1,1)$. Each marginal $P_{U_j\mid Y_1,Y_2}$ depends only on $Y_j$ ($U_j=0$ when $Y_j=0$, fair coin when $Y_j=1$), so both short Markov chains hold. Decoding $\hat{X}=0$ at $(0,0)$ and $\hat{X}=1$ elsewhere matches $Y_1$ whenever $Y_1=Y_2$ and therefore achieves $D=p$. Writing $q:=2p(1-p)=\Prob[Y_1\neq Y_2]$, one checks $I(Y_1,Y_2;U_1,U_2)=1-q/2$ and $I(Y_1,Y_2;U_j\mid U_{3-j})=\frac{3}{4}\log_2 3 - \frac{1}{2} - \frac{q}{2}$, yielding outer-bound sum rate $\frac{3}{2}\log_2 3 - 1 - q < 1 = \Rone(p,p)$ whenever $q>\frac{3}{2}\log_2 3 - 2$, i.e., $p > p_{\mathrm{BT}}:=\frac{1-\sqrt{5-3\log_2 3}}{2}\approx 0.252456$.
+\item \emph{Exact distributed rate-loss factor:} For a centralized encoder observing $(Y_1,Y_2)$ jointly at $p_1=p_2=p$, the sufficient statistic for $X$ is ternary: $Z=0$ when $Y_1\neq Y_2$ (probability $2p(1-p)$, posterior $1/2$) and $Z=\pm 1$ when $Y_1=Y_2$ (probability $1-2p(1-p)$, posterior error $p^2/(p^2+(1-p)^2)$). Applying Dobrushin--Tsybakov noisy source coding~\cite{DobrushinTsybakov1962} yields $R_{\mathrm{central}}(p,D)=(1-2p(1-p))\Rone(p,D)$ for every $D\in[p,1/2]$. Comparing with Theorem~\ref{thm:symmetric-region} reveals an exact distortion-independent multiplicative rate-loss factor of $1/(1-2p(1-p))>1$ caused purely by the inability of non-communicating encoders to detect observation disagreements $Y_{1,i}\neq Y_{2,i}$.
+\item \emph{Asymmetric achievability and weighted sum rates for $p_1<p_2$:} Because single-sensor Dobrushin--Tsybakov coding on $Y_1^n$ alone achieves $(\Rone(p_1,D),0,D)$ for any $p_1<p_2$ and $D\in[p_1,1/2]$, Theorem~\ref{thm:sum-rate} immediately determines not only the exact operational minimum sum rate $\min(R_1+R_2)=\Rone(p_1,D)$, but also the exact minimum of every weighted sum $R_1+\mu R_2$ with $\mu\ge 1$ (since $R_1+\mu R_2\ge R_1+R_2\ge \Rone(p_1,D)$ with equality at $(\Rone(p_1,D),0)$).
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Open Asymmetric Individual-Rate Tradeoff]\label{rem:open-asymmetric}
+When $0<p_1<p_2<1/2$, Theorem~\ref{thm:sum-rate} pins down the supporting hyperplanes $R_1+\mu R_2$ for all $\mu\ge 1$, but the supporting hyperplanes with weight $\mu\in(0,1)$---where the noisier Sensor~$2$ acts as a rate-limited helper reducing Sensor~$1$'s individual rate $R_1$ below $\Rone(p_1,D)$ at the cost of a strictly larger sum rate $R_1+R_2>\Rone(p_1,D)$---remain open. In particular, determining whether $\mathcal{R}_{\mathrm{op}}(p_1,p_2,D)=\overline{\mathcal{R}}_{\mathrm{BT}}(p_1,p_2,D)$ for strictly unequal crossover probabilities $p_1<p_2$ is the natural remaining question for the two-agent binary symmetric CEO problem, as is extending the Two-Variable Power-Sum Inequality (Theorem~\ref{thm:power-sum}) to $L\ge 3$ agents (where majority voting can strictly beat the single-sensor distortion floor $p$).
+\end{remark}
+
+\begin{remark}[Formal Verification]\label{rem:formal}
+All numbered results in this paper---Theorems~\ref{thm:sum-rate}--\ref{thm:block-converse}, Proposition~\ref{prop:bias-cost}, and Lemmas~\ref{lem:scalar}--\ref{lem:cert-interval} (including all $28$ exact rational interval certificates in Table~\ref{tab:certificates})---have been formally mechanized and kernel-verified in Lean~4~\cite{deMouraUllrich2021} using Mathlib~\cite{mathlib2020}, depending only on Lean's three standard foundational axioms (propositional extensionality, classical choice, and quotient soundness), with zero unproved gaps or external numerical oracles. Supplementary Lean~4 files are available at the companion repository linked on the title page.
+\end{remark}
+
+\appendix[Exact Rational Interval Certificates for Lemma~\ref{lem:scalar}]\label{app:certificates}
+
+To certify $\Phi(y,r)\ge 2$ on $(0,1]$ for the thirteen odd exponents $r\in\{3,5,\dots,27\}$ without floating-point arithmetic, we use the following elementary monotonic criterion.
+
+\begin{lemma}[Rational Interval Certificate Criterion]\label{lem:cert-interval}
+Let $r\ge 1$ be an integer, and let $a,b,c\in\R$ satisfy $0\le a\le b\le 1$, $c\ge 0$, $1+b-bc\ge 0$,
+\begin{equation}\label{eq:cert-conds}
+c^r(1+a^r) \ge 2, \qquad \text{and} \qquad (1+b-bc)^r(1+b) \ge 1.
+\end{equation}
+Then $\Phi(y,r)\ge 2$ for every $y\in(0,1]$ with $a\le y\le b$.
+\end{lemma}
+
+\begin{IEEEproof}
+Let $y\in(0,1]$ satisfy $a\le y\le b$; then $b>0$. From $(1+b-bc)^r(1+b)\ge 1$ and $1+b-bc\ge 0$, dividing by $1+b>0$ and taking positive $r$-th roots gives $(1+b)^{-1/r}\le 1+b-bc$, which rearranges to
+\[
+c \le 1 + \frac{1-(1+b)^{-1/r}}{b} = 1 + s(b,r).
+\]
+Since $s(\cdot,r)$ is nonincreasing on $(0,\infty)$ (Section~\ref{sec:scalar}), $c\le 1+s(b,r)\le 1+s(y,r)$. Because $0\le c\le 1+s(y,r)$ and $0\le a\le y$, raising to the $r$-th power and multiplying yields
+\[
+\Phi(y,r) = \bigl(1+s(y,r)\bigr)^r(1+y^r) \ge c^r(1+a^r) \ge 2.
+\]
+\end{IEEEproof}
+
+Table~\ref{tab:certificates} lists the $28$ exact rational triples $(a,b,c)$ covering $(0,1]$ for every odd $r\in\{3,5,\dots,27\}$. For every row, $1+b-bc>0$ and both polynomial inequalities in~\eqref{eq:cert-conds} hold by exact rational arithmetic.
+
+\begin{table}[!t]
+\centering
+\caption{Exact Rational Interval Certificates $(a,b,c)$ Satisfying Lemma~\ref{lem:cert-interval} for Odd $3\le r\le 27$}
+\label{tab:certificates}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rlll@{\qquad}rlll@{}}
+\toprule
+$r$ & $a$ & $b$ & $c$ & $r$ & $a$ & $b$ & $c$ \\
+\midrule
+$3$  & $0$        & $43/100$ & $125993/100000$ & $15$ & $0$     & $21/25$  & $10473/10000$ \\
+$3$  & $43/100$   & $73/100$ & $6141/5000$     & $15$ & $21/25$ & $1$      & $52119/50000$ \\
+$3$  & $73/100$   & $1$      & $112921/100000$ & $17$ & $0$     & $17/20$  & $52081/50000$ \\
+$5$  & $0$        & $3/5$    & $11487/10000$   & $17$ & $17/20$ & $1$      & $25947/25000$ \\
+$5$  & $3/5$      & $9/10$   & $113163/100000$ & $19$ & $0$     & $83/100$ & $25929/25000$ \\
+$5$  & $9/10$     & $1$      & $104689/100000$ & $19$ & $83/100$& $1$      & $2589/2500$ \\
+$7$  & $0$        & $7/10$   & $110409/100000$ & $21$ & $0$     & $21/25$  & $25839/25000$ \\
+$7$  & $7/10$     & $1$      & $6823/6250$     & $21$ & $21/25$ & $1$      & $103231/100000$ \\
+$9$  & $0$        & $3/4$    & $54003/50000$   & $23$ & $0$     & $17/20$  & $5153/5000$ \\
+$9$  & $3/4$      & $1$      & $107141/100000$ & $23$ & $17/20$ & $1$      & $20591/20000$ \\
+$11$ & $0$        & $79/100$ & $21301/20000$   & $25$ & $0$     & $43/50$  & $25703/25000$ \\
+$11$ & $79/100$   & $1$      & $6613/6250$     & $25$ & $43/50$ & $1$      & $51359/50000$ \\
+$13$ & $0$        & $41/50$  & $105477/100000$ & $27$ & $0$     & $87/100$ & $102601/100000$ \\
+$13$ & $41/50$    & $1$      & $52443/50000$   & $27$ & $87/100$& $1$      & $51257/50000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgment}
+
+The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+This manuscript was prepared with the assistance of AI research agents for proof exploration, Lean~4 formalization, and manuscript drafting. All main mathematical claims are backed by kernel-checked Lean~4 proofs, and the text has been cross-checked by independent agent reviewers rather than separate human peer review.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -2,7 +2,7 @@
 id: ceo-problem-general
 title: Rate-Distortion Region of the General Discrete Memoryless CEO Problem
 summary: Two sensors each see a noisy copy of a hidden binary source and separately compress it for a central decoder (the CEO). Which combinations of rates and reconstruction error are achievable? The question is whether the standard Berger–Tung scheme is optimal in this binary symmetric case.
-status: attempted
+status: partially-solved
 category: source-coding
 posed_by: Toby Berger, Zhen Zhang, and Harish Viswanathan
 posed_year: 1996
