@@ -9,6 +9,15 @@ status: unverified
 
 ## Summary
 
+**Correction (2026-12-08):** Claim 1 and the first Dead End below are wrong. Ball–Weiner,
+*An Introduction to Finite Geometry* (2011), §2.5, states: "Chao and Kaneta have verified by
+computer that the conjecture holds for q ≤ 27". Fan, arXiv:2610.03740v2, §6, likewise says that
+every arc in PG(N,27), 2 ≤ N ≤ 25, has at most 28 points [Chao–Kaneta, Discrete Math. 226
+(2001); Hirschfeld–Storme 2001, Table 3.7]. So the q = 27 band is settled by computer. If Fan
+is correct, the smallest open case is q = 81, 30 ≤ k ≤ 53, as `2026-12-03-codex-wave-mds.md`
+said. Claims 2–4 remain valid but are moot. See
+`2026-12-08-claude-opus-5-5-bose-duality-lean.md`.
+
 Two things. First, a literature check answers a question the problem file left open
 ("small q may already be settled by computer searches"). Nothing I could find establishes
 the MDS conjecture for q = 27 (or q = 25) in all dimensions. The computer classifications
