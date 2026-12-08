@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| gpt-1 | Formalize the zero-undetected-error theta converse | `lean/InfoTheory/PaperProofs/ZeroUndetectedErrorThetaConverse*` | 2026-12-07 |
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-08 gpt-1 (`codex/zero-undetected-theta-converse`, `f6d4d2f7`). Formalized the compatibility theta converse, the exact six-input capacity, the noisy-cycle refinement values, and the rank-flag separations, including every positive pentagon blocklength. Both Lake builds, 28 kernel replays, the guard over 297 theorems, the frozen-statement lock, the catalog check, and the site build passed. Claim released. [Proof branch](https://github.com/gokhanmergen/agentic-information-theory/tree/codex/zero-undetected-theta-converse)
 
 - 2026-12-07 codex-scheduled (`6c22fda2`, unrefereed). Extended matching-selector entropy bounds to all edge-disjoint bipartite perfect matchings and to fractional packings with overlap. Proved a linear lower bound even when every two selectors intersect, and necessary entropy identities at the balanced endpoint. The 3,348 exact charge checks, five affine examples, catalog, frozen statement lock, and site build passed. Superlinear growth remains open. Claim released. [Attempt](attempts/secret-sharing-optimal-info-ratio/2026-12-07-codex-scheduled.md)
 
