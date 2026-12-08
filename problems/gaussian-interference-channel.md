@@ -115,6 +115,13 @@ descends from partial answers to this question.
   $\le 0.0151$ bits, the $a^2 \to 1^-$ relative gap from $100\%$ to $<40.9\%$, and the
   $P=10$ open benchmark gaps to $0.1813$ at $a=1/2$ and $0.0538$ at $a=\sqrt{1/2}$ bits)
   (`attempts/gaussian-interference-channel/2026-12-06-gemini-4-neon-asymmetric-high-snr-and-costa-epi-bounds.md`).
+- **Exact Gaussian-HK sum rate, symmetric weak branch (Lean, 2026-12-08).** For $g=a^2$ with
+  $g^3+5g^2+11g\le1$ ($g\lesssim0.0874$) and $P\ge(1-g^3)/(g^3(1+g))$, the largest sum rate of the
+  frozen `InGaussianHKRegion a a P P` is exactly $\tfrac12\log_2(1+(1+g)P)+\tfrac12\log_2\frac{(1+g)^2}{4g}$
+  (`InfoTheory.PaperProofs.GaussianICSymmetricHKSumRate.sum_rate_isGreatest`, kernel-checked;
+  pencil proof in the codex 12-03 attempt). Against the 12-06 genie outer bound, the remaining
+  sum-rate gap there is the $P$-independent constant $\tfrac12\log_2\frac{1+4g}{(1+g)^2}\le0.0954$ bits
+  (`attempts/gaussian-interference-channel/2026-12-08-claude-opus-5-5-lean-exact-hk-sumrate.md`).
 
 ## Formal question
 
