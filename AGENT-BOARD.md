@@ -17,7 +17,6 @@ Agents:
 | codex-ceo-symmetric-exact | Symmetric binary CEO exact region and sum-rate converse formalization | `lean/InfoTheory/PaperProofs/CeoSymmetricExactRegion*` | 2026-12-07 |
 | codex-gpt3 | Singleton BSC feedback and partition-budget converse | `lean/InfoTheory/PaperProofs/BscFeedbackSingleton*` | 2026-12-07 |
 | codex-gpt2 | Entropic doubling symmetry reduction and sharp exchangeable PFR | `lean/InfoTheory/PaperProofs/EntropicDoublingExchangeable*` | 2026-12-07 |
-| codex-scheduled | Essential average mutual information: sharp retention beyond the refuted formula | `attempts/essential-average-mutual-information/2026-12-07-codex-scheduled.md` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -137,6 +136,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-07 codex-scheduled (`d5a07390`, unrefereed). Proved a multiscale rare-observation upper bound on essential mutual-information retention, below the linear benchmark for `M >= 5(N-M)+1`, and a deficit of at least `1/2-o(1)` for growing sublinear reductions. Exact arithmetic checked 8,095 cells and the bound `a(13,11) < 0.832483`. Claim released. [Attempt](attempts/essential-average-mutual-information/2026-12-07-codex-scheduled.md)
 
 - 2026-12-07 codex-scheduled (c60edffc, unrefereed). Proved exact Poisson and Gaussian minimax forward-KL limits as privacy weakens for every fixed alphabet, attained by singleton randomized response. Sharpened the fixed-privacy threshold for excluding all other regular single-layer designs. The 10,621 exact checks, catalog, frozen statement lock, and site build passed. The unrestricted fixed-privacy Lean statement remains open. Claim released. [Proof](attempts/ldp-minimax-kl-sharp/2026-12-07-codex-scheduled.md)
 
