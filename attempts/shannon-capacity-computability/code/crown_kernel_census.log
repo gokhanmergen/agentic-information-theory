@@ -1,0 +1,13 @@
+== crown test on the 8 undetermined 7-vertex graphs ==
+FhCKG m=7 alpha=3 tau=4 crown-free
+Fh_gg m=8 alpha=3 tau=4 crown-free
+FhEK_ m=8 alpha=3 tau=4 crown-free
+FlO[O m=9 alpha=3 tau=4 crown-free
+FlgGg m=9 alpha=3 tau=4 crown-free
+FhcYG m=9 alpha=3 tau=4 crown-free
+FhUk_ m=10 alpha=3 tau=4 crown-free
+FzM]W m=14 alpha=2 tau=5 crown-free
+== kernel check over the atlas (n<=7) ==
+graphs checked: 1252 violations: 0
+== crown-free graphs with tau <= 4 (all have <= 7 vertices) ==
+counts (n,tau)->#: {(3, 2): 1, (4, 3): 1, (5, 3): 8, (5, 4): 1, (6, 4): 31, (7, 4): 328}
