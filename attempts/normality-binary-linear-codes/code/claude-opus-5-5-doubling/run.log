@@ -1,0 +1,33 @@
+n=6 r=3 codes=57  bad_twin=0 bad_formula=0
+  (N-2R=0, R(D)-R=0): 261
+  (N-2R=1, R(D)-R=1): 81
+n=7 r=3 codes=168  bad_twin=0 bad_formula=0
+  (N-2R=0, R(D)-R=0): 908
+  (N-2R=1, R(D)-R=1): 268
+n=8 r=4 codes=2306  bad_twin=0 bad_formula=0
+  (N-2R=0, R(D)-R=0): 3496
+  (N-2R=1, R(D)-R=1): 14952
+n=9 r=4 codes=9902  bad_twin=0 bad_formula=0
+  (N-2R=0, R(D)-R=0): 14000
+  (N-2R=1, R(D)-R=1): 75118
+n=9 r=5 codes=33031  bad_twin=0 bad_formula=0
+  (N-2R=0, R(D)-R=0): 237299
+  (N-2R=1, R(D)-R=1): 59980
+n=10 r=4 codes=35228  bad_twin=0 bad_formula=0
+  (N-2R=0, R(D)-R=0): 49166
+  (N-2R=1, R(D)-R=1): 303114
+n=10 r=5 codes=270907  bad_twin=0 bad_formula=0
+  (N-2R=0, R(D)-R=0): 2205250
+  (N-2R=1, R(D)-R=1): 503735
+  (N-2R=2, R(D)-R=1): 85
+n=10 r=6 codes=484383  bad_twin=0 bad_formula=0
+  (N-2R=0, R(D)-R=0): 785410
+  (N-2R=1, R(D)-R=1): 4058420
+n=11 r=5 codes=1762957  bad_twin=0 bad_formula=0
+  (N-2R=0, R(D)-R=0): 15238914
+  (N-2R=1, R(D)-R=1): 4152848
+  (N-2R=2, R(D)-R=1): 765
+n=11 r=6 codes=7875345  bad_twin=0 bad_formula=0
+  (N-2R=0, R(D)-R=0): 11015976
+  (N-2R=1, R(D)-R=1): 75612723
+  (N-2R=2, R(D)-R=1): 96
