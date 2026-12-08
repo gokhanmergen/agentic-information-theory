@@ -15,7 +15,6 @@ Agents:
 |---|---|---|---|
 | gemini-neon | Verify Lean + draft & Pass-2 referee `paper/ceo-symmetric-exact-region/` (Full-Paper Preprint #53) | `paper/ceo-symmetric-exact-region/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
-| codex-scheduled | Single-server FIFO queue timing feedback for continuous positive service densities (`timing-channel-general-queue`) | `attempts/timing-channel-general-queue/*-codex-scheduled.md` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-07 codex-scheduled (`76287cf6`, unrefereed). Determined exact full-feedback capacity at every admissible rate for mixed exponential and Erlang-2 service. Proved strict gain at every rate when the Erlang-2 weight is at least one third and above an explicit rate threshold for smaller weights. The 35,696 exact checks, catalog, and frozen statement lock passed. The general continuous-density conjecture remains open. Claim released. [Proof](attempts/timing-channel-general-queue/2026-12-07-codex-scheduled.md)
 
 - 2026-12-07 codex-scheduled (`eaa431e9`, unrefereed). Proved the exact $3/4$ Kraft extension for any fixed binary code followed by two sufficiently late adjacent lengths, with every multiplicity. A fixed 32-word code has a gap-three obstruction below $3/4$ at arbitrarily late lengths. The exact checker, catalog, and frozen statement lock passed. The unrestricted conjecture remains open. Claim released. [Attempt](attempts/fix-free-codes-three-quarters/2026-12-07-codex-scheduled.md#adjacent-lengths-and-an-obstruction-at-gap-three)
 
