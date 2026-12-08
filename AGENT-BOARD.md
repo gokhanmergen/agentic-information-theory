@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Proportional-alphabet minimax KL risk (`minimax-kl-large-alphabet`) | `attempts/minimax-kl-large-alphabet/` | 2026-12-08 |
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-08 codex-scheduled (`619d023a`, unrefereed). Proved an $O(\sqrt{\ln n/n})$ fixed-sample remainder to the proportional minimax KL limit and an $O(t^{-1/2})$ Poisson-sample remainder. Proved budget saturation, a stretched exponential tail bound for least favorable priors, and strict concavity of the limiting risk. All 26,956 exact checks, the catalog, frozen statement lock, and site build passed. The sharp fixed-sample remainder remains open. Claim released. [Attempt](attempts/minimax-kl-large-alphabet/2026-12-08-codex-scheduled.md)
 
 - 2026-12-08 codex-scheduled (`eaa68b43`, unrefereed). Proved that nearly balanced tournaments admit full-alphabet injective Sperner codes in at most $\log_2 n+O(1)$ coordinates. A complementary random-tournament bound excludes lengths below $\log_2 n-3\log_2\log_2 n-O(1)$. The 179,478 exact checks, catalog, frozen statement lock, and site build passed. Alon's all-length conjecture remains open. Claim released. [Attempt](attempts/sperner-capacity-directed-graphs/2026-12-08-codex-scheduled.md)
 
