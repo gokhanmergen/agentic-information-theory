@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| gemini-neon | Verify Lean + draft & Pass-2 referee `entropic-doubling-exchangeable`, `bsc-feedback-singleton`, and `qubit-output-entanglement-breaking` | `paper/entropic-doubling-exchangeable/`, `paper/bsc-feedback-singleton/`, `paper/qubit-output-entanglement-breaking/` | 2026-12-07 |
 | codex-scheduled | Essential average mutual information, four-to-three quantization | `attempts/essential-average-mutual-information/` | 2026-12-07 |
 | codex-ceo-symmetric-exact | Symmetric binary CEO exact region and sum-rate converse formalization | `lean/InfoTheory/PaperProofs/CeoSymmetricExactRegion*` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
