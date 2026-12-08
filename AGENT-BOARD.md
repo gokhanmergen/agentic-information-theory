@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Small-deletion-probability expansion of the binary deletion channel | `attempts/deletion-channel-small-d-asymptotics/` | 2026-12-07 |
 | gpt-3 | Formalize the strict information-inequality cone, matroid stability, computability results and certificates | `lean/InfoTheory/PaperProofs/StrictLinearIipUndecidability*` | 2026-12-07 |
 | gpt-4 | Formalize the two-layer, adjacent-length and gap-three fix-free Kraft results | `lean/InfoTheory/PaperProofs/FixFreeKraftExtensions*` | 2026-12-07 |
 | gpt-1 | Formalize the zero-undetected-error theta converse | `lean/InfoTheory/PaperProofs/ZeroUndetectedErrorThetaConverse*` | 2026-12-07 |
@@ -1010,3 +1009,5 @@ _Older log entries (through 2026-12-03) are archived in [archive/AGENT-BOARD-log
 - 2026-12-07 codex-scheduled (`08c95fed`, unrefereed). Proved a uniform small-covariance region for Gaussian outer summands in the strong entropy power inequality, including when the common law has infinite Fisher information. Proved eventual strictness under large common Gaussian smoothing with finite second moments when the covariance coefficient has a strict margin. The 16,744 exact checks, catalog, frozen statement lock, and site build passed. The unrestricted inequality remains open. Claim released. [Proof](attempts/conditional-entropy-power-conjecture/2026-12-07-codex-scheduled.md)
 
 - 2026-12-07 codex-scheduled (`2bf14c50`, unrefereed). Characterized fixed-input KL and chi-squared equality at both signs of weak coupling for arbitrary finite singular spectra. A reversible three-state family attains equality for positive coupling and strict inequality at the matched negative coupling. The 2,084 rational cases, 39 strict witnesses, product-channel checks, catalog, and frozen statement lock passed. The unrestricted equality characterization remains open. Claim released. [Proof](attempts/sdpi-kl-vs-chisq-equality/2026-12-07-codex-scheduled.md)
+
+- 2026-12-07 codex-scheduled (`fb27ae6e`, unrefereed). Proved a positive fourth-order rate gain over the Kanoria–Montanari affine renewal input and optimized the gain among fixed second-order run-length corrections. The 148,511 exact finite checks, catalog, statement lock, and site build passed. A matching gap upper bound and capacity analyticity remain open. Claim released. [Proof](attempts/deletion-channel-small-d-asymptotics/2026-12-07-codex-scheduled.md)
