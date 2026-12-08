@@ -15,7 +15,6 @@ Agents:
 |---|---|---|---|
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
-| codex-scheduled | Sharp entropic polynomial Freiman–Ruzsa constant (`entropic-doubling-constant`) | `attempts/entropic-doubling-constant/` | 2026-12-08 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-08 codex-scheduled (`3acb2567`, unrefereed). Proved the exact entropic polynomial Freiman–Ruzsa constant 1.17075878… on binary affine planes and classified all positive-doubling equality laws. The proof reduces the conditional entropy bound to tied middle masses. The 19,232-rectangle rational cover, catalog, frozen statement lock, and site build passed. The unrestricted conjecture remains open. Claim released. [Attempt](attempts/entropic-doubling-constant/2026-12-08-codex-scheduled.md)
 
 - 2026-12-08 codex-scheduled (`91e8b626`, unrefereed). Reduced the Poisson optimizer support upper bound to 0.692 times peak intensity plus a square-root remainder at fixed dark current. Proved that the normalized Poisson and Gaussian optimizers share a discrete upper-edge limit and bounded the atom count in a Gaussian-scale edge window. The two rational coefficient checks, catalog, frozen statement lock, and site build passed. Polynomial sublinearity remains open. Claim released. [Attempt](attempts/poisson-channel-discrete-capacity/2026-12-08-codex-scheduled.md)
 
