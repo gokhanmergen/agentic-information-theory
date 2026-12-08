@@ -118,7 +118,27 @@ def g_integrals(center, p, radius, s):
     return bounds
 
 
-def certify_cell(center, half_width, input_cutoff, head, tail, target):
+def rate_derivative_lipschitz(p, first_lower, envelope, ratio, slope):
+    """Bound the rate derivative's Lipschitz constant in output Hellinger distance."""
+    q = 1 - p
+    score = max((1 / p).upper(), (1 / q).upper())
+    ratio_log = max((-p.log()).upper(), abs((envelope * ratio / first_lower).log()).upper())
+    slope_log = (ratio / p).log()
+    # ln(s) <= ln(16) - 1 + s/16. The final term accounts for mean cost.
+    slope_p = 1 + (1 + 2 * p).log() - q.log() + 1 / q + abs((q / p).log())
+    linear = arb(16).log() - 1 + slope_p + score + (slope + ratio_log - p.log()) / q
+    quadratic = arb(1) / 16 + slope_log / q
+
+    moment2 = (1 + ratio) / (1 - ratio)**3
+    moment3 = (1 + 4 * ratio + ratio**2) / (1 - ratio)**4
+    moment4 = (1 + 11 * ratio + 11 * ratio**2 + ratio**3) / (1 - ratio)**5
+    return 2 * (
+        envelope * (linear**2 * moment2 + 2 * linear * quadratic * moment3
+                    + quadratic**2 * moment4)
+    ).sqrt()
+
+
+def certify_cell(center, half_width, input_cutoff, head, tail, target, *, quadratic=False):
     ctx.prec = 256
     nominal = ball(center)
     radius = ball(half_width)
@@ -141,7 +161,8 @@ def certify_cell(center, half_width, input_cutoff, head, tail, target):
     # Lipschitz with this constant. Only one of them incurs a loss in the gap.
     shift = radius * (-p.log() / q**2)
     lower_rate = (cert["L"] * ln2 - shift).lower()
-    delta = (cert["ER"] * ((cert["U"] - cert["L"]) * ln2 + shift)).upper()
+    center_gap = ((cert["U"] - cert["L"]) * ln2).upper()
+    delta = (cert["ER"] * (center_gap + shift)).upper()
     assert lower_rate > 0 and delta > 0
 
     ref = outputs(masses, p, tail)
@@ -153,6 +174,23 @@ def certify_cell(center, half_width, input_cutoff, head, tail, target):
     ratio = p + q * a
     envelope = q * a
     ref_factor = max((ball(mass) / a**r).upper() for r, mass in masses.items())
+
+    h = -p * p.log() - q * q.log()
+    first_integrals = [g_integrals(nominal, p, radius, s) for s in (1, 2)]
+    if quadratic:
+        assert center_gap >= 0
+        slope = abs(first_integrals[1][0] - first_integrals[0][0] - h).upper()
+        lipschitz = rate_derivative_lipschitz(
+            p, first_lower, envelope * max(arb(1), ref_factor), ratio, slope
+        )
+        assert lipschitz.is_finite()
+        refined_delta = ((cert["ER"] * center_gap).sqrt()
+                         + cert["ER"] * lipschitz * radius / 2)**2
+        delta = min(delta, refined_delta.upper())
+        distance = delta.sqrt()
+        root1 = ref[1].sqrt() - distance
+        assert root1 > 0
+        first_lower = (root1**2).lower()
 
     opt = [arb(0)]
     opt_logs = []
@@ -167,7 +205,6 @@ def certify_cell(center, half_width, input_cutoff, head, tail, target):
         opt.append(interval(lower, upper))
         opt_logs.append(interval(lower.log(), upper.log()))
 
-    h = -p * p.log() - q * q.log()
     hp = (q / p).log()
     hpp = -1 / (p * q)
     prefix = arb(0)
@@ -179,7 +216,8 @@ def certify_cell(center, half_width, input_cutoff, head, tail, target):
         return interval(max(value.lower(), -bound.upper()), min(value.upper(), bound.upper()))
 
     for s in range(1, head + 1):
-        g, gp, gpp = g_integrals(nominal, p, radius, s)
+        g, gp, gpp = (first_integrals[s - 1] if s <= 2
+                      else g_integrals(nominal, p, radius, s))
         b, bp, bpp = g - h * s, gp - hp * s, gpp - hpp * s
         if s <= 2:
             b_start.append(b)
@@ -258,12 +296,27 @@ CELLS = (
 )
 
 
+WIDER_HALF_WIDTHS = {
+    "43/100": "3e-10",
+    "9/20": "3e-10",
+    "1/2": "3e-10",
+    "3/5": "5e-10",
+    "7/10": "1e-10",
+    "4/5": "1e-12",
+}
+
+
 if __name__ == "__main__":
     selected = set(sys.argv[1:])
+    wider = "--wider" in selected
+    selected.discard("--wider")
     assert selected <= {cell[0] for cell in CELLS}
     verify_row_derivatives()
     for p, radius, input_cutoff, head, tail, target in CELLS:
         if not selected or p in selected:
+            if wider:
+                radius = WIDER_HALF_WIDTHS[p]
             certify_cell(
-                Fraction(p), Fraction(radius), input_cutoff, head, tail, Fraction(target)
+                Fraction(p), Fraction(radius), input_cutoff, head, tail, Fraction(target),
+                quadratic=wider,
             )
