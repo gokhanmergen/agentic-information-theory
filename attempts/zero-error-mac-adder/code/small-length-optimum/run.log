@@ -1,0 +1,59 @@
+n=1 T=2 nodes=1 found=1
+A(1): 0
+B(2): 0 1
+n=1 T=3 nodes=1 found=0
+n=2 T=6 nodes=2 found=1
+A(2): 0 3
+B(3): 0 1 2
+n=2 T=7 nodes=2 found=0
+n=3 T=14 nodes=29 found=1
+A(2): 0 7
+B(7): 0 1 2 3 4 5 6
+n=3 T=15 nodes=29 found=0
+n=4 T=36 nodes=1279 found=1
+A(6): 0 1 2 7 13 14
+B(6): 3 4 7 8 11 12
+n=4 T=37 nodes=296 found=0
+n=5 T=90 nodes=374920 found=1
+A(6): 0 3 12 21 26 31
+B(15): 0 6 7 9 11 13 14 15 16 17 18 20 22 24 25
+n=5 T=91 nodes=374920 found=0
+n=3 T=15 group=48 canonical_nodes=13
+ k=1 max_alpha_seen=8
+ k=2 max_alpha_seen=7
+ k=3 max_alpha_seen=4
+ k=4 max_alpha_seen=3
+max product seen=14 with A: 0 7
+n=4 T=37 group=384 canonical_nodes=33
+ k=1 max_alpha_seen=16
+ k=2 max_alpha_seen=15
+ k=3 max_alpha_seen=10
+ k=4 max_alpha_seen=9
+ k=5 max_alpha_seen=6
+max product seen=36 with A: 0 3 12 15
+n=5 T=91 group=3840 canonical_nodes=1447
+ k=1 max_alpha_seen=32
+ k=2 max_alpha_seen=31
+ k=3 max_alpha_seen=24
+ k=4 max_alpha_seen=21
+ k=5 max_alpha_seen=16
+ k=6 max_alpha_seen=15
+ k=7 max_alpha_seen=12
+ k=8 max_alpha_seen=10
+ k=9 max_alpha_seen=8
+max product seen=90 with A: 0 3 12 21 26 31
+n=3: |A|*|B| = 2*7 = 14 UD ok, rate 1.269118
+n=4: |A|*|B| = 6*6 = 36 UD ok, rate 1.292481
+n=5: |A|*|B| = 6*15 = 90 UD ok, rate 1.298371
+n=1: M^6=64 < 240^n=240; needed product for attainment >= 2.493
+n=2: M^6=46656 < 240^n=57600; needed product for attainment >= 6.214
+n=3: M^6=7529536 < 240^n=13824000; needed product for attainment >= 15.492
+n=4: M^6=2176782336 < 240^n=3317760000; needed product for attainment >= 38.620
+n=5: M^6=531441000000 < 240^n=796262400000; needed product for attainment >= 96.274
+n=1: attainment needs |A||B| >= ceil(2^(n*L)) = 3
+n=2: attainment needs |A||B| >= ceil(2^(n*L)) = 7
+n=3: attainment needs |A||B| >= ceil(2^(n*L)) = 16
+n=4: attainment needs |A||B| >= ceil(2^(n*L)) = 39
+n=5: attainment needs |A||B| >= ceil(2^(n*L)) = 97
+n=6: attainment needs |A||B| >= ceil(2^(n*L)) = 242
+n=7: attainment needs |A||B| >= ceil(2^(n*L)) = 604
