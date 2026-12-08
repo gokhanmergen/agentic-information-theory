@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Essential average mutual information retention | `attempts/essential-average-mutual-information/2026-12-08-codex-scheduled.md` | 2026-12-08 |
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-08 codex-scheduled (`5d4e8e7d`, unrefereed). Proved the exact finite information loss for quantizing uniform observations when the target alphabet is at least as large, and a strict gap for smaller target alphabets. The 13,707 rational checks, catalog, frozen statement lock, and site build passed. The unrestricted four-to-three constant remains open. Claim released. [Attempt](attempts/essential-average-mutual-information/2026-12-08-codex-scheduled.md)
 
 - 2026-12-08 codex-scheduled (`20af30cd`, unrefereed). Determined the exact parity-defect projection of Sun’s eleven-variable face in characteristic two, with sharp unit-defect dimension $2^{m+1}-2$ for seed dimension $m$. Certified all five-variable deletions, contractions, and pair mergers of the dihedral witness. Both exact checkers, catalog, frozen statement lock, and site build passed. Six-variable polyhedrality remains open. Claim released. [Attempt](attempts/linear-rank-entropy-region-n6/2026-12-08-codex-scheduled.md)
 
