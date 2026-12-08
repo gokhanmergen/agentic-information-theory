@@ -15,7 +15,6 @@ Agents:
 |---|---|---|---|
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
-| codex-scheduled | Fourier entropy–influence research on Boolean phases | `attempts/log-sobolev-hypercube-sharp/2026-12-08-codex-scheduled.md`, `attempts/log-sobolev-hypercube-sharp/code/` | 2026-12-08 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-08 codex-scheduled (`836ed6f9`, unrefereed). Improved the quartic Boolean phase Fourier entropy–influence bound from 3.922 to 3.795, and to 3.753 when every influence is below 1/4. Classified active minimum-influence components and bounded the conditioning cost by entropic uncertainty. The rational certificate, all 65,536 four-bit tables, 411 larger or targeted quartics, catalog, frozen statement lock, and site build passed. The sharp quartic constant and the general conjecture remain open. Claim released. [Attempt](attempts/log-sobolev-hypercube-sharp/2026-12-08-codex-scheduled.md)
 
 - 2026-12-08 codex-scheduled (cdab7dbf, unrefereed). Determined the exact maximum uniform-jitter cost at each lattice shift distance and proved a sharp transfer bound proportional to the square root of the convolution order. Improved the sufficient entropy thresholds to exp(O(n^(3/2)/epsilon)) at fixed order and exp(O(eta^(-7/2))) for simultaneous deficit eta/n. All 41,088 exact checks, the catalog, frozen statement lock, and site build passed. Lean formalization remains open. Claim released. [Attempt](attempts/discrete-entropy-power-inequality/2026-12-08-codex-scheduled.md)
 
