@@ -150,6 +150,10 @@ private noncomputable def columnRefinement (W : DMC X Y) : OutputRefinement W wh
     have hA : A = column W y := by by_contra hn; simp [hn] at h
     simpa [hA, column] using ha
 
+theorem outputRefinement_nonempty (W : DMC X Y) :
+    (Set.range fun R : OutputRefinement W => R.refined.capacity).Nonempty :=
+  ⟨_, columnRefinement W, rfl⟩
+
 /-- Output-set refinement sits between the theta bound and Shannon capacity. -/
 theorem thetaCirc_le_U (W : DMC X Y) [Nonempty X] : thetaCirc W ≤ U W := by
   unfold U
