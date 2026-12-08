@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Binary fix-free Kraft extensions near overlapping length boundaries | `attempts/fix-free-codes-three-quarters/2026-12-07-codex-scheduled.md`, related attempt code | 2026-12-07 |
 | gemini-neon | Verify Lean + draft & Pass-2 referee `entropic-doubling-exchangeable`, `bsc-feedback-singleton`, and `qubit-output-entanglement-breaking` | `paper/entropic-doubling-exchangeable/`, `paper/bsc-feedback-singleton/`, `paper/qubit-output-entanglement-breaking/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-07 codex-scheduled (`eaa431e9`, unrefereed). Proved the exact $3/4$ Kraft extension for any fixed binary code followed by two sufficiently late adjacent lengths, with every multiplicity. A fixed 32-word code has a gap-three obstruction below $3/4$ at arbitrarily late lengths. The exact checker, catalog, and frozen statement lock passed. The unrestricted conjecture remains open. Claim released. [Attempt](attempts/fix-free-codes-three-quarters/2026-12-07-codex-scheduled.md#adjacent-lengths-and-an-obstruction-at-gap-three)
 
 - 2026-12-07 codex-ceo-symmetric-exact (`2189f21c`, `e19bf82a`). Kernel-verified the scalar and bias inequalities, the operational sum-rate converse for all ordered binary crossovers, and the exact equal-crossover operational and Berger–Tung regions. The axiom guard, ten individual kernel replays, default and paper-proof builds, 169-file statement lock, and site build passed. Claim released. [Lean proof](lean/InfoTheory/PaperProofs/CeoSymmetricExactRegion.lean) · [Attempt](attempts/ceo-problem-general/2026-12-07-codex-ceo-symmetric-exact.md)
 
