@@ -1,25 +1,40 @@
 ---
 paper: exact-common-information-nonattainment
 editorial_status: t-it-ready
-verified: 2026-12-03
+verified: 2026-12-07
 paper_type: note
 human_contributors: []
-target_venue: "AI (Agentic) Trans. Inf. Theory (Note)"
+target_venue: "Note Preprint"
 category: source-coding
-review_rounds: 6
-last_reviewed: 2026-12-03
-verdict_summary: "Round 5 (2026-12-03): revised after a fresh-context referee (MAJOR REVISION on significance, no math errors). The main Lean-verified theorem is now the uniform chain bound G1(P^n) >= G1(P) + (n-1)h(3/4) for SBES(3/4); with the Lean-verified one-letter gap G1(P) >= h(3/4) + 1/(512 ln 2), the total excess is >= 0.0028 bits at every n (>= 0.188 with the cited KLE value), bracketed against the O(log n) shell-covering achievability. 12-page note; every numbered result maps to a Lean declaration or a citation."
-next_steps: "None for validation. Optional: formalize Wyner tensorization (promoting the general chain inequality of Remark 2) and G_1(SBES(3/4)) = 1."
-tags: [common-information, exact-common-information, lean4, finite-blocklength, note]
+review_rounds: 7
+last_reviewed: 2026-12-07
+verdict_summary: "Verified Note Preprint (Round 7, 2026-12-07): promoted the general-source tensorization-free Wyner chain G1(P^{m+1}) >= G1(P^m) + C_W(P), excess monotonicity, C_W <= G <= G_1, necessary blocklength bound G_1-G <= (n-1)(G-C_W), and G=C_W attainment equivalence to Lean-verified Theorems 1–2 (ExactCommonInformationChain.lean), alongside the self-contained SBES(3/4) uniform excess (>= 0.0028 bits) and O(log n) shell-covering bounds; 4-axis scores 5/3/3/4."
+next_steps: "Verified; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified across all backing modules including ExactCommonInformationChain (2026-12-07). Optional future work: formalize G_1(SBES(3/4)) = 1 or resolve the O(1) vs Theta(log n) excess gap and G > C_W attainment."
+tags: [common-information, exact-common-information, wyner-common-information, lean4, finite-blocklength, note]
 ---
 
 # Associate Editor & Referee Report: *Finite-Blocklength Non-Attainment for Exact Common Information*
 
 ## Editorial Verdict
 
-**Verified as a Note (`t-it-ready`, 2026-12-03; see Round 5–6 validation log below).** Every numbered theorem, lemma, and corollary matches a kernel-verified Lean 4 declaration (`Solutions/CommonInformationExactVsWyner.lean` and `PaperProofs/ExactCommonInformationNonattainment.lean`).
+**Verified as a Note Preprint (`t-it-ready`, updated 2026-12-07; see Round 7 validation log below).** Every numbered theorem, lemma, and corollary matches a kernel-verified Lean 4 declaration across `Solutions/CommonInformationExactVsWyner.lean`, `PaperProofs/ExactCommonInformationNonattainment.lean`, and `PaperProofs/ExactCommonInformationChain.lean`.
 
-### Historical Round 1 Assessment (Superseded by Rounds 2–6)
+### Round 7 (2026-12-07, independent fresh-context adversarial referee)
+
+- **4-Axis *IEEE T-IT* Scores:** Correctness & Rigor `5/5`, Originality & Technical Novelty `3/5`, Significance & Scope `3/5`, Clarity, Conciseness & Exposition `4/5`.
+- **Preprint category:** **Verified Note Preprint** (`paper_type: note`, `target_venue: "Note Preprint"`).
+- **Strongest Case for Rejection:** Once KLE (2014) and Cuff (2013) computed $G(\mathrm{SBES}(e))=C_W(\mathrm{SBES}(e))=h(e)<G_1(\mathrm{SBES}(e))$ for $e\in(1/2,1)$, non-attainment is a short deduction. The new Section III—although cleaner by avoiding Wyner tensorization—relies on an elementary chain-rule head-peeling step, and both harder questions ($O(1)$ vs. $\Theta(\log n)$ excess scaling and attainment for $G>C_W$ sources such as the DSBS) remain open. These limitations rule out a Full Paper, but the tensorization-free general-source chain, monotonicity of $G_1(P^{\otimes n})-n C_W(P)$, complete attainment dichotomy for $G=C_W$, necessary blocklength bound for general $P$, and self-contained typicality-free $O(\log n)$ witness form a clean, machine-verified Note Preprint.
+- **Updated Paper-to-Lean Gate Map (Section III additions — `InfoTheory.PaperProofs.ExactCommonInformationChain`):**
+  - Theorem 1(1) ($G_1(P^{\otimes(m+1)})\ge G_1(P^{\otimes m})+C_W(P)$, $G_1(P^{\otimes(k+j)})\ge G_1(P^{\otimes k})+j C_W(P)$, $G_1(P^{\otimes 1})=G_1(P)$, $G_1(P^{\otimes n})\ge G_1(P)+(n-1)C_W(P)$): `chain_step`, `chain_general`, `exactCommonInfoSingle_bipartitePower_one`, `chain_from_one` — **MATCH**.
+  - Theorem 1(2) ($n\mapsto G_1(P^{\otimes n})-n C_W(P)$ nondecreasing): `excess_monotone` — **MATCH**.
+  - Theorem 1(3) ($n C_W(P)\le G_1(P^{\otimes n})$, $C_W(P)\le G(P)\le G_1(P)$): `wyner_mul_le`, `wyner_le_exactCommonInfo`, `exactCommonInfo_le_single` — **MATCH**.
+  - Theorem 2(1) ($G(P)=\frac1n G_1(P^{\otimes n})\implies G_1(P)-G(P)\le (n-1)(G(P)-C_W(P))$): `attainment_forces_gap_bound` — **MATCH**.
+  - Theorem 2(2) ($G(P)=C_W(P)$ attainment iff $G_1(P)=C_W(P)$ iff $G(P)=G_1(P)$, uniform excess, strict non-attainment when $C_W(P)<G_1(P)$): `attainment_iff_of_eq_wyner`, `attainment_iff_one_of_eq_wyner`, `uniform_excess_of_eq_wyner`, `not_attained_of_eq_wyner_lt` — **MATCH**.
+  - Theorems 3–4, Lemmas 1–7, Corollaries 1–2: unchanged `MATCH` to `ExactCommonInformationNonattainment` and `Solutions.CommonInformationExactVsWyner`; Remarks 1–3 (`rem:kle-constant`, `rem:general-e`, `rem:rate`) explicitly labelled not formally verified in Lean 4.
+- **Coordinator Lean 4 Replay (2026-12-07):** `lake build InfoTheory.PaperProofs.ExactCommonInformationChain`, `run_cmd` standard-axiom guard (21 declarations), and `lake env leanchecker InfoTheory.PaperProofs.ExactCommonInformationChain` all passed with exit code 0.
+- **Fixes applied after Round 7 review:** Updated stale `README.md` (main results list, page count, Lean links), updated `REVIEW.md` frontmatter and gate map, tightened abstract wording (`"binary entropy of three quarters"`), and added a brief remark in Section IV noting the direct connection from Lemma 3 ($n=1$) to Theorem 1.
+
+### Historical Round 1 Assessment (Superseded by Rounds 2–7)
 
 *In Round 1 (before the uniform chain bound $G_1(P^n) \ge G_1(P) + (n-1)h(3/4)$ was proved and formalized), the reviewer recommended retaining the draft as a `technical-note`:*
 

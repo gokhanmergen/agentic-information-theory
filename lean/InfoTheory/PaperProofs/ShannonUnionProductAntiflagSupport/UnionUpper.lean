@@ -74,15 +74,16 @@ theorem capacity_union_le_twice_product [Nonempty V] [Nonempty W]
       exact_mod_cast union_power_le_twice_tags G H n
     _ ≤ _ := mul_le_mul_of_nonneg_left (indep_power_le_capacity_pow _ _) (by positivity)
 
-/-- The frozen union boundedness problem is equivalent to uniform product boundedness. -/
-theorem uniform_boundedness_equiv :
-    Problems.ShannonCapacityUnionProduct.Statement ↔
-      ∀ C : ℝ, ∃ B : ℝ, ∀ m n : ℕ, ∀ (G : SimpleGraph (Fin m)) (H : SimpleGraph (Fin n)),
-        0 < m → 0 < n → shannonCapacity G ≤ C → shannonCapacity H ≤ C →
-          shannonCapacity (strongProd G H) ≤ B := by
+/-- Pointwise-in-`C` equivalence between uniform union boundedness and uniform product boundedness. -/
+theorem uniform_boundedness_equiv_at (C : ℝ) :
+    (∃ B : ℝ, ∀ m n : ℕ, ∀ (G : SimpleGraph (Fin m)) (H : SimpleGraph (Fin n)),
+      0 < m → 0 < n → shannonCapacity G ≤ C → shannonCapacity H ≤ C →
+        shannonCapacity (disjointUnionGraph G H) ≤ B) ↔
+    (∃ B : ℝ, ∀ m n : ℕ, ∀ (G : SimpleGraph (Fin m)) (H : SimpleGraph (Fin n)),
+      0 < m → 0 < n → shannonCapacity G ≤ C → shannonCapacity H ≤ C →
+        shannonCapacity (strongProd G H) ≤ B) := by
   constructor
-  · intro h C
-    obtain ⟨B, hB⟩ := h C
+  · rintro ⟨B, hB⟩
     refine ⟨(max B 0) ^ 2 / 4, fun m n G H hm hn hG hH => ?_⟩
     letI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
     letI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
@@ -91,12 +92,19 @@ theorem uniform_boundedness_equiv :
     have hs := Real.sq_sqrt (shannonCapacity_nonneg (strongProd G H))
     have hq := pow_le_pow_left₀ (show 0 ≤ (2 : ℝ) * Real.sqrt (shannonCapacity (strongProd G H)) by positivity) hp 2
     nlinarith
-  · intro h C
-    obtain ⟨B, hB⟩ := h C
+  · rintro ⟨B, hB⟩
     refine ⟨2 * B, fun m n G H hm hn hG hH => ?_⟩
     letI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
     letI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
     exact (capacity_union_le_twice_product G H).trans
       (mul_le_mul_of_nonneg_left (hB m n G H hm hn hG hH) (by norm_num))
+
+/-- The frozen union boundedness problem is equivalent to uniform product boundedness. -/
+theorem uniform_boundedness_equiv :
+    Problems.ShannonCapacityUnionProduct.Statement ↔
+      ∀ C : ℝ, ∃ B : ℝ, ∀ m n : ℕ, ∀ (G : SimpleGraph (Fin m)) (H : SimpleGraph (Fin n)),
+        0 < m → 0 < n → shannonCapacity G ≤ C → shannonCapacity H ≤ C →
+          shannonCapacity (strongProd G H) ≤ B :=
+  forall_congr' uniform_boundedness_equiv_at
 
 end InfoTheory.PaperProofs.ShannonUnionProductAntiflag

@@ -651,6 +651,7 @@ PAPER_PROBLEMS = {
     "regenerating-codes-mbr-facet": ["regenerating-codes-exact-repair"],
     "renewal-ctw-redundancy": ["universal-lossy-redundancy", "fix-free-codes-three-quarters", "lossless-source-coding-two-helpers"],
     "sdpi-hypercontractivity-separation": ["sdpi-kl-vs-chisq-equality"],
+    "shannon-union-antiflag": ["shannon-capacity-union-product"],
     "shearer-gibbs-stability": ["union-closed-sets-conjecture", "entropic-doubling-constant", "li-medard-conjecture"],
     "shuffled-deletion-channel-capacity": ["dna-storage-unordered-channel"],
     "trifferent-fourier-support-rank": ["list-decoding-zero-error-capacity"],

@@ -69,11 +69,29 @@ run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let namespaceName : Name := `InfoTheory.PaperProofs.ShannonUnionProductAntiflag
   let required := [
+    namespaceName ++ `exists_water_level,
+    namespaceName ++ `water_level_minimizes_sum,
     namespaceName ++ `union_product_water_filling,
     namespaceName ++ `water_filling_union_lower,
     namespaceName ++ `product_capacity_ge_union_bound,
+    namespaceName ++ `twice_sqrt_product_le_union,
+    namespaceName ++ `four_mul_indep_le_union_sq,
+    namespaceName ++ `capacity_union_le_twice_product,
+    namespaceName ++ `uniform_boundedness_equiv,
+    namespaceName ++ `uniform_boundedness_equiv_at,
+    namespaceName ++ `antiflag_universal,
+    namespaceName ++ `antiflag_exact_parameters,
+    namespaceName ++ `theta_ge_of_regular_psd,
     namespaceName ++ `crossGram_posSemidef,
-    namespaceName ++ `antiflag_theta_exact]
+    namespaceName ++ `theta_mono_nonadj,
+    namespaceName ++ `antiflag_theta_exact,
+    namespaceName ++ `theta_le_antiflag_of_minrank_le,
+    namespaceName ++ `theta_le_of_minrank_le,
+    namespaceName ++ `theta_le_of_two_walks,
+    namespaceName ++ `threshold_six_product,
+    namespaceName ++ `threshold_six_union,
+    namespaceName ++ `threshold_seven_product,
+    namespaceName ++ `threshold_seven_union]
   let mut checked : NameSet := {}
   for (name, info) in env.constants.toList do
     if namespaceName.isPrefixOf name then

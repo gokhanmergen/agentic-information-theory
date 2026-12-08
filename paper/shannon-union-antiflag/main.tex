@@ -1,0 +1,503 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Quantitative Water-Filling Bounds, Projective Antiflag Graphs, and Low-Threshold Superadditivity of Shannon Capacity},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Shannon capacity, Lovasz theta, Haemers minrank, disjoint union, strong product, projective antiflag graph, strongly regular graphs}
+}
+
+% IEEEtran native theorem styling (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\minrk}{\operatorname{minrk}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title{Quantitative Water-Filling Bounds, Projective Antiflag Graphs, and Low-Threshold Superadditivity of Shannon Capacity}
+
+\author{G\"okhan Mergen%
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+Prepared with the assistance of AI research agents; the main results are validated by Lean~4
+proofs and cross-checked by independent agents.
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/shannon-union-antiflag.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~7, 2026} % PAPER-DATE
+}
+
+\markboth{Water-Filling Bounds, Projective Antiflags, and Shannon Capacity}{Water-Filling Bounds, Projective Antiflags, and Shannon Capacity}
+
+\emergencystretch=1.5em
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We establish three elementary, self-contained results on the behavior of the Shannon capacity under disjoint unions and strong products of graphs. First, for any nonempty finite family of finite graphs, we prove two-sided quantitative inequalities relating the capacity of the disjoint union to the capacity of the strong product via a scalar water-filling level on the lower side and a linear excess bound on the upper side. Both proofs rely only on the method of types and block padding rather than asymptotic-spectrum duality, and yield an explicit equivalence between Alon's uniform boundedness question for disjoint unions and its strong-product counterpart. Second, for every finite field of order $q$ and rank $r\ge 2$, we show that the projective point--hyperplane antiflag graph $A_{r,q}$ is cohomomorphism-universal for all graphs of Haemers minrank at most $r$, satisfies $\alpha(A_{r,q})=\Theta(A_{r,q})=\minrk_{\F_q}(A_{r,q})=r$, and attains the exact maximum Lov\'asz theta value $1+(q^{r-1}-1)/((q-1)\sqrt{q^{r-2}})$ across that class; the upper bound comes from an explicit centered-incidence orthonormal representation and the lower bound from a zero-marginal Frobenius-norm spectral estimate without semidefinite duality. Third, using a general two-walk orthonormal representation bound, we certify explicit symmetric supermultiplicativity and superadditivity witnesses at capacity ceiling $6$ (product capacity at least $41$, union capacity at least $13$, via a padded $36$-vertex orthogonal graph) and unpadded ceiling $7$ (product capacity at least $63$, union capacity at least $6\sqrt{7}$, via the $63$-vertex symplectic graph).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Shannon capacity, Lov\'asz theta function, Haemers minrank, disjoint union, strong product, projective antiflag graph, strongly regular graphs.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+\IEEEPARstart{S}{hannon}~\cite{Shannon1956} introduced the zero-error capacity $\Theta(G)=\sup_{k\ge 1}\alpha(G^{\boxtimes k})^{1/k}$ of a finite confusability graph $G$, showed that it is superadditive under disjoint union ($\Theta(G\sqcup H)\ge \Theta(G)+\Theta(H)$) and supermultiplicative under strong product ($\Theta(G\boxtimes H)\ge \Theta(G)\Theta(H)$), and conjectured that equality always holds for disjoint unions. Lov\'asz~\cite{Lovasz1979} introduced the theta function $\vartheta(G)\ge \Theta(G)$, which is both additive under disjoint union and multiplicative under strong product, and proved $\Theta(C_5)=\sqrt{5}$. Haemers~\cite{Haemers1979} introduced the minrank upper bound $\Theta(G)\le \minrk_{\F}(G)$ over any field $\F$ and refuted strong-product multiplicativity using the $27$-vertex Schl\"afli graph $S$ and its complement $\overline{S}$, obtaining $\Theta(S)=3$, $\Theta(\overline{S})\le 7$, and $\Theta(S\boxtimes\overline{S})\ge 27>21$. Two decades later, Alon~\cite{Alon1998} disproved Shannon's additivity conjecture by exhibiting graphs with $\Theta(G),\Theta(H)\le t$ and $\Theta(G\sqcup H)\ge t^{\Omega(\log t/\log\log t)}$, and asked whether $\Theta(G\sqcup H)$ is nevertheless uniformly bounded as a function of a fixed capacity ceiling $C$ whenever $\Theta(G),\Theta(H)\le C$ (in particular, already at $C=3$).
+
+Subsequent work illuminated both the algebraic and asymptotic-spectral structure of $\Theta(G)$. Peeters~\cite{Peeters1996} studied orthogonal representations over finite fields, Bohman and Holzman~\cite{BohmanHolzman2003} analyzed complements of odd cycles near capacity~$2$, Alon and Lubetzky~\cite{AlonLubetzky2006} studied the growth of independence numbers of strong powers, and Bukh and Cox~\cite{BukhCox2019} introduced fractional Haemers bounds. Zuiddam~\cite{Zuiddam2019} (see also the comprehensive survey~\cite{WigdersonZuiddam2026}) characterized Shannon capacity as the minimum over the asymptotic spectrum of graphs via Strassen's duality theorem, yielding the qualitative equivalence $\Theta(G\sqcup H)>\Theta(G)+\Theta(H)\iff \Theta(G\boxtimes H)>\Theta(G)\Theta(H)$. Schrijver~\cite{Schrijver2023} gave a short elementary proof of this binary qualitative equivalence without Strassen duality, and Lavi and Sason~\cite{LaviSason2026} established the elementary $\ell$-fold balanced bound $\Theta(G_1\boxtimes\cdots\boxtimes G_\ell)\le (\Theta(G_1\sqcup\cdots\sqcup G_\ell)/\ell)^\ell$ (Theorem~7.2, eq.~(218)) using balanced multinomial expansions alongside polynomial-graph conditions building on Schrijver's framework. On the separation between Lov\'asz theta and Haemers minrank, Haviv~\cite{Haviv2018} constructed $n$-vertex graphs with constant $\vartheta(G)$ and polynomial $\minrk_{\F_p}(G)\ge n^\delta$.
+
+\subsection{Positioning Against Prior Art}
+
+This paper advances three concrete fronts around Alon's boundedness question, each with completely elementary proofs that avoid asymptotic-spectrum duality, semidefinite duality, and group averaging:
+\begin{enumerate}
+\item \emph{Strongest existing union--product comparisons and our advance:} Schrijver~\cite{Schrijver2023} established the binary qualitative equivalence $\Theta(G\sqcup H)>\Theta(G)+\Theta(H)\iff \Theta(G\boxtimes H)>\Theta(G)\Theta(H)$ without explicit $m$-fold rates, while Lavi and Sason~\cite[Thm.~7.2]{LaviSason2026} proved the symmetric $\ell$-fold lower bound $\ell\,\Theta(\boxtimes_{i=1}^\ell G_i)^{1/\ell}\le \Theta(\bigsqcup_{i=1}^\ell G_i)$ via balanced multinomial coefficients. Theorem~\ref{thm:waterfilling} sharpens this lower bound to a non-uniform water-filling inequality and pairs it with a matching quantitative upper bound for arbitrary finite graph families, proved directly from the method of types and tag padding: $\sum_{i}\max(a_i,t)\le \Theta(\bigsqcup_i G_i)\le \sum_i a_i + M(R-1)$, where $t\ge 1$ solves $\prod_i\max(a_i,t)=\Theta(\boxtimes_i G_i)$ and $R=\Theta(\boxtimes_i G_i)/\prod_i a_i$. By AM--GM, $\sum_i\max(a_i,t)$ strictly improves $\ell\,P^{1/\ell}$ whenever $\max_i a_i > t$, and matches the exact minimum of $\sum x_i$ subject to $x_i\ge a_i$ and $\prod x_i\ge P$ (Lemma~\ref{lem:scalar-wf}); Corollary~\ref{cor:binary-equiv} recovers $2\sqrt{\Theta(G\boxtimes H)}\le \Theta(G\sqcup H)\le 2\Theta(G\boxtimes H)$ and the exact pointwise equivalence of uniform union and product boundedness.
+\item \emph{Reverse minrank--theta extremal problem:} Whereas Haviv~\cite{Haviv2018} bounded how large $\minrk_{\F_p}(G)$ can be at constant $\vartheta(G)$, we resolve the reverse extremal problem over every finite field $\F_q$ and every rank $r\ge 2$: Theorem~\ref{thm:antiflag-univ} shows that the projective point--hyperplane antiflag graph $A_{r,q}$ is cohomomorphism-universal for $\minrk_{\F_q}(G)\le r$ and has $\alpha(A_{r,q})=\Theta(A_{r,q})=\minrk_{\F_q}(A_{r,q})=r$, and Theorem~\ref{thm:antiflag-theta} proves the exact maximum
+\begin{equation}\label{eq:intro-max-theta}
+\max\bigl\{\vartheta(G) : \minrk_{\F_q}(G)\le r\bigr\}
+= \vartheta(A_{r,q})
+= 1 + \frac{q^{r-1}-1}{(q-1)\sqrt{q^{r-2}}}.
+\end{equation}
+In particular, at $r=3$, $\Theta(A_{3,q})=3$ while $\vartheta(A_{3,q})=1+\sqrt{q}+q^{-1/2}\to\infty$ as $q\to\infty$, quantifying why Lov\'asz theta cannot uniformly control capacity-$3$ graphs across finite fields. The proof avoids $\mathrm{GL}(r,q)$ averaging and SDP duality by constructing an explicit centered-incidence orthonormal representation for the upper bound and certifying the matching lower bound via a zero-marginal Frobenius-norm spectral estimate.
+\item \emph{Low-threshold symmetric superadditivity witnesses:} Padding Haemers's Schl\"afli witness~\cite{Haemers1979} as $(S\sqcup S\sqcup K_1,\overline{S})$ (using $\alpha(S\boxtimes\overline{S})\ge 27$ and $\alpha(\overline{S})=6$) yields a symmetric capacity ceiling $C=7$ with product capacity $\ge 27+27+6=60$ and union capacity $\ge 1+2\sqrt{54}=1+6\sqrt{6}\approx 15.6969$. Using a general two-walk orthonormal representation theorem (Proposition~\ref{prop:two-walk}), Theorem~\ref{thm:witnesses} lowers the explicit symmetric supermultiplicativity and superadditivity threshold to $C=6$ (via a padded $36$-vertex orthogonal graph $\mathrm{NO}_5^-(3)$ over $\F_3^5$, where separating the $K_1$ summand gives $\Theta(G'\sqcup H')\ge 1+12=13 > 2\sqrt{41}$) and sharpens the $C=7$ benchmark without padding (via the $63$-vertex symplectic graph over $\F_2^6$); see Table~\ref{tab:witnesses}.
+\end{enumerate}
+
+\begin{table}[!t]
+\centering
+\caption{Explicit Symmetric Supermultiplicativity and Superadditivity Witnesses ($\Theta(G),\Theta(H)\le C$)}
+\label{tab:witnesses}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Construction & Ceiling $C$ & $\Theta(G\boxtimes H)$ lower & $\Theta(G\sqcup H)$ lower & Benchmark $C^2;\,2C$ \\
+\midrule
+Padded Schl\"afli~\cite{Haemers1979} & $7$ & $60$ & $1+6\sqrt{6}\approx 15.6969$ & $49;\;14$ \\
+Padded orthogonal $G_{36}\sqcup K_1$, $\overline{G_{36}}$ (Thm.~\ref{thm:witnesses}) & $6$ & $41$ & $13$ & $36;\;12$ \\
+Symplectic $S_{63}$, $\overline{S_{63}}$ (Thm.~\ref{thm:witnesses}) & $7$ & $63$ & $6\sqrt{7} > 15.8745$ & $49;\;14$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} fixes graph-capacity definitions and elementary monotonicity lemmas. Section~\ref{sec:waterfilling} establishes the scalar water-filling minimization, the $m$-fold union--product inequalities, and the binary boundedness equivalence. Section~\ref{sec:antiflag} introduces the projective antiflag graphs $A_{r,q}$, proves their universality and exact Shannon capacity, and computes their exact Lov\'asz theta. Section~\ref{sec:witnesses} proves the two-walk representation theorem and certifies the $C=6$ and $C=7$ witnesses. Section~\ref{sec:discussion} discusses remaining open questions and formal verification.
+
+\section{Preliminaries and Notation}\label{sec:prelim}
+
+Throughout, graphs are finite, undirected, and loopless. For a graph $G=(V,E)$ we write $u\sim_G v$ for adjacency, $\overline{G}$ for the complement graph, and $\alpha(G)$ for the independence number. Given a finite family $(G_i)_{i\in I}$ of graphs on finite vertex sets $(V_i)_{i\in I}$, the \emph{strong product} $\boxtimes_{i\in I} G_i$ has vertex set $\prod_{i\in I} V_i$ with distinct $x\ne y$ adjacent if and only if for every $i\in I$, either $x_i=y_i$ or $x_i\sim_{G_i} y_i$. The \emph{disjoint union} $\bigsqcup_{i\in I} G_i$ has vertex set $\bigsqcup_{i\in I}(\{i\}\times V_i)$, with edges strictly within each component $G_i$. We write $G\boxtimes H$, $G\sqcup H$, and $G^{\boxtimes k}$ for binary products, binary unions, and $k$-fold strong powers ($G^{\boxtimes 0}=K_1$). The \emph{Shannon capacity} of $G$ is
+\[
+\Theta(G) := \sup_{k\ge 1} \alpha(G^{\boxtimes k})^{1/k}.
+\]
+Note that for every nonempty finite graph $G$, $\alpha(G)\ge 1$ and hence $\Theta(G)\ge 1$.
+
+An \emph{orthonormal representation} of $G$ in $\R^d$ is a map $u\colon V\to\R^d$ such that $\|u(v)\|_2=1$ for all $v\in V$ and $\langle u(v),u(w)\rangle=0$ whenever $v\ne w$ and $v\not\sim_G w$. Following Lov\'asz~\cite{Lovasz1979}, the \emph{Lov\'asz theta function} is
+\[
+\vartheta(G) := \inf\Bigl\{\max_{v\in V}\frac{1}{\langle c,u(v)\rangle^2} : (u,c)\text{ orthonormal rep.\ with }\|c\|_2=1,\; \forall v,\,\langle c,u(v)\rangle\ne 0\Bigr\},
+\]
+which satisfies $\Theta(G)\le \vartheta(G)$. Over any field $\F$, a matrix $A\in\F^{V\times V}$ \emph{fits} $G$ if $A_{vv}\ne 0$ for all $v\in V$ and $A_{vw}=0$ whenever $v\ne w$ and $v\not\sim_G w$; note $A$ need not be symmetric. The \emph{Haemers minrank}~\cite{Haemers1979} is $\minrk_{\F}(G):=\min\{\operatorname{rank}(A) : A\in\F^{V\times V}\text{ fits }G\}$. A map $f\colon V(G)\to V(H)$ is a \emph{cohomomorphism} (or strong-complement homomorphism) if for all distinct nonadjacent vertices $u\ne v$ of $G$, we have $f(u)\ne f(v)$ and $f(u)\not\sim_H f(v)$. Natural logarithms are written $\ln$.
+
+\begin{lemma}\label{lem:basic}
+Let $G,H$ be nonempty finite graphs and $(G_i)_{i\in I}$ a finite family of nonempty finite graphs.
+\begin{enumerate}
+\item \emph{Cohomomorphism monotonicity:} If $f\colon V(G)\to V(H)$ is a cohomomorphism, then $\Theta(G)\le \Theta(H)$ and $\vartheta(G)\le \vartheta(H)$.
+\item \emph{Haemers bound:} For any field $\F$, $\alpha(G)\le \Theta(G)\le \minrk_{\F}(G)$. In particular, if $L\in\F^{V\times K}$ and $R\in\F^{K\times V}$ satisfy that $LR$ fits $G$, then $\Theta(G)\le |K|$.
+\item \emph{Fekete limit and powers:} $\lim_{n\to\infty}\frac{1}{n}\ln\alpha(G^{\boxtimes n})=\ln\Theta(G)$, $\Theta(G^{\boxtimes k})=\Theta(G)^k$ for all $k\ge 0$, and $\prod_{i\in I}\Theta(G_i)\le \Theta(\boxtimes_{i\in I} G_i)$.
+\item \emph{Union powers and singleton addition:} For every $n\ge 0$,
+\begin{equation}\label{eq:union-power-sum}
+\alpha\!\Bigl(\Bigl(\bigsqcup_{i\in I} G_i\Bigr)^{\!\boxtimes n}\Bigr)
+= \sum_{w\in I^n} \alpha\!\Bigl(\boxtimes_{j=1}^n G_{w_j}\Bigr),
+\end{equation}
+and for nonempty finite $G,H$, $\alpha(G)+\Theta(H)\le \Theta(G\sqcup H)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+(1) Applying a cohomomorphism $f$ coordinatewise maps every independent set in $G^{\boxtimes k}$ injectively to an independent set in $H^{\boxtimes k}$, giving $\alpha(G^{\boxtimes k})\le\alpha(H^{\boxtimes k})$ and $\Theta(G)\le\Theta(H)$. Likewise, if $(u,c)$ is an orthonormal representation of $H$ with handle $c$, then $(u\circ f,c)$ is an orthonormal representation of $G$ with the same handle and $\max_{v\in V(G)}\langle c,u(f(v))\rangle^{-2}\le \max_{w\in V(H)}\langle c,u(w)\rangle^{-2}$, so taking the infimum yields $\vartheta(G)\le\vartheta(H)$.
+
+(2) If $A\in\F^{V\times V}$ fits $G$, then $A^{\otimes k}$ fits $G^{\boxtimes k}$ and has rank $(\operatorname{rank} A)^k$. On any independent set $S$ of $G^{\boxtimes k}$, the principal submatrix of $A^{\otimes k}$ indexed by $S$ is diagonal with nonzero diagonal entries, hence invertible, so $|S|\le \operatorname{rank}(A^{\otimes k})=(\operatorname{rank} A)^k$. Taking $k$th roots and suprema yields $\Theta(G)\le \minrk_{\F}(G)$. If $LR$ fits $G$, then $\operatorname{rank}(LR)\le |K|$.
+
+(3) Supermultiplicativity $\alpha(G^{\boxtimes (m+n)})\ge \alpha(G^{\boxtimes m})\alpha(G^{\boxtimes n})$ implies that $n\mapsto -\ln\alpha(G^{\boxtimes n})$ is subadditive, so Fekete's lemma gives $\frac{1}{n}\ln\alpha(G^{\boxtimes n})\to \sup_{k\ge 1}\frac{1}{k}\ln\alpha(G^{\boxtimes k})=\ln\Theta(G)$. For $k=0$, $G^{\boxtimes 0}=K_1$ has $\Theta(K_1)=1=\Theta(G)^0$; for $k\ge 1$, the power identity follows from $(G^{\boxtimes k})^{\boxtimes n}\cong G^{\boxtimes(kn)}$. Product supermultiplicativity follows by taking the Cartesian product of independent sets in $G_i^{\boxtimes n}$ and taking $n$th roots.
+
+(4) Vertices of $(\bigsqcup_{i\in I} G_i)^{\boxtimes n}$ partition according to their component tag word $w\in I^n$; vertices with different tag words are nonadjacent, while the induced subgraph on tag word $w$ is isomorphic to $\boxtimes_{j=1}^n G_{w_j}$, giving~\eqref{eq:union-power-sum}. For $\alpha(G)+\Theta(H)\le\Theta(G\sqcup H)$, fix $k\ge 1$ and put $a:=\alpha(G)\ge 1$, $c:=\alpha(H^{\boxtimes k})\ge 1$, and $r:=c^{1/k}\ge 1$. For any integer $j\ge 0$, dividing $j=kq+s$ with $q=\lfloor j/k\rfloor$ and $0\le s < k$ gives $\alpha(H^{\boxtimes j})\ge \alpha(H^{\boxtimes k})^q = c^q \ge c^{-1} r^j$ (since $r^j \le r^{k(q+1)} = c\cdot c^q$). Applying~\eqref{eq:union-power-sum} to $(G\sqcup H)^{\boxtimes n}$ yields
+\begin{align*}
+\alpha\bigl((G\sqcup H)^{\boxtimes n}\bigr)
+&= \sum_{m=0}^n \binom{n}{m}\alpha\bigl(G^{\boxtimes m}\boxtimes H^{\boxtimes(n-m)}\bigr)
+ \ge \sum_{m=0}^n \binom{n}{m} a^m \alpha(H^{\boxtimes(n-m)}) \\
+&\ge c^{-1}\sum_{m=0}^n \binom{n}{m} a^m r^{n-m}
+ = c^{-1}(a+r)^n.
+\end{align*}
+Taking $n$th roots and letting $n\to\infty$ gives $a+r\le \Theta(G\sqcup H)$. Taking the supremum over $k\ge 1$ yields $\alpha(G)+\Theta(H)\le \Theta(G\sqcup H)$.
+\end{IEEEproof}
+
+\section{Elementary Water-Filling Bounds for Unions and Products}\label{sec:waterfilling}
+
+We first record the scalar optimization problem that governs the sharp lower bound on $\Theta(\bigsqcup_{i\in I} G_i)$ in terms of the individual capacities $a_i=\Theta(G_i)$ and the product capacity $P=\Theta(\boxtimes_{i\in I} G_i)$.
+
+\begin{lemma}\label{lem:scalar-wf}
+Let $I$ be a finite nonempty set, let $a_i\ge 1$ for all $i\in I$, and let $p\ge \prod_{i\in I} a_i$.
+\begin{enumerate}
+\item There exists a water level $t\ge 1$ such that $\prod_{i\in I}\max(a_i,t)=p$.
+\item For any such $t\ge 1$ and any real numbers $(x_i)_{i\in I}$ satisfying $x_i\ge a_i$ for all $i\in I$ and $\prod_{i\in I} x_i\ge p$, we have
+\[
+\sum_{i\in I}\max(a_i,t) \le \sum_{i\in I} x_i.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+(1) The continuous function $\varphi(t):=\prod_{i\in I}\max(a_i,t)$ satisfies $\varphi(1)=\prod_i a_i\le p$ and $\varphi(p)\ge p^{|I|}\ge p$ since $p\ge 1$ and $|I|\ge 1$. Existence of $t\in[1,p]$ with $\varphi(t)=p$ follows from the intermediate value theorem.
+
+(2) Set $b_i:=\max(a_i,t)\ge t\ge 1$. For every $i\in I$, we claim that
+\begin{equation}\label{eq:tangent-wf}
+t\ln\frac{x_i}{b_i} \le x_i - b_i.
+\end{equation}
+If $a_i\le t$, then $b_i=t$ and~\eqref{eq:tangent-wf} is simply $\ln(x_i/t)\le x_i/t-1$. If $a_i>t$, then $b_i=a_i\le x_i$, so $\ln(x_i/b_i)\ge 0$ and therefore $t\ln(x_i/b_i)\le b_i\ln(x_i/b_i)\le x_i-b_i$. Summing~\eqref{eq:tangent-wf} over $i\in I$ gives
+\[
+\sum_{i\in I}(x_i - b_i) \ge t\sum_{i\in I}\ln\frac{x_i}{b_i} = t\ln\frac{\prod_{i\in I} x_i}{\prod_{i\in I} b_i} = t\ln\frac{\prod_{i\in I} x_i}{p} \ge 0.
+\]
+\end{IEEEproof}
+
+\begin{theorem}\label{thm:waterfilling}
+Let $(G_i)_{i\in I}$ be a nonempty finite family of nonempty finite graphs. Put $a_i:=\Theta(G_i)$, $P:=\Theta(\boxtimes_{i\in I} G_i)$, $U:=\Theta(\bigsqcup_{i\in I} G_i)$, and $R:=P/\prod_{i\in I} a_i\ge 1$, and let $M\in\R$ satisfy $a_i\le M$ for all $i\in I$. Then there exists $t\ge 1$ with $\prod_{i\in I}\max(a_i,t)=P$, and for every such $t$,
+\begin{equation}\label{eq:wf-two-sided}
+\sum_{i\in I}\max(a_i,t) \le U \le \sum_{i\in I} a_i + M(R-1).
+\end{equation}
+Equivalently, the product capacity satisfies the lower bound
+\begin{equation}\label{eq:prod-from-union}
+\Bigl(\prod_{i\in I} a_i\Bigr)\!\left(1 + \frac{U-\sum_{i\in I} a_i}{M}\right) \le P.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Existence of $t\ge 1$ with $\prod_i\max(a_i,t)=P$ follows from Lemma~\ref{lem:basic}(3) ($\prod_i a_i\le P$) and Lemma~\ref{lem:scalar-wf}(1).
+
+\emph{Lower bound (method of types).} Set $b_i:=\max(a_i,t)\ge t\ge 1$, $W:=\sum_{i\in I} b_i>0$, and define the probability distribution $Q_i:=b_i/W$ on $I$, with Shannon entropy $H(Q)=-\sum_i Q_i\ln Q_i$ (in nats). Notice that
+\begin{equation}\label{eq:wf-entropy-id}
+\frac{t}{W}\ln R + \sum_{i\in I} Q_i\ln a_i + H(Q) = \ln W.
+\end{equation}
+Indeed, since $\ln R = \sum_i \ln(b_i/a_i)$ and $b_i\ln(b_i/a_i)=t\ln(b_i/a_i)$ for every $i\in I$ (as either $b_i=a_i$ so $\ln(b_i/a_i)=0$, or $b_i=t$), we have
+\[
+\frac{t}{W}\ln R + \sum_{i\in I}\frac{b_i}{W}\ln a_i - \sum_{i\in I}\frac{b_i}{W}\ln\frac{b_i}{W}
+= \frac{1}{W}\sum_{i\in I}\bigl(t\ln\tfrac{b_i}{a_i} + b_i\ln a_i - b_i\ln b_i + b_i\ln W\bigr) = \ln W.
+\]
+Now fix $\varepsilon>0$. By Lemma~\ref{lem:basic}(3), there exists $N_0\ge 1$ such that $\frac{1}{k}\ln\alpha(G_i^{\boxtimes k})\ge \ln a_i - \varepsilon$ for every $i\in I$ and $\frac{1}{k}\ln\alpha((\boxtimes_j G_j)^{\boxtimes k})\ge \ln P - \varepsilon$ for all $k\ge N_0$. Setting $C := N_0\bigl(\ln P + \max_{i\in I}\ln a_i\bigr) \ge 0$ and noting $\ln\alpha(\cdot)\ge 0$ for all $k\ge 0$, we obtain the uniform additive-loss bounds
+\[
+\ln\alpha\bigl(G_i^{\boxtimes k}\bigr) \ge k(\ln a_i - \varepsilon) - C
+\quad\text{and}\quad
+\ln\alpha\!\Bigl(\Bigl(\boxtimes_{j\in I} G_j\Bigr)^{\!\boxtimes k}\Bigr) \ge k(\ln P - \varepsilon) - C
+\]
+for \emph{every} integer $k\ge 0$ (including $0\le k < N_0$). For each $n\ge 1$, choose an empirical type $P_n$ on $I^n$ (with counts $c_i := n P_n(i)\in\N$) approximating $Q$ uniformly to within $O(1/n)$, and set $m := \min_{i\in I} c_i$. Every tag word $w\in I^n$ of type $P_n$ contains at least $m$ copies of every index $i\in I$, so regrouping coordinates shows that $\boxtimes_{j=1}^n G_{w_j}$ is isomorphic to $(\boxtimes_{i\in I} G_i)^{\boxtimes m} \boxtimes (\boxtimes_{i\in I} G_i^{\boxtimes(c_i-m)})$. By supermultiplicativity of $\alpha$ and the uniform additive-loss bounds above, every $w\in T(P_n)$ satisfies
+\begin{align*}
+\ln\alpha\!\Bigl(\boxtimes_{j=1}^n G_{w_j}\Bigr)
+&\ge \ln\alpha\!\Bigl(\Bigl(\boxtimes_{i\in I} G_i\Bigr)^{\!\boxtimes m}\Bigr)
+   + \sum_{i\in I} \ln\alpha\!\bigl(G_i^{\boxtimes(c_i-m)}\bigr) \\
+&\ge m(\ln P - \varepsilon) + \sum_{i\in I}(c_i - m)(\ln a_i - \varepsilon) - (|I|+1)C \\
+&\ge m\ln R + \sum_{i\in I} c_i\ln a_i - n\varepsilon - (|I|+1)C,
+\end{align*}
+using $\sum_i (c_i - m) + m = n - (|I|-1)m \le n$ and $\ln P - \sum_i \ln a_i = \ln R$. Restricting~\eqref{eq:union-power-sum} to the type class $T(P_n)$ (whose cardinality satisfies $|T(P_n)|\ge (n+1)^{-|I|}e^{n H(P_n)}$) and dividing by $n$ gives
+\[
+\ln U \ge \frac{1}{n}\ln\alpha\!\Bigl(\Bigl(\bigsqcup_{i\in I} G_i\Bigr)^{\!\boxtimes n}\Bigr)
+\ge H(P_n) + \frac{m}{n}\ln R + \sum_{i\in I} P_n(i)\ln a_i - \varepsilon - \frac{|I|\ln(n+1) + (|I|+1)C}{n}.
+\]
+Letting $n\to\infty$ with $P_n\to Q$, we have $H(P_n)\to H(Q)$ and $m/n \to \min_{i\in I} Q_i \ge t/W$ (since $b_i=\max(a_i,t)\ge t$); as $\ln R\ge 0$, equation~\eqref{eq:wf-entropy-id} yields $\ln U \ge \frac{t}{W}\ln R + \sum_i Q_i\ln a_i + H(Q) - \varepsilon = \ln W - \varepsilon$. Since $\varepsilon>0$ was arbitrary, letting $\varepsilon\downarrow 0$ gives $\ln U\ge \ln W$ and hence $W=\sum_i\max(a_i,t)\le U$.
+
+\emph{Upper bound (tag padding).} Fix $n\ge 1$ and any tag word $w\in I^n$ with counts $c_i:=|\{j:w_j=i\}|$. Set $m:=\max_{i\in I} c_i$. Padding each index $i$ by $m-c_i$ additional copies of $G_i$ gives a graph isomorphic to $(\boxtimes_{i\in I} G_i)^{\boxtimes m}$. Taking the $k$th strong power for any $k\ge 1$ and applying supermultiplicativity of $\alpha$ yields
+\[
+\alpha\!\Bigl(\boxtimes_{j=1}^n G_{w_j}\Bigr)^{\!k} \prod_{i\in I} \alpha\!\bigl(G_i^{\boxtimes k}\bigr)^{m-c_i}
+\le \alpha\!\Bigl(\Bigl(\boxtimes_{i\in I} G_i\Bigr)^{\!\boxtimes(km)}\Bigr)
+\le P^{km}.
+\]
+Taking $k$th roots and letting $k\to\infty$ via Lemma~\ref{lem:basic}(3) gives
+\[
+\alpha\!\Bigl(\boxtimes_{j=1}^n G_{w_j}\Bigr) \prod_{i\in I} a_i^{m-c_i} \le P^m,
+\qquad\text{so}\qquad
+\alpha\!\Bigl(\boxtimes_{j=1}^n G_{w_j}\Bigr) \le R^m \prod_{i\in I} a_i^{c_i}.
+\]
+Because $R\ge 1$ and $m=\max_{r\in I} c_r$, we have $R^m = \max_{r\in I} R^{c_r} \le \sum_{r\in I} R^{c_r}$. Substituting into~\eqref{eq:union-power-sum} and applying the multinomial theorem gives
+\begin{align*}
+\alpha\!\Bigl(\Bigl(\bigsqcup_{i\in I} G_i\Bigr)^{\!\boxtimes n}\Bigr)
+&\le \sum_{r\in I}\sum_{w\in I^n} R^{c_r(w)}\prod_{i\in I} a_i^{c_i(w)} \\
+&= \sum_{r\in I}\Bigl(\sum_{i\in I} a_i + a_r(R-1)\Bigr)^n
+\le |I|\Bigl(\sum_{i\in I} a_i + M(R-1)\Bigr)^n.
+\end{align*}
+Taking $n$th roots and letting $n\to\infty$ yields $U\le \sum_i a_i + M(R-1)$, and rearranging gives~\eqref{eq:prod-from-union}.
+\end{IEEEproof}
+
+\begin{corollary}\label{cor:binary-equiv}
+For all nonempty finite graphs $G$ and $H$,
+\begin{equation}\label{eq:binary-sandwich}
+2\sqrt{\Theta(G\boxtimes H)} \le \Theta(G\sqcup H) \le 2\,\Theta(G\boxtimes H),
+\qquad\text{and}\qquad
+4\,\alpha(G\boxtimes H) \le \Theta(G\sqcup H)^2.
+\end{equation}
+Consequently, for any real $C>0$, the set $\{\Theta(G\sqcup H) : \Theta(G)\le C,\;\Theta(H)\le C\}$ is bounded above if and only if $\{\Theta(G\boxtimes H) : \Theta(G)\le C,\;\Theta(H)\le C\}$ is bounded above.
+\end{corollary}
+
+\begin{IEEEproof}
+For the left inequality of~\eqref{eq:binary-sandwich}, take any $n\ge 1$ and restrict~\eqref{eq:union-power-sum} for $(G\sqcup H)^{\boxtimes(2n)}$ to the $\binom{2n}{n}$ balanced tag words having $n$ copies of $G$ and $n$ copies of $H$: each balanced tag word contributes $\alpha((G\boxtimes H)^{\boxtimes n})$, so
+\[
+\binom{2n}{n}\,\alpha\bigl((G\boxtimes H)^{\boxtimes n}\bigr) \le \alpha\bigl((G\sqcup H)^{\boxtimes(2n)}\bigr) \le \Theta(G\sqcup H)^{2n}.
+\]
+Using $\binom{2n}{n}\ge 4^n/(2n+1)$, taking $(2n)$th roots, and letting $n\to\infty$ gives $2\sqrt{\Theta(G\boxtimes H)}\le \Theta(G\sqcup H)$, and $\alpha(G\boxtimes H)\le \Theta(G\boxtimes H)$ yields $4\alpha(G\boxtimes H)\le \Theta(G\sqcup H)^2$. (Equivalently, this also follows from Theorem~\ref{thm:waterfilling} and AM--GM: $\sum_{i=1}^2\max(a_i,t)\ge 2\sqrt{\prod_{i=1}^2\max(a_i,t)}=2\sqrt{P}$.)
+
+For the right inequality of~\eqref{eq:binary-sandwich}, every tag word $w\in\{0,1\}^n$ has at most $n$ copies of $G$ and at most $n$ copies of $H$; padding the missing coordinates with vertices from nonempty $G$ or $H$ embeds $\boxtimes_{j=1}^n G_{w_j}$ into $(G\boxtimes H)^{\boxtimes n}$, so $\alpha(\boxtimes_{j=1}^n G_{w_j})\le \alpha((G\boxtimes H)^{\boxtimes n})\le \Theta(G\boxtimes H)^n$. Summing over all $2^n$ tag words in~\eqref{eq:union-power-sum} gives $\alpha((G\sqcup H)^{\boxtimes n})\le (2\Theta(G\boxtimes H))^n$, and taking $n$th roots yields $\Theta(G\sqcup H)\le 2\Theta(G\boxtimes H)$. The boundedness equivalence is immediate from~\eqref{eq:binary-sandwich}.
+\end{IEEEproof}
+
+\begin{remark}\label{rem:wf-lit}
+The symmetric $\ell$-fold lower bound $\ell\,\Theta(\boxtimes_{i=1}^\ell G_i)^{1/\ell}\le \Theta(\bigsqcup_{i=1}^\ell G_i)$ was proved elementarily by Lavi and Sason~\cite[Thm.~7.2, eq.~(218)]{LaviSason2026}, and the qualitative binary equivalence $\Theta(G\sqcup H)>\Theta(G)+\Theta(H)\iff \Theta(G\boxtimes H)>\Theta(G)\Theta(H)$ was proved via asymptotic spectra in~\cite{Zuiddam2019} and elementarily in~\cite{Schrijver2023}. Theorem~\ref{thm:waterfilling} sharpens the $\ell$-fold lower bound to the non-uniform water-filling sum $\sum_i\max(a_i,t)$ and pairs it with the linear upper bound $U\le\sum_i a_i + M(R-1)$ without invoking Strassen's duality theorem or Zorn's lemma. Moreover, Lemma~\ref{lem:scalar-wf}(2) shows that $\sum_i\max(a_i,t)$ is exact as a function of $(a_1,\dots,a_m,P)$ over all multiplicative-additive spectral tuples $x_i\ge a_i$ with $\prod_i x_i\ge P$.
+\end{remark}
+
+\section{Projective Antiflag Graphs and Exact Lov\'asz Theta}\label{sec:antiflag}
+
+We now turn to finite-field minrank constraints and characterize the extremal gap between Haemers minrank and Lov\'asz theta.
+
+Let $\F$ be any field and $r\in\N$. Let $\PG(r-1,\F)$ denote the set of one-dimensional subspaces of $\F^r$ (with $\PG(-1,\F)=\emptyset$ when $r=0$). For $p,h\in\PG(r-1,\F)$ with nonzero representatives $v_p,v_h\in\F^r$, we say that $p$ is \emph{incident} with the hyperplane represented by $h$ (written $p\perp h$) if $v_p\cdot v_h = \sum_{i=1}^r (v_p)_i (v_h)_i = 0$; this depends only on the lines $p$ and $h$, and is symmetric ($p\perp h\iff h\perp p$). Define the \emph{projective antiflag set}
+\[
+\mathcal{A}_{r,\F} := \bigl\{(p,h)\in \PG(r-1,\F)\times\PG(r-1,\F) : p\not\perp h\bigr\},
+\]
+and the \emph{projective antiflag graph} $A_{r,\F}$ on vertex set $\mathcal{A}_{r,\F}$ in which distinct antiflags $(p,h)\ne(p',h')$ are \emph{nonadjacent} if and only if they are mutually cross-incident: $p\perp h'$ and $p'\perp h$. When $\F=\F_q$ is the finite field of order $q$, we write $A_{r,q}$ and $F_{r,q}:=\overline{A_{r,q}}$ for the cross-incidence graph.
+
+\begin{theorem}\label{thm:antiflag-univ}
+Let $\F$ be any field and $r\in\N$.
+\begin{enumerate}
+\item Every finite graph $G$ with $\minrk_{\F}(G)\le r$ admits a cohomomorphism $f\colon V(G)\to \mathcal{A}_{r,\F}$ into $A_{r,\F}$.
+\item If $\F=\F_q$ is finite, then
+\[
+\alpha(A_{r,q}) = \Theta(A_{r,q}) = \minrk_{\F_q}(A_{r,q}) = r.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+(1) Choose $M\in\F^{V\times V}$ fitting $G$ with $\operatorname{rank}(M)\le r$, and factor $M=LR$ with $L\in\F^{V\times r}$ and $R\in\F^{r\times V}$ (padding with zero columns/rows if $\operatorname{rank}(M)<r$). For each $v\in V$, let $a(v)\in\F^r$ be the $v$th row of $L$ and $b(v)\in\F^r$ be the $v$th column of $R$. Since $M$ fits $G$, $a(v)\cdot b(v)=M_{vv}\ne 0$, so $a(v)\ne 0$, $b(v)\ne 0$, and $f(v):=(\langle a(v)\rangle,\langle b(v)\rangle)$ lies in $\mathcal{A}_{r,\F}$. For distinct nonadjacent $v\ne w$ in $G$, we have $a(v)\cdot b(w)=M_{vw}=0$ and $a(w)\cdot b(v)=M_{wv}=0$, so $f(v)$ and $f(w)$ are mutually cross-incident; in particular $f(v)\ne f(w)$ (otherwise $a(v)\cdot b(v)=0$) and $f(v)\not\sim_{A_{r,\F}} f(w)$. Thus $f$ is a cohomomorphism.
+
+(2) For $\F=\F_q$, the $r$ standard-basis antiflags $(\langle e_i\rangle,\langle e_i\rangle)$ ($i=1,\dots,r$) are pairwise mutually cross-incident, forming an independent set of size $r$ in $A_{r,q}$; hence $r\le \alpha(A_{r,q})\le \Theta(A_{r,q})$. Conversely, choosing representatives $(v_p,v_h)$ for each $(p,h)\in\mathcal{A}_{r,q}$ and setting $M_{(p,h),(p',h')}:=v_p\cdot v_{h'}$ gives a matrix of rank at most $r$ that fits $A_{r,q}$ (its diagonal entries are nonzero by definition of antiflag, and it vanishes on nonadjacent pairs $(p,h),(p',h')$ since $p\perp h'$). Thus $\minrk_{\F_q}(A_{r,q})\le r$, and Lemma~\ref{lem:basic}(2) forces $\alpha(A_{r,q})=\Theta(A_{r,q})=\minrk_{\F_q}(A_{r,q})=r$.
+\end{IEEEproof}
+
+To compute $\vartheta(A_{r,q})$ without semidefinite duality, we use the following elementary certificate directly on Lov\'asz's representation definition.
+
+\begin{lemma}\label{lem:psd-cert}
+Let $G=(V,E)$ be a nonempty finite graph on $N=|V|$ vertices. Suppose $M\in\R^{V\times V}$ is symmetric positive semidefinite with $M_{xx}=1$ for all $x\in V$, $M_{xy}=0$ for every edge $x\sim_G y$, and constant row sum $\sum_{y\in V} M_{xy}=\rho\ge 0$. Then $\vartheta(G)\ge \rho$.
+\end{lemma}
+
+\begin{IEEEproof}
+Let $(u,c)$ be any orthonormal representation of $G$ in $\R^d$ with $\|c\|_2=1$ and $h_x:=\langle c,u(x)\rangle\ne 0$ for all $x\in V$, and put $t:=\max_{x\in V} h_x^{-2}$. Define $f_i(x):=u(x)_i/h_x$ for $i\in\{1,\dots,d\}$. First, for any vector $f\in\R^V$, setting $\bar{f}:=\frac{1}{N}\sum_{x\in V} f(x)$ and using $M\one=\rho\one$ and $M\succeq 0$ gives
+\[
+0 \le (f-\bar{f}\one)^\top M(f-\bar{f}\one) = f^\top M f - \frac{\rho}{N}\Bigl(\sum_{x\in V} f(x)\Bigr)^2.
+\]
+Second, since $\sum_{i=1}^d c_i f_i(x) = \langle c,u(x)\rangle/h_x = 1$ for every $x$, Cauchy--Schwarz yields
+\[
+N^2 = \Bigl(\sum_{i=1}^d c_i\sum_{x\in V} f_i(x)\Bigr)^2 \le \Bigl(\sum_{i=1}^d c_i^2\Bigr)\sum_{i=1}^d\Bigl(\sum_{x\in V} f_i(x)\Bigr)^2 = \sum_{i=1}^d\Bigl(\sum_{x\in V} f_i(x)\Bigr)^2.
+\]
+Third, for any $x,y\in V$, $\sum_{i=1}^d f_i(x) M_{xy} f_i(y) = \frac{M_{xy}}{h_x h_y}\langle u(x),u(y)\rangle$ equals $h_x^{-2}$ when $x=y$ (since $M_{xx}=1$ and $\|u(x)\|_2=1$) and $0$ when $x\ne y$ (since $M_{xy}=0$ if $x\sim_G y$, and $\langle u(x),u(y)\rangle=0$ if $x\not\sim_G y$). Summing over $x,y,i$ therefore gives
+\[
+\rho N = \frac{\rho}{N} N^2 \le \sum_{i=1}^d \frac{\rho}{N}\Bigl(\sum_{x\in V} f_i(x)\Bigr)^2 \le \sum_{i=1}^d f_i^\top M f_i = \sum_{x\in V} \frac{1}{h_x^2} \le N t.
+\]
+Dividing by $N>0$ gives $\rho\le t$, and taking the infimum over $(u,c)$ proves $\rho\le \vartheta(G)$.
+\end{IEEEproof}
+
+We can now determine $\vartheta(A_{r,q})$ exactly and resolve the maximum of $\vartheta(G)$ over fixed finite-field minrank.
+
+\begin{theorem}\label{thm:antiflag-theta}
+Let $\F_q$ be a finite field of cardinality $q$, and let $r\ge 2$ be an integer. Then
+\begin{equation}\label{eq:antiflag-theta}
+\vartheta(A_{r,q}) = 1 + \frac{q^{r-1}-1}{(q-1)\sqrt{q^{r-2}}}.
+\end{equation}
+Moreover, every nonempty finite graph $G$ with $\minrk_{\F_q}(G)\le r$ satisfies
+\begin{equation}\label{eq:minrank-theta-max}
+\vartheta(G) \le \vartheta(A_{r,q}) = 1 + \frac{q^{r-1}-1}{(q-1)\sqrt{q^{r-2}}},
+\end{equation}
+and equality is attained by $G=A_{r,q}$.
+\end{theorem}
+
+\begin{IEEEproof}
+Write $r=n+2$ with $n\ge 0$, and introduce the projective incidence parameters:
+\[
+N := |\PG(n+1,\F_q)| = \sum_{i=0}^{n+1} q^i,\quad
+k := \sum_{i=0}^{n} q^i,\quad
+l := \sum_{i=0}^{n-1} q^i,\quad
+s := q^n,\quad
+\delta := \sqrt{s} = \sqrt{q^n}.
+\]
+Standard finite-projective counting gives $k=l+s$, $N=k+qs$, every point lies on $k$ hyperplanes, every hyperplane contains $k$ points, and every two distinct points lie on $l$ common hyperplanes (with $l=0$ when $n=0$). Hence the symmetric point--hyperplane incidence matrix $K\in\R^{\PG\times\PG}$, defined by $K_{ph}=\mathbf{1}[p\perp h]$, satisfies
+\begin{equation}\label{eq:K-sq}
+K\one = k\one,\qquad K^2 = sI + lJ,
+\end{equation}
+where $J=\one\one^\top$. Set $\rho := 1 + k/\delta$; since $k(q-1)=q^{n+1}-1=q^{r-1}-1$, the right-hand side of~\eqref{eq:antiflag-theta} equals $\rho$.
+
+\emph{Upper bound ($\vartheta(A_{r,q})\le \rho$ via centered-incidence representation).}
+For each vector $w\in\R^{\PG}$, let $\widetilde{w}:=w - \bigl(\frac{1}{N}\sum_p w_p\bigr)\one$ denote its centered projection onto $\one^\perp$. For each antiflag $x=(p,h)\in\mathcal{A}_{r,q}$, define the raw vector $r_x := e_p - \delta^{-1} K_{\cdot,h}\in\R^{\PG}$, where $e_p$ is the $p$th standard basis vector and $K_{\cdot,h}$ is the $h$th column of $K$. Then $\sum_a (r_x)_a = 1 - k/\delta$, and applying $K^2=sI+lJ$ to $\one$ gives $k^2 = s + lN$, whence
+\[
+\frac{l}{s} - \frac{(1-k/\delta)^2}{N}
+= \frac{lN - s(1-2k/\delta + k^2/s)}{sN}
+= \frac{(lN - k^2 + s) + 2k\delta - 2s}{sN}
+= \frac{2(k/\delta - 1)}{N}.
+\]
+Expanding $\langle \widetilde{r}_x,\widetilde{r}_y\rangle = \langle r_x,r_y\rangle - (1-k/\delta)^2/N$ using $(K_{\cdot,h})^\top K_{\cdot,h'}=s\,\mathbf{1}[h=h']+l$ therefore gives, for all antiflags $x=(p,h)$ and $y=(p',h')$,
+\begin{equation}\label{eq:centered-dot}
+\langle \widetilde{r}_x, \widetilde{r}_y\rangle
+= \mathbf{1}[p=p'] + \mathbf{1}[h=h'] - \frac{K_{ph'}+K_{p'h}}{\delta} + \frac{2(k/\delta - 1)}{N}.
+\end{equation}
+Now set $d := 2 + 2/\delta > 0$ and $\gamma := d/\rho = \frac{2(\delta+1)}{\delta+k} > 0$. Since $l=k-s$, the identity $k^2=s+lN$ reads $N(k-s)=k^2-s$, which rearranges (using $\delta^2=s$) to
+\begin{equation}\label{eq:gamma-id}
+\gamma + \frac{2(k/\delta - 1)}{N} = \frac{2}{\delta}.
+\end{equation}
+Define vectors $u(x)\in\R^{N+1}$ and a unit handle $c=(1,0,\dots,0)\in\R^{N+1}$ by
+\[
+u(x) := \frac{1}{\sqrt{d}}\bigl(\sqrt{\gamma},\,\widetilde{r}_x\bigr),
+\qquad\text{so that}\qquad
+\langle u(x),u(y)\rangle = \frac{\gamma + \langle\widetilde{r}_x,\widetilde{r}_y\rangle}{d}.
+\]
+For $x=y=(p,h)$, we have $K_{ph}=0$ (as $x$ is an antiflag), so~\eqref{eq:centered-dot} and~\eqref{eq:gamma-id} yield $\|u(x)\|_2^2 = (2+\gamma+2(k/\delta-1)/N)/d = (2+2/\delta)/d = 1$. If $x=(p,h)$ and $y=(p',h')$ are distinct nonadjacent vertices of $A_{r,q}$, then $p\perp h'$ and $p'\perp h$, which forces $p\ne p'$ and $h\ne h'$ (since $p\not\perp h$ and $p'\not\perp h'$) and $K_{ph'}=K_{p'h}=1$; hence~\eqref{eq:centered-dot} and~\eqref{eq:gamma-id} give $\langle u(x),u(y)\rangle = (\gamma - 2/\delta + 2(k/\delta-1)/N)/d = 0$. Thus $u$ is an orthonormal representation of $A_{r,q}$, and every vertex satisfies $\langle c,u(x)\rangle = \sqrt{\gamma/d}>0$, yielding $\vartheta(A_{r,q})\le d/\gamma = \rho$.
+
+\emph{Lower bound ($\vartheta(A_{r,q})\ge \rho$ via zero-marginal Frobenius bound).}
+Let $D\in\R^{\mathcal{A}_{r,q}\times\mathcal{A}_{r,q}}$ be the symmetric adjacency matrix of $F_{r,q}=\overline{A_{r,q}}$, with $D_{xy}=\mathbf{1}[x\ne y \wedge p\perp h' \wedge p'\perp h]=\mathbf{1}[p\perp h' \wedge p'\perp h]$ (since $p\not\perp h$ forbids $x=y$). Let $E_1,E_2\in\R^{\mathcal{A}_{r,q}\times \PG}$ be the point-fiber and hyperplane-fiber indicator matrices: $(E_1)_{(p,h),p'}=\mathbf{1}[p=p']$ and $(E_2)_{(p,h),h'}=\mathbf{1}[h=h']$. For any antiflag $(p,h)$ and any $p'\in\PG$:
+\[
+(D E_1)_{(p,h),p'} = \bigl|\{h'\in\PG : h'\not\perp p',\; p\perp h',\; p'\perp h\}\bigr|
+= \mathbf{1}[p'\perp h]\bigl|\{h' : p\perp h',\; p'\not\perp h'\}\bigr|.
+\]
+Since $p\not\perp h$ and $p'\perp h$ imply $p\ne p'$, there are $k-l=s$ hyperplanes through $p$ missing $p'$. Hence $D E_1 = s E_2 K$, and symmetrically $D E_2 = s E_1 K$; summing over $p'$ gives $D\one = s k\one$.
+
+Set $\lambda_0 := s\delta = s\sqrt{s} > 0$ and define $M := I + \lambda_0^{-1} D$. Then $M$ is symmetric with unit diagonal, vanishes on edges of $A_{r,q}$, and has constant row sum $1 + sk/\lambda_0 = 1 + k/\delta = \rho$. By Lemma~\ref{lem:psd-cert}, it suffices to prove $M\succeq 0$, i.e., that every real eigenvalue $\mu$ of $D$ satisfies $\mu \ge -\lambda_0$.
+
+Suppose for contradiction that $D x = \mu x$ for some nonzero $x\in\R^{\mathcal{A}_{r,q}}$ and $\mu < -\lambda_0 < 0$. Summing coordinates using $D\one = sk\one$ gives $(sk-\mu)\sum_a x_a = 0$, so $\sum_a x_a = 0$ (as $sk>0>\mu$). Let $u:=E_1^\top x\in\R^{\PG}$ and $v:=E_2^\top x\in\R^{\PG}$ be the point and hyperplane fiber marginals of $x$; both have zero coordinate sum ($\sum_p u_p = \sum_h v_h = \sum_a x_a = 0$). Taking transposes of $D E_1 = s E_2 K$ and $D E_2 = s E_1 K$ gives
+\[
+\mu u = E_1^\top D x = s K E_2^\top x = s K v,
+\qquad
+\mu v = E_2^\top D x = s K E_1^\top x = s K u.
+\]
+Hence $\mu^2 u = s^2 K^2 u = s^2(sI+lJ)u = s^3 u$ because $J u = 0$. Since $\mu < -\lambda_0$ implies $\mu^2 > \lambda_0^2 = s^3$, we conclude $u = 0$, and symmetrically $v = 0$.
+
+Now extend $x$ by zero on flags to a matrix $X\in\R^{\PG\times\PG}$ ($X_{ph}=x_{(p,h)}$ if $p\not\perp h$, and $0$ otherwise). The zero-marginal conditions $u=0$ and $v=0$ state precisely that every row and column of $X$ sums to zero. For any $w\in\R^{\PG}$ with $\sum_p w_p = 0$, $K^2 w = s w$ implies $\|Kw\|_2^2 = w^\top K^2 w = s\|w\|_2^2$ and $\sum_p (Kw)_p = k\sum_p w_p = 0$. Applying this first columnwise to $X^\top$ and then rowwise to $K X^\top$ gives the Frobenius norm identity
+\[
+\|K X^\top K\|_F^2 = s^2 \|X\|_F^2 = s^2 \|x\|_2^2.
+\]
+On the other hand, for every antiflag $a=(p,h)\in\mathcal{A}_{r,q}$,
+\[
+(K X^\top K)_{ph} = \sum_{p',h'} K_{p h'} X_{p' h'} K_{p' h}
+= \sum_{(p',h')\in\mathcal{A}_{r,q}} D_{(p,h),(p',h')} x_{(p',h')} = (Dx)_a = \mu x_a.
+\]
+Restricting $\|K X^\top K\|_F^2$ to the antiflag entries therefore yields
+\[
+\mu^2 \|x\|_2^2 = \sum_{a\in\mathcal{A}_{r,q}} (K X^\top K)_a^2 \le \|K X^\top K\|_F^2 = s^2 \|x\|_2^2.
+\]
+Since $x\ne 0$, this implies $\mu^2 \le s^2 \le s^3 = \lambda_0^2$, contradicting $\mu < -\lambda_0$. Thus $M\succeq 0$, proving $\vartheta(A_{r,q})=\rho$.
+
+Finally, for any nonempty finite graph $G$ with $\minrk_{\F_q}(G)\le r$, Theorem~\ref{thm:antiflag-univ}(1) gives a cohomomorphism $G\to A_{r,q}$, so Lemma~\ref{lem:basic}(1) yields $\vartheta(G)\le \vartheta(A_{r,q})$, and equality holds for $G=A_{r,q}$ by Theorem~\ref{thm:antiflag-univ}(2).
+\end{IEEEproof}
+
+\begin{remark}\label{rem:haviv-contrast}
+Haviv~\cite{Haviv2018} showed that graphs can have constant $\vartheta(G)$ while $\minrk_{\F_p}(G)$ grows polynomially in $|V(G)|$. Theorem~\ref{thm:antiflag-theta} settles the exact opposite extremal direction for every finite field $\F_q$ and rank $r\ge 2$: at fixed $\minrk_{\F_q}(G)\le r$ (and hence $\Theta(G)\le r$), $\vartheta(G)$ can reach $1+(q^{r-1}-1)/((q-1)\sqrt{q^{r-2}})$ and no higher. Already at $r=3$, the graphs $A_{3,q}$ satisfy $\Theta(A_{3,q})=3$ while $\vartheta(A_{3,q})=1+\sqrt{q}+q^{-1/2}\to\infty$ as $q\to\infty$.
+\end{remark}
+
+\section{Two-Walk Representations and Low-Threshold Superadditivity Witnesses}\label{sec:witnesses}
+
+To certify low-threshold symmetric supermultiplicativity and superadditivity witnesses without appealing to eigenvalue tables or semidefinite solvers, we first prove an elementary orthonormal-representation bound from a graph's two-walk identity.
+
+\begin{proposition}\label{prop:two-walk}
+Let $G=(V,E)$ be a nonempty finite graph on $n=|V|$ vertices. Suppose $A\in\R^{V\times V}$ is symmetric, has zero diagonal, satisfies $A_{xy}=0$ whenever $x\not\sim_G y$, has constant row sum $d\ge 0$, and obeys the two-walk identity
+\[
+A^2 = s^2 I + \frac{d^2 - s^2}{n} J
+\]
+for some real $s>0$. Then
+\[
+\vartheta(G) \le \frac{n}{1 + d/s}.
+\]
+\end{proposition}
+
+\begin{IEEEproof}
+Put $a := (1+d/s)/n > 0$, $M := I + s^{-1}A$, and $B := (M - aJ)/\sqrt{2}$. Note that $M\one = (1+d/s)\one = na\one$ and
+\[
+M^2 = I + \frac{2}{s}A + \frac{1}{s^2}A^2 = 2M + \frac{d^2-s^2}{ns^2}J.
+\]
+Hence
+\[
+B^2 = \frac{1}{2}\bigl(M^2 - 2aMJ + a^2 J^2\bigr)
+= M + \frac{1}{2}\Bigl(\frac{d^2-s^2}{ns^2} - 2na^2 + na^2\Bigr)J.
+\]
+Since $na^2 = (1+d/s)^2/n = (1+2d/s+d^2/s^2)/n$, the coefficient of $J$ simplifies to
+\[
+\frac{d^2-s^2 - s^2(1+2d/s+d^2/s^2)}{2ns^2} = -\frac{1+d/s}{n} = -a,
+\]
+so $B^2 = M - aJ$ (equivalently, $(M-aJ)/2$ is an orthogonal projection). Because $B$ is symmetric, the vectors $u(x) := \bigl(\sqrt{a},\, B_{x,\cdot}\bigr)\in\R^{n+1}$ satisfy $\langle u(x),u(y)\rangle = a + (B^2)_{xy} = M_{xy}$ for all $x,y\in V$. In particular $\|u(x)\|_2^2 = M_{xx} = 1$, and $\langle u(x),u(y)\rangle = 0$ whenever $x\ne y$ and $x\not\sim_G y$. Taking the unit handle $c=(1,0,\dots,0)\in\R^{n+1}$ gives $\langle c,u(x)\rangle = \sqrt{a} > 0$, hence $\vartheta(G)\le a^{-1} = n/(1+d/s)$.
+\end{IEEEproof}
+
+Note that the two-walk identity $A^2 = s^2 I + \frac{d^2-s^2}{n}J$ characterizes regular graphs whose restricted eigenvalues are symmetric ($\pm s$, i.e., strongly regular graphs with $\lambda=\mu$); in this regime Proposition~\ref{prop:two-walk} provides a self-contained SDP-free proof of Lov\'asz's eigenvalue bound $\frac{-n\lambda_{\min}}{d-\lambda_{\min}} = \frac{n}{1+d/s}$.
+
+We now apply Proposition~\ref{prop:two-walk}, Lemma~\ref{lem:basic}, and Corollary~\ref{cor:binary-equiv} to two classical strongly regular graphs~\cite{BrouwerVanMaldeghem2022}: the $36$-vertex orthogonal graph $\mathrm{NO}_5^-(3)$ and the $63$-vertex symplectic graph over $\F_2^6$.
+
+\begin{theorem}\label{thm:witnesses}
+The following explicit pairs certify symmetric supermultiplicativity and superadditivity at capacity ceilings $C=6$ and $C=7$:
+\begin{enumerate}
+\item \emph{Threshold $C=6$ (padded orthogonal graph).} Let $\overline{G_{36}}$ be the $36$-vertex graph whose vertices are the $36$ projective lines in $\PG(4,\F_3)$ spanned by vectors $v\in\F_3^5$ with $v\cdot v = 2\pmod 3$, with distinct vertices adjacent if and only if $v\cdot w = 0\pmod 3$, and let $G_{36}$ be its complement. Set $G':=G_{36}\sqcup K_1$ and $H':=\overline{G_{36}}$. Then
+\[
+\Theta(G_{36}) \le 5,\qquad
+\Theta(G') \le 6,\qquad
+\Theta(H') \le \vartheta(H') \le 6,
+\]
+while
+\[
+\Theta(G'\boxtimes H') \ge \alpha(G'\boxtimes H') \ge 41 > 36,
+\qquad
+\Theta(G'\sqcup H') \ge 13 > 12.
+\]
+\item \emph{Unpadded threshold $C=7$ (symplectic graph).} Let $\overline{S_{63}}$ be the $63$-vertex graph on $\F_2^6\setminus\{0\}$ with distinct $u,v$ adjacent if and only if the standard symplectic form $\omega(u,v):=\sum_{t=0}^2 (u_{2t}v_{2t+1}+u_{2t+1}v_{2t})\pmod 2$ equals $1$, and let $S_{63}$ be its complement. Then
+\[
+\Theta(S_{63}) \le 7,\qquad
+\Theta(\overline{S_{63}}) \le \vartheta(\overline{S_{63}}) \le 7,
+\]
+while
+\[
+\Theta(S_{63}\boxtimes \overline{S_{63}}) \ge \alpha(S_{63}\boxtimes \overline{S_{63}}) \ge 63 > 49,
+\qquad
+\Theta(S_{63}\sqcup \overline{S_{63}}) \ge 6\sqrt{7} > 15.8745 > 14.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+(1) \emph{Capacity ceilings for $G_{36}$, $G'$, and $H'$.} Each vertex $u$ of $G_{36}$ has a representative $v_u\in\F_3^5$ with $v_u\cdot v_u = 2\ne 0$. Forming the $36\times 5$ matrix $L$ with rows $v_u$ and setting $R=L^\top$ yields $M=LR\in\F_3^{36\times 36}$ with $M_{uu}=2\ne 0$ and $M_{uw}=v_u\cdot v_w = 0$ whenever $u\ne w$ and $u\not\sim_{G_{36}} w$ (i.e., $u\sim_{\overline{G_{36}}} w$). Thus $M$ fits $G_{36}$ with rank at most $5$, so Lemma~\ref{lem:basic}(2) gives $\Theta(G_{36})\le 5$. Appending a $1\times 1$ block $[1]$ to $M$ gives a rank-$6$ fitting matrix for $G'=G_{36}\sqcup K_1$, so $\Theta(G')\le 6$. For $H'=\overline{G_{36}}$, exact finite verification confirms that its adjacency matrix $A\in\R^{36\times 36}$ is symmetric with zero diagonal, constant degree $d=15$, and satisfies $A^2 = 9I + 6J$ (i.e., $s=3$, $(d^2-s^2)/n = (225-9)/36 = 6$). Proposition~\ref{prop:two-walk} therefore yields $\Theta(H')\le \vartheta(H')\le 36/(1+15/3) = 6$.
+
+\emph{Product and union lower bounds at $C=6$.} The diagonal $\{(u,u) : u\in V(G_{36})\}$ is an independent set of size $36$ in $G_{36}\boxtimes \overline{G_{36}}$ (since distinct $u\ne v$ are adjacent in either $G_{36}$ or $\overline{G_{36}}$, never both). Moreover, an explicit independent set $S_5$ of size $5$ in $\overline{G_{36}}$ is given by the five vectors $(1,1,0,0,0)$, $(1,0,1,0,0)$, $(1,0,0,1,0)$, $(1,0,0,0,1)$, and $(1,1,1,1,1)$ in $\F_3^5$: by immediate inspection each has self-dot product $2\pmod 3$, while pairwise dot products equal $1\pmod 3$ among the first four and $2\pmod 3$ with $(1,1,1,1,1)$, so no two are orthogonal. Because the isolated vertex $\star$ of $K_1$ has no edges to $G_{36}$, the $36$ diagonal pairs together with the $5$ pairs $\{(\star,v) : v\in S_5\}$ form an independent set of size $41$ in $G'\boxtimes H'$; hence $\Theta(G'\boxtimes H')\ge \alpha(G'\boxtimes H')\ge 41$. For the union, Corollary~\ref{cor:binary-equiv} applied to $(G_{36},\overline{G_{36}})$ gives $\Theta(G_{36}\sqcup \overline{G_{36}})^2 \ge 4\alpha(G_{36}\boxtimes \overline{G_{36}})\ge 144$, so $\Theta(G_{36}\sqcup \overline{G_{36}})\ge 12$. Since $G'\sqcup H' \cong K_1\sqcup (G_{36}\sqcup \overline{G_{36}})$, Lemma~\ref{lem:basic}(4) gives $\Theta(G'\sqcup H')\ge \alpha(K_1)+\Theta(G_{36}\sqcup \overline{G_{36}})\ge 1 + 12 = 13$.
+
+(2) \emph{Capacity ceilings and lower bounds at $C=7$.} For each $u\in\F_2^6\setminus\{0\}$, define $7$-dimensional vectors over $\F_2$ by $L_u := (1, u_0, u_1, u_2, u_3, u_4, u_5)$ and $R_u := (1, u_1, u_0, u_3, u_2, u_5, u_4)$. Then
+\[
+(LR^\top)_{uv} = 1 + \omega(u,v) \pmod 2.
+\]
+Since $\omega(u,u)=0$, every diagonal entry is $1\ne 0$; whenever $u\ne v$ are nonadjacent in $S_{63}$, we have $\omega(u,v)=1$ and hence $(LR^\top)_{uv}=0$. Thus $LR^\top$ fits $S_{63}$ with rank at most $7$, so Lemma~\ref{lem:basic}(2) gives $\Theta(S_{63})\le 7$. For $\overline{S_{63}}$, exact finite verification confirms that its adjacency matrix $A\in\R^{63\times 63}$ has constant degree $d=32$ and obeys $A^2 = 16I + 16J$ (so $s=4$ and $(d^2-s^2)/n = (1024-16)/63 = 16$). Proposition~\ref{prop:two-walk} gives $\Theta(\overline{S_{63}})\le \vartheta(\overline{S_{63}})\le 63/(1+32/4) = 7$. Finally, the diagonal $\{(u,u) : u\in\F_2^6\setminus\{0\}\}$ is an independent set of size $63$ in $S_{63}\boxtimes\overline{S_{63}}$, giving $\Theta(S_{63}\boxtimes\overline{S_{63}})\ge 63$, and Corollary~\ref{cor:binary-equiv} yields $\Theta(S_{63}\sqcup\overline{S_{63}})\ge 2\sqrt{63}=6\sqrt{7}$. Since $15.8745^2 = 251.99975025 < 252 = (6\sqrt{7})^2$, we have $6\sqrt{7} > 15.8745$.
+\end{IEEEproof}
+
+\section{Discussion and Open Problems}\label{sec:discussion}
+
+The three results above frame several crisp open questions around Alon's boundedness problem~\cite{Alon1998}:
+\begin{enumerate}
+\item \emph{Threshold gap $C\in(2,6)$.} By Corollary~\ref{cor:binary-equiv} and Theorem~\ref{thm:witnesses}, strict symmetric superadditivity and supermultiplicativity already occur at $C=6$. Determining the infimum of all $C>2$ at which $\sup\{\Theta(G\sqcup H) : \Theta(G),\Theta(H)\le C\} > 2C$ remains open; in particular, whether a witness exists at $C=3$, $4$, or $5$ is unknown.
+\item \emph{Uniform boundedness at $C=3$.} Theorem~\ref{thm:antiflag-theta} shows that within the class $\Theta(G)\le 3$, the graphs $A_{3,q}$ have unbounded Lov\'asz theta $\vartheta(A_{3,q})=1+\sqrt{q}+q^{-1/2}$ as $q\to\infty$. By Corollary~\ref{cor:binary-equiv}, Alon's boundedness question at $C=3$ is equivalent to whether $\Theta(G\boxtimes H)$ is uniformly bounded over $\Theta(G),\Theta(H)\le 3$. A natural concrete subproblem is whether $\sup_q \sup_{\Theta(H)\le 3} \Theta(A_{3,q}\boxtimes H)$ is finite, or whether graphs with bounded $\minrk_{\F_q}$ across varying fields $q$ can already exhibit unbounded strong-product capacity.
+\item \emph{Tightness of the linear upper bound.} In Theorem~\ref{thm:waterfilling}, Lemma~\ref{lem:scalar-wf}(2) shows that the water-filling lower bound is sharp over abstract spectral tuples, whereas the upper bound $U\le \sum_i a_i + M(R-1)$ is linear in the product excess $R-1$. Tightening this upper bound for general $m$-fold unions (especially when capacities $a_i$ are unequal) is an interesting direction.
+\end{enumerate}
+
+\emph{Formal verification.} Every numbered result in this paper—Lemmas~\ref{lem:basic}--\ref{lem:psd-cert}, Proposition~\ref{prop:two-walk}, Theorems~\ref{thm:waterfilling}--\ref{thm:witnesses}, and Corollary~\ref{cor:binary-equiv}—has been formally verified in Lean~4~\cite{deMouraUllrich2021} with Mathlib~\cite{mathlib2020}, using only the standard axioms and including kernel-verified finite arithmetic for the $36$-vertex orthogonal and $63$-vertex symplectic graphs. Supplementary verification code accompanies this preprint.
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate human review was performed.
+The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

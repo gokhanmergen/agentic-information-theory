@@ -20,13 +20,14 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
 
 \title{A Two-State Compound Wiretap Channel with a Zero Single-Letter Bound}
 
 \author{G\"okhan Mergen%
 \thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
 The research, drafting and checking were carried out by AI agents under human direction; the main
-results are validated by Lean~4 proofs and cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/compound-wiretap-single-letter-disproof.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~3, 2026} % PAPER-DATE
+results are validated by Lean~4 proofs and cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/compound-wiretap-single-letter-disproof.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~7, 2026} % PAPER-DATE
 }
 
 \markboth{A Two-State Compound Wiretap Channel Without Single-Letter Secrecy}{A Two-State Compound Wiretap Channel Without Single-Letter Secrecy}
@@ -40,25 +41,24 @@ For a discrete memoryless compound wiretap channel, the
 Liang--Kramer--Poor--Shamai rate optimizes a common channel prefix
 against the least informative legitimate output and the most informative
 eavesdropper output. We construct a channel with four input symbols,
-one legitimate marginal and two eavesdropper states on which this
+one legitimate marginal, and two eavesdropper states on which this
 rate is zero and the strong secrecy capacity is exactly one half
-bit per use. The input consists of two bits. The legitimate
+bit per use. The input consists of two bits: the legitimate
 receiver observes a fresh random index and the bit at that index,
 while the eavesdropper observes one fixed coordinate throughout
 transmission. In one use, the legitimate conditional mutual
-information averages the two eavesdropper mutual informations,
-so the zero bound persists when an arbitrary public conditioning
-variable is allowed. Across two uses, the legitimate receiver
-observes both coordinates with probability one half. Repeating
-a pair whose parity carries the prefix therefore gives a binary
-erasure observation of the prefix and zero leakage in either
-eavesdropper state. To attain capacity, two codewords of one
-erasure code carry complementary one-time-pad shares of the
-message simultaneously, one in each coordinate. The converse
-bounds the legitimate
-receiver's conditional information given either eavesdropper
-output. Both constructions use a state-independent stochastic
-encoder and a common decoder and give exactly zero leakage.
+information averages the two eavesdropper informations,
+so the zero bound persists with an arbitrary public conditioning
+variable. Across two uses, repeating a parity-encoded pair gives
+a binary erasure observation of the prefix and zero leakage in
+either state. Capacity is attained by sending two erasure-coded
+one-time-pad shares of the message simultaneously, one in each
+coordinate, with a state-independent stochastic encoder, a common
+decoder, and exact zero leakage. A per-tag-pattern converse bounds
+the $n$-letter expression by the expectation of the minimum of a
+fair binomial count and its complement, which is strictly below
+$n/2$ for every positive integer $n$, proving that no finite
+blocklength attains the regularized capacity.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -121,9 +121,14 @@ that both one-use expressions vanish
 the two-use law as a code. Section~\ref{sec:exact} determines
 the capacity exactly (Theorem~\ref{thm:exact}) by an
 $n/2$-bit block converse and a parallel-share code.
-Section~\ref{sec:projection} extends both conclusions to every
-channel whose legitimate receiver observes a randomly selected
-one of two binary projections of the input
+Section~\ref{sec:finite} sharpens the block converse by matching
+each realized tag sequence to the closer eavesdropper state,
+proving $A_n(W) \le \mathbb{E}[\min(K_n, n-K_n)] < n/2$ and hence
+that no finite-letter truncation attains $C_{\rm s}(W)$
+(Theorem~\ref{thm:finite}).
+Section~\ref{sec:projection} extends the zero-rate and capacity
+conclusions to every channel whose legitimate receiver observes a
+randomly selected one of two binary projections of the input
 (Corollary~\ref{cor:projection}).
 
 Secret splitting over two parallel channels with a fixed
@@ -367,6 +372,99 @@ and $\delta$ to zero gives $C_{\rm s}(W)\ge R$. Taking
 $R$ up to $1/2$ proves the equality.
 \end{IEEEproof}
 
+\section{Finite-Letter Non-Attainment}\label{sec:finite}
+
+The block converse~\eqref{eq:converse} fixes one eavesdropper state
+$s$ before averaging over the tag sequence $J^n$, yielding
+$A_n(W)\le n/2$. Because the tags are independent of $(V,X^n)$ and
+revealed to the legitimate receiver, one may instead evaluate Bob's
+mutual information conditional on each tag pattern $j\in\{0,1\}^n$
+and compare it against whichever of the two eavesdropper states
+agrees with $j$ in more coordinates. This yields a strict finite-$n$
+deficit at every blocklength.
+
+\begin{theorem}\label{thm:finite}
+For the compound wiretap channel~\eqref{eq:channel} and every
+positive integer $n$,
+\begin{equation}
+ A_n(W)
+  \le \mathbb{E}\big[\min(K_n,n-K_n)\big]
+  = 2^{-n}\sum_{j\in\{0,1\}^n}
+    \min\!\big(d(j,0),\,d(j,1)\big)
+  < \frac{n}{2},
+ \label{eq:finite_bound}
+\end{equation}
+where $K_n\sim\mathrm{Bin}(n,1/2)$ and
+$d(j,s)=\#\{i\in\{1,\dots,n\} : j_i\ne s\}$. Consequently,
+$A_n(W)/n < C_{\rm s}(W) = 1/2$ for every positive integer $n$; no
+finite blocklength attains the regularized secrecy capacity
+in~\eqref{eq:cap}.
+\end{theorem}
+
+\begin{IEEEproof}
+Fix $n\ge 1$ and any finite-alphabet joint law $P_{VX^n}$. Let
+$I_{\max}=\max_{s\in\{0,1\}} I(V;Z_s^n)$. Write the legitimate output as
+$Y^n=(J^n,B^n)$, where $B_i=X_{i,J_i}$, and for each deterministic
+tag word $j\in\{0,1\}^n$ let
+$X_j^n=(X_{1,j_1},\dots,X_{n,j_n})$. Since $J^n$ is uniform on
+$\{0,1\}^n$ and independent of $(V,X^n)$, the chain rule gives
+\[
+ I(V;Y^n)
+  = I(V;J^n) + I(V;B^n\mid J^n)
+  = 2^{-n}\sum_{j\in\{0,1\}^n} I(V;X_j^n).
+\]
+Now fix a tag word $j\in\{0,1\}^n$ and a state $s\in\{0,1\}$. By
+the chain rule and nonnegativity of conditional mutual information,
+\begin{align*}
+ I(V;X_j^n)
+  &\le I(V;X_j^n,Z_s^n)
+   = I(V;Z_s^n) + I(V;X_j^n\mid Z_s^n) \\
+  &\le I(V;Z_s^n) + H(X_j^n\mid Z_s^n) \\
+  &\le I_{\max} + \sum_{i=1}^n H(X_{i,j_i}\mid X_{i,s})
+   \le I_{\max} + d(j,s),
+\end{align*}
+since $H(X_{i,j_i}\mid X_{i,s})=0$ whenever $j_i=s$ and
+$H(X_{i,j_i}\mid X_{i,s})\le 1$ whenever $j_i\ne s$. Because this
+holds for both $s=0$ and $s=1$, we obtain
+\[
+ I(V;X_j^n)\le I_{\max} + \min\!\big(d(j,0),\,d(j,1)\big).
+\]
+Averaging uniformly over $j\in\{0,1\}^n$ and subtracting $I_{\max}$ gives
+\[
+ I(V;Y^n) - \max_{s\in\{0,1\}} I(V;Z_s^n)
+  \le 2^{-n}\sum_{j\in\{0,1\}^n}
+      \min\!\big(d(j,0),\,d(j,1)\big).
+\]
+Taking the supremum over $P_{VX^n}$ yields the first inequality in
+\eqref{eq:finite_bound}, and the equality holds because $d(J^n,0)$
+is distributed as $K_n\sim\mathrm{Bin}(n,1/2)$ with
+$d(J^n,0)+d(J^n,1)=n$.
+
+For the strict inequality in~\eqref{eq:finite_bound}, observe that
+$\min(d(j,0),d(j,1))\le (d(j,0)+d(j,1))/2 = n/2$ for every
+$j\in\{0,1\}^n$, whereas the all-zero tag word $j=(0,\dots,0)$
+satisfies $\min(d(j,0),d(j,1))=0 < n/2$ since $n\ge 1$. Hence the
+average over $\{0,1\}^n$ is strictly less than $n/2$. Dividing by
+$n$ and applying Theorem~\ref{thm:exact} gives
+$A_n(W)/n < 1/2 = C_{\rm s}(W)$ for every $n\ge 1$.
+\end{IEEEproof}
+
+\begin{remark}[Asymptotic scaling; not formally verified in Lean~4]\label{rem:asymptotics}
+The following closed-form and asymptotic observations are not
+formally verified in Lean~4. The upper bound in
+Theorem~\ref{thm:finite} evaluates to
+$\mathbb{E}[\min(K_n,n-K_n)] = \frac{n}{2} - \lceil n/2\rceil\binom{n}{\lceil n/2\rceil}2^{-n} = \frac{n}{2} - \sqrt{n/(2\pi)} + O(n^{-1/2})$,
+which shows that the finite-letter rate deficit
+$C_{\rm s}(W)-A_n(W)/n$ is at least on the order of $n^{-1/2}$.
+Informal analysis indicates that this scaling is tight: a random
+binary linear share scheme achieves
+$A_n(W)\ge\mathbb{E}[\min(K_n,n-K_n)] - 6\binom{n}{\lfloor n/2\rfloor}2^{-n}$,
+giving $A_n(W)/n = \frac{1}{2} - (2\pi n)^{-1/2} + O(n^{-3/2})$,
+with exact small-blocklength values $A_2(W)=1/2$ and $A_3(W)=3/4$.
+Whether an analogous finite-letter deficit bound holds across
+general non-degraded compound wiretap channels remains open.
+\end{remark}
+
 \section{Binary Projection Selectors}\label{sec:projection}
 
 \begin{corollary}\label{cor:projection}
@@ -398,14 +496,16 @@ $n$. Theorem~\ref{thm:exact} gives the capacity.
 \section*{Formal Verification}
 
 Lean~4 verifies Lemma~\ref{lem:embed}, the vanishing
-conditioned bound, Theorem~\ref{thm:gap}, and
-Corollary~\ref{cor:projection}. For Theorem~\ref{thm:exact}
+conditioned bound, Theorem~\ref{thm:gap}, Theorem~\ref{thm:finite},
+and Corollary~\ref{cor:projection}. For Theorem~\ref{thm:exact}
 it verifies the value one half of the regularized
 expression.
 It also checks the code laws, the exactly zero leakage, and the
 reliability of the repeated-pair construction at even lengths and
 of the parallel-share construction. The odd-length padding
-step of Section~\ref{sec:op} is not formally verified. The
+step of Section~\ref{sec:op} and the closed-form and asymptotic
+observations in Remark~\ref{rem:asymptotics} are not formally
+verified in Lean~4. The
 operational identification of the regularized expression is
 taken from the published coding theorem of Bjelakovi\'c, Boche,
 and Sommerfeld. Supplementary verification code accompanies

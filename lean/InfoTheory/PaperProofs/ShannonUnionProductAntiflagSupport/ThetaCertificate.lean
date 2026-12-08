@@ -96,4 +96,15 @@ theorem theta_ge_of_regular_psd {V : Type*} [Fintype V] [Nonempty V]
   convert hlower using 1
   field_simp
 
+/-- Cohomomorphisms (maps preserving distinct non-edges) are monotone for Lovász theta. -/
+theorem theta_mono_nonadj {V W : Type*} [Fintype V] [Fintype W] [Nonempty V] [Nonempty W]
+    {G : SimpleGraph V} {H : SimpleGraph W}
+    (f : V → W) (hf : ∀ u v, u ≠ v → ¬ G.Adj u v → f u ≠ f v ∧ ¬ H.Adj (f u) (f v)) :
+    lovaszTheta G ≤ lovaszTheta H := by
+  apply csInf_le_csInf (lovaszTheta_set_bddBelow G) (lovaszTheta_set_nonempty H)
+  rintro t ⟨d, u, c, hu, hcn, ht⟩
+  refine ⟨d, fun v => u (f v), c, ⟨fun v => hu.1 (f v), ?_⟩, hcn, fun v => ht (f v)⟩
+  intro v w hne hna
+  exact hu.2 (f v) (f w) (hf v w hne hna).1 (hf v w hne hna).2
+
 end InfoTheory.PaperProofs.ShannonUnionProductAntiflag

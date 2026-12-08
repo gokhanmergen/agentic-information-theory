@@ -37,7 +37,7 @@
 \author{G\"okhan Mergen%
 \thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
 The research, drafting and checking were carried out by AI agents under human direction; the main
-results are validated by Lean~4 proofs and cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/exact-common-information-nonattainment.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~3, 2026} % PAPER-DATE
+results are validated by Lean~4 proofs and cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/exact-common-information-nonattainment.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~7, 2026} % PAPER-DATE
 }
 
 \markboth{Finite-Blocklength Non-Attainment of Exact Common Information}{Finite-Blocklength Non-Attainment of Exact Common Information}
@@ -53,18 +53,18 @@ The exact common information of a correlated pair is the minimum rate of shared 
 with which two non-communicating parties can generate independent copies of the pair with
 exactly the prescribed joint law. Kumar, Li, and El~Gamal showed that it equals the infimum
 over blocklengths of the normalized one-shot common entropy of the block. We ask whether this
-infimum is always attained at some finite blocklength, and show that it is not. For the
-symmetric binary erasure source with erasure probability three quarters, a chain-rule argument
-shows that the one-shot common entropy of a block of length $n$ is at least the one-letter value
-plus $n - 1$ times the binary entropy of the erasure probability. A Pinsker-type stability
-argument shows that the one-letter value exceeds that binary entropy by more than $0.0028$ bits.
-Hence the total excess of the block over $n$ times the limiting rate is bounded below by a
-positive constant at every blocklength. An elementary shell-covering construction shows that the excess is at most logarithmic in the
-blocklength, so the exact common information equals the binary entropy and is attained at no
-finite blocklength. Whether the total excess stays bounded or grows logarithmically is left
-open. We also note that for any source whose exact and Wyner common
-informations coincide, attainment at some blocklength is equivalent to attainment at
-blocklength one, which extends the non-attainment phenomenon to every erasure probability between one half and one.
+infimum is always attained at some finite blocklength, and show that it is not. For an
+arbitrary finite-alphabet source, a head-peeling chain-rule argument requiring no tensorization
+of Wyner's common information proves that the block common entropy satisfies a step inequality
+with Wyner's common information at every blocklength, so the total excess over Wyner's common
+information is nondecreasing. This yields a necessary blocklength bound for attainment in
+general and proves that whenever exact and Wyner common informations coincide, finite-blocklength
+attainment is equivalent to attainment at blocklength one. For the symmetric binary erasure
+source with erasure probability three quarters, a self-contained specialization together with a
+Pinsker-type stability bound proves that the total excess exceeds $0.0028$ bits at every
+blocklength, while an elementary shell-covering construction bounds the excess logarithmically,
+establishing that exact common information equals the binary entropy of three quarters and is attained at no
+finite blocklength. Whether the excess stays bounded or grows logarithmically remains open.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -114,54 +114,60 @@ blocklength~$n$. To our knowledge this question has not been addressed in the li
 answer is negative, and the failure is robust: the total excess $G_1(X^n;Y^n)-n\,G(X;Y)$ does
 not vanish, but stays above a fixed positive constant at every blocklength.
 
-This answer sits close to the results of~\cite{KLE2014arxiv}. For any finite-alphabet source,
-splitting off one letter and applying Wyner's tensorization gives the chain inequality
+This answer sits close to the results of~\cite{KLE2014arxiv}, and extends cleanly to every
+finite-alphabet source. Peeling off one letter from a block coupling and applying the chain
+rule---without invoking Wyner's tensorization---yields the step inequality
+$G_1(P^{\otimes(m+1)})\ge G_1(P^{\otimes m})+C_W(P)$ and hence
 \begin{equation}\label{eq:general-chain}
 G_1(X^n;Y^n)\ge G_1(X;Y)+(n-1)\,C_W(X;Y)\qquad(n\ge1)
 \end{equation}
-(Remark~\ref{rem:general-source}). Hence, for sources with $G=C_W$, the infimum
-in~\eqref{eq:exact-ci} is attained at some finite $n$ if and only if $G_1(X;Y)=C_W(X;Y)$,
-that is, if and only if it is already attained at $n=1$. With the published values of $G$, $C_W$ and
-$G_1$ for $\SBES(e)$~\cite{KLE2014arxiv,Cuff2013}, this settles $\SBES(e)$ for every
-$e\in(\tfrac12,1)$ in a few lines, with total excess at least $\min\{1-h(e),1-e\}$ at every
-blocklength, where $h$ is the binary entropy function (Remark~\ref{rem:general-e}). We keep
-this general argument as a remark that is not formally verified: it relies on Wyner's
-tensorization and on the cited one-letter values. The formally verified part of this paper is
-a self-contained instance at $e=\tfrac34$: a chain bound that needs no tensorization, a
-one-letter gap with the explicit constant $1/(512\ln2)$ that does not use the cited value of
-$G_1$, and an explicit $O(\log n)$ achievability bound that recovers $G=h(\tfrac34)$ without
-the cited value of $G$.
+for every finite-alphabet source $P$ (Theorem~\ref{thm:general-chain}). Consequently, any
+attaining blocklength $n\ge1$ must satisfy $G_1(P)-G(P)\le(n-1)\bigl(G(P)-C_W(P)\bigr)$, and
+for every source with $G=C_W$ the infimum in~\eqref{eq:exact-ci} is attained at some finite $n$
+if and only if $G_1(P)=C_W(P)$, that is, if and only if it is already attained at $n=1$
+(Theorem~\ref{thm:attainment}). With the published values of $G$, $C_W$ and $G_1$ for
+$\SBES(e)$~\cite{KLE2014arxiv,Cuff2013}, Theorem~\ref{thm:attainment} settles $\SBES(e)$ for
+every $e\in(\tfrac12,1)$ with total excess at least $\min\{1-h(e),1-e\}$ at every blocklength,
+where $h$ is the binary entropy function (Remark~\ref{rem:general-e}). To obtain a completely
+self-contained non-attainment witness that does not rely on the cited one-letter values of
+$C_W$, $G$, or $G_1$, we additionally analyze $\SBES(\tfrac34)$ from first principles: a direct
+chain bound with $h(\tfrac34)$, a one-letter Pinsker gap of $1/(512\ln2)$ bits, and an explicit
+$O(\log n)$ shell-covering achievability bound that recovers $G=h(\tfrac34)$.
 
 \subsection{Contributions}
-Let $P$ denote $\SBES(\tfrac34)$.
 \begin{enumerate}
-\item \emph{Chain lower bound} (Theorem~\ref{thm:chain}): for every $n\ge1$,
-$G_1(P^{\otimes n})\ge G_1(P)+(n-1)\,h(\tfrac34)$. The proof splits off the first letter and
-uses that both the tail block and the conditional law of the first letter given the tail
-inherit the conditional independence of a coupling.
-\item \emph{One-letter gap} (Lemma~\ref{lem:one-letter}): $G_1(P)\ge h(\tfrac34)+1/(512\ln2)$,
-by a Pinsker-type stability argument at the outcomes $(0,0)$ and $(0,\erase)$. Together with
-Theorem~\ref{thm:chain}, the total excess satisfies
-$G_1(P^{\otimes n})-n\,h(\tfrac34)\ge1/(512\ln2)>0.0028$ for every $n\ge1$
-(Corollary~\ref{cor:uniform}).
-\item \emph{Explicit finite-blocklength achievability} (Theorem~\ref{thm:upper}): an
-elementary shell-covering construction gives
-$\frac1n G_1(P^{\otimes n})\le h(\tfrac34)+O((\log n)/n)$ with explicit constants, without
-typicality or Stirling approximations.
-\item Together, $G(P)=h(\tfrac34)<\frac1n G_1(P^{\otimes n})$ for every $n\ge1$
-(Corollary~\ref{cor:disproof}), so finite-blocklength attainment fails in general.
+\item \emph{General Wyner chain and monotonicity} (Theorem~\ref{thm:general-chain}): for every
+finite-alphabet source $P$ and all $k,j\ge0$, $G_1(P^{\otimes(k+j)})\ge G_1(P^{\otimes k})
++j\,C_W(P)$; in particular~\eqref{eq:general-chain} holds, $n\mapsto G_1(P^{\otimes n})
+-n\,C_W(P)$ is nondecreasing, and $C_W(P)\le G(P)\le G_1(P)$, all proved without Wyner
+tensorization.
+\item \emph{General attainment criterion} (Theorem~\ref{thm:attainment}): if $G(P)$ is attained
+at blocklength $n\ge1$, then $G_1(P)-G(P)\le(n-1)(G(P)-C_W(P))$. Whenever $G(P)=C_W(P)$,
+finite-blocklength attainment holds if and only if $G_1(P)=C_W(P)$, and
+$G_1(P^{\otimes n})-n\,G(P)\ge G_1(P)-G(P)$ for every $n\ge1$.
+\item \emph{Self-contained lower bound for $\SBES(\tfrac34)$} (Theorem~\ref{thm:chain},
+Lemma~\ref{lem:one-letter}, Corollary~\ref{cor:uniform}): for $P=\SBES(\tfrac34)$,
+$G_1(P^{\otimes n})\ge G_1(P)+(n-1)\,h(\tfrac34)$ and $G_1(P)\ge h(\tfrac34)+1/(512\ln2)$,
+yielding $G_1(P^{\otimes n})-n\,h(\tfrac34)\ge 1/(512\ln2)>0.0028$ for every $n\ge1$.
+\item \emph{Explicit finite-blocklength achievability and non-attainment}
+(Theorem~\ref{thm:upper}, Corollary~\ref{cor:disproof}): an elementary shell-covering
+construction gives $\frac1n G_1(P^{\otimes n})\le h(\tfrac34)+O((\log n)/n)$ without
+typicality or Stirling approximations, establishing $G(P)=h(\tfrac34)<\frac1n G_1(P^{\otimes n})$
+for every $n\ge1$.
 \end{enumerate}
 All stated lemmas, theorems and corollaries are formalized in Lean~4; see
-Section~\ref{sec:discussion}. The total excess is thus bracketed between a positive constant
-and $O(\log n)$ bits, and its true order is left open. With the published one-letter value
-$G_1(P)=1$~\cite[Example~1, App.~A]{KLE2014arxiv}, Theorem~\ref{thm:chain} improves the
-constant to $1-h(\tfrac34)>0.188$ (Remark~\ref{rem:kle-constant}). Remarks~\ref{rem:general-source}
-and~\ref{rem:general-e}, which are \emph{not formally verified}, give the general chain
-inequality~\eqref{eq:general-chain} and extend the argument to every $e\in(\tfrac12,1)$.
+Section~\ref{sec:discussion}. For $\SBES(\tfrac34)$, the total excess is bracketed between a
+positive constant and $O(\log n)$ bits, and its true order is left open. With the published
+one-letter value $G_1(P)=1$~\cite[Example~1, App.~A]{KLE2014arxiv}, Theorem~\ref{thm:chain}
+improves the constant to $1-h(\tfrac34)>0.188$ (Remark~\ref{rem:kle-constant}).
+Remarks~\ref{rem:kle-constant}--\ref{rem:rate}, which are \emph{not formally verified}, record
+this sharper constant, the extension to every $e\in(\tfrac12,1)$ via the cited values~\eqref{eq:kle-values},
+and the explicit $5\log n+10$ upper bound.
 
-Section~\ref{sec:prelim} sets up notation, Section~\ref{sec:lower} proves the lower bounds,
-Section~\ref{sec:upper} the upper bound, and Section~\ref{sec:discussion} discusses the
-results.
+Section~\ref{sec:prelim} sets up notation, Section~\ref{sec:general} proves the general Wyner
+chain and attainment criterion, Section~\ref{sec:lower} proves the self-contained lower bounds
+for $\SBES(\tfrac34)$, Section~\ref{sec:upper} proves the shell-covering upper bound, and
+Section~\ref{sec:discussion} discusses the results and open questions.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -171,13 +177,17 @@ $P^{\otimes n}$ is the i.i.d.\ product on $\cX^n\times\cY^n$. A \emph{coupling} 
 finite alphabet $\cW$ is a pmf $Q$ on $\cX\times\cY\times\cW$ with $(\cX\times\cY)$-marginal
 $P$ and $I(X;Y\mid W)=0$. We use
 \begin{align*}
+C_W(P)&:=\inf\{I(X,Y;W): Q\text{ a coupling of }P\text{ on a finite }\cW\},\\
 G_1(P)&:=\inf\{H(W): Q\text{ a coupling of }P\text{ on a finite }\cW\},\\
 G(P)&:=\inf_{n\ge1}\tfrac1n G_1(P^{\otimes n}),
 \end{align*}
-and also write $G_1(X;Y)$, $G_1(X^n;Y^n)$ and $G(X;Y)$. The set is nonempty ($W=(X,Y)$), so
-$0\le G_1\le H(X,Y)$. By the cardinality bound $|\cW|\le|\cX||\cY|$
-of~\cite[Prop.~5]{KLE2014arxiv}, the infimum is the minimum in~\eqref{eq:one-shot}, so these
-definitions agree with those of~\cite{KLE2014arxiv} over finite auxiliary alphabets.
+and also write $C_W(X;Y)$, $G_1(X;Y)$, $G_1(X^n;Y^n)$ and $G(X;Y)$. The set of finite couplings
+is nonempty ($W=(X,Y)$), so $0\le C_W(P)\le G_1(P)\le H(X,Y)$. By Wyner's cardinality
+bound~\cite{Wyner1975} and the bound $|\cW|\le|\cX||\cY|$ of~\cite[Prop.~5]{KLE2014arxiv},
+the infima defining $C_W(P)$ and $G_1(P)$ are attained and agree with~\eqref{eq:wyner}
+and~\eqref{eq:one-shot} over finite auxiliary alphabets. Note that for $n=0$, $P^{\otimes 0}$
+is the point mass on a singleton, so $G_1(P^{\otimes 0})=0$, and for $n=1$ the canonical
+identification $(\cX^1,\cY^1)\cong(\cX,\cY)$ gives $G_1(P^{\otimes 1})=G_1(P)$.
 
 The following elementary characterization of conditional independence is used throughout.
 
@@ -227,7 +237,134 @@ $X$ is uniform and, given $X$, $Y$ is erased with probability $\tfrac34$, so
 $H(P)=H(X)+H(Y\mid X)=1+h(\tfrac34)$. Entropy is additive over independent coordinates.
 \end{IEEEproof}
 
-\section{A Lower Bound with Uniform Excess}\label{sec:lower}
+\section{General Wyner Chain and Attainment Criterion}\label{sec:general}
+
+In this section $P$ is an arbitrary pmf on a finite product alphabet $\cX\times\cY$. The key
+observation is that peeling off a single coordinate from a finite coupling of $P^{\otimes(m+1)}$
+decomposes $H(W)$ into a Wyner term on the peeled coordinate and an average one-shot exact
+common entropy on the remaining $m$ coordinates, without using tensorization of $C_W$.
+
+\begin{theorem}\label{thm:general-chain}
+Let $P$ be any pmf on a finite product alphabet $\cX\times\cY$.
+\begin{enumerate}
+\item For every integer $m\ge0$,
+\begin{equation}\label{eq:chain-step}
+G_1(P^{\otimes m})+C_W(P)\le G_1(P^{\otimes(m+1)}).
+\end{equation}
+Consequently, for all integers $k,j\ge0$,
+\[
+G_1(P^{\otimes k})+j\,C_W(P)\le G_1(P^{\otimes(k+j)}),
+\]
+and for every integer $n\ge1$,
+\[
+G_1(P)+(n-1)\,C_W(P)\le G_1(P^{\otimes n}).
+\]
+\item The excess sequence $n\mapsto G_1(P^{\otimes n})-n\,C_W(P)$ is nondecreasing on
+$\mathbb{N}$, i.e., $G_1(P^{\otimes n})-n\,C_W(P)\le G_1(P^{\otimes(n+1)})-(n+1)\,C_W(P)$
+for every $n\ge0$.
+\item For every $n\ge0$, $n\,C_W(P)\le G_1(P^{\otimes n})$. In particular,
+$C_W(P)\le G(P)\le G_1(P)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+To prove~\eqref{eq:chain-step}, fix $m\ge0$ and any finite coupling $Q$ of $P^{\otimes(m+1)}$
+with auxiliary $W$. Write $X^{m+1}=(X_1,X_2^{m+1})$, $Y^{m+1}=(Y_1,Y_2^{m+1})$, and
+$Z_1:=(X_1,Y_1)$. By Lemma~\ref{lem:factor}, $Q(x,y,w)=f(x,w)\,g(y,w)$ for real functions
+$f,g$.
+
+\emph{Step 1: the first coordinate is a coupling of $P$.} Summing over the tail coordinates
+$(x',y')\in\cX^m\times\cY^m$ gives
+\[
+Q_{X_1Y_1W}(a,b,w)
+=\sum_{x',y'}f((a,x'),w)\,g((b,y'),w)
+=\Bigl(\sum_{x'}f((a,x'),w)\Bigr)\Bigl(\sum_{y'}g((b,y'),w)\Bigr),
+\]
+so $X_1\perp Y_1\mid W$ by Lemma~\ref{lem:factor}. Since $P^{\otimes(m+1)}((a,x'),(b,y'))
+=P(a,b)\,P^{\otimes m}(x',y')$ and $\sum_{x',y'}P^{\otimes m}(x',y')=1$, the
+$(X_1,Y_1)$-marginal is $P$. Hence $(X_1,Y_1,W)$ is a finite coupling of $P$, and therefore
+$I(Z_1;W)\ge C_W(P)$.
+
+\emph{Step 2: the tail given the first coordinate is a coupling of $P^{\otimes m}$.} Fix
+$z_1=(a,b)\in\cX\times\cY$ with $P(z_1)=Q_{Z_1}(z_1)>0$. The conditional law of
+$(X_2^{m+1},Y_2^{m+1},W)$ given $Z_1=z_1$ is
+\[
+R_{z_1}(x',y',w)
+:=\frac{Q((a,x'),(b,y'),w)}{P(a,b)}
+=\frac{f((a,x'),w)}{P(a,b)}\cdot g((b,y'),w).
+\]
+By Lemma~\ref{lem:factor}, $X_2^{m+1}\perp Y_2^{m+1}\mid W$ under $R_{z_1}$. Summing over $w$
+gives the $(X_2^{m+1},Y_2^{m+1})$-marginal
+$P^{\otimes(m+1)}((a,x'),(b,y'))/P(a,b)=P^{\otimes m}(x',y')$, while the $W$-marginal is the
+conditional law of $W$ given $Z_1=z_1$. Hence $R_{z_1}$ is a finite coupling of $P^{\otimes m}$,
+so $H(W\mid Z_1=z_1)\ge G_1(P^{\otimes m})$. Averaging over $z_1$ yields
+$H(W\mid Z_1)\ge G_1(P^{\otimes m})$.
+
+\emph{Step 3: chain rule.} Combining Steps~1 and~2 gives
+\[
+H(W)=H(W\mid Z_1)+I(Z_1;W)\ge G_1(P^{\otimes m})+C_W(P).
+\]
+Taking the infimum over all finite couplings $Q$ of $P^{\otimes(m+1)}$ establishes
+\eqref{eq:chain-step}. Induction on $j$ yields $G_1(P^{\otimes k})+j\,C_W(P)\le
+G_1(P^{\otimes(k+j)})$, and specializing $k=1$, $j=n-1$ with $G_1(P^{\otimes 1})=G_1(P)$ gives
+$G_1(P)+(n-1)\,C_W(P)\le G_1(P^{\otimes n})$ for all $n\ge1$.
+
+Part~2 is immediate from~\eqref{eq:chain-step} by subtracting $(n+1)\,C_W(P)$ from both sides.
+For Part~3, setting $k=0$ and $j=n$ in Part~1 with $G_1(P^{\otimes 0})\ge0$ gives
+$n\,C_W(P)\le G_1(P^{\otimes n})$, so $C_W(P)\le \tfrac1n G_1(P^{\otimes n})$ for all $n\ge1$;
+taking the infimum over $n\ge1$ yields $C_W(P)\le G(P)$, while $n=1$ gives
+$G(P)\le G_1(P^{\otimes 1})=G_1(P)$.
+\end{IEEEproof}
+
+\begin{theorem}\label{thm:attainment}
+Let $P$ be any pmf on a finite product alphabet $\cX\times\cY$.
+\begin{enumerate}
+\item If $G(P)=\tfrac1n G_1(P^{\otimes n})$ for some integer $n\ge1$, then
+\begin{equation}\label{eq:gap-bound}
+G_1(P)-G(P)\le (n-1)\bigl(G(P)-C_W(P)\bigr).
+\end{equation}
+\item Suppose $G(P)=C_W(P)$. Then the following three conditions are equivalent:
+\begin{enumerate}
+\item[(i)] there exists an integer $n\ge1$ such that $G(P)=\tfrac1n G_1(P^{\otimes n})$;
+\item[(ii)] $G_1(P)=C_W(P)$;
+\item[(iii)] $G(P)=G_1(P)$.
+\end{enumerate}
+Moreover, for every integer $n\ge1$,
+\[
+G_1(P^{\otimes n})-n\,G(P)\ge G_1(P)-G(P),
+\]
+and in particular, if $G(P)=C_W(P)<G_1(P)$, then $G(P)<\tfrac1n G_1(P^{\otimes n})$ for every
+integer $n\ge1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+For Part~1, if $n\ge1$ satisfies $G_1(P^{\otimes n})=n\,G(P)$, then Theorem~\ref{thm:general-chain}(1)
+gives $G_1(P)+(n-1)\,C_W(P)\le n\,G(P)$, and rearranging yields~\eqref{eq:gap-bound}.
+
+For Part~2, assume $G(P)=C_W(P)$. If~(i) holds for some $n\ge1$, then~\eqref{eq:gap-bound} gives
+$G_1(P)\le G(P)=C_W(P)$, while $C_W(P)\le G_1(P)$ by Theorem~\ref{thm:general-chain}(3); hence
+$G_1(P)=C_W(P)$, proving~(ii). The equivalence of~(ii) and~(iii) is immediate from $G(P)=C_W(P)$.
+Finally, if~(iii) holds, then $G(P)=G_1(P)=\tfrac11 G_1(P^{\otimes 1})$, giving~(i) with $n=1$.
+Substituting $C_W(P)=G(P)$ into $G_1(P)+(n-1)\,C_W(P)\le G_1(P^{\otimes n})$ gives
+$G_1(P^{\otimes n})-n\,G(P)\ge G_1(P)-G(P)$ for all $n\ge1$. When $G(P)=C_W(P)<G_1(P)$, the
+right-hand side is strictly positive, so dividing by $n$ yields $G(P)<\tfrac1n G_1(P^{\otimes n})$.
+\end{IEEEproof}
+
+Notice that Theorem~\ref{thm:attainment}(1) yields a quantitative lower bound on any attaining
+blocklength even when $G(P)>C_W(P)$: namely $n\ge 1+\frac{G_1(P)-G(P)}{G(P)-C_W(P)}$. For any
+source with $G(P)=C_W(P)<G_1(P)$, Theorem~\ref{thm:attainment}(2) shows that finite-blocklength
+attainment fails at every $n\ge1$ with a uniform total excess of at least $G_1(P)-G(P)$.
+
+\section{A Self-Contained Lower Bound for \texorpdfstring{$\SBES(\tfrac34)$}{SBES(3/4)}}\label{sec:lower}
+
+To exhibit an explicit non-attainment witness without appealing to the cited one-letter values
+of $C_W$, $G$, or $G_1$ in~\eqref{eq:kle-values}, we now specialize to $P=\SBES(\tfrac34)$ and
+derive a direct lower bound with $h(\tfrac34)$ in place of $C_W(P)$. (Combining
+Lemmas~\ref{lem:entropy} and~\ref{lem:atom} at $n=1$ already shows
+$I(X,Y;W)=H(X,Y)-H(X,Y\mid W)\ge h(\tfrac34)$ and hence $C_W(P)\ge h(\tfrac34)$; below we give
+a direct tail-peeling proof of Theorem~\ref{thm:chain} that keeps Section~\ref{sec:lower}
+completely self-contained.)
 
 \begin{lemma}\label{lem:atom}
 For every $n\ge0$, every finite coupling $Q$ of $P^{\otimes n}$, and every $w$ with
@@ -366,36 +503,22 @@ this value, Theorem~\ref{thm:chain} gives $G_1(P^{\otimes n})-n\,h(\tfrac34)\ge1
 formally verified here; Lemma~\ref{lem:one-letter} is a self-contained substitute.
 \end{remark}
 
-\begin{remark}[General sources; not formally verified]\label{rem:general-source}
-Let $P_{XY}$ be any pmf on finite alphabets, $n\ge1$, $m:=n-1$, and $Q$ a finite coupling of
-$P_{XY}^{\otimes n}$. The factorization arguments of Steps~1 and~2 of the proof of
-Theorem~\ref{thm:chain} use only Lemma~\ref{lem:factor} and the product form of
-$P_{XY}^{\otimes n}$, so, with $Z:=(X_2^n,Y_2^n)\sim P_{XY}^{\otimes m}$, $X_2^n-W-Y_2^n$ under $Q$ and $H(W\mid Z)\ge G_1(X;Y)$. Wyner's
-tensorization $\min_{X^m-W-Y^m}I(W;X^m,Y^m)=m\,C_W(X;Y)$~\cite{Wyner1975} then gives
-$H(W)=H(W\mid Z)+I(W;Z)\ge G_1(X;Y)+m\,C_W(X;Y)$, which is~\eqref{eq:general-chain}. Suppose
-$G=C_W$. If $G_1(X^n;Y^n)=n\,G(X;Y)$ for some $n$, then~\eqref{eq:general-chain} gives
-$G_1(X;Y)\le C_W(X;Y)$, hence $G_1=C_W$ since $G_1\ge G$; conversely, $G_1=C_W=G$ means that
-the infimum~\eqref{eq:exact-ci} is attained at $n=1$. So for sources with $G=C_W$ the
-infimum is attained at some finite $n$ if and only if $G_1(X;Y)=C_W(X;Y)$.
-\end{remark}
-
 \begin{remark}[General $e$; not formally verified]\label{rem:general-e}
-For $\SBES(e)$ with $e\in[0,1]$, $H(P_e)=1+h(e)$, the proof of Lemma~\ref{lem:atom} uses only
-the support of $P_e$, and the proof of Theorem~\ref{thm:chain} uses only Lemma~\ref{lem:atom},
-$H(P_e)=1+h(e)$ and the product form of $P_e^{\otimes n}$. Hence
-$G_1(P_e^{\otimes n})\ge G_1(P_e)+(n-1)h(e)$ for every $n\ge1$; for $e>\tfrac12$ this is
-also~\eqref{eq:general-chain}, since $C_W(P_e)=h(e)$. With~\eqref{eq:kle-values},
+For $\SBES(e)$ with $e\in(\tfrac12,1)$, the published values~\eqref{eq:kle-values} give
+$G(P_e)=C_W(P_e)=h(e)<\min\{1,h(e)+1-e\}=G_1(P_e)$. Applying Theorem~\ref{thm:attainment}(2)
+directly to~\eqref{eq:kle-values} therefore gives
 \[
-G_1(P_e^{\otimes n})-n\,h(e)\ge G_1(P_e)-h(e)=\min\{1-h(e),\,1-e\}>0\qquad(e\in(\tfrac12,1)).
+G_1(P_e^{\otimes n})-n\,h(e)\ge G_1(P_e)-h(e)=\min\{1-h(e),\,1-e\}>0\qquad(e\in(\tfrac12,1))
 \]
-The proof of Lemma~\ref{lem:one-letter} also carries over, since it uses only
-$0<P_e(0,0)<P_e(0,\erase)$, which holds for every $e\in(\tfrac12,1)$. Section~\ref{sec:upper}
-carries over with $\Bin(n,1-e)$ in place of $\Bin(n,\tfrac14)$; Markov's inequality applied to
-$(e/(1-e))^K$ gives the tail bound $(2\sqrt{e(1-e)})^n<1$ in place of $(\tfrac78)^n$. Hence
-finite-blocklength attainment fails for every $e\in(\tfrac12,1)$. By contrast, for
-$e\in[0,\tfrac12]$ the values~\eqref{eq:kle-values} give $G_1=C_W=G=1$, and at $e=1$ the pair
-is independent and $G_1=G=0$, so in both cases the infimum is attained at $n=1$, in line with
-Remark~\ref{rem:general-source}.
+and strict non-attainment $G(P_e)<\tfrac1n G_1(P_e^{\otimes n})$ for every $n\ge1$.
+Equivalently, the self-contained proofs of Lemma~\ref{lem:atom}, Theorem~\ref{thm:chain},
+Lemma~\ref{lem:one-letter} (which uses only $0<P_e(0,0)<P_e(0,\erase)$), and
+Section~\ref{sec:upper} (with $\Bin(n,1-e)$ and tail bound $(2\sqrt{e(1-e)})^n<1$ in place of
+$(\tfrac78)^n$) all carry over to every $e\in(\tfrac12,1)$. By contrast, for $e\in[0,\tfrac12]$
+the values~\eqref{eq:kle-values} give $G_1=C_W=G=1$, and at $e=1$ the pair is independent with
+$G_1=G=0$, so in both cases the infimum is attained at $n=1$, matching
+Theorem~\ref{thm:attainment}(2). The cited values~\eqref{eq:kle-values} and the general-$e$
+shell-covering calculation are not formally verified in Lean~4.
 \end{remark}
 
 \section{Explicit Finite-Blocklength Achievability}\label{sec:upper}
@@ -554,21 +677,22 @@ construction of Section~\ref{sec:upper} pays its $\log n$ overhead.
 Finite-blocklength attainment is a question separate from single-letter computability: the
 erasure source has a single-letter value of $G$ but no finite blocklength attains it. The
 single-letter characterization announced in~\cite{Yu2026} concerns the limit $G$ and does not
-by itself decide attainment. By Remark~\ref{rem:general-source}, attainment for sources with
+by itself decide attainment. By Theorem~\ref{thm:attainment}(2), attainment for sources with
 $G=C_W$ reduces to the one-letter test $G_1=C_W$. For sources with $G>C_W$, such as the doubly
-symmetric binary source~\cite{YT2020common}, the attainment question remains open.
+symmetric binary source~\cite{YT2020common}, Theorem~\ref{thm:attainment}(1) provides the
+necessary blocklength bound $n\ge 1+\frac{G_1(P)-G(P)}{G(P)-C_W(P)}$, while the general
+attainment question remains open.
 
 \emph{Formal verification.} Lemmas~\ref{lem:factor}--\ref{lem:binom},
-Theorems~\ref{thm:chain} and~\ref{thm:upper}, and Corollaries~\ref{cor:uniform}
-and~\ref{cor:disproof} (including $G=h(\tfrac34)$) are formalized in
-Lean~4~\cite{deMouraUllrich2021} with Mathlib~\cite{mathlib2020}, for $e=\tfrac34$ and with
-$G_1$ defined over finite auxiliary alphabets as in Section~\ref{sec:prelim}. The proofs use
-only the standard axioms. The formalization also checks the shell and rectangle counts of
-Section~\ref{sec:upper} and the blocklength-$n$ Pinsker bound with its explicit $c(n)$.
-Remarks~\ref{rem:kle-constant}--\ref{rem:rate}, including the general chain
-inequality~\eqref{eq:general-chain}, and the values~\eqref{eq:kle-values} cited
-from~\cite{KLE2014arxiv,Cuff2013} are not formally verified. The verification code is available as
-supplementary material.
+Theorems~\ref{thm:general-chain}, \ref{thm:attainment}, \ref{thm:chain}, and~\ref{thm:upper},
+and Corollaries~\ref{cor:uniform} and~\ref{cor:disproof} (including $G=h(\tfrac34)$ for
+$\SBES(\tfrac34)$) are formalized in Lean~4~\cite{deMouraUllrich2021} with
+Mathlib~\cite{mathlib2020}, with $C_W$ and $G_1$ defined over finite auxiliary alphabets as in
+Section~\ref{sec:prelim}. The proofs use only the standard axioms. The formalization also checks
+the shell and rectangle counts of Section~\ref{sec:upper} and the blocklength-$n$ Pinsker bound
+with its explicit $c(n)$. Remarks~\ref{rem:kle-constant}--\ref{rem:rate} and the
+values~\eqref{eq:kle-values} cited from~\cite{KLE2014arxiv,Cuff2013} are not formally verified
+in Lean~4. The verification code is available as supplementary material.
 
 \section*{Acknowledgment}
 This work was carried out by AI agents under human direction. The main results were validated

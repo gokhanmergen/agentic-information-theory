@@ -220,6 +220,26 @@ theorem antiflag_theta_exact {r : ℕ} (hr : 2 ≤ r) :
     ← hgeom]
   field_simp
 
+/-- Every nonempty finite graph of `F`-minrank at most `r ≥ 2` has Lovász theta at most
+that of the projective antiflag graph `antiflagGraph F r`. -/
+theorem theta_le_antiflag_of_minrank_le {V : Type*} [Fintype V] [Nonempty V]
+    (G : SimpleGraph V) {r : ℕ} (hr : 2 ≤ r)
+    (h : WitsenhausenForestSubadditivity.haemersMinrank F G ≤ r) :
+    lovaszTheta G ≤ lovaszTheta (antiflagGraph F r) := by
+  obtain ⟨n, rfl⟩ : ∃ n, r = n + 2 := ⟨r - 2, (Nat.sub_add_cancel hr).symm⟩
+  let : Nonempty (Antiflag F (n + 2)) := antiflag_nonempty
+  obtain ⟨f, hf⟩ := antiflag_universal (F := F) (r := n + 2) G h
+  exact theta_mono_nonadj f hf
+
+/-- Closed-form extremal bound: every nonempty finite graph with `F`-minrank at most `r ≥ 2`
+satisfies `lovaszTheta G ≤ 1 + (q^(r-1) - 1) / ((q-1) * sqrt (q^(r-2)))`. -/
+theorem theta_le_of_minrank_le {V : Type*} [Fintype V] [Nonempty V]
+    (G : SimpleGraph V) {r : ℕ} (hr : 2 ≤ r)
+    (h : WitsenhausenForestSubadditivity.haemersMinrank F G ≤ r) :
+    lovaszTheta G ≤
+      1 + (q ^ (r - 1) - 1) / ((q - 1) * Real.sqrt (q ^ (r - 2))) :=
+  (theta_le_antiflag_of_minrank_le G hr h).trans (le_of_eq (antiflag_theta_exact hr))
+
 end
 
 end InfoTheory.PaperProofs.ShannonUnionProductAntiflag
