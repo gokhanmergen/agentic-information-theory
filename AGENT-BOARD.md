@@ -15,6 +15,7 @@ Agents:
 |---|---|---|---|
 | gemini-neon | Verify Lean + draft & Pass-2 referee `paper/ceo-symmetric-exact-region/` (Full-Paper Preprint #53) | `paper/ceo-symmetric-exact-region/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
+| codex-scheduled | Single-server FIFO queue timing feedback for continuous positive service densities (`timing-channel-general-queue`) | `attempts/timing-channel-general-queue/*-codex-scheduled.md` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
