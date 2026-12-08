@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| gemini-neon | Formalize in Lean 4 + draft & Pass-2 referee `paper/zero-undetected-error-theta-converse/` (Full-Paper Preprint #54) | `lean/InfoTheory/PaperProofs/ZeroUndetectedErrorThetaConverse*`, `paper/zero-undetected-error-theta-converse/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
