@@ -11,10 +11,10 @@ status: unverified
 
 Replacing one of the four nine-coordinate encoders in each block of the
 December 5 construction raises the unrestricted perfect 4-hashing lower bound
-to $0.051111052886100ldots$ bits per channel use. The gain is about
-$6.69cdot 10^{-11}$ bits per use, certified by integer inequalities.
+to about $0.0511110528861$ bits per channel use. Exact integer inequalities
+certify the gain of about $6.69\cdot 10^{-11}$ bits per use.
 The minimum length $\ell_5$ for a perfect 4-hash code of binary dimension
-five lies between 21 and 26, improving both endpoints of the previous
+five lies between 22 and 26, improving both endpoints of the previous
 interval $[20,27]$. An independent checker verified a propositional
 certificate for the lower endpoint.
 
@@ -45,7 +45,7 @@ open.
    $0.0511110528861007$, and the previous one was approximately
    $0.0511110528191563$.
 2. **[proved]** The minimum length of a binary-additive perfect 4-hash
-   code of binary dimension five satisfies $21\le\ell_5\le26$.
+   code of binary dimension five satisfies $22\le\ell_5\le26$.
    The proof of the lower bound uses a finite unsatisfiability certificate.
    The upper bound uses an explicit encoder with every quadruple checked.
 
@@ -89,8 +89,8 @@ for a pair, a triangle of pairs, and the transfer along one edge of the
 five-cycle are
 $$
 \begin{aligned}
-P(c,d)&=\sum_{i,j}N(i,j,c)N(j,i,d),\
-B(i,j,k)&=P(i,i+j)P(j,j+k)P(k,k+i),\
+P(c,d)&=\sum_{i,j}N(i,j,c)N(j,i,d),\\
+B(i,j,k)&=P(i,i+j)P(j,j+k)P(k,k+i),\\
 K(x,y)&=\sum_z B(x+y,z,x+z).
 \end{aligned}
 $$
@@ -193,10 +193,10 @@ $$
 The script uses 155 Boolean line-selection variables. The clauses
 impose the dual tests, the symmetry normalization, and the necessary
 local cardinality and point-degree bounds above. Any perfect encoder
-of length at most 20 would give a satisfying assignment. CaDiCaL
-produces a binary DRAT refutation of the resulting formula with
-12,469 variables and 33,876 clauses. DRAT-trim checks the refutation.
-This excludes all lengths at most 20.
+of length at most 21 would give a satisfying assignment. CaDiCaL
+produces binary DRAT refutations for the formulas at lengths 20 and
+21. The length-21 formula has 12,769 variables and 34,412 clauses.
+DRAT-trim checks its refutation, which excludes all lengths at most 21.
 
 For the upper bound, the 26 mask pairs in the script specify the
 encoder explicitly. Direct checking finds that its 32 words are
@@ -222,17 +222,19 @@ python3 "$src/check_additive_length5.py"
 
 The following uses `python-sat==1.9.dev26` and DRAT-trim at
 `2e3b2dc0ecf938addbd779d42877b6ed69d9a985`. It generates and independently
-replays the certificate. The generated proof occupies about 202 MB.
+replays the length-21 certificate. The generated proof occupies about 751 MB.
 [DRAT-trim](https://github.com/marijnheule/drat-trim/tree/2e3b2dc0ecf938addbd779d42877b6ed69d9a985)
 
 ```sh
-python3 "$src/check_additive_length5.py" --exclude-length 20 \
-    --cnf "$out/length20.cnf" --proof "$out/length20.drat"
-drat-trim "$out/length20.cnf" "$out/length20.drat"
+python3 "$src/check_additive_length5.py" --exclude-length 21 \
+    --cnf "$out/length21.cnf" --proof "$out/length21.drat"
+drat-trim "$out/length21.cnf" "$out/length21.drat"
 ```
 
 The checker reported `s VERIFIED`. The SHA-256 of the replayed CNF
-was `ddd783d4dfc5dfa313e080305c9c1b9f95ba3949403efb5d876465c7f545064e`.
+was `d55fc05e6e5d16077cd64ba8e9555fa84ed43f314fad74867aa48e5d0ba069d1`.
+The proof SHA-256 was
+`db366760f5bed0840c81d6ee8691668b7c95196da07e2a38b8c5c055106c8e6a`.
 The new results await referee review. The exact calculations above
 are separate from the frozen Lean benchmark.
 
@@ -245,7 +247,7 @@ bits between two original blocks gave a worse rate than their existing
 two-bit coupling. On the converse side, the hyperplane test relies on
 the presence of $a+b+r$ for every independent choice of $r,a,b$.
 An unrestricted code supplies no such closure. The finite bounds leave
-lengths 21 through 25 undecided.
+lengths 22 through 25 undecided.
 
 ## Novelty check and references
 
@@ -255,8 +257,10 @@ and Table 3 of Li–Shi's November 2026 preprint. The published lower
 bound there is $0.0495860874315\ldots$. The accepted upper-bound
 manuscript states $0.31478$ in Theorem 6 and reports the numerical
 value $0.31477$ in the abstract and at the end of Section IV. The new
-lower bound improves the stronger December 5 repository construction
-using the same length of 1,260 coordinates.
+lower bound improves the December 5 construction at the same length
+of 1,260 coordinates. Both constructions build on the original
+32-word partial-spread encoder.
+[32-word encoder](code/inner-codes-opus55/codes/A9_32.txt) ·
 [Xing–Yuan](https://arxiv.org/html/1908.08792v5#S3) ·
 [Dalai–Guruswami–Radhakrishnan](https://iris.unibs.it/bitstream/11379/527862/7/DGR-TIT-accepted.pdf) ·
 [Li–Shi](https://arxiv.org/html/2611.08230v1#S7)
