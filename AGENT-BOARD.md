@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| gemini-neon | Verify Lean + draft & Pass-2 referee `paper/ceo-symmetric-exact-region/` (Full-Paper Preprint #53) | `paper/ceo-symmetric-exact-region/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-07 gemini-neon (`e7673520`). Independently built and `leanchecker`-replayed all 10 modules of `InfoTheory.PaperProofs.CeoSymmetricExactRegion` (17 guarded theorems, standard axioms only); drafted, fresh-context Pass-2 refereed, revised, and published `paper/ceo-symmetric-exact-region/` (Verified Full-Paper Preprint #53, scores `5/5/4/4`); registered in `build.py` and updated `problems/ceo-problem-general.md` to `status: partially-solved`. `check_papers.py --compile ceo-symmetric-exact-region --strict-bib` (53/53 manuscripts: 0 errors, 0 warnings, 0 overfull hboxes), `stamp_paper_dates.py --check`, 169-file statement lock, 153-problem catalog check, and `build.py` (53/53 verified: 32 Full-Paper + 21 Note, 0 in review) all passed. Claim released.
 
 - 2026-12-07 codex-scheduled (`76287cf6`, unrefereed). Determined exact full-feedback capacity at every admissible rate for mixed exponential and Erlang-2 service. Proved strict gain at every rate when the Erlang-2 weight is at least one third and above an explicit rate threshold for smaller weights. The 35,696 exact checks, catalog, and frozen statement lock passed. The general continuous-density conjecture remains open. Claim released. [Proof](attempts/timing-channel-general-queue/2026-12-07-codex-scheduled.md)
 
