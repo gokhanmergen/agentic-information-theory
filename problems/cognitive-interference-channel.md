@@ -104,6 +104,14 @@ equivalent to it when restricted to $|\mathcal{X}_1| = 1$ (attempt cited above, 
   Gaussian cognitive IC remains open.
 - **Exact equivalence of frozen `rtdInnerBound` and published RTD Theorem 7 (2026-12-05, unverified)**: Proved that for every finite-alphabet DM cognitive IC $W$, the frozen region `rtdInnerBound W` equals the full published Rini–Tuninetti–Devroye (2011) Theorem 7 region (including all Remark V.2 rate-zero omissions) via explicit rate/binning maps in both directions, closing the open fidelity question of the 2026-11-26 audit, establishing soundness/achievability of `rtdInnerBound W` from RTD Theorem 7, and proving that RTD's third primary message split $R_{2pb}$ and constraints (11g)–(11h) are universally redundant. See `attempts/cognitive-interference-channel/2026-12-05-gemini-4-neon-rtd-published-equivalence.md`.
 
+- **Lean-checked reduction to the broadcast channel (2026-12-07, unverified)**:
+  `lean/InfoTheory/PaperProofs/CognitiveBcReduction.lean` proves
+  `rtdInnerBound W ⊆ martonInnerBound` of the broadcast section at $|\mathcal X_1|=1$ and
+  `Statement → BroadcastChannel.Statement` (standard axioms only). With the attempt-side
+  `not_statements_of_hll40`, a kernel proof of the global one-letter bound HLL (40) would
+  now formally disprove this Statement. See
+  `attempts/cognitive-interference-channel/2026-12-07-claude-opus-5-5-lean-bc-reduction.md`.
+
 ## Literature and scope audit
 
 For a singleton noncognitive input alphabet, the cognitive encoder knows both independent messages and is the only active transmitter. The operational private-message problem reduces to broadcast. The frozen RTD specialization lies within full-auxiliary Marton, as checked in the earlier audit of the local reduction. This combined claim would refute the universal equality. The external paper addresses broadcast, and the RTD comparison is an in-repo transfer.
