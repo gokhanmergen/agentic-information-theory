@@ -119,6 +119,8 @@ necessary. A single-letter characterization has been open since then.
 
 - **Strict gap beyond one-coordinate input constraints (2026-12-03, unrefereed):** In a noisy version of the CES example with a uniform-output fourth row, the best single-coordinate input law attains the cooperative cut. Every reliable distributed code incurs a strict joint entropy loss because near-cut slots reuse source coordinates. The attempt also gives a quantitative channel continuity bound away from vanishing solo capacities. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/correlated-sources-over-mac/2026-12-03-codex-attack-correlated-mac.md).
 
+- **Sharper inner bound on the same family (2026-12-08, unrefereed):** The repair phase can use skewed independent inputs $P(X_1=1)=1/3$, $P(X_2=1)=2/3$ instead of fair ones. This gives $\rho^*\ge I_e/(I_e+H-C_e)$ with $I_e=h_3(13/27-2e/9)-H+\tfrac89C_e$, which beats the fair-input bound for every noise level; the strict inequality is checked in Lean. It closes 35–46% of the gap to the cooperative cut. As $e\to0$, the liminf and limsup of $(1-\rho^*)/(e\log_2(1/e))$ lie in $[1/(H-B_*),\,0.7455]$. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/correlated-sources-over-mac/2026-12-08-claude-opus-5-5-skewed-repair.md).
+
 ## References
 
 - T. M. Cover, A. El Gamal, M. Salehi, "Multiple access channels with arbitrarily correlated

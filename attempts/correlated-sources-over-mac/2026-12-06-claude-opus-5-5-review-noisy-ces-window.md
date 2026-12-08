@@ -64,6 +64,14 @@ evaluated; it is certainly far below this.
   correlated inputs on the repair channel, but the encoders' bin indices are independent.
   I did not find a scheme beating $\tfrac34C_e$ for the repair rate.
 
+  **Correction (2026-12-08):** a scheme does beat it. Independent but skewed repair inputs
+  $P(X_1=1)=1/3$, $P(X_2=1)=2/3$ give repair rate
+  $I_e=h_3(13/27-2e/9)-H+\tfrac89C_e>\tfrac34C_e$ for every $0<e<2/3$ (Lean-checked). The
+  lower bound becomes $\rho^*\ge I_e/(I_e+H-C_e)$, closing 35–46% of the window, and the
+  $e\downarrow0$ loss-coefficient upper bound drops from $4/(3H)$ to $1/I_0\approx0.7455$.
+  See `2026-12-08-claude-opus-5-5-skewed-repair.md`. Claims 1–2 above remain correct for
+  fair inputs.
+
 ## Verification
 
 Review plus exact closed form. A review note was added to the audited file.
