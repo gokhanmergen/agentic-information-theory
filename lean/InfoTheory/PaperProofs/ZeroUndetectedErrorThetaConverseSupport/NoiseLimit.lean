@@ -76,7 +76,7 @@ theorem graphTheta_lt_card (G : SimpleGraph V) (d : ℕ)
       linarith
   exact he ▸ hl
 
-private theorem graphNoise_dual_lower (G : SimpleGraph V) (d : ℕ)
+theorem graphNoise_dual_lower (G : SimpleGraph V) (d : ℕ)
     (hreg : ∀ x, (Finset.univ.filter (G.Adj x)).card = d) (hd : 0 < d)
     {ε : ℝ} (hε : 0 < ε) (hε₁ : ε < 1) {u : V → ℝ} (hu : InThetaBody G u)
     (hu₀ : 0 < ∑ x, u x) {a : ℝ} (ha : 0 < a) (ha₁ : a < 1) :
