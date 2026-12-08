@@ -1,0 +1,4 @@
+t=0.2500: earlier-bounds max ~ 0.550517 at (R1,R2,R3)~(1.47e-02,0.5358,0.0110); Delta_3=0.00054; V-sandwich theorem gives exactly 0.55
+t=0.3000: earlier-bounds max ~ 0.551956 at (R1,R2,R3)~(4.04e-02,0.5130,0.0269); Delta_3=0.00197; V-sandwich theorem gives exactly 0.55
+t=0.3333: earlier-bounds max ~ 0.553303 at (R1,R2,R3)~(4.04e-02,0.5130,0.0269); Delta_3=0.00388; V-sandwich theorem gives exactly 0.55
+t=0.3375: earlier-bounds max ~ 0.553471 at (R1,R2,R3)~(4.04e-02,0.5130,0.0269); Delta_3=0.00419; V-sandwich theorem gives exactly 0.55

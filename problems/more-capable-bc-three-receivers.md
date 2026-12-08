@@ -91,6 +91,8 @@ matching converse is known, the capacity region remains open.
 
 - **Exact BMS order criteria (2026-12-06).** For binary-input symmetric receivers with reliability-square laws $\mu_j$, $Y_i\succeq_{\rm ln}Y_j$ iff $\int u/(1-ux)\,d(\mu_i-\mu_j)\ge0$ for all $x\in[0,1)$. More-capable is a similar moment-series sign condition. The codex BMS capacity class (Claims 2–3) is re-derived and its rational example re-verified. [Attempt](../attempts/more-capable-bc-three-receivers/2026-12-06-claude-opus-5-5-bms-moment-criteria.md).
 
+- **Virtual-receiver rate transfer and a new exact cone (2026-12-08).** For any $V\succeq_{\rm ln}Y_3$, every achievable triple has $tR_1+R_2+R_3\le C_2+\max_p[tJ_1-J_V]+\max_p[J_V-J_2]$, and $([tR_1+R_2-d_V]_+,R_3)\in\mathcal C(Y_2,Y_3)$. This generalizes the earlier $V\in\{Y_2,Y_3\}$ rate transfer. On $(X,\mathrm{BEC}(9/20),\mathrm{BSC}(11/100))$, $V=$ EBSC$(27/80,9/50)$ gives $C_\alpha=h_{23}(\alpha_2,\alpha_3)$ for all $\alpha_1\le\frac{27}{80}\alpha_2$, e.g. $C_{(t,1,1)}=11/20$ for $t\le27/80$. Earlier bounds left these directions open (their intersection allows $\approx0.5533$ at $(1/3,1,1)$). The finite certificate is Lean-checked. [Attempt](../attempts/more-capable-bc-three-receivers/2026-12-08-claude-opus-5-5-v-sandwich-cone.md).
+
 ## Notes on the formalization
 
 - **More-capable chain predicate.** `IsMoreCapableChain3 W` directly formalizes

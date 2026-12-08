@@ -1,0 +1,12 @@
+ur, up = 256/625 1521/2500
+Q(x) = 23/50000 + 9696277/125000000 x + 0 x^2
+Q(0) = 23/50000 0.00046  Q(1) = 9753777/125000000 0.078030216
+certified kappa_V = a = 27/80 0.3375
+LP kappa* (BMS V, discretised) ~ 0.34285208835007513
+t=0.30: d*(t) ~ 2.398e-10   (V=Y3 penalty Delta_3(t) = 0.00197)
+t=0.34: d*(t) ~ 2.718e-10   (V=Y3 penalty Delta_3(t) = 0.00438)
+t=0.36: d*(t) ~ 2.291e-10   (V=Y3 penalty Delta_3(t) = 0.00618)
+t=0.40: d*(t) ~ 1.343e-06   (V=Y3 penalty Delta_3(t) = 0.01134)
+t=0.45: d*(t) ~ 4.533e-04   (V=Y3 penalty Delta_3(t) = 0.02163)
+t=0.50: d*(t) ~ 4.674e-03   (V=Y3 penalty Delta_3(t) = 0.03784)
+t=0.55: d*(t) ~ 1.865e-02   (V=Y3 penalty Delta_3(t) = 0.06259)
