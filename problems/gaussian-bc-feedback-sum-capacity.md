@@ -96,6 +96,13 @@ entry formalizes that question.
   DM-BCs) address other settings and do not settle the perfect-feedback sum-capacity.
 - **Asymmetric $O(1/P)$ gap, 2-letter identity, and unbounded-peak low-SNR bound (2026-12-05, unrefereed).**
   For all unequal gains $h_1, h_2 \ne 0$ and all $P > 0$, the enhanced-receiver sum-rate outer bound factors exactly as $4^{U} = (1+\frac{h_1^2}{h_2^2}s)(1+\frac{h_2^2}{h_1^2}s)$ and satisfies the uniform gap $U - C_{\mathrm{LF}} < \frac{\log_2 e}{8P}(h_1^{-2}+h_2^{-2})$ (sharp at high SNR, pinning $C_{\mathrm{FB,sum}}$ to $O(1/P)$ and bounding the low-SNR gain by $1+\frac{\gamma^3}{1+\gamma+\gamma^2}$). On the symmetric channel, an exact 2-letter identity gives dual energy-split bounds, and a Novikov–Doob–BDG argument removes the almost-sure peak-energy restriction of the small-energy score-projection expansion. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/gaussian-bc-feedback-sum-capacity/2026-12-05-gemini-4-neon-asymmetric-gap-and-unbounded-low-snr.md).
+- **Formula side in closed form, and what `Statement` forces at low SNR (2026-12-08; Lean-verified, `PaperProofs/GaussianBcFbLinearClosedForm.lean`).**
+  - On the frozen objects, `linearFbSumRate h h P` $=\log_2 t$, where $(t+1)^2(t-1)=2h^2Pt$ and $t>1$.
+  - For all gains, `linearFbSumRate` $\le\max(h_1^2,h_2^2)P/(2\ln2)$; in the symmetric case the
+    inequality is strict.
+  - Hence `Statement` implies $C_{\mathrm{FB,sum}}(h,h,P)<h^2P/(2\ln2)$ for every $P>0$.
+  - So a single feedback scheme with more than $\tfrac12$ nat per unit energy would refute it.
+  - [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/gaussian-bc-feedback-sum-capacity/2026-12-08-claude-opus-5-5-lean-closed-form-low-snr.md).
 - We found no paper (searches up to Nov. 2026: the ASW / Wigger follow-ups, the LQG literature,
   "Gaussian broadcast channel feedback sum capacity") claiming a matching converse or a scheme
   beating $C_{\mathrm{LF}}$ in the symmetric case. **The expert should confirm this.**
