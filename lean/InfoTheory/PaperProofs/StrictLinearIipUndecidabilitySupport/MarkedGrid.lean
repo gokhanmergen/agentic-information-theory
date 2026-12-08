@@ -11,11 +11,11 @@ namespace InfoTheory.PaperProofs.StrictLinearIipUndecidability
 open Finset InfoTheory.Problems.LinearInformationInequalityDecidability
 open scoped BigOperators
 
-private def digitRows (d l : ℕ) : List (List ℕ) :=
+def digitRows (d l : ℕ) : List (List ℕ) :=
   Nat.rec [[]] (fun _ rows =>
     (List.range (d + 1)).flatMap (fun i => rows.map (List.cons i))) l
 
-private theorem digitRows_spec (d l : ℕ) (xs : List ℕ) :
+theorem digitRows_spec (d l : ℕ) (xs : List ℕ) :
     xs ∈ digitRows d l ↔ xs.length = l ∧ ∀ x ∈ xs, x ≤ d := by
   induction l generalizing xs with
   | zero => cases xs <;> simp [digitRows]
@@ -26,10 +26,10 @@ private theorem digitRows_spec (d l : ℕ) (xs : List ℕ) :
       change a :: xs ∈ (List.range (d + 1)).flatMap (fun i => (digitRows d l).map (List.cons i)) ↔ _
       simp [List.mem_flatMap, List.mem_map, ih xs, and_left_comm, and_assoc, forall_eq_or_imp]
 
-private theorem prim_pow2 : Primrec (fun n : ℕ => 2 ^ n) :=
+theorem prim_pow2 : Primrec (fun n : ℕ => 2 ^ n) :=
   (Primrec₂.unpaired'.1 Nat.Primrec.pow).comp (Primrec.const 2) Primrec.id
 
-private theorem prim_digitRows : Primrec₂ digitRows := by
+theorem prim_digitRows : Primrec₂ digitRows := by
   have hAppend : Primrec₂ (fun d : ℕ => fun p : ℕ × List (List ℕ) =>
       (List.range (d + 1)).flatMap (fun i => p.2.map (List.cons i))) := by
     let A := ℕ × ℕ × List (List ℕ)
@@ -41,22 +41,22 @@ private theorem prim_digitRows : Primrec₂ digitRows := by
     exact (Primrec.list_flatMap hr hm).to₂
   exact Primrec.nat_rec (Primrec.const [[]]) hAppend
 
-private theorem prim_gridDenominator : Primrec₂ gridDenominator := by
+theorem prim_gridDenominator : Primrec₂ gridDenominator := by
   have hs : Primrec (fun n : ℕ => entropySliceDimension n) :=
     Primrec.nat_sub.comp prim_pow2 (Primrec.const 1)
   exact (Primrec.nat_mul.comp₂ (Primrec.succ.comp₂ Primrec₂.right)
     (Primrec.nat_mul.comp₂ (hs.comp₂ Primrec₂.left) (hs.comp₂ Primrec₂.left))).of_eq
     fun n k => by simp [gridDenominator, pow_two]
 
-private def magnitude (c : IneqCode) : ℕ :=
+def coefficientMagnitude (c : IneqCode) : ℕ :=
   ((termsOf c).map (fun term => term.2.1 + term.2.2)).sum
 
-private theorem prim_magnitude : Primrec magnitude :=
+theorem prim_coefficientMagnitude : Primrec coefficientMagnitude :=
   Primrec.list_sum (Primrec.list_map prim_termsOf
     (Primrec.nat_add.comp (Primrec.fst.comp (Primrec.snd.comp Primrec.snd))
       (Primrec.snd.comp (Primrec.snd.comp Primrec.snd))).to₂)
 
-private theorem coeffL1_le_magnitude (c : IneqCode) : coeffL1 c.vector ≤ (magnitude c : ℝ) := by
+theorem coeffL1_le_coefficientMagnitude (c : IneqCode) : coeffL1 c.vector ≤ (coefficientMagnitude c : ℝ) := by
   have hRange : (List.finRange (2 ^ c.arity)).map Fin.val = List.range (2 ^ c.arity) := by
     apply List.ext_getElem
     · simp
@@ -64,7 +64,7 @@ private theorem coeffL1_le_magnitude (c : IneqCode) : coeffL1 c.vector ≤ (magn
   let e := Equiv.ofBijective _
     (InfoTheory.Known.Certificates.LinearInformationInequalityDecidability.maskSubset_bijective c.arity)
   rw [coeffL1, ← e.sum_comp (fun S => |c.vector S|)]
-  unfold magnitude termsOf
+  unfold coefficientMagnitude termsOf
   rw [← hRange, List.map_map, List.map_map, ← List.ofFn_eq_map, List.sum_ofFn, Nat.cast_sum]
   apply Finset.sum_le_sum
   intro i _
@@ -75,12 +75,12 @@ private theorem coeffL1_le_magnitude (c : IneqCode) : coeffL1 c.vector ≤ (magn
   have hn : 0 ≤ ((c.atMask i.1).2 : ℝ) := Nat.cast_nonneg _
   constructor <;> linarith
 
-private abbrev gridRow (c : IneqCode) (k : ℕ) (xs : List ℕ) : RationalEntropyCode :=
+abbrev gridRow (c : IneqCode) (k : ℕ) (xs : List ℕ) : RationalEntropyCode :=
   let d := gridDenominator c.arity k
   (IneqCode.table c.1 (fun m => if m = 0 then (0, 0) else
     if m = 2 ^ c.arity - 1 then (d, 0) else (xs.getD m 0, 0)), d - 1)
 
-private theorem prim_gridRow :
+theorem prim_gridRow :
     Primrec (fun p : (IneqCode × ℕ) × List ℕ => gridRow p.1.1 p.1.2 p.2) := by
   let A := (IneqCode × ℕ) × List ℕ
   have ha : Primrec (fun x : A => x.1.1.arity) :=
@@ -101,7 +101,7 @@ private theorem prim_gridRow :
 private def marked (c : IneqCode) (k : ℕ) (xs : List ℕ) : Bool :=
   let v := gridRow c k xs
   let dot := dotSigned c v.1
-  decide ((k + 1) * dot.1 ≤ (k + 1) * dot.2 + 2 * magnitude c * (v.2 + 1))
+  decide ((k + 1) * dot.1 ≤ (k + 1) * dot.2 + 2 * coefficientMagnitude c * (v.2 + 1))
 
 private theorem prim_marked :
     Primrec₂ (fun (p : IneqCode × ℕ) (xs : List ℕ) => marked p.1 p.2 xs) := by
@@ -110,8 +110,8 @@ private theorem prim_marked :
   have ht : Primrec (fun x : A => x.1.2 + 1) := Primrec.succ.comp (Primrec.snd.comp Primrec.fst)
   have hd : Primrec (fun x : A => dotSigned x.1.1 (gridRow x.1.1 x.1.2 x.2).1) :=
     prim_dotSigned.comp hc (Primrec.fst.comp prim_gridRow)
-  have hmag : Primrec (fun x : A => 2 * magnitude x.1.1 * ((gridRow x.1.1 x.1.2 x.2).2 + 1)) :=
-    Primrec.nat_mul.comp (Primrec.nat_mul.comp (Primrec.const 2) (prim_magnitude.comp hc))
+  have hmag : Primrec (fun x : A => 2 * coefficientMagnitude x.1.1 * ((gridRow x.1.1 x.1.2 x.2).2 + 1)) :=
+    Primrec.nat_mul.comp (Primrec.nat_mul.comp (Primrec.const 2) (prim_coefficientMagnitude.comp hc))
       (Primrec.succ.comp (Primrec.snd.comp prim_gridRow))
   exact (Primrec.nat_le.decide.comp (Primrec.nat_mul.comp ht (Primrec.fst.comp hd))
     (Primrec.nat_add.comp (Primrec.nat_mul.comp ht (Primrec.snd.comp hd)) hmag)).to₂
@@ -132,17 +132,17 @@ private theorem prim_markedGrid : Primrec₂ markedGrid := by
         (Primrec.const none)).of_eq fun _ => by rw [Bool.cond_eq_ite]).to₂
   exact Primrec.listFilterMap hr hf
 
-private theorem denom_pos (c : IneqCode) (k : ℕ) : 0 < gridDenominator c.arity k := by
+theorem denom_pos (c : IneqCode) (k : ℕ) : 0 < gridDenominator c.arity k := by
   unfold gridDenominator entropySliceDimension
   have : 0 < c.arity := Nat.succ_pos _
   have hd : 0 < 2 ^ c.arity - 1 := Nat.sub_pos_of_lt (Nat.one_lt_two_pow this.ne')
   positivity
 
-private noncomputable def rowPoint (c : IneqCode) (k : ℕ) (xs : List ℕ) : Vector c.arity :=
+noncomputable def rowPoint (c : IneqCode) (k : ℕ) (xs : List ℕ) : Vector c.arity :=
   let v := gridRow c k xs
   (((v.2 + 1 : ℕ) : ℝ)⁻¹ • v.1.vector)
 
-private theorem rowPoint_atMask (c : IneqCode) (k : ℕ) (xs : List ℕ)
+theorem rowPoint_atMask (c : IneqCode) (k : ℕ) (xs : List ℕ)
     (i : Fin (2 ^ c.arity)) :
     rowPoint c k xs (maskSubset c.arity i.1) =
       (if i.1 = 0 then 0 else if i.1 = 2 ^ c.arity - 1 then 1 else
@@ -158,7 +158,7 @@ private theorem rowPoint_atMask (c : IneqCode) (k : ℕ) (xs : List ℕ)
   simp only [IneqCode.coefficients, gridRow, IneqCode.atMask_table _ i.2]
   split_ifs <;> simp [SignedCode.value, hD.ne', div_eq_inv_mul]
 
-private theorem rowPoint_endpoints (c : IneqCode) (k : ℕ) (xs : List ℕ) :
+theorem rowPoint_endpoints (c : IneqCode) (k : ℕ) (xs : List ℕ) :
     rowPoint c k xs ∅ = 0 ∧ rowPoint c k xs univ = 1 := by
   have hfull : 1 < 2 ^ c.arity := Nat.one_lt_two_pow (Nat.succ_ne_zero _)
   have h0 : maskSubset c.arity 0 = ∅ := by ext; simp [maskSubset]
@@ -169,7 +169,7 @@ private theorem rowPoint_endpoints (c : IneqCode) (k : ℕ) (xs : List ℕ) :
 
 private theorem marked_spec (c : IneqCode) (k : ℕ) (xs : List ℕ) :
     marked c k xs = true ↔
-      pairing c.vector (rowPoint c k xs) ≤ (2 * (magnitude c : ℝ)) / (k + 1 : ℕ) := by
+      pairing c.vector (rowPoint c k xs) ≤ (2 * (coefficientMagnitude c : ℝ)) / (k + 1 : ℕ) := by
   let v := gridRow c k xs
   have hD : 0 < ((v.2 + 1 : ℕ) : ℝ) := by positivity
   have hk : 0 < ((k + 1 : ℕ) : ℝ) := by positivity
@@ -179,14 +179,14 @@ private theorem marked_spec (c : IneqCode) (k : ℕ) (xs : List ℕ) :
     simpa only [finCongr_refl, Equiv.refl_toEmbedding, Finset.map_refl] using he
   let p := (dotSigned c v.1).1
   let q := (dotSigned c v.1).2
-  change decide ((k + 1) * p ≤ (k + 1) * q + 2 * magnitude c * (v.2 + 1)) = true ↔ _
+  change decide ((k + 1) * p ≤ (k + 1) * q + 2 * coefficientMagnitude c * (v.2 + 1)) = true ↔ _
   rw [decide_eq_true_eq]
   have hc :
-      (k + 1) * p ≤ (k + 1) * q + 2 * magnitude c * (v.2 + 1) ↔
+      (k + 1) * p ≤ (k + 1) * q + 2 * coefficientMagnitude c * (v.2 + 1) ↔
       ((k + 1 : ℕ) : ℝ) * p ≤ ((k + 1 : ℕ) : ℝ) * q +
-        2 * (magnitude c : ℝ) * ((v.2 + 1 : ℕ) : ℝ) := by
+        2 * (coefficientMagnitude c : ℝ) * ((v.2 + 1 : ℕ) : ℝ) := by
     exact_mod_cast (Iff.rfl :
-      (k + 1) * p ≤ (k + 1) * q + 2 * magnitude c * (v.2 + 1) ↔ _)
+      (k + 1) * p ≤ (k + 1) * q + 2 * coefficientMagnitude c * (v.2 + 1) ↔ _)
   rw [hc]
   change _ ↔ pairing c.vector ((((v.2 + 1 : ℕ) : ℝ)⁻¹) • v.1.vector) ≤ _
   rw [pairing_smul_right, ← he', ← div_eq_inv_mul, le_div_iff₀ hk,
@@ -227,14 +227,14 @@ theorem re_strict_of_core_amem (hm : CoREPred AMEM) : REPred SIIP := by
       · simp [h1, maskSubset_top, hg₁, (show (gridDenominator c.arity k : ℝ) ≠ 0 by
           exact_mod_cast (denom_pos c k).ne')]
       · simp [xs, List.getD_eq_getElem?_getD, i.2]
-    have hr : pairing c.vector (rowPoint c k xs) ≤ 2 * (magnitude c : ℝ) / (k + 1 : ℕ) := by
+    have hr : pairing c.vector (rowPoint c k xs) ≤ 2 * (coefficientMagnitude c : ℝ) / (k + 1 : ℕ) := by
       have hbound := abs_pairing_le c.vector (rowPoint c k xs - h)
       rw [pairing_sub_right] at hbound
       calc
         pairing c.vector (rowPoint c k xs) ≤ (coeffL1 c.vector) * ‖rowPoint c k xs - h‖ :=
           by linarith [(le_abs_self _).trans hbound]
-        _ ≤ (magnitude c : ℝ) * (2 / (k + 1 : ℕ)) :=
-          mul_le_mul (coeffL1_le_magnitude c) (by rw [he]; exact herr)
+        _ ≤ (coefficientMagnitude c : ℝ) * (2 / (k + 1 : ℕ)) :=
+          mul_le_mul (coeffL1_le_coefficientMagnitude c) (by rw [he]; exact herr)
             (norm_nonneg _) (Nat.cast_nonneg _)
         _ = _ := by ring
     have hv : gridRow c k xs ∈ markedGrid c k :=
@@ -243,8 +243,8 @@ theorem re_strict_of_core_amem (hm : CoREPred AMEM) : REPred SIIP := by
     exact hk _ hv hRow.1
   · intro hc
     have hpos : 0 < support c.vector := hc
-    obtain ⟨k, hk⟩ := exists_nat_gt (2 * (magnitude c : ℝ) / support c.vector)
-    have hmargin : 2 * (magnitude c : ℝ) / (k + 1 : ℕ) < support c.vector := by
+    obtain ⟨k, hk⟩ := exists_nat_gt (2 * (coefficientMagnitude c : ℝ) / support c.vector)
+    have hmargin : 2 * (coefficientMagnitude c : ℝ) / (k + 1 : ℕ) < support c.vector := by
       have he := (div_lt_iff₀ hpos).mp hk
       rw [div_lt_iff₀ (by positivity : (0 : ℝ) < (k + 1 : ℕ))]
       push_cast
