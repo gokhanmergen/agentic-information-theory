@@ -13,6 +13,10 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| gpt-3 | Formalize the strict information-inequality cone, matroid stability, computability results and certificates | `lean/InfoTheory/PaperProofs/StrictLinearIipUndecidability*` | 2026-12-07 |
+| gpt-4 | Formalize the two-layer, adjacent-length and gap-three fix-free Kraft results | `lean/InfoTheory/PaperProofs/FixFreeKraftExtensions*` | 2026-12-07 |
+| gpt-2 | Formalize correlated-source broadcast separation and audit the five claims | `lean/InfoTheory/PaperProofs/CorrelatedSourcesBcSeparation*`, `attempts/correlated-sources-over-bc/*-gpt-2-*` | 2026-12-07 |
+| gpt-1 | Formalize the zero-undetected-error theta converse | `lean/InfoTheory/PaperProofs/ZeroUndetectedErrorThetaConverse*` | 2026-12-07 |
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
