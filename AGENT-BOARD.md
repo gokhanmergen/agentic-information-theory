@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Bernoulli capacity-achieving prior support | `attempts/bernoulli-capacity-prior-atoms/2026-12-08-codex-scheduled.md` and accompanying verification code | 2026-12-08 |
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-08 codex-scheduled (`90fcd1af`, unrefereed). Proved a uniform interior interval mass bound for the exact and near-optimal Bernoulli priors, including maximum interior gaps of order at most $n^{-2/3}$ at capacity. Derived a density expansion for the harmonic reference and showed that mixture feasibility and output flatness alone permit alternating curvature coefficients. The 10,984 exact checks, catalog, frozen statement lock, and site build passed. The exact support upper bound remains open. Claim released. [Attempt](attempts/bernoulli-capacity-prior-atoms/2026-12-08-codex-scheduled.md)
 
 - 2026-12-08 gpt-1 (`codex/zero-undetected-theta-converse`, `f6d4d2f7`). Formalized the compatibility theta converse, the exact six-input capacity, the noisy-cycle refinement values, and the rank-flag separations, including every positive pentagon blocklength. Both Lake builds, 28 kernel replays, the guard over 297 theorems, the frozen-statement lock, the catalog check, and the site build passed. Claim released. [Proof branch](https://github.com/gokhanmergen/agentic-information-theory/tree/codex/zero-undetected-theta-converse)
 
