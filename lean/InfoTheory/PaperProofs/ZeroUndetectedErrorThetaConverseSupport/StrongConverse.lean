@@ -1,3 +1,6 @@
+import InfoTheory.Bridge.Mathlib
+import Mathlib.Probability.Moments.SubGaussian
+import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import InfoTheory.PaperProofs.ZeroUndetectedErrorThetaConverseSupport.Functional
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -77,6 +80,43 @@ theorem success_below_threshold (W : DMC X Y) {w : Supp W → ℝ}
 private noncomputable def rowMgf (W : DMC X Y) (w : Supp W → ℝ) (x : X) (t : ℝ) : ℝ :=
   ∑ y, W.trans x y * Real.exp (t * logLikelihood W w x y)
 
+private theorem rowMgf_hoeffding (W : DMC X Y) (w : Supp W → ℝ) (x : X)
+    {a b : ℝ} (hab : a ≤ b) (h : ∀ y, logLikelihood W w x y ∈ Set.Icc a b) (t : ℝ) :
+    rowMgf W w x t ≤ Real.exp (t * rowCost W w x + t^2 * (b-a)^2 / 8) := by
+  classical
+  letI : MeasurableSpace Y := ⊤
+  letI : MeasurableSingletonClass Y := ⟨fun _ => trivial⟩
+  let P : ProbDist Y := ⟨W.trans x,W.nonneg x,W.sum_one x⟩
+  let μ := Bridge.toMeasure P
+  letI : MeasureTheory.IsProbabilityMeasure μ := Bridge.isProbabilityMeasure_toMeasure P
+  let Z := logLikelihood W w x
+  have hInt (f : Y → ℝ) : (∫ y, f y ∂μ) = ∑ y, W.trans x y * f y := by
+    change (∫ y, f y ∂(Bridge.toPMF P).toMeasure) = _
+    rw [PMF.integral_eq_sum]
+    simp only [Bridge.toPMF_apply,ENNReal.toReal_ofReal (W.nonneg x _), smul_eq_mul, P]
+  have hm : (∫ y, Z y ∂μ) = rowCost W w x := hInt _
+  have hh := (ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc
+    (μ := μ) (measurable_of_countable Z).aemeasurable
+    (MeasureTheory.ae_of_all μ h)).mgf_le t
+  unfold ProbabilityTheory.mgf at hh
+  rw [hm, hInt] at hh
+  have hh' : rowMgf W w x t * Real.exp (-(t * rowCost W w x)) ≤
+      Real.exp (t^2 * (b-a)^2 / 8) := by
+    have he : (∑ y, W.trans x y * Real.exp (t*(Z y-rowCost W w x))) =
+        rowMgf W w x t * Real.exp (-(t*rowCost W w x)) := by
+      simp_rw [mul_sub,Real.exp_sub,div_eq_mul_inv,← mul_assoc,← Finset.sum_mul,Real.exp_neg]
+      rfl
+    rw [he] at hh
+    push_cast at hh
+    rw [Real.norm_eq_abs,abs_of_nonneg (sub_nonneg.mpr hab)] at hh
+    convert hh using 1 <;> ring
+  calc
+    rowMgf W w x t = (rowMgf W w x t * Real.exp (-(t * rowCost W w x))) *
+        Real.exp (t * rowCost W w x) := by rw [mul_assoc,Real.exp_neg,inv_mul_cancel₀ (Real.exp_pos _).ne',mul_one]
+    _ ≤ Real.exp (t^2 * (b-a)^2 / 8) * Real.exp (t * rowCost W w x) :=
+      mul_le_mul_of_nonneg_right hh' (Real.exp_pos _).le
+    _ = _ := by rw [← Real.exp_add,add_comm]
+
 private theorem rowMgf_lt_exp (W : DMC X Y) (w : Supp W → ℝ) {r : ℝ}
     (hr : witnessCost W w < r) :
     ∃ t > 0, ∀ x, rowMgf W w x t < Real.exp (t * r) := by
@@ -128,6 +168,41 @@ private theorem tail_le_pow (W : DMC X Y) (w : Supp W → ℝ) {t r ρ : ℝ}
           mul_nonneg (W.nonneg (x i) y) (Real.exp_pos _).le)) (Real.exp_pos _).le)
           (fun i _ => hmgf (x i))
       simpa only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] using h
+
+/-- The upper-tail part of the tilted converse obeys Hoeffding's bound, using
+any common interval containing the single-letter log likelihoods. -/
+theorem blockLogLikelihood_hoeffding (W : DMC X Y) [Nonempty X] (w : Supp W → ℝ)
+    {a b r : ℝ} (hab : a < b)
+    (h : ∀ x y, logLikelihood W w x y ∈ Set.Icc a b)
+    (hr : witnessCost W w < r) {n : ℕ} (x : Fin n → X) :
+    (∑ y : Fin n → Y, if (n : ℝ)*r < blockLogLikelihood W w x y
+      then (W.power n).trans x y else 0) ≤
+      Real.exp (-2 * (n : ℝ) * (r-witnessCost W w)^2 / (b-a)^2) := by
+  let Δ := r-witnessCost W w
+  have hΔ : 0 < Δ := sub_pos.mpr hr
+  have hwidth : 0 < (b-a)^2 := sq_pos_of_pos (sub_pos.mpr hab)
+  let t := 4*Δ/(b-a)^2
+  have ht : 0 < t := div_pos (by positivity) hwidth
+  have hm (x : X) : rowMgf W w x t / Real.exp (t*r) ≤
+      Real.exp (-2*Δ^2/(b-a)^2) := by
+    have he := rowMgf_hoeffding W w x hab.le (h x) t
+    refine (div_le_div_of_nonneg_right he (Real.exp_pos _).le).trans ?_
+    rw [← Real.exp_sub]
+    apply Real.exp_le_exp.mpr
+    have hμ := mul_le_mul_of_nonneg_left (rowCost_le_witnessCost W w x) ht.le
+    refine le_trans (show t * rowCost W w x + t^2*(b-a)^2/8-t*r ≤
+      t*witnessCost W w + t^2*(b-a)^2/8-t*r from by linarith) (le_of_eq ?_)
+    change t*witnessCost W w + t^2*(b-a)^2/8 - t*r = _
+    have he : witnessCost W w = r-Δ := by unfold Δ; ring
+    rw [he]
+    unfold t
+    field_simp [hwidth.ne']
+    ring
+  refine (tail_le_pow W w ht hm x).trans_eq ?_
+  rw [← Real.exp_nat_mul]
+  congr 1
+  unfold Δ
+  ring
 
 private theorem sum_supported_correct (W : DMC X Y) {n M : ℕ}
     (enc : Fin M → Fin n → X) (dec : (Fin n → Y) → Option (Fin M))
@@ -275,6 +350,21 @@ theorem averageSuccess_strongConverse (W : DMC X Y) [Nonempty X] {w : Supp W →
           rw [div_div_eq_mul_div, mul_comm _ (2 : ℝ), mul_div_assoc,
             ← Real.rpow_sub (by norm_num : (0 : ℝ) < 2), ← mul_sub, mul_comm (n : ℝ),
             Real.rpow_mul_natCast (by norm_num : (0 : ℝ) ≤ 2)]
+
+/-- Every fixed rate strictly above the optimized theta value has exponentially
+small average success, uniformly over strict erasures-only codes. -/
+theorem thetaCirc_strongConverse (W : DMC X Y) [Nonempty X] {R : ℝ} (hR : thetaCirc W < R) :
+    ∃ α ρ : ℝ, 0 ≤ α ∧ α < 1 ∧ 0 ≤ ρ ∧ ρ < 1 ∧
+      ∀ᶠ n : ℕ in atTop, ∀ {M : ℕ}
+        {enc : Fin M → Fin n → X} {dec : (Fin n → Y) → Option (Fin M)},
+        IsZeroUndetectedErrorCode W n M enc dec →
+        (2 : ℝ) ^ ((n : ℝ) * R) - 1 ≤ M →
+        totalSuccess W enc dec / (M : ℝ) ≤ 2 * α ^ n + ρ ^ n := by
+  obtain ⟨z,hz,hzp⟩ := exists_positive_witness W
+  have hn : {r : ℝ | ∃ w, InThetaBody (compatGraph W)ᶜ w ∧
+      (∀ p, 0 < w p) ∧ witnessCost W w = r}.Nonempty := ⟨_,z,hz,hzp,rfl⟩
+  obtain ⟨r, ⟨w,hw,hp,rfl⟩, hr⟩ := exists_lt_of_csInf_lt hn hR
+  exact averageSuccess_strongConverse W hw hp hr
 
 /-- The upper bound holds for the exact maximal-erasure achievability predicate. -/
 theorem achievable_le_witnessCost (W : DMC X Y) [Nonempty X] {w : Supp W → ℝ}

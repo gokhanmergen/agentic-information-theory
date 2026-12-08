@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.HaemersQuantumFunctionalBarrierSupport.CycleTheta
 import InfoTheory.Solutions.CommonInformationExactVsWyner
 import InfoTheory.PaperProofs.ZeroUndetectedErrorThetaConverseSupport.GraphEquality
 import InfoTheory.PaperProofs.ZeroUndetectedErrorThetaConverseSupport.Refinement
@@ -44,7 +45,7 @@ private theorem cycle_pair_sum (x : ZMod q) (hq : 5 ≤ q) (a : ℝ) :
   simp
   ring
 
-private theorem cycle_triple_sum (x : ZMod q) (hq : 5 ≤ q) (a b : ℝ) :
+theorem cycle_triple_sum (x : ZMod q) (hq : 5 ≤ q) (a b : ℝ) :
     (∑ y : ZMod q, if x = y then a else if (cycleGraph q).Adj x y then b else 0) =
       a + 2*b := by
   have he (y : ZMod q) :
@@ -204,7 +205,7 @@ theorem cycleGraphNoise_U_le {q : ℕ} [NeZero q] (hq : 5 ≤ q)
     change mutualInfo (Bridge.jointPrior P f) ≤ log2 (N/2)-ε
     simpa only [hrow, ← Finset.sum_mul, P.sum_one, one_mul] using h
 
-private theorem entropy_le_crossWeight {X : Type*} [Fintype X] [Nonempty X]
+theorem entropy_le_crossWeight {X : Type*} [Fintype X] [Nonempty X]
     (P : ProbDist X) (w : X → ℝ) (hn : ∀ x, 0 ≤ w x)
     (hm : ∑ x, w x ≤ 1) (hpos : ∀ x, 0 < P.pmf x → 0 < w x) :
     shannonEntropy P ≤ ∑ x, P.pmf x * (-log2 (w x)) := by
@@ -447,5 +448,60 @@ theorem cycleGraphNoise_U {q : ℕ} [NeZero q] (hq : 5 ≤ q)
     U (graphNoise (cycleGraph q) 2 (cycleGraph_regular hq) (by decide) ε hε (by linarith)) =
       log2 ((q : ℝ)/2) - ε :=
   le_antisymm (cycleGraphNoise_U_le hq hε hε₂) (cycleGraphNoise_le_U hq hε (by linarith))
+
+/-- The two-branch expression for odd cycles with the explicit cosine formula
+for the frozen Lovász theta number substituted. -/
+theorem oddCycleGraphNoise_thetaCirc (m : ℕ) (hm : 2 ≤ m) [NeZero (2*m+1)]
+    {ε : ℝ} (hε : 0 < ε) (hε₁ : ε < 1) :
+    let q := 2*m+1
+    let t := (q : ℝ)*Real.cos (Real.pi/(q : ℝ))/(1+Real.cos (Real.pi/(q : ℝ)))
+    thetaCirc (graphNoise (cycleGraph q) 2 (cycleGraph_regular (by omega)) (by decide) ε hε hε₁) =
+      if ε ≤ 1-t/(q : ℝ) then (1-ε)*log2 t + ε*log2 (((q : ℝ)-t)/2)
+      else log2 (q : ℝ) - binaryEntropy ε - ε*log2 2 := by
+  dsimp only
+  rw [cycleGraphNoise_thetaCirc (by omega : 5 ≤ 2*m+1) hε hε₁,
+    HaemersQuantumFunctionalBarrier.lovaszTheta_oddCycle m hm]
+
+/-- The odd-cycle theta value strictly improves on the output-set refinement
+converse throughout the interval where the refinement value is affine. -/
+theorem oddCycleGraphNoise_thetaCirc_lt_U (m : ℕ) (hm : 2 ≤ m) [NeZero (2*m+1)]
+    {ε : ℝ} (hε : 0 < ε) (hε₂ : ε ≤ 1/2) :
+    let W := graphNoise (cycleGraph (2*m+1)) 2 (cycleGraph_regular (by omega)) (by decide)
+      ε hε (by linarith)
+    thetaCirc W < U W := by
+  let q := 2*m+1
+  let N : ℝ := q
+  let T := lovaszTheta (cycleGraph q)
+  have hn : 5 ≤ q := by omega
+  have hN : 0 < N := Nat.cast_pos.mpr (by omega)
+  have hT : 0 < T := by
+    obtain ⟨t,ht,_,he,_⟩ := lovaszTheta_constant (cycleGraph q)
+    change 0 < lovaszTheta (cycleGraph q)
+    rw [he]
+    exact inv_pos.mpr ht
+  have hTN : T < N/2 := HaemersQuantumFunctionalBarrier.lovaszTheta_oddCycle_lt_half m hm
+  have hsmall : ε ≤ 1-T/N := by
+    have h := (div_lt_iff₀ hN).mpr (show T < (1/2)*N by linarith)
+    linarith
+  dsimp only
+  rw [cycleGraphNoise_U (q := q) hn hε hε₂,
+    cycleGraphNoise_thetaCirc (q := q) hn hε (by linarith), if_pos hsmall]
+  have hpos : 0 < (N-T)/2 := by linarith
+  have hl₀ : log2 T < log2 (N/2) :=
+    div_lt_div_of_pos_right (Real.log_lt_log hT hTN) (Real.log_pos (by norm_num))
+  have hl₁ : log2 T + log2 ((N-T)/2) < 2*log2 (N/2)-1 := by
+    have hprod : T*((N-T)/2) < (N/2)^2/2 := by nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr hTN.ne)]
+    have hl := Real.log_lt_log (mul_pos hT hpos) hprod
+    rw [Real.log_mul hT.ne' hpos.ne',
+      Real.log_div (pow_ne_zero _ (div_pos hN two_pos).ne') (by norm_num),Real.log_pow] at hl
+    unfold log2
+    have h₂ := Real.log_pos (by norm_num : (1:ℝ) < 2)
+    rw [show 2*(Real.log (N/2)/Real.log 2)-1 =
+      (2*Real.log (N/2)-Real.log 2)/Real.log 2 by field_simp [h₂.ne']]
+    rw [← add_div]
+    exact div_lt_div_of_pos_right (by simpa using hl) h₂
+  change (1-ε)*log2 T + ε*log2 ((N-T)/2) < log2 (N/2)-ε
+  nlinarith [mul_nonneg (show 0 ≤ 1-2*ε by linarith) (sub_nonneg.mpr hl₀.le),
+    mul_pos hε (sub_pos.mpr hl₁)]
 
 end InfoTheory.PaperProofs.ZeroUndetectedErrorThetaConverse
