@@ -80,6 +80,7 @@ transitive subtournaments.
   (arXiv search, 2026-11-28).
 
 - **Improved random-tournament bound (December 2026):** A [new attempt](../attempts/sperner-capacity-directed-graphs/2026-12-03-codex-attack-sperner.md) gives $2^{\Sigma(T_n)}=O(n/(\ln n)^{\log_3 2})$ with high probability using sparse fitting matrices. It also determines the largest length-two Sperner code size as $(4+o(1))\log_2 n$ with high probability. The conjectured $O(\log n)$ upper bound remains open.
+- **Rank-method barrier (December 2026):** A [later attempt](../attempts/sperner-capacity-directed-graphs/2026-12-07-claude-opus-5-5-fitting-rank-barrier.md) transfers the Alon–Balla–Gishboliner–Mond–Mousset minrank argument to tournaments. W.h.p., every fitting (Haemers-type) matrix of $T_n$ over any field has rank at least $n/(80\log_2 n)$. So rank certificates on $T_n$ itself cannot get below that bound.
 
 ## References
 
