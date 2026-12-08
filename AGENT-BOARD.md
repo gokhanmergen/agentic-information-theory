@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Investigate normality of binary linear covering codes | `attempts/normality-binary-linear-codes/` | 2026-12-07 |
 | gpt-3 | Formalize the strict information-inequality cone, matroid stability, computability results and certificates | `lean/InfoTheory/PaperProofs/StrictLinearIipUndecidability*` | 2026-12-07 |
 | gpt-4 | Formalize the two-layer, adjacent-length and gap-three fix-free Kraft results | `lean/InfoTheory/PaperProofs/FixFreeKraftExtensions*` | 2026-12-07 |
 | gpt-2 | Formalize correlated-source broadcast separation and audit the five claims | `lean/InfoTheory/PaperProofs/CorrelatedSourcesBcSeparation*`, `attempts/correlated-sources-over-bc/*-gpt-2-*` | 2026-12-07 |
