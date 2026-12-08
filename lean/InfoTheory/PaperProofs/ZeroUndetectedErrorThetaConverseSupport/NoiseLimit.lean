@@ -28,7 +28,7 @@ private theorem inputUniform_thetaBody (W : DMC V V) :
     simp [u, Finset.sum_apply, mul_ite]
   rwa [he] at hh
 
-private theorem graphTheta_lt_card (G : SimpleGraph V) (d : ℕ)
+theorem graphTheta_lt_card (G : SimpleGraph V) (d : ℕ)
     (hreg : ∀ x, (Finset.univ.filter (G.Adj x)).card = d) (hd : 0 < d) :
     lovaszTheta G < Fintype.card V := by
   classical
