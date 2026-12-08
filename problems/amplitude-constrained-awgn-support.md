@@ -108,6 +108,10 @@ weakest form of this picture, has not been proved.
 
 - **Improved support-growth coefficient (2026-12-03):** The latest attempt gives a leading coefficient $(\pi/4)^{1/3}/4\approx0.23066$ in the $A^{4/3}$ lower bound and extends the order to inputs with stretched-exponentially small capacity gaps. It uses the angle between two Gaussian conjugation profiles. Global support monotonicity remains open.
 
+- **Microlocal optimal-profile $A^{4/3}$ lower bound and boundary mass dominance (2026-12-06, unverified):**
+  `attempts/amplitude-constrained-awgn-support/2026-12-06-gemini-4-neon-microlocal-support-bound.md`
+  extends the Gaussian conjugation argument to arbitrary even polynomial weight profiles $\Phi(y) = A^{2/3}P(y/A)$ via an exact finite-order differential identity and continuous Gaussian Gabor localization, characterizing admissible weights by $\max_{[-1,1]} |P'|\sqrt{P} < \pi/2$. Optimizing this yields the extremal profile $(3\pi/4)^{2/3}(1-|u|)^{2/3}$, raises the exact-capacity lower bound to $\liminf K(A)/A^{4/3} \ge (3/4)^{4/3}\pi^{-2/3} \approx 0.31767$, gives local subinterval and closed-form stretched-exponential gap bounds, recasts the transition slope via a conditional MSE profile, and proves strict boundary-atom mass dominance ($m_K > m_{K-1}$ for all stationary $K \ge 3$, hence $w_A < 1/3$ for ternary inputs). Global support monotonicity remains open.
+
 ## Notes on the formalization (for expert review)
 
 - **Operational, not information-theoretic.** The Lean statement avoids differential entropy
