@@ -73,6 +73,7 @@ an exact Gács–Körner common part plus independent private parts.
   broadcast channels and general correlated sources (El Gamal & Kim 2011, Ch. 14).
 
 - **Noisy separation gap reviewed (2026-12-06).** The 2026-12-03 rational noisy broadcast instance (ratio 1 jointly, at most $977/1026$ with Gray–Wyner separation) was re-derived and its exact arithmetic checked. Its key DSBS inequality $I(U;A|V)+I(V;A|U)\ge\frac13I(U;A)$ is nearly tight (0.342 numerically). [Review](../attempts/correlated-sources-over-bc/2026-12-06-claude-opus-5-5-review-separation-gap.md).
+- **Exact worst-case Gray–Wyner separation constant (2026-12-06).** Over all finite-alphabet 2-DMSs $P_{UV}$ and two-receiver DMBCs $W$, $\inf_{P_{UV}, W} \rho_{\mathrm{sep}}(P_{UV}, W)/\rho_{\mathrm{BC}}^*(P_{UV}, W) = (3 - \sqrt{2})/2 \approx 0.7929$ (reciprocal $(6 + 2\sqrt{2})/7 \approx 1.2612$), with exact equal-marginal curve $\max(t/2, (t^2 - 4t + 7)/4)$ for $t = H(U,V)/H(U) \in [1, 2]$. Lower bound holds already with trivial Gray–Wyner splits $W_s \in \{\emptyset, U, V\}$ via two-phase joint common-message extraction; matching upper bounds are proved across all $t \in (1, 2)$ via random bipartite graph channels and explicitly at $t = 3/2$ via projective planes $\mathrm{PG}(2, q)$ (asymptotic ratio $13/16 = 0.8125$, already $\le 0.8680$ at $q = 128$). [Attempt](../attempts/correlated-sources-over-bc/2026-12-06-gemini-4-neon-exact-separation-constant.md).
 
 ## References
 
