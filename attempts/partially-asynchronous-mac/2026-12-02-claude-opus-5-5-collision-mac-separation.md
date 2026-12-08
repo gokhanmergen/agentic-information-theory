@@ -353,6 +353,8 @@ $a\equiv c\equiv\tfrac12$ gives $V=\tfrac14$ for every $\alpha$, and this exceed
 $\tfrac12-\alpha$ once $\alpha>1/4$. Hybrid profiles may beat both already somewhat
 below $1/4$.
 
+> **Update (2026-12-08):** Explicit profiles beat TDMA at $\alpha = 3/17, 1/10, 1/11, 17/200$, certified in exact arithmetic and in Lean (`InfoTheory.PaperProofs.PartialAsyncTdmaBeaten`). So if this conjecture holds, its threshold is below $0.085$. See `2026-12-08-claude-opus-5-5-tdma-not-optimal.md`.
+
 ## Verification
 
 All scripts are in `attempts/partially-asynchronous-mac/code/collision-mac-separation/`.
