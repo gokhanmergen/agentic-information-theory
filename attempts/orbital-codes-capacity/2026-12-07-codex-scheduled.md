@@ -9,11 +9,13 @@ status: unverified
 
 ## Summary
 
-The unrestricted orbital-code question remains open. For abelian coordinate actions, the gap to binary symmetric channel capacity as the crossover probability approaches one half is exactly of order $(1-2p)^5$. The leading coefficient is $1/(\sqrt{3}\ln 2)$.
+The unrestricted orbital-code question remains open. For abelian coordinate actions, the gap to binary symmetric channel capacity as the crossover probability approaches one half is exactly of order $(1-2p)^5$. The leading coefficient is $1/(\sqrt{3}\ln 2)$. At low and moderate noise, exact interval bounds show that the abelian capacity switches from three-position pulses to two-position blocks and then to seven-position Fano-plane blocks, which remain optimal through crossover $1/5$.
 
 ## Approach
 
 A uniform abelian coordinate orbit projects onto at most as many words as it has coordinates. Collisions between two independent projected inputs force energy in the first three Fourier levels of the noisy output. At the scale where this matters, a balanced seed is necessary and integrality of its autocorrelations imposes a sharp second-degree cost. Balanced cyclic Sidelnikov–Lempel–Cohn–Eastman sequences attain both costs. A subgroup calculation verifies that the cyclic outer code preserves their full uniform-input mutual information.
+
+For low and moderate noise, the cardinality bound leaves only finitely many block sizes. Exact interval comparisons establish the optimal block rates on a continuum of crossover probabilities, including the uniqueness of the two transitions.
 
 ## Claims
 
@@ -25,6 +27,21 @@ Write $t=1-2p$, $v=t^2$, and $C(p)=1-h_2(p)$. Let $C_{\rm ab}(p)$ be the supremu
    \]
    This sharpens both sides of Claim 3 in [the December 2 abelian attempt](2026-12-02-codex-scheduled.md), whose lower and upper orders were $t^6/\ln(1/t)$ and $t^{14/3}$, respectively.
 2. **[proved]** Suppose a sequence of abelian coordinate blocks of size $s$ has per-bit loss from Shannon capacity asymptotic to $t^5/(\sqrt{3}\ln 2)$. Then the seed is eventually balanced, $st\to\sqrt{12}$, and its mean squared off-peak autocorrelation, summed over nonidentity group elements and divided by $s$, tends to $4$.
+
+3. **[proved]** Let $r_s(p)$ denote the uniform-input mutual information per coordinate of the cyclic block in the table. For every $0<p\le1/5$, $C_{\rm ab}(p)=\max\{r_2(p),r_3(p),r_7(p)\}$. There are precisely two changes of the maximizing function in this range.
+
+   | Crossover interval | Optimal block | Seed support |
+   |---|---|---|
+   | $(0,p_1)$ | Three-position pulse | $\{0\}\subset\mathbb Z_3$ |
+   | $(p_1,p_2)$ | Two-position block | $\{0\}\subset\mathbb Z_2$ |
+   | $(p_2,1/5]$ | Seven-position Fano-plane block | $\{0,1,3\}\subset\mathbb Z_7$ |
+
+   The two adjacent rates agree at each transition. The two optimality transitions satisfy
+   \[
+     0.1346421941 < p_1 < 0.1346421942,qquad
+     0.1603993453 < p_2 < 0.1603993454 .
+   \]
+4. **[proved]** Fix $p$ in any of the three intervals in the table. In every abelian single-orbit code sequence approaching $C_{\rm ab}(p)$ with vanishing average error, all but $o(n)$ coordinates belong to optimal coordinate blocks. Up to coordinate relabeling and complement, these are the indicated blocks, with the additional possibility of a four-position block made of two independent two-position blocks in the middle interval.
 
 ## Details
 
@@ -138,15 +155,61 @@ For $2\le h<8$, conditioning on whether the input is in a chosen pair of shifts 
 
 For clarity, the coding argument for the subgroup test is as follows. Fix one block channel (so $s$ and $p$ are fixed), identify $A$ with $\mathbb Z_s$, and use a homomorphism $(\mathbb Z_s)^k\to(\mathbb Z_s)^N$ given by an independently uniform random matrix. Each nonzero difference generates an ideal $H$ from its components. Its images in the $N$ blocks are independent and uniform on $H$, and at most $h^k$ differences have this ideal. By translation symmetry consider transmission from zero. Denote the zero row by $W_0$, and let $P_H$ be the average of the rows from $H$. Under $W_0^{\otimes N}$ the normalized log likelihood against $P_H^{\otimes N}$ converges to $I_H$, because the uniform mixture is invariant under shifts from $H$ and each row has the same divergence from it. Given an output, the probability over the matrix that a specific difference ties or beats zero is at most $P_H^{\otimes N}(y)/W_0^{\otimes N}(y)$ by Markov's inequality. If $k(\log_2 s)/N$ tends to any $r<I_A$, (11) and the full-group condition leave a fixed positive gap in $I_H-(k/N)\log_2 h$ for every nontrivial $H$. The finite union over subgroups and the sum over their differences then give a vanishing ensemble probability of a tie or error. A sequence of injective matrices with vanishing error exists, since a kernel vector would always tie and the ensemble bound tends to zero. Its image acts by independent within-block cyclic shifts restricted to that image, so the binary code is a single abelian orbit at rate approaching $r/s$. Equations (8) and (10) now prove Claim 1.
 
+### The first two transitions
+
+For a regular abelian coordinate block of size $s$, let $U$ be the set of distinct translations of its seed and put $r_U(p)=I(X;Y)/s$, in bits, for $X$ uniform on $U$ and $Y$ its noisy image. Write $r_2,r_3,r_7$ for the cyclic shifts of the indicator of $\{0\}\subset\mathbb Z_2$, $\{0\}\subset\mathbb Z_3$, and $\{0,1,3\}\subset\mathbb Z_7$, respectively. The two-position code consists of $01$ and $10$, equivalent to repeating a bit after complementing one coordinate. The seven-position orbit consists of the Fano plane's lines. The six ordered nonzero differences of $\{0,1,3\}$ are distinct modulo $7$, so each pair of points belongs to one translated line.
+
+**Operational reduction.** In any abelian orbital code of length $n$, the uniform codeword projects to the uniform law on its distinct words in each coordinate orbit. This follows by drawing one uniform group element, since all fibers over each orbit word have the same size. The action there is regular after passing to the induced group, by the argument before (1). For the full uniform input, conditional output entropy equals $n h_2(p)$. Output entropy subadditivity then bounds $I(X;Y)$ by $\sum_B |B|r_{U_B}(p)$, where $B$ ranges over coordinate orbits. Fano's inequality gives
+\[
+  (1-P_e)R \le \sum_B \frac{|B|}{n}r_{U_B}(p) + \frac1n .
+\tag{13}
+\]
+For any of the three prime-length cyclic blocks, the corresponding uniform-input information rate is achievable. Fix its prime $q$ and take a random linear map from $\mathbb F_q^k$ to $\mathbb F_q^N$ with independent uniform entries. Its image acts by cyclic shifts on $N$ copies of the binary seed. By symmetry consider the zero message, whose output row is $W_0^{\otimes N}$. Each nonzero competitor maps to a uniform word in $\mathbb F_q^N$, so its probability over the map of tying or beating zero at a fixed output $y$ is at most $Q^{\otimes N}(y)/W_0^{\otimes N}(y)$ by Markov's inequality, where $Q$ is the uniform mixture of the block rows. The log likelihood ratio per block converges in probability to $D(W_0\Vert Q)=q r_q(p)$ in bits. The union bound over fewer than $q^k$ competitors gives vanishing error if $k\log_2 q/N$ stays strictly below $q r_q(p)$. A map with small tie-or-error probability has trivial kernel, so its binary orbit has $q^k$ words. This is also the prime-alphabet case of the December 2 coding theorem.
+
+**Finite cutoff.** For every block, $r_U(p)\le(\log_2 |U|)/s\le(\log_2 s)/s$. Also $r_U$ is nonincreasing in $p$ on $[0,1/2]$. For $0\le a<b\le1/2$ with $a<1/2$, composing $\mathrm{BSC}(a)$ with an independent crossover $\mathrm{BSC}((b-a)/(1-2a))$ gives $\mathrm{BSC}(b)$. The two endpoint checks are $r_3(1/48)>1/2$ and $r_7(1/5)>\log_2(18)/18$. The former settles $0<p\le1/48$ by the cardinality bound for every size other than three. The latter rules out all $s\ge18$ throughout $0<p\le1/5$, because $\ln s/s$ decreases for $s\ge3$.
+
+**Exact comparisons on intervals.** The [certificate](code/check_low_noise_transitions.py) enumerates every abelian group of orders 1 through 17 via the finite abelian group classification. It checks one seed per class under translations, the implemented group automorphisms, and complementation. A translation of the seed gives the same input orbit. Each automorphism relabels the coordinates and conjugates the translation action to itself. The automorphisms used multiply one cyclic factor by a unit or add a homomorphic multiple of one factor to another. Complementing the seed complements the output distribution. Each operation keeps the rate unchanged, and the checker confirms that the seed classes cover every binary word for each group.
+
+For $y\in\{0,1\}^s$ let $c_d(y)$ count its distances $d$ to words of $U$. Its output probability is
+\[
+ Q_p(y)=\frac1{|U|}\sum_{d=0}^s c_d(y)p^d(1-p)^{s-d},
+ \qquad
+ (\ln 2)r_U(p)=-\frac1s\sum_y Q_p(y)\ln Q_p(y)+p\ln p+(1-p)\ln(1-p).
+\tag{14}
+\]
+Translation of an output word preserves its distance histogram because it permutes $U$. Thus the certificate counts every output by its translation representative and that orbit's size. The multiset of histograms, together with $s$ and $|U|$, determines (14).
+
+The only signatures excluded from the strict dominance tests are those giving $r_2,r_3,r_7$, and the cyclic four-position adjacent-pair orbit. This last orbit is the Cartesian product of two two-position codes, using opposite positions as pairs, and its mutual information per coordinate is $r_2$. No other signature is omitted. The certificate checks that all seeds with the seven-position winning signature have weight three or four and that the seven distinct translates have pairwise distance four. After complementing if needed, these are seven triples which intersect pairwise in one point. They contain $7\binom32=21$ distinct pairs, so every pair of points occurs once.
+
+For each other signature, the certificate compares its rate with $r_3$ throughout $[1/48,0.135]$, with $r_2$ throughout $[0.135,0.160]$, and with $r_7$ throughout $[0.160,1/5]$. To certify an interval $[a,b]$, it compares a lower bound on the selected rate at $b$ with an upper bound on the other rate at $a$ or with the cardinality bound. A strict comparison proves the inequality throughout the interval by monotonicity. Bisection resolves cells where the endpoint comparison is too wide.
+
+The same procedure compares the three candidate functions away from their proposed crossings. The pulse beats the pair through $0.134$ and the pair beats the pulse from $0.136$ through $1/5$. The pulse beats the seven-position block through $0.136$, the pair beats the seven-position block on $[0.136,0.159]$, and the seven-position block beats the pair on $[0.162,1/5]$. Inside $[0.134,0.136]$ the derivative of $r_2-r_3$ is strictly positive, and inside $[0.159,0.162]$ the derivative of $r_7-r_2$ is strictly positive. For these comparisons the derivative of the common conditional entropy cancels. The derivative of the output entropy in nats per coordinate is $-s^{-1}\sum_y Q_p'(y)\ln Q_p(y)$, since $\sum_y Q_p'(y)=0$. The checker encloses each monomial and its derivative by rational interval arithmetic in 64 cells per crossing interval and verifies the signs by comparing the derivative enclosures. It also checks opposite signs at the claimed root-bracket endpoints. Continuity, strict increase through each bracket, and the remaining dominance comparisons yield precisely the two changes of optimum in Claim 3.
+
+Every log enclosure uses powers of two to reduce its positive rational argument to $[1,2]$. It applies the first 18 terms of $2\operatorname{atanh}(z)$ with $z=(x-1)/(x+1)\in[0,1/3]$. Multiplication, division and summation are rounded outward in integer units of $2^{-56}$. The omitted positive tail is at most $2(1/3)^{37}/(37(1-1/9))<2^{-56}$. The output entropy, conditional entropy and cardinality bounds thus have certified directions. The dominance claims use finitely many interval comparisons covering the stated ranges.
+
+**Structure near capacity.** For each fixed $p\in(0,1/5]$, outside the two crossings, every signature except the stated winners has a strictly smaller per-bit rate. There are finitely many signatures through size 17, and all larger sizes have rates at most $\log_2(18)/18<r_7(1/5)$. Thus some $\eta(p)>0$ separates every nonwinning block rate from $C_{\rm ab}(p)$. If $f_n$ is the fraction of coordinates in nonwinning blocks, (13) yields
+\[
+  f_n\le \frac{C_{\rm ab}(p)-(1-P_e)R+1/n}{\eta(p)}.
+\tag{15}
+\]
+This forces $f_n\to0$ in the setting of Claim 4.
+
 ## Verification
 
-The claims are analytic and unrefereed. The frozen Lean statement quantifies over all coordinate-permutation groups. This attempt proves a sharp asymptotic for a subclass, with no Lean resolution claimed. The [exact Python check](code/check_high_noise_orbits.py) verifies the overlap moments, the low-degree bound on small cyclic blocks, and the Sidelnikov signs and quadratic and cubic coefficients on prime-field blocks. It checks all 510 cyclic seeds of sizes 1 through 8 and the prime-field blocks at primes 7, 11, 19, 31, 43, 67, 127, and 251. At primes 7 and 11 it also compares the squared norm computed from overlaps against direct summation over output words at retentions 1/5 and 1/9. Run it with `python3 attempts/orbital-codes-capacity/code/check_high_noise_orbits.py`. The finite checks are independent of the limiting argument.
+The high-noise claims are analytic. The two transition claims combine analytic inequalities with a finite, exact interval certificate. Both results are unrefereed. The frozen Lean statement quantifies over all coordinate-permutation groups. This attempt proves a sharp asymptotic for a subclass, with no Lean resolution claimed. The [exact Python check](code/check_high_noise_orbits.py) verifies the overlap moments, the low-degree bound on small cyclic blocks, and the Sidelnikov signs and quadratic and cubic coefficients on prime-field blocks. It checks all 510 cyclic seeds of sizes 1 through 8 and the prime-field blocks at primes 7, 11, 19, 31, 43, 67, 127, and 251. At primes 7 and 11 it also compares the squared norm computed from overlaps against direct summation over output words at retentions 1/5 and 1/9. Run it with `python3 attempts/orbital-codes-capacity/code/check_high_noise_orbits.py`. The finite checks are independent of the limiting argument.
 
 The group-code literature gives subgroup-rate criteria for symmetric channels, including Como–Fagnani's 2009 paper and the later Pang–Pradhan–Mahdavifar preprint. The code construction uses that established method. Lempel–Cohn–Eastman's published abstract and Schmidt's detailed statement give the sequence and its autocorrelations. I searched for “orbital codes capacity high noise abelian,” “balanced binary sequences abelian group code noisy channel cyclic shift,” and “Lempel Cohn Eastman entropy BSC capacity.” I found no evaluation of the high-noise gap or its constant in these sources. The advance over the earlier abelian attempt is the exact $t^5$ asymptotic, including a converse over all abelian actions and a subgroup check for the composite cyclic alphabets used in the construction.
+
+For Claims 3 and 4 run `python3 attempts/orbital-codes-capacity/code/check_low_noise_transitions.py`. It processes 1,764 representative seeds across all abelian groups through order 17 and obtains 1,354 different distance-histogram signatures. It verifies 4,577 dominance cells, 128 derivative cells, and four root-bracket endpoint signs. The script uses only the Python standard library and no floating-point arithmetic. The [December 6 independent LP replay](2026-12-06-claude-opus-5-5-abelian-lp-independent.md) observed three-position pulse optimality at every tested point through $p=0.12$. Claim 3 proves that part of its conjecture on a continuous interval, locates its endpoint, and proves the next two optimal regimes without assuming that an LP optimizer always uses one block type.
+
+For the low-noise extension I checked Ahlswede's problem as reproduced in the catalog, Ahlswede–Dueck's published abstract and bibliographic record, the Como–Fagnani journal record, and Sahebi–Pradhan's author manuscript. I searched for “Ahlswede orbital code abelian low noise phase transition pulse position BSC 1 orbital capacity” and “Paley (7,3,1) difference set Fano plane cyclic Singer design.” The fixed-alphabet group coding ingredients and Fano block are classical. The cited group coding results do not compare all regular binary coordinate block channels as the crossover varies. I found no continuous interval result or crossover values in the sources checked.
 
 ## Dead ends
 
 I first tried to extend the existing block-hierarchy converse to all permutation groups. For primitive layers containing large alternating groups, conditioning on the assignment of lower-level labels can cost order $\log_2 d$ bits per child at degree $d$. The information saving from a bounded-size child label cannot offset that cost. When such a layer is inside a hierarchy, the upper actions can couple moves across enclosing blocks. The local three-cycle proof in the December 3 attempt needs a giant quotient above one bounded-width block system and does not isolate those internal moves. In addition, the collision bound (4) depends on the small projected orbit and fails for general permutation groups. The unrestricted question stays open.
+
+
+For the low-noise extension I also tested using the full simple automorphism group of the Fano plane as an inner alphabet in an unrestricted orbital construction. Consider a fixed finite nonabelian simple group $S$ acting on $s$ positions, a fixed seed with a nontrivial $S$-orbit, and a subgroup of $S^N$ projecting onto $S$ in every block. The subdirect-product lemma in [the December 1 attempt](2026-12-01-claude-opus-5-5-giant-groups.md) decomposes this subgroup into independent diagonal factors on disjoint clusters of blocks. Each cluster contributes at most $\log_2|S|$ bits. At rate at least $R>0$ there must be at least $sNR/\log_2|S|$ clusters, and at least half that many have size at most $2\log_2|S|/(sR)$, by disjointness. In each such cluster, two different codewords both assign probability at least $p^{s d}$ to the all-zero output, where $d$ is the cluster size. At least one of the two then incurs an error on that output, so the uniform-input cluster error is at least $p^{s d}/|S|$. The orbit is a Cartesian product over clusters and the optimal successes multiply. This gives exponential decay of success at every positive rate for this construction. Allowing proper projections or permutations of the inner blocks leaves this argument's scope.
 
 ## References
 
