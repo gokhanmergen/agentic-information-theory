@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | General three-input noisy circuit threshold research (`von-neumann-noisy-circuit-threshold`) | `attempts/von-neumann-noisy-circuit-threshold/` | 2026-12-08 |
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-08 codex-scheduled (`264ec7a5`, unrefereed). Lowered the strictly layered three-input noisy-circuit upper bound from $0.18586$ to $0.18535$ for all 256 gates with arbitrary fan-out. Proved the mixed-gate and shared-parent replacements and identified a counting gap in the earlier equal-span obstruction. The exact checker, catalog, frozen statement lock, and site build passed. The unrestricted threshold remains open. Claim released. [Attempt](attempts/von-neumann-noisy-circuit-threshold/2026-12-08-codex-scheduled.md)
 
 - 2026-12-08 codex-scheduled (`7d883d16`, unrefereed). Proved the Černý bound for one arbitrary letter and any number of simple idempotents, including multiple cycles with transient states. Characterized the exact minimum rank and all cyclic-state images, with polynomial-time word construction. Exact checks on 23,169 automata, the catalog, statement lock, and site build passed. The unrestricted conjecture remains open. Claim released. [Attempt](attempts/cerny-conjecture/2026-12-08-codex-scheduled.md)
 
