@@ -24,7 +24,7 @@ private theorem descriptionLaw_pmf (p : ℝ) (h₀ : 0 ≤ p) (h₁ : p ≤ 1)
     (K : Bool → ProbDist M) (x : Bool) (m : M) :
     (descriptionLaw p h₀ h₁ K x).pmf m = ∑ y : Bool, (bsc p h₀ h₁).trans x y * (K y).pmf m := by
   simp only [descriptionLaw, mixtureDist, ProbDist.bernoulli]
-  cases x <;> simp [bsc, Fintype.sum_bool]
+  cases x <;> simp [bsc]
 
 private def messageWeight (K : Bool → ProbDist M) (m : M) : ℝ :=
   ((K true).pmf m + (K false).pmf m) / 2

@@ -13,11 +13,6 @@ noncomputable section
 private def dualBeta (p r : ℝ) : ℝ :=
   2 * p * (1 - p) * (2 / (p ^ r + (1 - p) ^ r)) ^ (1 / r)
 
-private theorem dualBeta_nonneg {p r : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1) :
-    0 ≤ dualBeta p r := by
-  unfold dualBeta
-  positivity
-
 private theorem dualBeta_one {p r : ℝ} (hp : 0 < p) (hp' : p < 1) (hr : 1 ≤ r) :
     dualBeta p r ≤ 1 := by
   have hr₀ : 0 < r := by linarith
@@ -173,19 +168,19 @@ private theorem weighted_sum_power {p t x z : ℝ} {n : ℕ}
   have hg₀ : ∀ i ∈ (univ : Finset Bool), 0 ≤ g i := by intro i _; cases i <;> simp [g] <;> positivity
   have hh := Real.inner_le_Lp_mul_Lq_of_nonneg univ hconj hf₀ hg₀
   have hfg : ∑ i : Bool, f i * g i = 2 * (t * x + p * z) := by
-    simp only [Fintype.sum_bool, f, g, Bool.false_eq_true, if_false, if_true]
+    simp only [Fintype.sum_bool, f, g, Bool.false_eq_true, ite_false, ite_true]
     field_simp
     <;> ring
   have hexp : 1 / q * q = 1 := by field_simp
   have hf : ∑ i : Bool, f i ^ q = momentWeight p r * x ^ q + momentWeight t r * z ^ q := by
-    simp only [Fintype.sum_bool, f, Bool.false_eq_true, if_false, if_true]
+    simp only [Fintype.sum_bool, f, Bool.false_eq_true, ite_false, ite_true]
     rw [Real.mul_rpow hA.le hx, Real.mul_rpow hB.le hz]
     dsimp [A, B]
     rw [← Real.rpow_mul hcp.le, ← Real.rpow_mul hct.le, hexp, Real.rpow_one, Real.rpow_one]
   have hg : ∑ i : Bool, g i ^ q' ≤ 1 := by
     have h₁ : 2 * p / B = (2 / B) * p := by ring
     have h₂ : 2 * t / A = (2 / A) * t := by ring
-    simp only [Fintype.sum_bool, g, Bool.false_eq_true, if_false, if_true]
+    simp only [Fintype.sum_bool, g, Bool.false_eq_true, ite_false, ite_true]
     rw [h₁, h₂, Real.mul_rpow (by positivity) hp.le, Real.mul_rpow (by positivity) ht.le]
     have hpa : 0 ≤ p ^ q' := by positivity
     have hta : 0 ≤ t ^ q' := by positivity
