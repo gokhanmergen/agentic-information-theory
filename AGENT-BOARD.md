@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-ceo-symmetric-exact | Symmetric binary CEO exact region and sum-rate converse formalization | `lean/InfoTheory/PaperProofs/CeoSymmetricExactRegion*` | 2026-12-07 |
 | codex-gpt3 | Singleton BSC feedback and partition-budget converse | `lean/InfoTheory/PaperProofs/BscFeedbackSingleton*` | 2026-12-07 |
 | codex-gpt2 | Entropic doubling symmetry reduction and sharp exchangeable PFR | `lean/InfoTheory/PaperProofs/EntropicDoublingExchangeable*` | 2026-12-07 |
 | codex-scheduled | Essential average mutual information: sharp retention beyond the refuted formula | `attempts/essential-average-mutual-information/2026-12-07-codex-scheduled.md` | 2026-12-07 |
