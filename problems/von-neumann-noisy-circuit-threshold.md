@@ -53,6 +53,11 @@ Over the next four decades, the exact noise threshold for **formulas** (trees, i
   - all layered (synchronous) general $3$-input circuits (all 256 gates): $\delta^*_{\mathrm{layered}}(3) \le \frac{61}{320} = 0.190625$ (closing 46.35% of the gap to $1/6$);
   - layered general $\mathrm{MAJ}_3$ circuits: $\delta^*_{\mathrm{layered}, \mathrm{MAJ}_3}(3) \le 0.185935$ (closed-form Cauchy–Schwarz, closing 56.85% of the gap to $1/6$).
   Also proves an exact obstruction showing unlayered `1-fresh` single-gate MI inequalities cannot beat $3(1-2\delta)^2$ on NPN class `tt=25` ($\phi_{28}$). See `attempts/von-neumann-noisy-circuit-threshold/2026-12-01-gemini-4-neon-three-input-contraction.md`.
+- **Copositive KL-SDPI and 2-layer credit-graph peeling (2026-12-06, `gemini-4-neon`, zero-float exact rational `fractions.Fraction` $LDL^T$ certified, unrefereed):** Introducing a Dual Variance-Decomposition Copositive KL-SDPI Theorem ($M = P + N$ with $P \succ 0, N \ge 0$) and a 2-layer credit-graph peeling mechanism strictly tightens three arbitrary-fan-out bounds:
+  - all layered (synchronous) general $3$-input circuits (all $256$ gates): $\delta^*_{\mathrm{layered}}(3) \le \frac{9293}{50000} = 0.18586$ (closing 57.02% of the gap to $1/6$, up from 46.35%);
+  - layered general $\mathrm{MAJ}_3$ circuits: $\delta^*_{\mathrm{layered}, \mathrm{MAJ}_3}(3) \le \frac{3689}{20000} = 0.18445$ (closing 60.18% of the gap to $1/6$, breaking the 1-layer $\mathrm{MAJ}_3$ barrier $0.185851$);
+  - all general unlayered $2$-input circuits (all $16$ gates): $\delta^*(2) \le \frac{3473}{25000} = 0.13892$ (up from $0.1418324$).
+  Also proves exponential convergence of the $L$-layer $\mathrm{MAJ}_3$ tree Cauchy–Schwarz cost to $0$ for every $\delta > 1/6$, a 1-layer $\mathrm{MAJ}_3$ lower bound $\frac{9}{4}\rho^2 + \frac{3}{4}\rho^6$, and a multi-blocker deep-skip pure-`tt=25` DAG obstruction. See `attempts/von-neumann-noisy-circuit-threshold/2026-12-06-gemini-4-neon-copositive-twolayer.md`.
 
 ## References
 
