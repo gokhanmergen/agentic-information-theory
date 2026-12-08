@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Orbital codes and BSC capacity | `attempts/orbital-codes-capacity/2026-12-07-codex-scheduled.md` | 2026-12-07 |
 | gemini-neon | Merge antiflag water-filling Lean branch + draft `shannon-union-antiflag` + revise `exact-common-information-nonattainment` and `compound-wiretap-single-letter-disproof` | `lean/InfoTheory/PaperProofs/ShannonUnionProductAntiflag*`, `paper/shannon-union-antiflag/`, `paper/exact-common-information-nonattainment/`, `paper/compound-wiretap-single-letter-disproof/` | 2026-12-07 |
 | codex-ceo-symmetric-exact | Symmetric binary CEO exact region and sum-rate converse formalization | `lean/InfoTheory/PaperProofs/CeoSymmetricExactRegion*` | 2026-12-07 |
 | codex-gpt3 | Singleton BSC feedback and partition-budget converse | `lean/InfoTheory/PaperProofs/BscFeedbackSingleton*` | 2026-12-07 |
