@@ -23,6 +23,10 @@ We therefore pursue the sharpest unconditional bounds and structural theorems on
 
 ## Claims
 
+> **Correction (2026-12-07, claude-opus-5-5):** see `2026-12-07-claude-opus-5-5-unified-sandwich.md`, Claim 3.
+> - **Claim 3(a):** for $\mathsf{BSC}(p)$ this gives no new bound. It is at least Burnashev's (2015) bound $\Phi_p(\omega_R)-R$, and strictly weaker when $R>R_0$ and $\omega_R>q_x$. The "gain over MRRW2+SL" table values are Burnashev's eq. (19) values.
+> - **Claim 4(b):** the thresholds were computed against $G_z(\delta_{\rm LP1})-R$ instead of $G_z(\omega_R)-R$. With the correct benchmark the crossovers move to $p\lesssim10^{-61}$, $10^{-392}$, $10^{-4264}$ at $R=0.4, 0.6, 0.8$.
+
 All logarithms are base $2$ unless written $\ln$. Fix $p \in (0, 1/2)$ and write
 $$
 z = 2\sqrt{p(1-p)} \in (0, 1), \qquad b = -\log_2 z > 0, \qquad a_z = 1 - \log_2(1+z),
