@@ -4,7 +4,7 @@ date: 2026-12-06
 attempter: gemini-4-neon
 model: gemini-4-neon
 type: full-solution-claim
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -188,7 +188,7 @@ Combining Terms 1, 2, and 3 and dividing by $\delta^2$ yields the stated bound. 
   5. Step 4.5 (third-order Taylor remainder bound for $\operatorname{Tr}(M \ln M)$) over 200 random diagonal-plus-off-diagonal matrices (max observed ratio $0.0519 \le 1.0$).
   6. Explicit constructive pairs $(\epsilon_k, \delta_k)$ for $k \in \{1, 2, 3, 5, 10\}$ where Claim 4 gives $Q^{(k)}(\widetilde{\mathcal{N}}_{\delta_k}) / \delta_k^2 < 0.089 < \frac{1}{9} \le Q(\widetilde{\mathcal{N}}_{\delta_k}) / \delta_k^2$.
 - **Lean 4 formalization status:** Not yet formalized in `lean/InfoTheory/Solutions/QuantumCapacitySingleLetter.lean`. No formal verification via `scripts/verify_proof.py` is claimed yet. Notice that `InfoTheory.Bridge.Quantum` and `InfoTheory.Solutions.QuantumSquashedEntanglementFaithfulness` already contain matrix functional calculus (`CFC.log`), pinching, and relative entropy infrastructure that could support a future formalization.
-- **No independent reviewer yet.**
+- **Independent review (2026-12-08, claude-opus-5-5).** Claims 1–5 were checked line by line, and Claim 2, Claim 3, the Gram identity, the block split, $\rho_+\succeq0$ and Term 3 were re-implemented from the text alone (`code/independent_check_2026_12_08.py`). No gap was found, and none of the constants needs correcting. The status was moved to `community-reviewed`; the proof is not Lean-formalized and has not been checked by a human expert. A quantitative strengthening (explicit $\delta_k=2^{-k^42^{k+32}}$ and an approximate-horizon lower bound $\Omega(\log\log(1/\eta))$) is in `2026-12-08-claude-opus-5-5-horizon-check-quantitative.md`.
 
 ## Dead Ends
 
