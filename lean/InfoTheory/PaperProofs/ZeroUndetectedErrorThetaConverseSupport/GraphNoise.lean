@@ -34,7 +34,7 @@ noncomputable def graphNoise (G : SimpleGraph V) (d : ℕ)
     rw [← Finset.sum_filter]
     simp [hreg, nsmul_eq_mul, mul_div_cancel₀ _ hdn.ne']
 
-private theorem positive_graphNoise_iff (G : SimpleGraph V) (d : ℕ)
+theorem positive_graphNoise_iff (G : SimpleGraph V) (d : ℕ)
     (hreg : ∀ x, (Finset.univ.filter (G.Adj x)).card = d)
     (hd : 0 < d) (ε : ℝ) (hε : 0 < ε) (hε₁ : ε < 1) (x y : V) :
     0 < (graphNoise G d hreg hd ε hε hε₁).trans x y ↔ x = y ∨ G.Adj x y := by

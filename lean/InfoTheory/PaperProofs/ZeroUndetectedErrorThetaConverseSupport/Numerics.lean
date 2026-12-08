@@ -57,4 +57,59 @@ theorem schlafli_rank_gap_integer :
     (9 : ℕ)^199 * 199^199 > 2^58 * 7^199 * 200^200 * 27 := by
   norm_num
 
+
+private theorem log_two_upper : Real.log 2 < (6931472 / 10000000 : ℝ) := by
+  have h := Real.sum_range_sub_log_div_le (x := (1 / 3 : ℝ)) (by norm_num) 8
+  rw [abs_le] at h
+  norm_num [Finset.sum_range_succ] at h
+  linarith [h.2]
+
+private theorem log_five_fourths_lower : (2231435 / 10000000 : ℝ) < Real.log (5 / 4) := by
+  have h := Real.sum_range_le_log_div (x := (1 / 9 : ℝ)) (by norm_num) (by norm_num) 6
+  norm_num [Finset.sum_range_succ] at h
+  linarith
+
+private theorem log_hundred_eq : Real.log 100 = 6 * Real.log 2 + 2 * Real.log (5 / 4) := by
+  rw [show (100 : ℝ) = 2^6 * (5 / 4)^2 by norm_num, Real.log_mul (by norm_num) (by norm_num),
+    Real.log_pow, Real.log_pow]
+  norm_num
+
+private theorem binaryEntropy_small_upper (p : ℝ) (hp : 0 < p) (hp₁ : p < 1) :
+    binaryEntropy p * Real.log 2 ≤ p * Real.log (1 / p) + p := by
+  have hq : 0 < 1 - p := sub_pos.mpr hp₁
+  have h := Real.log_le_sub_one_of_pos (div_pos one_pos hq)
+  have hm := mul_le_mul_of_nonneg_left h hq.le
+  rw [mul_sub, mul_div_cancel₀ _ hq.ne', mul_one] at hm
+  rw [one_div, Real.log_inv] at hm ⊢
+  simp only [binaryEntropy, negPLogP, if_neg hp.not_ge, if_neg hq.not_ge, log2]
+  field_simp [(Real.log_pos (by norm_num : (1 : ℝ) < 2)).ne']
+  linarith
+
+/-- The blocked-rank expression for the noisy pentagon exceeds the certified
+theta ceiling by more than eight hundredths of a bit. -/
+theorem pentagon_rank_expression_gt :
+    (1154022 / 1000000 : ℝ) + 8/100 <
+      log2 (5 / 2) - binaryEntropy (1/100) - (1/100 : ℝ) * log2 (3/2) := by
+  have h₂ := Real.log_pos (by norm_num : (1 : ℝ) < 2)
+  have hlog : (1.3215 : ℝ) < log2 (5/2) := by
+    unfold log2
+    rw [lt_div_iff₀ h₂, show (5 / 2 : ℝ) = 2 * (5 / 4) by norm_num,
+      Real.log_mul (by norm_num) (by norm_num)]
+    linarith [log_five_fourths_lower, log_two_upper]
+  have hh : binaryEntropy (1/100) < (0.081 : ℝ) := by
+    have h := binaryEntropy_small_upper (1/100) (by norm_num) (by norm_num)
+    norm_num only [one_div_div] at h
+    rw [log_hundred_eq] at h
+    apply (lt_of_mul_lt_mul_right _ h₂.le)
+    linarith [log_two_upper, log_two_lower, log_five_fourths_upper]
+  have hr : log2 (3/2) < (0.6 : ℝ) := by
+    have h := Real.log_lt_log
+      (show (0 : ℝ) < (3 / 2)^5 by norm_num) (show (3 / 2 : ℝ)^5 < 2^3 by norm_num)
+    rw [Real.log_pow, Real.log_pow] at h
+    unfold log2
+    rw [div_lt_iff₀ h₂]
+    norm_num at h
+    linarith
+  linarith
+
 end InfoTheory.PaperProofs.ZeroUndetectedErrorThetaConverse

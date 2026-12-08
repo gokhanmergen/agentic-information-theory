@@ -321,4 +321,20 @@ theorem lovaszTheta_attained [Nonempty V] (G : SimpleGraph V) :
   rw [he]
   exact inv_le_of_inv_le₀ ht (hmax _ htc)
 
+/-- The bordered spectrahedron has a strictly feasible point. -/
+theorem exists_posDef_thetaMatrix (G : SimpleGraph V) :
+    ∃ A : Matrix (Option V) (Option V) ℝ, ThetaMatrix G A ∧ A.PosDef := by
+  obtain ⟨B, hB⟩ := exists_posDef_thetaSubspace G
+  let t := B.val.val none none
+  have ht : 0 < t := hB.diag_pos
+  let A := t⁻¹ • B.val.val
+  have hA : A.PosDef := hB.smul (inv_pos.mpr ht)
+  refine ⟨A, ⟨hA.posSemidef, ?_, ?_, ?_⟩, hA⟩
+  · change t⁻¹ * t = 1
+    exact inv_mul_cancel₀ ht.ne'
+  · intro v
+    simp [A, Matrix.smul_apply, B.property.1 v]
+  · intro v w h
+    simp [A, Matrix.smul_apply, B.property.2 _ _ h]
+
 end InfoTheory.PaperProofs.ZeroUndetectedErrorThetaConverse

@@ -51,4 +51,11 @@ theorem noisyPentagon_thetaCirc_lt : thetaCirc noisyPentagon < (1154022 / 100000
   ring_nf
   exact le_rfl
 
+/-- The certified pentagon converse is more than 0.08 bits below the
+blocked-rank comparison expression. -/
+theorem noisyPentagon_rank_expression_gap :
+    thetaCirc noisyPentagon + 8/100 <
+      log2 (5/2) - binaryEntropy (1/100) - (1/100 : ℝ) * log2 (3/2) := by
+  linarith [noisyPentagon_thetaCirc_lt, pentagon_rank_expression_gt]
+
 end InfoTheory.PaperProofs.ZeroUndetectedErrorThetaConverse
