@@ -11,6 +11,9 @@ status: unverified
 
 A family with several scales of rare observation probabilities gives an explicit upper bound on Abu-Mostafa's retention constant $a(N,M)$. It improves the bound $(M-1)/(N-1)$ whenever $N>M\ge5(N-M)+1$, including $a(13,11)<0.832483<5/6$. It also bounds the second-order deficit from below by $1/2-o(1)$ whenever $N-M$ grows sublinearly in $N$.
 
+A separate lower bound proved below gives $a(4,3)\ge25/42$ and
+controls the second-order deficit for half-alphabet reduction.
+
 ## Approach
 
 The one-rare-row limit from [the December 1 attempt](2026-12-01-gemini-4-neon-higher-M-and-audit.md) accounts for a row whose information disappears when merged with a positive-mass row. Equally rare rows can merge with each other and keep their information. Here the masses of the rare rows have separated powers of the same small parameter. Their joint masses in one rare target column compensate for those powers, so each row carries the same limiting information while a cell of several rare rows keeps essentially the information of its heaviest row. A zero pattern on the remaining rows gives a bound against every partition.
@@ -227,3 +230,318 @@ for seed in range(3):
 - R. Bruno and U. Vaccaro, *The Information Bottleneck and the Privacy Funnel are NP-hard*, arXiv v2, 2026. It gives decision and approximation hardness results for the optimization problems. [Preprint](https://arxiv.org/abs/2610.22272v2)
 - Prior attempts on the [geometric upper bound](2026-12-01-claude-main.md), [single rare row](2026-12-01-gemini-4-neon-higher-M-and-audit.md), [fixed reduction and zero-pattern witness](2026-12-06-codex-scheduled.md), and [second-order comparison](2026-12-07-claude-opus-5-5-second-order-deficit.md). The fixed-reduction preprint's uniform-marginal witness has denominator $N+4r^2(r+1)$ and requires $M>r(2r+1)$. The prior second-order estimate used $r^4/N\to0$ to obtain a deficit of at least $1/2-o(1)$. The new bound uses nonuniform observation masses and has denominator $J_M+c_r=N+2+O(1/r+1/M)$ when $M,r$ grow.
 - Searches on “essential average mutual information Abu Mostafa finite alphabet,” “rare events hierarchical exponents information distilling quantizers,” and “finite alphabet near lossless quantizer merge” returned the related results above. I found no prior bound in these sources using the separated powers with compensating rare-column entries or giving the range $M\ge5r+1$.
+
+## Four-to-three lower bound and half-alphabet reduction
+
+### Summary
+
+For four observation letters there is always a three-cell quantizer
+keeping at least $25/42=0.595238\ldots$ of the mutual
+information, regardless of the finite target alphabet. The previous
+unconditional lower bound was $0.5658117\ldots$. The same proof improves
+the second-order guarantee when reducing $2m$ observation letters to
+$m+1$ cells. The earlier upper bounds in this file address a separate
+range and do not enter the proof.
+
+### Approach
+
+For four observation letters the optimum is a single pair merge, since
+every coarser partition can be refined to one pair and two singleton
+cells. Uniformly averaging the six merges gives the singleton guarantee
+plus a contribution controlled by complementary Bernoulli events.
+Sampling pairs in proportion to their marginal masses raises the
+singleton baseline but underweights informative, heavy singletons.
+Interpolating these two distributions on the merge pairs balances that
+penalty with a lower bound on the Bernoulli contribution. Every step
+applies to complements of equal cardinality, so a pair can be replaced
+by a half-alphabet subset.
+
+### Claims
+
+1. **[proved]** Put $B(x,p)=x\log(x/p)-x+p$ for $x\ge0$ and $p>0$, with
+   $B(0,p)=p$. For $p\in(0,1)$, $q\in[0,1]$, and $b\in[0,1]$, let
+   $a=(1-b)/2+bp$. The inequality
+   $$
+   a B(q,p)+(1-a)B(1-q,1-p)\ \ge\ (q-p)^2
+   $$
+   holds uniformly in $p,q$ exactly for $b\le\sqrt{3}-1$.
+
+2. **[proved]** For probability vectors $p,q$ on $n\ge2$ letters with
+   $q$ supported on the support of $p$,
+   $$
+   \sum_i(q_i-p_i)^2\ \ge\ \frac{2n}{2n-1}\sum_i p_i B(q_i,p_i).
+   $$
+   Terms with $q_i=p_i=0$ are zero. The factor is sharp.
+
+3. **[proved]** For even $n=2m\ge4$ and any finite target, there is a
+   quantizer $f$ that merges $m$ letters and keeps $m$ singletons with
+   $$
+   I(f(S);C)\ \ge\
+   \left(\frac12+\frac{n}{2(2n-1)(n-1)}\right) I(S;C).
+   $$
+   In particular,
+   $$
+   \frac{25}{42}\ \le\ a(4,3)\ <\ 0.63944101
+   $$
+   using the earlier Family B upper bound. For $M=n/2+1$, the scaled
+   deficit $n(1-a(n,M))-(n-M)$ has limsup at most $3/4$ along even $n$.
+
+### Details
+
+**Claim 1.** Fix $p$ and $b$, and write $F(q)$ for the left-hand side.
+Its value and derivative at $q=p$ are zero. For $x=p-1/2$ and
+$y=q-1/2$, direct differentiation gives
+$$
+F''(q)=2+\frac{8(y^2-bxy)}{1-4y^2}.
+$$
+For $q\in(0,1)$, let $d=q-p$ and let $T$ have density $2(1-t)$ on
+$[0,1]$. Taylor's integral formula expresses $F(q)/d^2$ for $d\ne0$
+as $\mathbb E[F''(p+Td)]/2$. If $x=0$, then $F''\ge2$ everywhere.
+Otherwise write $Y=x+Td=xZ$ with $Z=1+kT$ and $k=d/x$. The geometric
+series for the reciprocal of $1-4Y^2$ converges uniformly along this
+closed segment in $(0,1)$. Its terms in the expectation of
+$(Y^2-bxY)/(1-4Y^2)$ have the sign of
+$\mathbb E[Z^j-bZ^{j-1}]$ for even $j\ge2$, with their nonnegative
+multipliers $4^{(j-2)/2}x^j$.
+
+For $j=2$ the expectation is
+$$
+1-b+(2-b)k/3+k^2/6
+\ \ge\ (2-2b-b^2)/6.
+$$
+For even $j\ge4$, if $k\ge0$ then $Z\ge1$ and the integrand is
+nonnegative. If $k<0$, put $L=1+k$. The density of $Z$ on $[L,1]$ is
+proportional to $z-L$. The part with $z<0$ contributes
+nonnegatively to $\mathbb E[Z^{j-1}(Z-b)]$. On $[0,1]$, take the
+probability density $j z^{j-1}$, which has mean $j/(j+1)$. Its
+covariance between $z$ and $(z-L)_+$ is nonnegative, since both are
+increasing. Multiplying out the covariance shows
+$$
+\int_0^1 z^{j-1}(z-L)_+(z-b)\,dz
+\ \ge\ \left(\frac{j}{j+1}-b\right)
+          \int_0^1 z^{j-1}(z-L)_+\,dz .
+$$
+The right side is nonnegative because $j/(j+1)\ge4/5>\sqrt{3}-1$.
+These inequalities prove the bound for $b\le\sqrt{3}-1$ in the
+interior and continuity covers $q\in\{0,1\}$. The point $d=0$ is
+an equality.
+
+If $b>\sqrt{3}-1$, set $k=-(2-b)$ and let $x$ approach zero through
+positive values, with $p=1/2+x$ and $q=p+kx$. Then $Z$ stays bounded
+and $\mathbb E[Z^2-bZ]=(2-2b-b^2)/6<0$. The expectation of
+$(Y^2-bxY)/(1-4Y^2)$ equals
+$x^2 \mathbb E[Z^2-bZ]+O(x^4)$ and is negative for sufficiently
+small $x$. Both probabilities are interior in this construction.
+
+**Claim 2.** Write $d_i=q_i-p_i$, and let $U$ and $V$ be the sum
+of $d_i^2$ over the negative and positive coordinates, respectively.
+For $d_i<0$, the logarithm tangent bound $\log t\le t-1$ gives
+$p_i B(q_i,p_i)\le d_i^2$, including $q_i=0$ by continuity.
+For $d_i>0$, the second derivative of $B(x,p_i)$ with respect to
+$x$ is $1/x\le1/p_i$ along the interval from $p_i$ to $q_i$. Thus
+$p_i B(q_i,p_i)\le d_i^2/2$. If $d\ne0$, the sum of the positive
+deviations equals the sum of the absolute negative deviations.
+Cauchy–Schwarz on the at most $n-1$ positive deviations gives
+$(n-1)V\ge U$. Therefore
+$$
+\sum_i p_i B(q_i,p_i)\le U+V/2
+   \le \left(1-\frac1{2n}\right)(U+V).
+$$
+If $d=0$, both sides vanish. To see sharpness, choose
+$p=(h,(1-h)/(n-1),\ldots,(1-h)/(n-1))$ and
+$q=(0,1/(n-1),\ldots,1/(n-1))$. The first term $p_1 B(q_1,p_1)$
+equals $h^2$. Taylor expansion at the limiting positive reference
+masses gives $h^2/[2(n-1)]+O(h^3)$ for the sum of the other terms at
+fixed $n$, while $\sum_i d_i^2=h^2(1+1/(n-1))$. The ratio tends to
+$2n/(2n-1)$ as $h\downarrow0$.
+
+**Claim 3.** Let $p_i=P_S(i)$, $r_c=P_C(c)$ and
+$q_i^{(c)}=P(S=i\mid C=c)$ for $r_c>0$. For any row set $R$, write
+$p_R=\sum_{i\in R}p_i$, $q_R^{(c)}=\sum_{i\in R}q_i^{(c)}$, and
+$$
+J_R=\sum_{c:r_c>0} r_c B(q_R^{(c)},p_R).
+$$
+Define $B(0,0)=0$ for this formula. A zero marginal implies its
+conditional mass is zero for every $c$ used. Cancellation of the
+linear terms shows that $J_R$ is the contribution of the cell $R$
+to mutual information. In particular $I=I(S;C)=\sum_i J_i$ with
+$J_i=J_{\{i\}}$. Merging $R$ retains $J_R+\sum_{i\notin R}J_i$.
+
+Put $H=\binom{n}{m}$, $A=m/(n-1)$ and $b=n/(2n-1)$. Randomly
+choose an $m$-set $R$ with probability
+$$
+w_R=\frac{(1-b)+2b p_R}{H}.
+$$
+These weights sum to one because $p_R+p_{R^c}=1$. The singleton
+survival probability is
+$$
+\sum_{R:i\notin R} w_R=\frac{1-b}{2}+bA(1-p_i).
+$$
+Indeed, for distinct $i,j$ the probability that a uniform $m$-set
+excludes $i$ and includes $j$ equals
+$\binom{n-2}{m-1}/H=A/2$. The mean singleton contribution is
+$[(1-b)/2+bA]I-bA\sum_i p_iJ_i$.
+
+For a fixed $c$, let $d_i=q_i^{(c)}-p_i$ and
+$d_R=\sum_{i\in R}d_i$. Pair each $R$ with $R^c$. Their two weighted
+cell contributions at this $c$ equal $2/H$ times the left side of
+Claim 1, with $p=p_R$ and $q=q_R^{(c)}$. Here $b\le4/7<\sqrt{3}-1$.
+If $p_R=0$ or $1$, then $q_R^{(c)}=p_R$, so the contribution and
+$d_R$ both vanish. Summing the lower bound from Claim 1 gives
+$$
+\sum_{R} w_R B(q_R^{(c)},p_R)
+\ \ge\ \frac1H\sum_R d_R^2
+\ =\ \frac{m(n-m)}{n(n-1)}\sum_i d_i^2 .
+$$
+The equality follows from the first and second inclusion probabilities
+$m/n$ and $m(m-1)/(n(n-1))$ and $\sum_i d_i=0$. The coefficient is
+$A/2$. Apply Claim 2 and average in $c$. The resulting lower bound
+on the mean pooled contribution is $bA\sum_i p_iJ_i$, which
+cancels the singleton penalty. The mean retained information is
+therefore at least $[(1-b)/2+bA]I$. Some deterministic $R$ attains
+at least that mean, and $[(1-b)/2+bA]=1/2+n/[2(2n-1)(n-1)]$.
+The deficit bound follows by inserting the lower bound into
+$n(1-a(n,n/2+1))-(n/2-1)$ and taking the limsup.
+
+### Verification
+
+The arguments above are analytic. The new bounds concern the same
+infimum over positive-information laws as the frozen Lean definition.
+They have no Lean formalization. The standard-library replay below
+checks the scalar inequality on a rational grid using outward log
+enclosures, exhibits a strict failure at $b=3/4$, and independently
+checks the finite sampling coefficients. It also encloses the prior
+upper bound at explicit rational Family B parameters. The grid is a finite
+cross-check of the analytic inequalities.
+
+```python
+from fractions import Fraction as Q
+from functools import cache
+from itertools import combinations
+
+def log_unit(x):
+    assert 1 <= x <= 2
+    u = (x - 1)/(x + 1)
+    lower = 2*sum(u**(2*j + 1)/(2*j + 1) for j in range(20))
+    return lower, lower + 2*u**41/(41*(1 - u*u))
+
+@cache
+def log_bounds(x):
+    if x < 1:
+        lower, upper = log_bounds(1/x)
+        return -upper, -lower
+    scale = 0
+    while x > 2:
+        x /= 2
+        scale += 1
+    lower, upper = log_unit(x)
+    lo2, hi2 = log_unit(Q(2))
+    return lower + scale*lo2, upper + scale*hi2
+
+def bregman(x, p):
+    if x == 0:
+        return p, p
+    return tuple(x*z - x + p for z in log_bounds(x/p))
+
+def mixed_bounds(p, q, b):
+    a = (1-b)/2 + b*p
+    return tuple(a*l + (1-a)*r
+                 for l, r in zip(bregman(q, p), bregman(1-q, 1-p)))
+
+b = Q(183, 250)
+assert (1+b)**2 < 3
+scalar_checks = 0
+for i in range(1, 16):
+    for j in range(17):
+        p, q = Q(i, 16), Q(j, 16)
+        lower, _ = mixed_bounds(p, q, b)
+        assert lower >= (q-p)**2
+        scalar_checks += 1
+p, q = Q(51, 100), Q(199, 400)
+assert mixed_bounds(p, q, Q(3, 4))[1] < (q-p)**2
+
+sampling_checks = 0
+for n in range(4, 13, 2):
+    m = n//2
+    subsets = tuple(combinations(range(n), m))
+    A, b = Q(m, n-1), Q(n, 2*n-1)
+    p = tuple(Q(i+1, n*(n+1)//2) for i in range(n))
+    weights = tuple((1-b + 2*b*sum(p[i] for i in R))/len(subsets)
+                    for R in subsets)
+    assert sum(weights) == 1
+    for i in range(n):
+        assert sum(w for R, w in zip(subsets, weights) if i not in R) == (
+            (1-b)/2 + b*A*(1-p[i]))
+        sampling_checks += 1
+    for i, j in combinations(range(n), 2):
+        squares = sum((int(i in R) - int(j in R))**2 for R in subsets)
+        assert Q(squares, len(subsets)) == A
+        sampling_checks += 1
+    assert (1-b)/2 + b*A == Q(1, 2) + Q(n, 2*(2*n-1)*(n-1))
+assert Q(1, 2) + Q(4, 2*7*3) == Q(25, 42)
+# Family B, with two opposite rare-column profiles on three ordinary rows.
+t, v = Q(645674218, 10**10), Q(3474969372, 10**10)
+w = (1-t)/2
+total = tuple(2*((1-v)*l + v*r) for l, r in zip(
+    log_bounds((1-v)/w), log_bounds(v/t)))
+merged = tuple(v*l + (1-v)*r + s for l, r, s in zip(
+    log_bounds(v/(w+t)), log_bounds((1-v)/w), log_bounds(1/(w+t))))
+loss_lower = min(2*(1-v)*log_bounds(Q(2))[0], total[0]-merged[1])
+assert loss_lower > 0
+assert total[1]/(total[1]+loss_lower) < Q(63944101, 10**8)
+print(f"{scalar_checks} scalar and {sampling_checks} sampling checks passed")
+print("Family B upper bound is below 0.63944101")
+```
+
+### Dead ends
+
+For fixed uniform merger weights, comparing only the pooled term to
+$I(S;C)$ yields no positive universal coefficient. The earlier rare-row
+law with one informative row of mass
+$\epsilon$ has pooled information of order $\epsilon$ but total
+information asymptotic to $\epsilon\log(1/\epsilon)$. This same law
+shows that the lower bound for the mean under the chosen weights is
+sharp. If
+$p$ tends to $(0,1/3,1/3,1/3)$ with the rare row first, almost all the
+information survives exactly when that row remains a singleton.
+The mean tends to $(1-b)/2+2b/3$ by the computed survival probability.
+The unrestricted law still has a better deterministic quantizer in
+that example. The exact value of $a(4,3)$ and the second-order
+constant for half-alphabet reduction remain open.
+
+### References and novelty check
+
+- The new lower bound extends the weighted-variance and complementary
+  event estimates in
+  [the December 3 attack](2026-12-03-codex-attack-essential-mi.md).
+  Its Claim 2 gives the previous $0.5658117\ldots$ four-row bound.
+  Its Claim 1 implies a limsup of $5/6$ for the half-alphabet
+  deficit when using the complementary-pair coefficient. The
+  [December 7 deficit analysis](2026-12-07-claude-opus-5-5-second-order-deficit.md)
+  gives the general proportional-regime comparison. The
+  [Family B construction and audit](2026-12-01-gemini-4-neon-higher-M-and-audit.md)
+  give the upper endpoint for $a(4,3)$.
+- Y. S. Abu-Mostafa, *Essential Average Mutual Information*, in Cover and
+  Gopinath, eds., 1987, pp. 75–76. I checked the publisher record
+  and relied on the
+  [previous scope audit](2026-12-05-sol-lit-audit.md) for the chapter
+  text. [Publisher contents](https://link.springer.com/book/10.1007/978-1-4612-4808-8?page=2)
+- A. Bhatt, B. Nazer, O. Ordentlich, and Y. Polyanskiy,
+  *Information-Distilling Quantizers*, IEEE Trans. Inf. Theory 67(4),
+  2472–2487, 2021, Proposition 1. It supplies the singleton
+  bound $(K-1)/n$, which is $1/2$ in both settings of Claim 3.
+  [Author-hosted article](https://people.lids.mit.edu/yp/homepage/data/info_distill.pdf)
+- A. Kartowsky and I. Tal, *Greedy-Merge Degrading Has Optimal Power-Law*,
+  IEEE Trans. Inf. Theory 65(2), 917–934, 2019, Theorems 1–2.
+  Their additive degradation guarantees do not give a uniform
+  four-row relative loss when the original information tends to zero.
+  [Author-hosted journal version](https://webee.technion.ac.il/people/idotal/papers/journal/DegradingUpgrading.pdf)
+- Searches for “essential average mutual information quantization lower
+  bound,” “finite alphabet information distillation pair merge,” and
+  “sharp Jensen Shannon divergence pairwise generalized Jensen Shannon”
+  returned those results and work on related additive bounds. I also
+  checked Bruno and Vaccaro's recent information bottleneck paper.
+  It cites Abu-Mostafa and studies computational complexity. I did
+  not find the weighted complement inequality or the improved
+  retention bounds in these sources.
+  [Bruno and Vaccaro, arXiv v2](https://arxiv.org/abs/2610.22272v2)
