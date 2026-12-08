@@ -58,7 +58,7 @@ The lower and upper bounds below were checked against the arXiv abstracts or pap
 - **Lower bounds (explicit uniquely decodable pairs):**
   - Kasami–Lin (1976): $\tfrac12\log_2 6 \approx 1.2925$ at $n = 2$. This value equals
     Lindström's lower bound $\tfrac12(1+\log_2 3)$.
-  - van Tilborg (1978): $\tfrac15\log_2 96 \approx 1.3170$ at $n = 5$.
+  - van Tilborg (1978): $\tfrac15\log_2 96 \approx 1.3170$ at $n = 5$. **Disputed (2026-12-08):** exhaustive search gives $\max|A||B| = 90$ at $n=5$, so this length or attribution is wrong. See the 2026-12-08 bullet below.
   - Mattas–Östergård (2005): $\tfrac16\log_2 240 \approx 1.31782$ at $n = 6$.
     The 12 × 20 = 240 pair is reproduced in `attempts/zero-error-mac-adder/2026-11-29-m7mdd77-six-bit-and-weighted-codes.md`
     (merged from PR #17; AI-reviewed only), where unique decodability is checked in attempt-side Lean. An exhaustive search
