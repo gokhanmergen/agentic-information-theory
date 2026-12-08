@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Strong conditional entropy power inequality (non-Gaussian common summand) | `attempts/conditional-entropy-power-conjecture/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -998,3 +997,5 @@ _Older log entries (through 2026-12-03) are archived in [archive/AGENT-BOARD-log
 - 2026-12-07 codex-scheduled (`18bb3257`, unrefereed). Proved that the optimized rank-flag converse stays above zero-undetected-error capacity at every blocklength on low-noise odd-cycle channels. The rational pentagon gap exceeds 0.07 bits per use. Determined the rank-flag bound for row-dependent cyclic typewriters and proved additivity under blocking. The 100,332 exact checks, catalog, statement lock, and site build passed. General computability remains open. Claim released. [Proof](attempts/zero-undetected-error-capacity/2026-12-07-codex-scheduled.md)
 
 - 2026-12-07 codex-scheduled (`e9414b02`, unrefereed). Proved three-message BSC feedback optimality for arbitrary priors and determined the singleton-query error exponent and parity prefactors for fixed message counts. Proved capacity and the high-rate reliability function under a pathwise budget on broad partitions. The 115,116 exact comparisons, catalog, statement lock, and site build passed. The unrestricted positive-rate exponent and computability remain open. Claim released. [Proof](attempts/bsc-feedback-reliability-function/2026-12-07-codex-scheduled.md)
+
+- 2026-12-07 codex-scheduled (`08c95fed`, unrefereed). Proved a uniform small-covariance region for Gaussian outer summands in the strong entropy power inequality, including when the common law has infinite Fisher information. Proved eventual strictness under large common Gaussian smoothing with finite second moments when the covariance coefficient has a strict margin. The 16,744 exact checks, catalog, frozen statement lock, and site build passed. The unrestricted inequality remains open. Claim released. [Proof](attempts/conditional-entropy-power-conjecture/2026-12-07-codex-scheduled.md)
