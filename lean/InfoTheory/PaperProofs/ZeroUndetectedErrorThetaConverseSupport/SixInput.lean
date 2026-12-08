@@ -1,3 +1,6 @@
+import InfoTheory.PaperProofs.ZeroUndetectedErrorThetaConverseSupport.Refinement
+import InfoTheory.Known.Channels
+import InfoTheory.Bridge.UniversalCoding
 import InfoTheory.PaperProofs.ZeroUndetectedErrorThetaConverseSupport.ActiveRows
 import Mathlib.Algebra.BigOperators.Fin
 
@@ -219,5 +222,279 @@ theorem sixInput_thetaCirc :
     rw [thetaCirc_eq_thetaCircDual sixInputChannel, h]
     exact div_le_div_of_nonneg_right (Real.log_le_log spos hp) (Real.log_nonneg (by norm_num))
   simpa [s, he] using le_antisymm sixPrimal_upper hl
+
+/-- The restriction of the six-input channel to the two rows indexed by zero. -/
+noncomputable def sixInputRestricted : DMC Bool (Fin 3) where
+  trans b y := sixInputChannel.trans (b, 0) y
+  nonneg b y := sixInputChannel.nonneg (b, 0) y
+  sum_one b := sixInputChannel.sum_one (b, 0)
+
+/-- The binary Z-channel with crossover probability `1/50`. -/
+noncomputable def sixInputZ : DMC Bool Bool where
+  trans x y := if x then (if y then 49/50 else 1/50) else (if y then 0 else 1)
+  nonneg x y := by cases x <;> cases y <;> norm_num
+  sum_one x := by cases x <;> norm_num [Fintype.sum_bool]
+
+private noncomputable def rowDist {X Y : Type*} [Fintype X] [Fintype Y]
+    (W : DMC X Y) (x : X) : ProbDist Y :=
+  ⟨W.trans x, W.nonneg x, W.sum_one x⟩
+
+private theorem capacity_of_matched_radius {X Y : Type*} [Fintype X] [Fintype Y]
+    (W : DMC X Y) (P : ProbDist X) (Q : ProbDist Y) (c : ℝ)
+    (hpos : ∀ y, 0 < Q.pmf y) (hQ : Bridge.bayesMixture P (rowDist W) = Q)
+    (hrow : ∀ x, klDivergence (rowDist W x) Q = c) : W.capacity = c := by
+  have hac (A : ProbDist X) (x : X) (_ : 0 < A.pmf x) : AbsCont (rowDist W x) Q :=
+    fun y hy => ((hpos y).ne' hy).elim
+  have hsum (A : ProbDist X) : (∑ x, A.pmf x * klDivergence (rowDist W x) Q) = c := by
+    simp_rw [hrow, ← Finset.sum_mul, A.sum_one, one_mul]
+  refine Known.capacity_eq_of_le_of_eq W (fun A => ?_) P ?_
+  · exact ((Bridge.redundancy_ge_mutualInfo A (rowDist W) Q (hac A)).1).trans_eq (hsum A)
+  · have h := Bridge.bayes_kl_decomposition P (rowDist W) Q (hac P)
+    rw [hsum, hQ] at h
+    have hz : klDivergence Q Q = 0 := by
+      apply Finset.sum_eq_zero
+      intro y _
+      simp [div_self (hpos y).ne', log2]
+    change mutualInfo (Bridge.jointPrior P (rowDist W)) = c
+    rw [hz, add_zero] at h
+    exact h.symm
+
+private noncomputable def sixPrior : ProbDist Bool where
+  pmf x := if x then k/s else 1-k/s
+  nonneg x := by
+    have hk : k ≤ s := by unfold s; linarith [klt]
+    cases x
+    · exact sub_nonneg.mpr ((div_le_one spos).mpr hk)
+    · exact (div_pos kpos spos).le
+  sum_one := by simp [Fintype.sum_bool]
+
+private theorem six_q_zero : (49/50 : ℝ) * (k/s) = 1 - s⁻¹ := by
+  calc
+    _ = ((49/50 : ℝ)*k)/s := by ring
+    _ = (s-1)/s := by unfold s; ring
+    _ = _ := by rw [sub_div, div_self (by exact spos.ne'), one_div]
+
+private theorem six_q_zero_pos : 0 < 1 - s⁻¹ := by rw [sub_pos, inv_lt_one₀ spos]; linarith [sgt]
+
+private theorem six_log_identity :
+    (49/50 : ℝ) * log2 (s/k) + (1/50 : ℝ) * log2 (s/50) = log2 s := by
+  unfold log2
+  rw [Real.log_div spos.ne' kpos.ne', Real.log_div spos.ne' (by norm_num)]
+  have hk : Real.log k = -(1/49 : ℝ) * Real.log 50 := by
+    unfold k
+    rw [Real.log_rpow (by norm_num : (0 : ℝ) < 1/50),
+      Real.log_div (by norm_num) (by norm_num), Real.log_one]
+    ring
+  rw [hk]
+  ring
+
+private theorem six_q_ratio : (49/50 : ℝ) / (1 - s⁻¹) = s/k := by
+  rw [← six_q_zero]
+  field_simp [spos.ne', kpos.ne']
+
+private theorem six_s_formula : log2 s = log2 (1 + (49/50) * (50 : ℝ)^(-(1/49 : ℝ))) := by
+  have he : k = (50 : ℝ)^(-(1/49 : ℝ)) := by
+    unfold k
+    rw [Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 50),
+      ← Real.inv_rpow (by norm_num : (0 : ℝ) ≤ 50), one_div]
+  simp [s, he]
+
+/-- Shannon capacity of the Z-channel obtained by merging the two nonzero columns. -/
+theorem sixInputZ_capacity :
+    sixInputZ.capacity = log2 (1 + (49/50) * (50 : ℝ)^(-(1/49 : ℝ))) := by
+  rw [← six_s_formula]
+  let Q : ProbDist Bool := ⟨fun y => if y then 1-s⁻¹ else s⁻¹,
+    fun y => by cases y; exact (inv_pos.mpr spos).le; exact six_q_zero_pos.le,
+    by simp [Fintype.sum_bool]⟩
+  refine capacity_of_matched_radius sixInputZ sixPrior Q _ (fun y => ?_) ?_ ?_
+  · cases y
+    · exact inv_pos.mpr spos
+    · exact six_q_zero_pos
+  · have he (y : Bool) : (Bridge.bayesMixture sixPrior (rowDist sixInputZ)).pmf y = Q.pmf y := by
+      change (∑ x, sixPrior.pmf x * sixInputZ.trans x y) = _
+      cases y
+      · simp [Fintype.sum_bool, sixPrior, sixInputZ, Q]
+        have h := six_q_zero
+        push_cast at h ⊢
+        linarith
+      · simpa [Fintype.sum_bool, sixPrior, sixInputZ, Q, mul_comm] using six_q_zero
+    cases hm : Bridge.bayesMixture sixPrior (rowDist sixInputZ) with
+    | mk p hn hs =>
+      cases hQ : Q with
+      | mk q hq ht =>
+        congr
+        exact funext fun y => by simpa [hm, hQ] using he y
+  · intro x
+    have hratio : (1/50 : ℝ) / s⁻¹ = s/50 := by field_simp
+    cases x
+    · norm_num [rowDist, klDivergence, sixInputZ, Fintype.sum_bool, Q]
+    · simp only [klDivergence, rowDist, Fintype.sum_bool, sixInputZ, ite_true,
+        Bool.false_eq_true, ite_false, Q]
+      norm_num only [show ¬(49/50 : ℝ) ≤ 0 by norm_num, show ¬(1/50 : ℝ) ≤ 0 by norm_num, ite_false]
+      rw [six_q_ratio, hratio]
+      exact six_log_identity
+
+/-- The two retained input rows have the same Shannon capacity before the two
+nonzero columns are merged. -/
+theorem sixInputRestricted_capacity :
+    sixInputRestricted.capacity = log2 (1 + (49/50) * (50 : ℝ)^(-(1/49 : ℝ))) := by
+  rw [← six_s_formula]
+  let Q : ProbDist (Fin 3) := ⟨fun y => if y = 0 then 1-s⁻¹ else 1/(2*s),
+    fun y => by split_ifs; exact six_q_zero_pos.le; exact div_nonneg one_pos.le (mul_pos (by norm_num) spos).le,
+    by norm_num [Fin.sum_univ_three]; field_simp [spos.ne']; ring⟩
+  refine capacity_of_matched_radius sixInputRestricted sixPrior Q _ (fun y => ?_) ?_ ?_
+  · change 0 < if y = 0 then 1 - s⁻¹ else 1 / (2*s)
+    split_ifs
+    · exact six_q_zero_pos
+    · exact div_pos one_pos (mul_pos (by norm_num) spos)
+  · have he (y : Fin 3) : (Bridge.bayesMixture sixPrior (rowDist sixInputRestricted)).pmf y = Q.pmf y := by
+      change (∑ x, sixPrior.pmf x * sixInputRestricted.trans x y) = _
+      fin_cases y <;> norm_num [Fintype.sum_bool, sixPrior, sixInputRestricted, sixInputChannel, Q]
+      all_goals have h := six_q_zero; simp only [one_div, div_eq_mul_inv, mul_inv_rev] at h ⊢; linarith
+    cases hm : Bridge.bayesMixture sixPrior (rowDist sixInputRestricted) with
+    | mk p hn hs =>
+      cases hQ : Q with
+      | mk q hq ht =>
+        congr
+        exact funext fun y => by simpa [hm, hQ] using he y
+  · intro x
+    have h₁ : (1/2 : ℝ) / (1/(2*s)) = s := by field_simp
+    have h₂ : (1/100 : ℝ) / (1/(2*s)) = s/50 := by field_simp <;> ring
+    cases x
+    · norm_num [rowDist, klDivergence, sixInputRestricted, sixInputChannel, Fin.sum_univ_three, Q]
+      rw [show (1/2:ℝ) / (s⁻¹*(1/2)) = s from by simpa using h₁]
+      ring
+    · norm_num [rowDist, klDivergence, sixInputRestricted, sixInputChannel, Fin.sum_univ_three, Q,
+        six_q_ratio]
+      rw [show (1/100:ℝ) / (s⁻¹*(1/2)) = s/50 from by simpa using h₂]
+      linarith [six_log_identity]
+
+private noncomputable def sixSplit : ℝ := 1/(2*k)
+
+private theorem sixSplit_pos : 0 < sixSplit := div_pos one_pos (mul_pos (by norm_num) kpos)
+
+private theorem sixSplit_lt : sixSplit < 49/50 := by
+  unfold sixSplit
+  rw [div_lt_iff₀ (mul_pos (by norm_num) kpos)]
+  linarith [ks]
+
+private noncomputable def sixRoute (x : Bool × Fin 3) (i : Option (Fin 3)) (y : Fin 3) : ℝ :=
+  match i with
+  | none => if x.1 = true ∧ x.2 = y then 49/50 - sixSplit else 0
+  | some j => if y = j then (if x.1 = true ∧ x.2 = y then sixSplit else sixInputChannel.trans x y) else 0
+
+private theorem sixRoute_nonneg (x : Bool × Fin 3) (i : Option (Fin 3)) (y : Fin 3) :
+    0 ≤ sixRoute x i y := by
+  cases i <;> simp only [sixRoute] <;> split_ifs <;>
+    first | exact sub_nonneg.mpr sixSplit_lt.le | exact sixSplit_pos.le |
+      exact sixInputChannel.nonneg x y | exact le_rfl
+
+private theorem sixRoute_right (x : Bool × Fin 3) (y : Fin 3) :
+    (∑ i, sixRoute x i y) = sixInputChannel.trans x y := by
+  rw [Fintype.sum_option]
+  by_cases h : x.1 = true ∧ x.2 = y
+  · simp [sixRoute, h, h.1, h.2, sixInputChannel]
+  · simp [sixRoute, h]
+
+private noncomputable def sixRefined : DMC (Bool × Fin 3) (Option (Fin 3)) where
+  trans x i := ∑ y, sixRoute x i y
+  nonneg x i := Finset.sum_nonneg fun y _ => sixRoute_nonneg x i y
+  sum_one x := by rw [Finset.sum_comm]; simp_rw [sixRoute_right, sixInputChannel.sum_one]
+
+private noncomputable def sixLabels (i : Option (Fin 3)) : Finset (Bool × Fin 3) :=
+  Finset.univ.filter fun x => x.1 = true ∨ ∃ j, i = some j ∧ x.2 ≠ j
+
+private theorem sixRoute_sub (x : Bool × Fin 3) (i : Option (Fin 3)) (y : Fin 3)
+    (h : 0 < sixRoute x i y) (z : Bool × Fin 3) (hz : z ∈ sixLabels i) :
+    0 < sixInputChannel.trans z y := by
+  have hz' := (Finset.mem_filter.mp hz).2
+  cases i with
+  | none =>
+    norm_num at hz'
+    simp [sixInputChannel, hz']
+    split_ifs <;> norm_num
+  | some j =>
+    have he : y = j := by by_contra hn; simp [sixRoute, hn] at h
+    subst y
+    obtain hz' | ⟨j', hj, hz'⟩ := hz'
+    · simp [sixInputChannel, hz']; split_ifs <;> norm_num
+    · have he := Option.some.inj hj
+      subst j'
+      simp [sixInputChannel, hz']; split_ifs <;> norm_num
+
+private theorem sixRefined_mem (x : Bool × Fin 3) (i : Option (Fin 3))
+    (h : 0 < sixRefined.trans x i) : x ∈ sixLabels i := by
+  have hex : ∃ y, 0 < sixRoute x i y := by
+    by_contra! hn
+    exact h.not_ge (show (∑ y, sixRoute x i y) ≤ 0 from Finset.sum_nonpos fun y _ => hn y)
+  obtain ⟨y, hy⟩ := hex
+  rcases x with ⟨b,j⟩
+  cases b
+  · cases i with
+    | none => simp [sixRoute] at hy
+    | some i =>
+      have he : y = i := by by_contra hn; simp [sixRoute, hn] at hy
+      subst y
+      have hi : j ≠ i := by intro he; simp [sixRoute, sixInputChannel, he] at hy
+      simp [sixLabels, hi]
+  · simp [sixLabels]
+
+private theorem sixRefined_none (x : Bool × Fin 3) :
+    sixRefined.trans x none = if x.1 then 49/50-sixSplit else 0 := by
+  cases hx : x.1
+  · simp [sixRefined, sixRoute, hx]
+  · simp [sixRefined, sixRoute, hx, Finset.sum_ite_eq]
+
+private theorem sixRefined_some (x : Bool × Fin 3) (j : Fin 3) :
+    sixRefined.trans x (some j) =
+      if x.1 = true ∧ x.2 = j then sixSplit else sixInputChannel.trans x j := by
+  simp [sixRefined, sixRoute]
+
+private theorem sixRefined_capacity_le : sixRefined.capacity ≤ log2 s := by
+  classical
+  let r : ℝ := 1 - 3/(2*s)
+  have hr : 0 < r := sub_pos.mpr ((div_lt_one (mul_pos (by norm_num) spos)).mpr (by linarith [sgt]))
+  let Q : ProbDist (Option (Fin 3)) := ⟨fun y => y.elim r (fun _ => 1/(2*s)),
+    fun y => by cases y; exact hr.le; exact div_nonneg one_pos.le (mul_pos (by norm_num) spos).le,
+    by rw [Fintype.sum_option]; dsimp [r]; simp; ring⟩
+  have hQ (y) : 0 < Q.pmf y := by cases y; exact hr; exact div_pos one_pos (mul_pos (by norm_num) spos)
+  have hdiag : sixSplit / (1/(2*s)) = s/k := by unfold sixSplit; field_simp [kpos.ne']
+  have hnew : (49/50-sixSplit) / r = s/k := by
+    apply (div_eq_iff hr.ne').mpr
+    unfold sixSplit r
+    field_simp [spos.ne', kpos.ne']
+    unfold s
+    ring
+  have h₁ : (1/2 : ℝ) / (1/(2*s)) = s := by field_simp
+  have h₂ : (1/100 : ℝ) / (1/(2*s)) = s/50 := by field_simp <;> ring
+  have hrow (x : Bool × Fin 3) : klDivergence (rowDist sixRefined x) Q = log2 s := by
+    rcases x with ⟨b,j⟩
+    have hne : ¬ (49/50-sixSplit ≤ 0) := not_le.mpr (sub_pos.mpr sixSplit_lt)
+    cases b <;> fin_cases j <;>
+      norm_num [klDivergence, rowDist, Q, Fintype.sum_option, Fin.sum_univ_three,
+        sixRefined_none, sixRefined_some, sixInputChannel, hne, not_le.mpr sixSplit_pos]
+    all_goals try
+      rw [show (1/2:ℝ) / (s⁻¹*(1/2)) = s from by simpa using h₁] <;> ring
+    all_goals
+      rw [hnew, show sixSplit / (s⁻¹*(1/2)) = s/k from by simpa using hdiag,
+        show (1/100:ℝ) / (s⁻¹*(1/2)) = s/50 from by simpa using h₂]
+      have he := six_log_identity
+      linear_combination he
+  apply csSup_le (Known.capacity_set_nonempty sixRefined)
+  rintro _ ⟨P,rfl⟩
+  have h := (Bridge.redundancy_ge_mutualInfo P (rowDist sixRefined) Q
+    (fun x _ y hy => ((hQ y).ne' hy).elim)).1
+  change mutualInfo (Bridge.jointPrior P (rowDist sixRefined)) ≤ log2 s
+  simpa only [hrow, ← Finset.sum_mul, P.sum_one, one_mul] using h
+
+/-- The six-input refinement bound is attained at the same value as the
+compatibility-graph theta bound and the Z-channel capacity. -/
+theorem sixInput_U : U sixInputChannel = sixInputZ.capacity := by
+  rw [sixInputZ_capacity, ← six_s_formula]
+  have hx := thetaCirc_le_U sixInputChannel
+  rw [sixInput_thetaCirc, ← six_s_formula] at hx
+  exact le_antisymm ((U_le_labeled_capacity sixInputChannel sixRefined sixLabels sixRoute
+    sixRoute_nonneg (fun _ _ => rfl) sixRoute_right sixRefined_mem sixRoute_sub).trans
+    sixRefined_capacity_le) hx
 
 end InfoTheory.PaperProofs.ZeroUndetectedErrorThetaConverse

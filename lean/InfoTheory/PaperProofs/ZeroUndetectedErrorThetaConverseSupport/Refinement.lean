@@ -104,13 +104,17 @@ noncomputable def U (W : DMC X Y) : ℝ :=
 private noncomputable def column (W : DMC X Y) (y : Y) : Finset X :=
   Finset.univ.filter fun x => 0 < W.trans x y
 
-private noncomputable def columnChannel (W : DMC X Y) : DMC X (Finset X) where
-  trans x A := ∑ y, if A = column W y then W.trans x y else 0
-  nonneg x A := Finset.sum_nonneg fun y _ => by
+private noncomputable def mapOutput {A B : Type*} [Fintype A] [Fintype B] [DecidableEq B]
+    (W : DMC X A) (f : A → B) : DMC X B where
+  trans x b := ∑ a, if b = f a then W.trans x a else 0
+  nonneg x b := Finset.sum_nonneg fun a _ => by
     split_ifs <;> first | exact W.nonneg _ _ | exact le_rfl
   sum_one x := by
     rw [Finset.sum_comm]
     simp [W.sum_one]
+
+private noncomputable def columnChannel (W : DMC X Y) : DMC X (Finset X) :=
+  mapOutput W (column W)
 
 private noncomputable def columnRefinement (W : DMC X Y) : OutputRefinement W where
   refined := columnChannel W
@@ -156,35 +160,83 @@ theorem thetaCirc_le_U (W : DMC X Y) [Nonempty X] : thetaCirc W ≤ U W := by
   exact (thetaCirc_mono_coupling R.route).trans (thetaCirc_le_capacity R.refined)
 
 
-private theorem columnChannel_capacity_le (W : DMC X Y) [Nonempty X] :
-    (columnChannel W).capacity ≤ W.capacity := by
+private theorem mapOutput_capacity_le {A B : Type*} [Fintype A] [Fintype B] [DecidableEq B]
+    (W : DMC X A) [Nonempty X] (f : A → B) : (mapOutput W f).capacity ≤ W.capacity := by
   classical
-  apply csSup_le (Known.capacity_set_nonempty (columnChannel W))
+  apply csSup_le (Known.capacity_set_nonempty (mapOutput W f))
   rintro _ ⟨P, rfl⟩
-  have hJ : (columnChannel W).joint P = (W.joint P).map (Prod.map id (column W)) := by
-    have extPMF {D E : ProbDist (X × Finset X)} (h : ∀ p, D.pmf p = E.pmf p) : D = E := by
+  have hJ : (mapOutput W f).joint P = (W.joint P).map (Prod.map id f) := by
+    have extPMF {D E : ProbDist (X × B)} (h : ∀ p, D.pmf p = E.pmf p) : D = E := by
       cases D
       cases E
       congr
       exact funext h
     apply extPMF
-    rintro ⟨x, A⟩
-    simp only [ProbDist.map, DMC.joint, columnChannel]
+    rintro ⟨x, b⟩
+    simp only [ProbDist.map, DMC.joint, mapOutput]
     rw [Fintype.sum_prod_type, Finset.sum_eq_single x]
     · simp [Prod.map, Finset.mul_sum, mul_ite, eq_comm]
     · intro z _ hz
       simp [Prod.map, hz]
     · simp
-  exact (show (columnChannel W).mutualInfo P ≤ W.mutualInfo P by
+  exact (show (mapOutput W f).mutualInfo P ≤ W.mutualInfo P by
     unfold DMC.mutualInfo
     rw [hJ]
     exact Bridge.mutualInfo_map_right_le _ _).trans
       (Known.mutualInfo_le_capacity W P)
 
+/-- A labeled channel with a route that obeys the output-set inclusion
+conditions gives an admissible upper bound on the refinement infimum. -/
+theorem U_le_labeled_capacity {A : Type*} [Fintype A] [Nonempty X]
+    (W : DMC X Y) (V : DMC X A) (L : A → Finset X) (mass : X → A → Y → ℝ)
+    (hn : ∀ x a y, 0 ≤ mass x a y)
+    (hleft : ∀ x a, (∑ y, mass x a y) = V.trans x a)
+    (hright : ∀ x y, (∑ a, mass x a y) = W.trans x y)
+    (hmem : ∀ x a, 0 < V.trans x a → x ∈ L a)
+    (hsub : ∀ x a y, 0 < mass x a y → ∀ z ∈ L a, 0 < W.trans z y) :
+    U W ≤ V.capacity := by
+  classical
+  let m (x : X) (b : Finset X) (y : Y) := ∑ a, if b = L a then mass x a y else 0
+  have hloc (x : X) (b : Finset X) (y : Y) (hm : 0 < m x b y) :
+      ∃ a, b = L a ∧ 0 < mass x a y := by
+    by_contra! h
+    exact hm.not_ge (Finset.sum_nonpos fun a _ => by
+      split_ifs with he
+      · exact h a he
+      · exact le_rfl)
+  have hhas (x : X) (b : Finset X) (hp : 0 < (mapOutput V L).trans x b) : x ∈ b := by
+    by_contra h
+    exact hp.not_ge (Finset.sum_nonpos fun a _ => by
+      split_ifs with he
+      · exact le_of_not_gt (fun hr => h (he ▸ hmem x a hr))
+      · rfl)
+  let R : OutputRefinement W :=
+    { refined := mapOutput V L
+      route :=
+        { mass := m
+          nonneg := fun x b y => Finset.sum_nonneg fun a _ => by split_ifs <;> first | exact hn _ _ _ | exact le_rfl
+          left := fun x b => by
+            unfold m mapOutput
+            rw [Finset.sum_comm]
+            apply Finset.sum_congr rfl
+            intro a _
+            split_ifs with h <;> simp [h, hleft]
+          right := fun x y => by unfold m; rw [Finset.sum_comm]; simp [hright]
+          includes := fun x b y h z hz => by
+            obtain ⟨a, ha, hp⟩ := hloc x b y h
+            exact hsub x a y hp z (ha ▸ hhas z b hz) }
+      label := hhas
+      subset := fun x b y h z hz => by
+        obtain ⟨a, ha, hp⟩ := hloc x b y h
+        exact hsub x a y hp z (ha ▸ hz) }
+  have hb : BddBelow (Set.range fun R : OutputRefinement W => R.refined.capacity) :=
+    ⟨0, fun _ ⟨O, hr⟩ => hr ▸ Known.capacity_nonneg O.refined⟩
+  exact (csInf_le hb ⟨R, rfl⟩).trans (mapOutput_capacity_le V L)
+
 /-- Relabeling original outputs by their column support is an admissible refinement. -/
 theorem U_le_capacity (W : DMC X Y) [Nonempty X] : U W ≤ W.capacity := by
   have hb : BddBelow (Set.range fun R : OutputRefinement W => R.refined.capacity) :=
     ⟨0, fun _ ⟨R, hr⟩ => hr ▸ Known.capacity_nonneg R.refined⟩
-  exact (csInf_le hb ⟨columnRefinement W, rfl⟩).trans (columnChannel_capacity_le W)
+  exact (csInf_le hb ⟨columnRefinement W, rfl⟩).trans (mapOutput_capacity_le W (column W))
 
 end InfoTheory.PaperProofs.ZeroUndetectedErrorThetaConverse
