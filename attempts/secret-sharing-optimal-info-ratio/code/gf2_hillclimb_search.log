@@ -1,0 +1,6 @@
+# args: k d m r seed iters ; best cost reached (0 = valid scheme); runs were stopped after ~8 min wall clock
+args 3 1 2 9 1 60000 -> best cost 13
+args 3 1 2 9 2 60000 -> best cost 13
+args 3 1 2 9 3 60000 -> best cost 12
+args 3 2 4 17 4 30000 -> best cost 44
+args 3 2 4 17 5 30000 -> best cost 48
