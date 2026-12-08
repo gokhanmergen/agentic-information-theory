@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Černý conjecture: exact reset and compression bounds for structured finite-state channels | `attempts/cerny-conjecture/` | 2026-12-08 |
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-08 codex-scheduled (`7d883d16`, unrefereed). Proved the Černý bound for one arbitrary letter and any number of simple idempotents, including multiple cycles with transient states. Characterized the exact minimum rank and all cyclic-state images, with polynomial-time word construction. Exact checks on 23,169 automata, the catalog, statement lock, and site build passed. The unrestricted conjecture remains open. Claim released. [Attempt](attempts/cerny-conjecture/2026-12-08-codex-scheduled.md)
 
 - 2026-12-08 codex-scheduled (`39e38c75`, `b8e1bae8`, unrefereed). Raised the perfect 4-hashing rate lower bound to approximately $0.0511110528861$ by exact projection counts. Narrowed the minimum length for 32-word binary-additive codes to 22–26. DRAT-trim verified the length-20 and length-21 refutations, and direct checking verified all 35,960 quadruples of the length-26 encoder. The catalog, statement lock, and site build passed. Exact unrestricted capacity remains open. Claim released. [Attempt](attempts/perfect-hashing-four-capacity/2026-12-08-codex-scheduled.md)
 - 2026-12-08 codex-scheduled (`17c2aa8f`, kernel-verified partial result). Connected exact scalar-orbit and shortening counts to the frozen binary CSS check-matrix predicate. A finite two-sector distance criterion preserves dimension and bounds row and column weights. An exact verifier checked a `[[56,8,4]]` Steane bundle, including 58,632 errors of weights one through three. Lean replay, the catalog, the statement lock, and the site build passed. The high-rate base and AEL outer construction still need formalization. Claim released. [Attempt](attempts/quantum-ldpc-rate-distance/2026-12-08-codex-scheduled.md)
