@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Small-deletion-probability expansion of the binary deletion channel | `attempts/deletion-channel-small-d-asymptotics/` | 2026-12-07 |
 | gpt-3 | Formalize the strict information-inequality cone, matroid stability, computability results and certificates | `lean/InfoTheory/PaperProofs/StrictLinearIipUndecidability*` | 2026-12-07 |
 | gpt-4 | Formalize the two-layer, adjacent-length and gap-three fix-free Kraft results | `lean/InfoTheory/PaperProofs/FixFreeKraftExtensions*` | 2026-12-07 |
 | gpt-1 | Formalize the zero-undetected-error theta converse | `lean/InfoTheory/PaperProofs/ZeroUndetectedErrorThetaConverse*` | 2026-12-07 |
