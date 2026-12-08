@@ -1,4 +1,4 @@
-"""Verify the December 5 perfect-hashing bounds using the integer projection tables."""
+"""Verify perfect-hashing rate bounds from the integer projection tables."""
 
 from fractions import Fraction
 from itertools import combinations, combinations_with_replacement, product
@@ -14,9 +14,8 @@ def read_counts(path, size):
     return counts
 
 
-def block_tables(old, new):
+def projection_table(new):
     # Transpose from one three-bit label per message to one pattern per bit.
-    patterns = range(8)
     local = {}
     marginal = [0] * 64
     for index, count in enumerate(new):
@@ -25,19 +24,22 @@ def block_tables(old, new):
                      for j in range(3))
         local[bits] = count
         marginal[sum((v & 3) << (2*i) for i, v in enumerate(labels))] += count
-    assert marginal == old
+    return local, marginal
 
+
+def transfer_matrix(local):
+    patterns = range(8)
     paired = {(c, d): sum(local[i, j, c] * local[j, i, d]
                           for i, j in product(patterns, repeat=2))
               for c, d in product(patterns, repeat=2)}
-    assert sum(paired.values()) == 10528405489221798101293312
     triangle = {(i, j, k): paired[i, i ^ j] * paired[j, j ^ k] * paired[k, k ^ i]
                 for i, j, k in product(patterns, repeat=3)}
-    return [[sum(triangle[x ^ y, z, x ^ z] for z in patterns)
-             for y in patterns] for x in patterns]
+    matrix = [[sum(triangle[x ^ y, z, x ^ z] for z in patterns)
+               for y in patterns] for x in patterns]
+    return matrix, sum(paired.values())
 
 
-def check_lower(matrix):
+def count_cycle_failures(matrix):
     patterns = range(8)
     power = matrix
     for _ in range(4):
@@ -47,6 +49,10 @@ def check_lower(matrix):
     # A second contraction sums over all five shared patterns directly.
     assert failures == sum(prod(matrix[q[i-1]][q[i]] for i in range(5))
                            for q in product(patterns, repeat=5))
+    return failures
+
+
+def check_lower(failures):
     f = Fraction(failures, 2**1380)
     previous = Fraction(10528405489221798101293312, 2**96)
     assert f < previous**15
@@ -55,6 +61,17 @@ def check_lower(matrix):
     g = 2**280 * Fraction(47, 512)**120
     assert g**3 < f**2
     print(f"1,260-coordinate rate (display only): {(1380-log2(failures))/3780:.15f}")
+
+
+def check_replacement(old_failures, new_failures):
+    # Exact comparisons against 351044/(1817*3780) bits per channel use.
+    p, q = 351044, 1817
+    threshold = 1 << (1380 * q - p)
+    assert new_failures ** q < threshold < old_failures ** q
+    f = Fraction(new_failures, 2**1380)
+    assert (2**280 * Fraction(47, 512)**120)**3 < f**2
+    print(f"Replacement rate (display only): {(1380-log2(new_failures))/3780:.15f}")
+    print("Exact strict improvement and affine-plane comparison passed")
 
 
 def check_upper():
@@ -103,7 +120,16 @@ def check_finite_planes():
 if __name__ == "__main__":
     old = read_counts(sys.argv[1], 64)
     new = read_counts(sys.argv[2], 512)
-    check_lower(block_tables(old, new))
+    local, marginal = projection_table(new)
+    assert marginal == old
+    matrix, paired_sum = transfer_matrix(local)
+    assert paired_sum == 10528405489221798101293312
+    failures = count_cycle_failures(matrix)
+    check_lower(failures)
+    if len(sys.argv) == 4:
+        alternate, _ = projection_table(read_counts(sys.argv[3], 512))
+        alternate_matrix, _ = transfer_matrix(alternate)
+        check_replacement(failures, count_cycle_failures(alternate_matrix))
     check_upper()
     check_finite_planes()
     print("Exact rate comparisons passed")

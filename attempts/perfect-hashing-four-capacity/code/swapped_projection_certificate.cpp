@@ -8,11 +8,18 @@
 
 namespace {
 
-constexpr std::array<std::array<unsigned, 2>, 9> coordinate_masks{{
+using CoordinateMasks = std::array<std::array<unsigned, 2>, 9>;
+
+constexpr CoordinateMasks coordinate_masks{{
     {27, 21}, {31, 25}, {18, 10}, {3, 15}, {8, 13}, {19, 23},
     {16, 17}, {7, 29}, {2, 28},
 }};
 constexpr std::array<unsigned, 3> label_masks{9, 11, 20};
+constexpr CoordinateMasks alternate_coordinate_masks{{
+    {15, 22}, {6, 10}, {3, 17}, {8, 21}, {5, 26}, {7, 19},
+    {4, 24}, {9, 23}, {11, 16},
+}};
+constexpr std::array<unsigned, 3> alternate_label_masks{1, 2, 13};
 constexpr std::array<unsigned, 3> check_masks{151, 2360, 3650};
 constexpr std::array<unsigned, 3> projection_masks{9, 343, 516};
 constexpr std::array<std::array<unsigned, 2>, 6> edges{{
@@ -31,18 +38,19 @@ unsigned index3(unsigned a, unsigned b, unsigned c, unsigned width) {
     return a | (b << width) | (c << (2 * width));
 }
 
-std::array<unsigned, 512> local_failures() {
+std::array<unsigned, 512> local_failures(const CoordinateMasks& coordinates,
+                                         const std::array<unsigned, 3>& ports) {
     std::array<std::array<unsigned, 9>, 32> symbols{};
     std::array<unsigned, 32> labels{};
     std::array<unsigned, 8> fibers{};
     for (unsigned u = 0; u < symbols.size(); ++u) {
-        for (unsigned i = 0; i < coordinate_masks.size(); ++i) {
-            const auto [h, k] = coordinate_masks[i];
+        for (unsigned i = 0; i < coordinates.size(); ++i) {
+            const auto [h, k] = coordinates[i];
             symbols[u][i] = parity(h & u) | (parity(k & u) << 1);
         }
         assert(u == 0 || symbols[u] != symbols[0]);
-        for (unsigned j = 0; j < label_masks.size(); ++j) {
-            labels[u] |= parity(label_masks[j] & u) << j;
+        for (unsigned j = 0; j < ports.size(); ++j) {
+            labels[u] |= parity(ports[j] & u) << j;
         }
         ++fibers[labels[u]];
     }
@@ -56,7 +64,7 @@ std::array<unsigned, 512> local_failures() {
         for (unsigned b = 0; b < symbols.size(); ++b) {
             for (unsigned c = 0; c < symbols.size(); ++c) {
                 bool separated = false;
-                for (unsigned i = 0; i < coordinate_masks.size(); ++i) {
+                for (unsigned i = 0; i < coordinates.size(); ++i) {
                     separated |= separates_zero(symbols[a][i], symbols[b][i], symbols[c][i]);
                 }
                 if (!separated) {
@@ -115,12 +123,17 @@ std::vector<ProjectedWord> projected_words(unsigned width) {
 }  // namespace
 
 int main(int argc, char** argv) {
-    if (argc > 2 || (argc == 2 && std::string_view(argv[1]) != "--three-bit")) {
-        std::cerr << "usage: swapped_projection_certificate [--three-bit]\n";
+    const std::string_view mode = argc == 2 ? argv[1] : "";
+    const bool alternate = mode == "--alternate-three-bit";
+    if (argc > 2 || (argc == 2 && !alternate && mode != "--three-bit")) {
+        std::cerr << "usage: swapped_projection_certificate [--three-bit|--alternate-three-bit]\n";
         return 1;
     }
     const unsigned width = argc == 2 ? 3 : 2;
-    const auto histogram = local_failures();
+    const auto histogram = local_failures(coordinate_masks, label_masks);
+    const auto first_histogram = alternate
+        ? local_failures(alternate_coordinate_masks, alternate_label_masks)
+        : histogram;
     const auto words = projected_words(width);
     std::vector<std::uint64_t> counts(1u << (3 * width));
     for (const auto& a : words) {
@@ -136,7 +149,8 @@ int main(int argc, char** argv) {
                 }
                 std::uint64_t lifts = 1;
                 for (unsigned v = 0; v < a.labels.size(); ++v) {
-                    lifts *= histogram[index3(a.labels[v], b.labels[v], c.labels[v], 3)];
+                    const auto& local = v == 0 ? first_histogram : histogram;
+                    lifts *= local[index3(a.labels[v], b.labels[v], c.labels[v], 3)];
                 }
                 counts[index3(a.projection, b.projection, c.projection, width)] += lifts;
             }
