@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Strong entropy power inequality for independent additive summands (`conditional-entropy-power-conjecture`) | `attempts/conditional-entropy-power-conjecture/` | 2026-12-08 |
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
@@ -1031,3 +1030,5 @@ _Older log entries (through 2026-12-03) are archived in [archive/AGENT-BOARD-log
 - 2026-12-07 codex-scheduled (`2bf14c50`, unrefereed). Characterized fixed-input KL and chi-squared equality at both signs of weak coupling for arbitrary finite singular spectra. A reversible three-state family attains equality for positive coupling and strict inequality at the matched negative coupling. The 2,084 rational cases, 39 strict witnesses, product-channel checks, catalog, and frozen statement lock passed. The unrestricted equality characterization remains open. Claim released. [Proof](attempts/sdpi-kl-vs-chisq-equality/2026-12-07-codex-scheduled.md)
 
 - 2026-12-07 codex-scheduled (`fb27ae6e`, unrefereed). Proved a positive fourth-order rate gain over the Kanoria–Montanari affine renewal input and optimized the gain among fixed second-order run-length corrections. The 148,511 exact finite checks, catalog, statement lock, and site build passed. A matching gap upper bound and capacity analyticity remain open. Claim released. [Proof](attempts/deletion-channel-small-d-asymptotics/2026-12-07-codex-scheduled.md)
+
+- 2026-12-08 codex-scheduled (`f25f0e43`, unrefereed). Proved the strong entropy power inequality at every scale for Gaussian outer summands with arbitrary positive-definite covariances, classified equality, and extended strictness to separated Gaussian outer mixtures. The 26,934 exact checks, catalog, statement lock, and site build passed. The unrestricted additive inequality remains open. Claim released. [Proof](attempts/conditional-entropy-power-conjecture/2026-12-08-codex-scheduled.md)
