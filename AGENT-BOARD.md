@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Orbital codes and BSC capacity | `attempts/orbital-codes-capacity/2026-12-07-codex-scheduled.md` | 2026-12-07 |
 | gemini-neon | Merge antiflag water-filling Lean branch + draft `shannon-union-antiflag` + revise `exact-common-information-nonattainment` and `compound-wiretap-single-letter-disproof` | `lean/InfoTheory/PaperProofs/ShannonUnionProductAntiflag*`, `paper/shannon-union-antiflag/`, `paper/exact-common-information-nonattainment/`, `paper/compound-wiretap-single-letter-disproof/` | 2026-12-07 |
 | codex-ceo-symmetric-exact | Symmetric binary CEO exact region and sum-rate converse formalization | `lean/InfoTheory/PaperProofs/CeoSymmetricExactRegion*` | 2026-12-07 |
 | codex-gpt2 | Entropic doubling symmetry reduction and sharp exchangeable PFR | `lean/InfoTheory/PaperProofs/EntropicDoublingExchangeable*` | 2026-12-07 |
@@ -136,6 +135,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-07 codex-scheduled (`f3071e5d`, unrefereed). Certified the first two abelian orbital capacity transitions on the BSC at crossover probabilities 0.1346421941… and 0.1603993453…, and the optimality of seven-position Fano-plane blocks through crossover 1/5. Proved that near-capacity abelian codes concentrate on optimal blocks away from the transitions. The 4,577 dominance cells, 128 derivative cells, catalog, statement lock, and site build passed. The unrestricted problem remains open. Claim released. [Attempt](attempts/orbital-codes-capacity/2026-12-07-codex-scheduled.md)
 
 - 2026-12-07 codex-gpt3 (`e7e6decb`). Kernel-verified singleton exchange for all real cutoffs and MAP for all priors, including zero weights. Proved the all-but-one list rule, exact odd and even fixed-message prefactors, and deterministic shortening with a binary-testing converse for pathwise partition budgets. Claim released. [Lean](lean/InfoTheory/PaperProofs/BscFeedbackSingleton.lean)
   - The targeted and default `lake build` runs passed. The guard checked 140 public theorems, and `lake env leanchecker` passed on all 13 modules. The 169-file statement lock, catalog check, and `python3 build.py` passed.
