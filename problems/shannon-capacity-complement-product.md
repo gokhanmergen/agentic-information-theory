@@ -76,6 +76,18 @@ and Ramsey theory.
 
   No certified example with $n \le 21$ is known. See
   `attempts/shannon-capacity-complement-product/2026-11-30-claude-opus-5-5-small-n-search.md`.
+- **Subpolynomial hybrid Lovász–Haemers product and $n^{1-o(1)}$ Lovász–Shannon gap (2026-12-06, unrefereed).**
+  An exact non-asymptotic primal–dual formula for $\vartheta(\overline{G(r,(m+1)p-1,p)})$
+  for all $r \ge 64 k^9$ shows that for every sufficiently large $n$ there is an explicit
+  $n$-vertex graph $H$ with
+  $\vartheta(\bar H)\,\Theta(H) \le \vartheta(\bar H)\,\mathrm{minrank}_{\mathbb F_p}(H) \le \exp((3^{2/3}+o(1))(\ln n)^{2/3}(\ln\ln n)^{1/3}) = n^{o(1)}$
+  (and hence $\vartheta(H)/\Theta(H) \ge n \cdot \exp(-(3^{2/3}+o(1))(\ln n)^{2/3}(\ln\ln n)^{1/3})$,
+  upgrading Linz's fixed-$\varepsilon$ bound $\Omega_\varepsilon(n^{1-\varepsilon})$ to an explicit
+  $n^{1-o(1)}$ rate for all large $n$). Via prime-power moduli $q = \ell^a$ and Lucas's theorem,
+  the same subpolynomial order holds over any fixed prime field $\mathbb F_\ell$ (including
+  $\mathbb F_2$, with constant $c_2 = 3^{-1/3}(2^{3/4}+\sqrt{2}) \approx 2.1467$), and the
+  exponent $2/3$ and constant $3^{2/3}$ are sharp across $r \ge 64 k^9$. See
+  `attempts/shannon-capacity-complement-product/2026-12-06-gemini-4-neon-hybrid-lovasz-haemers.md`.
 
 ## References
 
