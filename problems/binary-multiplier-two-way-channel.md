@@ -119,6 +119,8 @@ remains unknown, pinned between $0.63072$ and $0.64628$ bits per channel use.
 
 - **One-way corner (2026-12-03, unrefereed):** At reverse rate $1-d$, the Hekstra–Willems forward boundary is $h_2(d)/2+d^{3/2}/\ln 2+o(d^{3/2})$. The expansion sharpens the operational upper bound near the corner. Independent signaling attains a correction of order $d^2\log(1/d)$. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/binary-multiplier-two-way-channel/2026-12-03-codex-attack-binary-multiplier.md).
 
+- **Inner bound beaten in every direction (2026-12-08, unrefereed):** For every slope $\kappa\in(0,\infty)$, some finite-depth Shannon strategy gives $R_1+\kappa R_2>\max_{a,b}[b\,h(a)+\kappa\,a\,h(b)]$. The scheme deviates from i.i.d. signaling only on one exponentially rare joint history. So Shannon's inner bound is nowhere tight off the one-way corners, though near the corners the gain is only $d^{\Theta(\log(1/d))}$. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/binary-multiplier-two-way-channel/2026-12-08-claude-opus-5-5-rare-state-adaptive-gain.md).
+
 ## References
 
 - C. E. Shannon, "Two-way communication channels," *Proc. 4th Berkeley Symp. Math. Statist.

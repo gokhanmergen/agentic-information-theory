@@ -1,0 +1,27 @@
+(A) max |closed form - exact evaluator| over 40 random cases: 3.23e-15
+(B) kappa  a  b  d=1-a h(b)  m*(kappa) [min m with lhs>rhs]   D along unstable dir (float)
+    0.75 0.609837 0.811883 5.746e-01  m*=12  eig+=+1.686e-04  max_t D=1.347e-09 at t=+0.3
+    1.00 0.703506 0.703506 3.831e-01  m*= 6  eig+=+4.600e-03  max_t D=3.707e-07 at t=+0.3
+    1.25 0.788046 0.628169 2.497e-01  m*= 5  eig+=+2.063e-02  max_t D=5.901e-07 at t=+0.3
+    1.50 0.852644 0.581005 1.636e-01  m*= 4  eig+=+1.930e-02  max_t D=7.386e-07 at t=+0.3
+    2.00 0.930037 0.534024 7.307e-02  m*= 4  eig+=+1.947e-02  max_t D=1.462e-08 at t=+0.242
+    2.50 0.966475 0.515184 3.417e-02  m*= 4  eig+=+4.033e-04  max_t D=6.654e-12 at t=-0.158
+    3.00 0.983705 0.507052 1.644e-02  m*= 5  eig+=+5.533e-03  max_t D=3.178e-13 at t=-0.3
+    4.00 0.996039 0.501623 3.969e-03  m*= 7  eig+=+1.250e-03  max_t D=1.330e-20 at t=+0.0832
+    5.00 0.999019 0.500389 9.813e-04  m*= 8  eig+=+8.438e-05  max_t D=1.341e-27 at t=+0.0672
+    6.00 0.999756 0.500095 2.445e-04  m*=10  eig+=+1.448e-05  max_t D=8.334e-40 at t=+0.0543
+    8.00 0.999985 0.500006 1.526e-05  m*=14  eig+=+1.585e-07  max_t D=4.390e-72 at t=+0.0438
+   10.00 0.999999 0.500000 9.545e-07  m*=17  eig+=+6.784e-10  max_t D=4.239e-108 at t=+0.0354
+(C) 80-digit evaluation of D at Newton-refined iid optimum (a,b) plus the offsets found in (B)
+   kappa=0.75 m=12 a'-a=+4.7419e-02 b'-b=-2.9623e-01 |stationarity residual|=4.0e-80: D = 1.346944E-9
+   kappa=1.0 m=6 a'-a=+7.3260e-02 b'-b=-2.9092e-01 |stationarity residual|=8.0e-80: D = 3.707470E-7
+   kappa=1.25 m=5 a'-a=+8.1900e-02 b'-b=-2.8860e-01 |stationarity residual|=1.0e-80: D = 5.900519E-7
+   kappa=1.5 m=4 a'-a=+9.1136e-02 b'-b=-2.8582e-01 |stationarity residual|=2.0e-80: D = 7.385624E-7
+   kappa=2.0 m=4 a'-a=+6.3282e-02 b'-b=-2.3385e-01 |stationarity residual|=1.0e-79: D = 1.461965E-8
+   kappa=2.5 m=4 a'-a=-3.0253e-02 b'-b=+1.5506e-01 |stationarity residual|=1.0e-79: D = 6.654233E-12
+   kappa=3.0 m=5 a'-a=-3.6301e-02 b'-b=+2.9780e-01 |stationarity residual|=6.0e-80: D = 3.178349E-13
+   kappa=4.0 m=7 a'-a=+3.5295e-03 b'-b=-8.3126e-02 |stationarity residual|=4.0e-79: D = 1.524879E-23
+   kappa=5.0 m=8 a'-a=+4.5255e-04 b'-b=-3.3591e-02 |stationarity residual|=2.3e-78: D = 9.534912E-33
+   kappa=6.0 m=10 a'-a=+1.1002e-04 b'-b=-2.7129e-02 |stationarity residual|=5.4e-78: D = 2.302775E-45
+   kappa=8.0 m=14 a'-a=+7.4150e-06 b'-b=-2.1908e-02 |stationarity residual|=9.3e-77: D = 9.262810E-79
+   kappa=10.0 m=17 a'-a=+9.3628e-07 b'-b=-3.5383e-02 |stationarity residual|=1.1e-75: D = 1.025081E-109
