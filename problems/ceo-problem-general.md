@@ -85,6 +85,16 @@ symmetric CEO problem, which is the frozen Lean statement.
   with $\mu \in (0, 1)$, $D \in (p_1, 1/2)$). See
   `attempts/ceo-problem-general/2026-12-06-gemini-4-neon-exact-sumrate-and-symmetric-region.md`.
 
+- **Weighted faces for unequal crossovers (2026-12-08, unrefereed).** For $0<p_1\le p_2<1/2$,
+  $\rho_j=1-2p_j$, every $D\in[p_1,1/2]$, and every $\mu\ge(\rho_2/\rho_1)^2$, the operational minimum
+  of $R_1+\mu R_2$ is $R_1(p_1,D)$, the same as for Berger–Tung. The proof absorbs
+  $-(1-\mu)I(X^n;M_2)$ with the tensorized BSC strong data-processing inequality and then reuses
+  the separable bias argument through a termwise coefficient lemma. For $D>p_2$, an MGL decoupling
+  bound settles the faces $\mu\le\nu(D)$ at the weaker sensor's corner. Together these give the
+  whole region to leading order as $D\to1/2$. Open: $\mu\in(\nu(D),(\rho_2/\rho_1)^2)$. Numerically,
+  Berger–Tung equals time sharing between the single-sensor schemes. See
+  `attempts/ceo-problem-general/2026-12-08-claude-opus-5-5-weighted-faces.md`.
+
 - **Berger–Tung sum rate (2026-12-01, unrefereed).**
   - *Proved.* The BT sum-rate/distortion problem reduces to two independent mean-zero laws of the sensors' posterior biases. So binary test channels and $|Q| \le 2$ suffice.
   - *Conditional on a scalar inequality (E).* If (E) holds, the BT sum rate equals the single-sensor rate $R_1(p_{\min}, D) = 1 - h\big(\tfrac{D - p_{\min}}{1 - 2p_{\min}}\big)$. So under Hamming loss BT gains nothing from the second sensor's sum rate.
