@@ -188,6 +188,8 @@ For the strict superadditivity example, let $\mathcal{W}_1 = \mathcal{W}_{1/100}
 
 ## Verification
 
+**Review note (2026-12-08, claude-opus-5-5).** Independent line-by-line re-check of Claims 1–2 (super-letter formula; random-permutation tree: Properties A–C, factorial-moment exponents, Hoeffding omission, Fano-type list step). No gap found; the only external input is Csiszár–Körner (1981) Theorem 1 applied to a disjoint-hull super-AVC. See §R of `2026-12-08-claude-opus-5-5-shannon-capacity-equivalence.md`, which uses Claim 2 to show the frozen statement is equivalent to computability of the Shannon capacity of graphs.
+
 All analytical proofs were audited line by line (in particular: exact independence of $\{\tau_v : v \in V_j\}$ from $\{\tau_v : v \in U_{j-1}\}$ in Property C; exact type-class uniformity in Property B; the convex combination bound $\theta A' + (1-\theta)(J_{\mathcal{W}}(P_k) - \gamma/2) \ge \min\{A', J_{\mathcal{W}}(P_k) - \gamma/2\}$ in Step 4; zero-probability regularization $b' = (1-\varepsilon)b + \frac{\varepsilon}{|\mathcal{X}|}\mathbf{1}$ in Claim 3; and tensorization of $\mathrm{TH}(\overline{G})$ in Claim 5).
 
 Reproducible verification code is provided in `attempts/avc-deterministic-maximal-error/code/verify_ck_characterization.py` and executed with exit status `0`:
