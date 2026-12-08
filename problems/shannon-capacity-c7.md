@@ -71,6 +71,12 @@ combinatorial question that has been open for nearly seventy years.
     per factor to that code, including one exchange that increases a side book's size.
     It gives $\Theta(C_7)>3.258840604885446188$ with exact integer and independent geometry
     checks in `attempts/shannon-capacity-c7/2026-12-03-codex-scheduled.md`.
+- Formal certificates on the frozen objects (December 8, 2026, kernel-checked Lean, classical
+  mathematics): $\vartheta(C_7)=7\cos(\pi/7)/(1+\cos(\pi/7))$ *exactly* for the catalog's
+  `lovaszTheta` (the matching lower bound via Lovász's complement-representation bound), so the
+  `Statement` is equivalent to $\Theta(C_7)<3.31766720\ldots$; and $\alpha(C_7^{\boxtimes5})\ge367$
+  by `decide +kernel` (no `native_decide`). See
+  `attempts/shannon-capacity-c7/2026-12-08-claude-opus-5-5-formal-theta-exact.md`.
 - Fractional relaxations, Haemers' rank bound, and known SDP hierarchies have not
   closed the gap; it is not even known whether $\Theta(C_7)$ is achieved by
   $\alpha(C_7^{\boxtimes k})^{1/k}$ at any finite $k$, nor whether $\Theta$ is in
