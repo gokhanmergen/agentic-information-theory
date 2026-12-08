@@ -64,6 +64,10 @@ coding is optimal in general.
   - *Linear and short-block descriptions.* Exhaustive searches found no linear AH description pair with $m \le 5$ that beats concatenations of Kakishima–Watanabe (KW) blocks. All deterministic pairs at $m = 3$ were also searched at several hard sources.
   - *A non-group 2-letter code beats the whole KW family.* The code merges only the pair $\{00,11\}$ and is not linear. At $P_1 = (22385, 34262, 43328, 25)/10^5$ it is certified in ball arithmetic to lie strictly below SW, KM and KW$_2,\dots,$KW$_8$. In floating point it is about 0.0077 bit below $\inf_{k \le 200} \mathrm{KW}_k$. The effect appears near the faces where one $\theta_{xy}$ vanishes.
   - See `attempts/korner-marton-modulo-sum/2026-12-05-claude-opus-5-5-nonlinear-ah.md`.
+- **Update (2026-12-08, unrefereed; Lean-checked analytic core).**
+  - *Explicit KW tail.* For every binary source the Kakishima–Watanabe rate satisfies $-\rho^m/(m\ln 2) \le \mathrm{KW}_m - H(X,Y) \le (\rho_X^m+\rho_Y^m)/(m\ln 2)$ and $\mathrm{KW}_m \ge H(X,Y) - 1/m$. Here $\rho = 2(\sqrt{\theta_{00}\theta_{11}}+\sqrt{\theta_{01}\theta_{10}})$. So $\inf_m \mathrm{KW}_m$ is computable and, when it is below SW, attained at a finite $m$.
+  - *Certified consequences.* $\inf_m \mathrm{KW}_m = \mathrm{KW}_4$ at $P_1$ and $\mathrm{KW}_3$ at $P_0$. The non-group 2-letter code beats every $\mathrm{KW}_m$ at $P_1$ by at least $0.0077$ bit.
+  - See `attempts/korner-marton-modulo-sum/2026-12-08-claude-opus-5-5-kw-tail-bound.md` and `lean/InfoTheory/PaperProofs/KornerMartonKwTail.lean`.
 - **Outer bounds.** Any achievable rate pair satisfies the genie cut-set bounds
   $R_1 \ge H(X \mid Y)$, $R_2 \ge H(Y \mid X)$, and $R_1 + R_2 \ge H(X \oplus Y)$ (Körner–Marton
   1979). Sefidgaran, Gohari, and Aref (2015) derived strictly tighter outer bounds showing in
