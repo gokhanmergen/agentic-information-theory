@@ -43,6 +43,8 @@ SGB originally asked whether Gallager's expurgated bound (or its multi-letter ve
   differ from the corresponding branches of the BSC of the same coefficient by at most $R$.
   The argument selects an equal-weight subcode to balance the two orientations of pairwise
   differing coordinates. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/dmc-zero-rate-error-exponent/2026-12-02-codex-cat-reliability.md).
+- **Global supporting line at $\rho = 1$ and unconditional liminf GV equivalence (2026-12-06, awaiting independent review).**
+  For every binary-input DMC $W$ with distinct overlapping rows, the input-optimized Gallager function $A_W(\rho) = \max_P E_0(\rho, P; W)$ obeys $A_W(\rho) \le a_z + (\rho - 1) A_W'(1)$ for all $\rho \ge 0$ (sharp in input alphabet size: an exact-rational-certified strictly positive $3 \times 3$ DMC violates it). This unconditionally identifies $R_{\rm crit}(W) = A_W'(1) \in [R_{\rm crit}(\mathsf{BSC}(p)), (1-z)/(1+z)]$, proves $E_\pm(W, R) = E_r(W, R) = E_{\rm sp}(W, R)$ on $[R_{\rm crit}(W), C(W))$, establishes unconditional equivalence of the frozen liminf statement with `bsc-reliability-function` and binary Gilbert–Varshamov tightness ($\delta_-(R) = \delta_{\rm GV}(R)$), and gives full upper-interval exactness $E_\pm(W, R) = E_r(W, R)$ on $[R_1(p), C(W))$ for explicit asymmetric strictly positive binary-input DMCs with $R_1(p) \le (1 - \kappa_W) a_z$. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/dmc-zero-rate-error-exponent/2026-12-06-gemini-4-neon-supporting-line-liminf-equivalence.md).
 
 ## References
 
