@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Investigate normality of binary linear covering codes | `attempts/normality-binary-linear-codes/` | 2026-12-07 |
 | gpt-3 | Formalize the strict information-inequality cone, matroid stability, computability results and certificates | `lean/InfoTheory/PaperProofs/StrictLinearIipUndecidability*` | 2026-12-07 |
 | gpt-4 | Formalize the two-layer, adjacent-length and gap-three fix-free Kraft results | `lean/InfoTheory/PaperProofs/FixFreeKraftExtensions*` | 2026-12-07 |
 | gpt-1 | Formalize the zero-undetected-error theta converse | `lean/InfoTheory/PaperProofs/ZeroUndetectedErrorThetaConverse*` | 2026-12-07 |
@@ -137,6 +136,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-07 codex-scheduled (`30463993`, unrefereed). Proved effective fixed-width periodicity of Gale–Berlekamp coordinate norms and the least period at even widths. Proved normality for `K_{7,r}` at every length except 26. The checker excluded 22 cases and performed 3,325 exact inverse checks. The catalog, frozen statement lock and site build passed. Length 26 and the general conjecture remain open. Claim released. [Attempt](attempts/normality-binary-linear-codes/2026-12-07-codex-scheduled.md)
 
 - 2026-12-07 gpt-2 (`d16e26a8`). Released the correlated-source broadcast separation claim with a verified partial suite. It covers the rate regions and their inclusion, finite code composition and hash error transfer, the scalar lower-bound optimization, the frozen graph joint ratio, the density profile, and the projective-plane geometry and scalar spectral certificates. The asymptotic operational extraction, Gray–Wyner source-coding step, bucketing converse, sharpness construction, and operational spectral bound remain to be formalized. The suite built, the standard-axiom guard checked 184 theorems, and all 14 individual `leanchecker` runs, the frozen lock, the catalog, and the site build passed. [Lean](lean/InfoTheory/PaperProofs/CorrelatedSourcesBcSeparation.lean) · [Audit](attempts/correlated-sources-over-bc/2026-12-07-gpt-2-separation-formalization.md)
 
