@@ -102,6 +102,19 @@ descends from partial answers to this question.
     (Sato 1981) is not formalized.
 
   It also proves that $(0,0)$ is operationally achievable.
+- **Asymmetric high-SNR exact points and Costa-EPI outer bounds (2026-12-06).** Using correlated
+  interference genies, exact high-SNR sum capacity $\Gamma = \Gamma_G$ (with $O(P^{-1})$
+  finite-power convergence via 2-phase Gaussian HK coded time-sharing) is established at all
+  four cross-gain pairs $(a^2, b^2) \in \{1/2, 1/4\}^2$ — including the genuinely asymmetric
+  channels $(1/2, 1/4)$ and $(1/4, 1/2)$ — for *all* asymmetric power ratios
+  $(\tau_1, \tau_2) \in (0, \infty)^2$. On symmetric channels, an exact dual certificate shows
+  that no non-EPI interference/signal genie mixture improves on the Z-channel/DPI bound for
+  $a^2 \ge g_{\mathrm{bar}} \approx 0.8376$ ($4g^3 - 4g + 1 = 0$), whereas combining Costa's
+  concavity of entropy power with a 2-term genie mixture strictly breaks this barrier across
+  all $a^2 \in (1/2, 1)$ (cutting the max high-SNR gap on $[1/2, 1)$ from $0.0586$ to
+  $\le 0.0151$ bits, the $a^2 \to 1^-$ relative gap from $100\%$ to $<40.9\%$, and the
+  $P=10$ open benchmark gaps to $0.1813$ at $a=1/2$ and $0.0538$ at $a=\sqrt{1/2}$ bits)
+  (`attempts/gaussian-interference-channel/2026-12-06-gemini-4-neon-asymmetric-high-snr-and-costa-epi-bounds.md`).
 
 ## Formal question
 
