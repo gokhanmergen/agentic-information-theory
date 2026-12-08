@@ -1,0 +1,28 @@
+### free mode, go_K2_s0 (seed/K in name; killed after collapse to Gaussian W)
+start 0: R-1 = -3.532e-13  masses min=1.00000000 max=1.00000000  eigA=[0.007 0.012] eigB=[0.007 0.007] comm=3.39e-21 w=[0. 1.]
+start 1: R-1 = -4.240e-13  masses min=1.00000000 max=1.00000000  eigA=[0.033 0.227] eigB=[0.075 0.336] comm=5.42e-03 w=[1. 0.]
+### free mode, go_K2_s1 (seed/K in name; killed after collapse to Gaussian W)
+start 0: R-1 = -2.366e-13  masses min=1.00000000 max=1.00000000  eigA=[0.007 0.007] eigB=[0.007 0.007] comm=6.65e-38 w=[1. 0.]
+start 1: R-1 = -6.316e-13  masses min=1.00000000 max=1.00000000  eigA=[54.598 54.598] eigB=[3.597 9.408] comm=0.00e+00 w=[1. 0.]
+### free mode, go_K3_s2 (seed/K in name; killed after collapse to Gaussian W)
+start 0: R-1 = -3.096e-13  masses min=1.00000000 max=1.00000000  eigA=[0.007 0.007] eigB=[0.007 0.007] comm=9.69e-38 w=[0. 0. 1.]
+### free mode, go_K3_s3 (seed/K in name; killed after collapse to Gaussian W)
+start 0: R-1 = -4.665e-13  masses min=1.00000000 max=1.00000000  eigA=[0.007 0.007] eigB=[0.007 0.007] comm=0.00e+00 w=[0. 1. 0.]
+start 1: R-1 = -6.675e-13  masses min=1.00000000 max=1.00000000  eigA=[0.007 0.007] eigB=[0.007 0.007] comm=4.21e-37 w=[1. 0. 0.]
+### frozen mode K=2 seed 22 (6 starts requested; killed at time budget)
+start 0: R-1 = +6.505e-03  masses min=1.00000000 max=1.00000000  eigA=[ 0.295 54.598] eigB=[54.598 54.598] comm=8.73e-14 w=[0.5 0.5]
+start 1: R-1 = +1.004e-02  masses min=1.00000000 max=1.00000000  eigA=[54.598 54.598] eigB=[54.598 54.598] comm=0.00e+00 w=[0.5 0.5]
+start 2: R-1 = +6.505e-03  masses min=1.00000000 max=1.00000000  eigA=[54.598 54.598] eigB=[ 8.889 54.598] comm=4.02e-16 w=[0.5 0.5]
+start 3: R-1 = +6.505e-03  masses min=1.00000000 max=1.00000000  eigA=[54.598 54.598] eigB=[ 0.543 54.598] comm=2.20e-13 w=[0.5 0.5]
+start 4: R-1 = +5.214e-04  masses min=1.00000000 max=1.00000000  eigA=[0.007 0.007] eigB=[0.007 0.007] comm=0.00e+00 w=[0.5 0.5]
+### frozen mode K=3 seed 23 (6 starts requested; killed at time budget)
+start 0: R-1 = +4.810e-03  masses min=1.00000000 max=1.00000000  eigA=[54.598 54.598] eigB=[54.598 54.598] comm=0.00e+00 w=[0.333 0.333 0.333]
+start 1: R-1 = +6.994e-03  masses min=1.00000000 max=1.00000000  eigA=[54.598 54.598] eigB=[0.007 0.007] comm=7.70e-34 w=[0.333 0.333 0.333]
+start 2: R-1 = +9.174e-03  masses min=1.00000000 max=1.00000000  eigA=[7.0000e-03 5.4598e+01] eigB=[0.007 0.007] comm=0.00e+00 w=[0.333 0.333 0.333]
+start 3: R-1 = +4.810e-03  masses min=1.00000000 max=1.00000000  eigA=[54.598 54.598] eigB=[54.598 54.598] comm=0.00e+00 w=[0.333 0.333 0.333]
+start 4: R-1 = +6.994e-03  masses min=1.00000000 max=1.00000000  eigA=[0.007 0.007] eigB=[54.598 54.598] comm=3.08e-33 w=[0.333 0.333 0.333]
+### frozen mode K=4 seed 24 (6 starts requested; killed at time budget)
+start 0: R-1 = +1.305e-02  masses min=1.00000000 max=1.00000000  eigA=[54.598 54.598] eigB=[54.598 54.598] comm=7.89e-31 w=[0.25 0.25 0.25 0.25]
+start 1: R-1 = +1.305e-02  masses min=1.00000000 max=1.00000000  eigA=[54.598 54.598] eigB=[54.598 54.598] comm=2.52e-29 w=[0.25 0.25 0.25 0.25]
+start 2: R-1 = +9.296e-03  masses min=1.00000000 max=1.00000000  eigA=[7.0000e-03 5.4598e+01] eigB=[0.007 0.007] comm=9.87e-18 w=[0.25 0.25 0.25 0.25]
+start 3: R-1 = +1.305e-02  masses min=1.00000000 max=1.00000000  eigA=[54.598 54.598] eigB=[54.598 54.598] comm=0.00e+00 w=[0.25 0.25 0.25 0.25]

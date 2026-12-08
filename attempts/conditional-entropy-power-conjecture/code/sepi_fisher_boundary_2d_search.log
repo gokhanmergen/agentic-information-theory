@@ -1,0 +1,23 @@
+### free mode, fb_K2_s10 (killed after collapse to Gaussian W)
+start 0: F-1 = -1.378e-12 masses=[1. 1.] w=[1. 0.] eig(J0-J1)=[0.0966 9.8524]
+### free mode, fb_K2_s11 (killed after collapse to Gaussian W)
+start 0: F-1 = -9.001e-13 masses=[1. 1.] w=[0. 1.] eig(J0-J1)=[0.05   1.3306]
+### free mode, fb_K3_s12 (killed after collapse to Gaussian W)
+### free mode, fb_K3_s13 (killed after collapse to Gaussian W)
+### frozen mode K=2 seed 32 (killed at time budget)
+   A eig: [ 9.6589 54.5982] angle 1.571
+start 0: F-1 = +6.170e-01 masses=[1. 1.] w=[0.5 0.5] eig(J0-J1)=[ 2.8845 13.9416]
+   A eig: [54.5982 54.5982] angle 1.935
+start 1: F-1 = +1.018e+00 masses=[1. 1.] w=[0.5 0.5] eig(J0-J1)=[13.1271 46.4952]
+   A eig: [54.5982 54.5982] angle 3.02
+start 2: F-1 = +6.170e-01 masses=[1. 1.] w=[0.5 0.5] eig(J0-J1)=[2.8845 3.9818]
+### frozen mode K=3 seed 33 (killed at time budget)
+   A eig: [54.5982 54.5982] angle 1.374
+start 0: F-1 = +6.709e-01 masses=[1. 1.] w=[0.333 0.333 0.333] eig(J0-J1)=[2.6731 2.6731]
+   A eig: [54.5982 54.5982] angle 3.086
+start 1: F-1 = +6.709e-01 masses=[1. 1.] w=[0.333 0.333 0.333] eig(J0-J1)=[2.6731 2.6731]
+   A eig: [54.5982 54.5982] angle 2.952
+start 2: F-1 = +6.709e-01 masses=[1. 1.] w=[0.333 0.333 0.333] eig(J0-J1)=[2.6731 2.6731]
+### frozen mode K=4 seed 34 (killed at time budget)
+   A eig: [54.5982 54.5982] angle 0.56
+start 0: F-1 = +1.615e+00 masses=[1. 1.] w=[0.25 0.25 0.25 0.25] eig(J0-J1)=[2.8845 2.8845]

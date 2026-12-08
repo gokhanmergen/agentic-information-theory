@@ -1,0 +1,6 @@
+N(W0) = 0.075471, det(S0)^(1/2) = 0.622919
+predicted limit of gap/eps^2 = 1.498521  (lower bound g*(det S0^(1/2) - N(W0)) = 1.446352)
+eps= 0.50  gap=+3.860358e-01  gap/eps^2=1.544143
+eps= 0.25  gap=+9.466332e-02  gap/eps^2=1.514613
+eps= 0.10  gap=+1.501280e-02  gap/eps^2=1.501280
+eps= 0.05  gap=+3.748040e-03  gap/eps^2=1.499216
