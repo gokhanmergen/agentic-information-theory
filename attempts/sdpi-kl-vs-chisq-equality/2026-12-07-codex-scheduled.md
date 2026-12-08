@@ -332,7 +332,7 @@ $\delta=1/2$ in the last case of Claim 3, remain open here.
   [authors' proceedings copy](https://chandra.ie.cuhk.edu.hk/pub/papers/HC/EC-ISIT.pdf).
 - M. Raginsky, *Strong Data Processing Inequalities and Φ-Sobolev
   Inequalities for Discrete Channels*, IEEE Trans. Inf. Theory, 2016.
-  Sections 3.2, 3.5 and Theorem 3.9 of the
+  Sections 3.2, 3.4 and Theorem 3.9 of the
   [author version](https://arxiv.org/abs/1411.3575) give the spectral
   comparison, moment-generating-function bounds, and tensorization.
   The practical moment bounds give upper bounds on the coefficient.
