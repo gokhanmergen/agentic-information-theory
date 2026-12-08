@@ -112,4 +112,60 @@ theorem pentagon_rank_expression_gt :
     linarith
   linarith
 
+
+private theorem log_three_bounds : (1.098612 : ℝ) < Real.log 3 ∧ Real.log 3 < 1.098613 := by
+  have h := Real.sum_range_sub_log_div_le (x := (1 / 2 : ℝ)) (by norm_num) 12
+  rw [abs_le] at h
+  norm_num [Finset.sum_range_succ] at h
+  constructor <;> linarith [h.1, h.2]
+
+private theorem log_eight_sevenths_lower : (0.1335313 : ℝ) < Real.log (8 / 7) := by
+  have h := Real.sum_range_le_log_div (x := (1 / 15 : ℝ)) (by norm_num) (by norm_num) 5
+  norm_num [Finset.sum_range_succ] at h
+  linarith
+
+/-- The analytic lower theta expression for the Schläfli complement exceeds
+the rank-flag upper expression by more than 0.29 bits. -/
+theorem schlafli_expressions_separated :
+    (199/200 : ℝ) * log2 7 + (1/200 : ℝ) * log2 27 + 29/100 <
+      (199/200 : ℝ) * log2 9 - binaryEntropy (1/200) := by
+  have h₂ := Real.log_pos (by norm_num : (1 : ℝ) < 2)
+  have h₃lo : (1.58495 : ℝ) < log2 3 := by
+    unfold log2
+    rw [lt_div_iff₀ h₂]
+    linarith [log_three_bounds.1, log_two_upper]
+  have h₃hi : log2 3 < (1.58497 : ℝ) := by
+    unfold log2
+    rw [div_lt_iff₀ h₂]
+    linarith [log_three_bounds.2, log_two_lower]
+  have h₇ : log2 7 < (2.808 : ℝ) := by
+    have he : Real.log 7 = 3 * Real.log 2 - Real.log (8/7) := by
+      rw [show (7 : ℝ) = 2^3 / (8/7) by norm_num,
+        Real.log_div (by norm_num) (by norm_num), Real.log_pow]
+      norm_num
+    unfold log2
+    rw [div_lt_iff₀ h₂, he]
+    linarith [log_eight_sevenths_lower, log_two_upper]
+  have hh : binaryEntropy (1/200) < (0.0455 : ℝ) := by
+    have h := binaryEntropy_small_upper (1/200) (by norm_num) (by norm_num)
+    have he : Real.log 200 = 7 * Real.log 2 + 2 * Real.log (5 / 4) := by
+      rw [show (200 : ℝ) = 2 * 100 by norm_num, Real.log_mul (by norm_num) (by norm_num), log_hundred_eq]
+      ring
+    norm_num only [one_div_div] at h
+    rw [he] at h
+    apply (lt_of_mul_lt_mul_right _ h₂.le)
+    linarith [log_two_upper, log_two_lower, log_five_fourths_upper]
+  have h₉ : log2 9 = 2 * log2 3 := by
+    unfold log2
+    rw [show (9 : ℝ) = 3^2 by norm_num, Real.log_pow]
+    norm_num
+    ring
+  have h₂₇ : log2 27 = 3 * log2 3 := by
+    unfold log2
+    rw [show (27 : ℝ) = 3^3 by norm_num, Real.log_pow]
+    norm_num
+    ring
+  rw [h₉, h₂₇]
+  linarith
+
 end InfoTheory.PaperProofs.ZeroUndetectedErrorThetaConverse
