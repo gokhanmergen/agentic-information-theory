@@ -1,0 +1,8 @@
+F3[t]/(t^3-t-1) unit count: 26 (26 => field)
+F64 (even control)   |G|=   1344 ord(a)=3 ord(b)=7  Ingleton ratio=21/16  |H|/|U+V|=21/16
+F27                  |G|=    351 ord(a)=13 ord(b)=13  Ingleton ratio=13/27  |H|/|U+V|=13/27
+Z/31 x Z/31          |G|=  14415 ord(a)=3 ord(b)=5  Ingleton ratio=15/31  |H|/|U+V|=15/31
+F125                 |G|=   3875 ord(a)=31 ord(b)=31  Ingleton ratio=31/125  |H|/|U+V|=31/125
+GR(9,2)              |G|=    243 ord(a)=3 ord(b)=3  Ingleton ratio=1  |H|/|U+V|=1
+Z/9                  |G|=     27 ord(a)=3 ord(b)=3  Ingleton ratio=1  |H|/|U+V|=1
+F27xF27 twisted      |G|= 123201 Ingleton ratio=169/243  |H|/|U+V|=169/243
