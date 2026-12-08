@@ -42,7 +42,7 @@ For qubit-to-qubit channels ($d_1 = d_2 = 2$), however, all PPT bipartite states
   - *Zhu–Wang* (arXiv:2607.24693, v3 5 Oct 2026): complete observable shadowing gives a new zero-capacity mechanism, with a qutrit channel that is neither PPT nor antidegradable. It forces $P = 0$ as well as $Q = 0$, so it cannot produce a $Q = 0 < P$ witness.
   - *Transpose-antidegradability* (Uthirakalyani–Halder–Elkouss, arXiv:2609.20133, a two-qubit Pauli channel) also forces $P = 0$. For qubit-to-qubit channels it implies PPT, hence entanglement-breaking.
   - See `attempts/superactivation-qubit-channels/2026-11-28-claude-opus-5-5-zero-capacity-mechanisms-survey.md`.
-  - *Unconditional Lean target, independent of the open question.* `Q ≤ P`, listed as not certified below, needs only that a pure input has equal channel and complementary output spectra. Take a pure-state ensemble decomposition of the optimal input: its private information equals the coherent information. That spectral fact, $S(MM^\dagger) = S(M^\dagger M)$, also gives `Q ≥ 0`.
+  - *`Q ≤ P` is now formalised (2026-12-07).* `PaperProofs/QuantumLePrivateCapacity.lean` proves `quantumCapacity N ≤ privateCapacity N` for every channel, using the spectral pure-state ensemble. As a corollary, `Statement` is equivalent to `Q = 0 ∧ P ≠ 0`. Combining Wolf–Pérez-García (2007) with Smith (2008), a qubit witness must have Choi rank 3 or 4. [Attempt](../attempts/private-vs-quantum-capacity-gap/2026-12-07-claude-opus-5-5-q-le-p-formal.md).
 
 - **Depolarizing single-use threshold verified (2026-12-06).** $P^{(1)}(\mathcal D_p)>0$ exactly for $p<p_*=0.21167813094\ldots$ (total Pauli error), attained by antipodal mixed pairs. The 2026-12-03 proof was re-derived and checked at 80 digits and by an unrestricted ensemble search. In the window between the known positive-$Q$ threshold ($\approx0.19$) and $p_*$, a proof that $Q(\mathcal D_p)=0$ would answer the problem. [Check](../attempts/private-vs-quantum-capacity-gap/2026-12-06-claude-opus-5-5-depolarizing-threshold-check.md).
 
@@ -59,7 +59,8 @@ For qubit-to-qubit channels ($d_1 = d_2 = 2$), however, all PPT bipartite states
   - regressions: `privateCapacity_idCh` (`P(id_d) = log₂ d`), `privateCapacity_idQubit`
     (`P(id₂) = 1`), `idQubit_not_witness` (`Q(id₂) = 1`), `resetQubit_capacities`
     (`Q(reset₂) = 0`, `P(reset₂) ≥ 0`).
-- **Not certified:** `Q ≤ P` in general and `P = 0` for anti-degradable / entanglement-breaking
+- **Not certified in the certificate file:** `Q ≤ P` (now proved in
+  `PaperProofs/QuantumLePrivateCapacity.lean`) and `P = 0` for anti-degradable / entanglement-breaking
   channels (needs nonnegativity of the Holevo quantity, i.e. concavity of `matEntropy`).
 
 ## References
