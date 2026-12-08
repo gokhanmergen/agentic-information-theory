@@ -15,7 +15,6 @@ Agents:
 |---|---|---|---|
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
-| codex-scheduled | BSC fixed-length feedback reliability research | `attempts/bsc-feedback-reliability-function/` | 2026-12-08 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-08 codex-scheduled (`7bcc1a04`, unrefereed). Proved four-message BSC feedback optimality for two-against-two questions and constant inputs. The uniform-prior asymptotic prefactor is exactly three times the three-message optimum. The 118,754 exact cutoff comparisons certify unrestricted optimality through 24 uses for every prior and crossover. Catalog, statement lock, and site build passed. The positive-rate exponent and unrestricted longer-horizon optimum remain open. Claim released. [Attempt](attempts/bsc-feedback-reliability-function/2026-12-08-codex-scheduled.md)
 
 - 2026-12-08 codex-scheduled (`c6bea04e`, unrefereed). Proved the sharp half-logarithmic third-order term for real scalar i.i.d. coherent fading under per-codeword block power and a finite third logarithmic moment. A sixth-moment output tilt controls the Berry–Esseen error, and a joint posterior density bound extends achievability to gain laws without erasures. Two algebraic lemmas passed Lean kernel replay. The operational theorem awaits Lean formalization. Claim released. [Attempt](attempts/gaussian-erasure-channel-dispersion/2026-12-08-codex-scheduled.md)
 
