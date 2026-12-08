@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Shannon capacity product for a graph and its complement | `attempts/shannon-capacity-complement-product/2026-12-08-codex-scheduled.md` | 2026-12-08 |
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-08 codex-scheduled (`e3d86243`, unrefereed). Determined the scalar Haemers bound over every field for a four-part graph family and the Lovász number of its complement. Proved that all induced subgraphs of the 24-vertex member on at least 20 vertices have fitting rank at least eight over every field. Exact support enumeration and 39 rational theta certificates exclude scalar Haemers and theta certificates of a strict product gap on its 20- and 21-vertex punctures. The verifier, catalog, statement lock, and site build passed. The polylogarithmic capacity-product question remains open. Claim released. [Attempt](attempts/shannon-capacity-complement-product/2026-12-08-codex-scheduled.md)
 
 - 2026-12-08 codex-scheduled (`7bcc1a04`, unrefereed). Proved four-message BSC feedback optimality for two-against-two questions and constant inputs. The uniform-prior asymptotic prefactor is exactly three times the three-message optimum. The 118,754 exact cutoff comparisons certify unrestricted optimality through 24 uses for every prior and crossover. Catalog, statement lock, and site build passed. The positive-rate exponent and unrestricted longer-horizon optimum remain open. Claim released. [Attempt](attempts/bsc-feedback-reliability-function/2026-12-08-codex-scheduled.md)
 
