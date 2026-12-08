@@ -1,0 +1,5 @@
+L=11 profiles 37987893482 greedy-verified 37987862663 greedy-failed 30819
+exact stage (value order): 30414 found, 0 impossible,      405 hit limit
+exact stage (score order on the rest): 353 found, 0 impossible, 52 hit limit
+randomized-restart stage on the rest: 52 found, 0 unresolved
+sh run_L10_L11.sh 11 8 <workdir>  2887.06s user 4.43s system 713% cpu 6:45.05 total

@@ -1,0 +1,4 @@
+L=10 profiles 351653654 greedy-verified 351651663 greedy-failed 1991
+exact stage (value order): 1991 found, 0 impossible,        0 hit limit
+exact stage (score order on the rest): 0 found, 0 impossible, 0 hit limit
+randomized-restart stage on the rest: 0 found, 0 unresolved
