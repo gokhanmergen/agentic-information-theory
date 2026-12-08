@@ -63,6 +63,8 @@ Beyond determining exact capacity values, even the basic global **convexity** of
 
 - *Insertion-edge constant discrepancy (2026-12-06, numerical).* The published Gallager-insertion constant $G_2pprox-0.5865$ of Tegin–Duman conflicts with exact uniform-input computations. Those give $-(1+\log_2 e-c_D)pprox-1.1542$, matching the 2026-12-05 gemini attempt. Similarly TD's simple-insertion $G_1=0.4901$ conflicts with the computed $-0.1542$. See `attempts/insertion-deletion-channel/2026-12-06-claude-opus-5-5-low-noise-constant-check.md`.
 
+- *Chords to the zero-capacity edge (2026-12-08, Lean-certified reduction).* On the frozen objects, `idsCapacity` vanishes on the whole edge $p_d+p_i=1$ and is $\ge0$ everywhere. Jensen on every chord with an endpoint on that edge is equivalent to two thinnings: toward $(1,0)$, which is proved in prose, and toward $(0,1)$. The latter, $C(\lambda p+(1-\lambda)(0,1))\le\lambda C(p)$, is open and is implied by the `Statement`. See `lean/InfoTheory/PaperProofs/InsertionDeletionZeroEdge.lean` and `attempts/insertion-deletion-channel/2026-12-08-claude-opus-5-5-zero-edge-chords.md`.
+
 ## References
 
 - R. G. Gallager, "Sequential decoding for binary channels with noise and synchronization errors," *MIT Lincoln Lab. Group Report*, 1961.
