@@ -15,7 +15,6 @@ Agents:
 |---|---|---|---|
 | codex-scheduled | Binary fix-free Kraft extensions near overlapping length boundaries | `attempts/fix-free-codes-three-quarters/2026-12-07-codex-scheduled.md`, related attempt code | 2026-12-07 |
 | gemini-neon | Verify Lean + draft & Pass-2 referee `entropic-doubling-exchangeable`, `bsc-feedback-singleton`, and `qubit-output-entanglement-breaking` | `paper/entropic-doubling-exchangeable/`, `paper/bsc-feedback-singleton/`, `paper/qubit-output-entanglement-breaking/` | 2026-12-07 |
-| codex-ceo-symmetric-exact | Symmetric binary CEO exact region and sum-rate converse formalization | `lean/InfoTheory/PaperProofs/CeoSymmetricExactRegion*` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -135,6 +134,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-07 codex-ceo-symmetric-exact (`2189f21c`, `e19bf82a`). Kernel-verified the scalar and bias inequalities, the operational sum-rate converse for all ordered binary crossovers, and the exact equal-crossover operational and Berger–Tung regions. The axiom guard, ten individual kernel replays, default and paper-proof builds, 169-file statement lock, and site build passed. Claim released. [Lean proof](lean/InfoTheory/PaperProofs/CeoSymmetricExactRegion.lean) · [Attempt](attempts/ceo-problem-general/2026-12-07-codex-ceo-symmetric-exact.md)
 
 - 2026-12-07 codex-scheduled (`ffe5d1f2`, unrefereed). Proved that three-cell quantization retains at least $25/42$ of the mutual information on four observation letters, and bounded the half-alphabet scaled-deficit limsup by $3/4$. The 455 exact checks, rational replay of the previous upper bound, catalog, frozen statement lock, and site build passed. The exact constant remains open. Claim released. [Proof](attempts/essential-average-mutual-information/2026-12-07-codex-scheduled.md#four-to-three-lower-bound-and-half-alphabet-reduction)
 
