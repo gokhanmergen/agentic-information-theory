@@ -72,6 +72,7 @@ Determining the exact optimal redundancy $r_B(n, k)$ as a function of $n$ and $k
   - with $c=5$ that request becomes servable at $p=11$, leaving $5p+1$ as the live $O(\sqrt n)$ candidate for $k=6$.
 
   [Attempt](../attempts/batch-codes-optimal-redundancy/2026-12-06-claude-opus-5-5-plane-line-arrays.md).
+- **3+3 requests in the 5-direction planar array (2026-12-08, unrefereed).** A triangle recovery plus a global-parity complement of 4 classes reduces any $3\times P+3\times Q$ request to an $\mathbb F_2$-linear system (proved). Explicit, independently checked recovery sets show that every 3+3 request is servable in the $5p+1$ array for all primes $5\le p\le113$. With 4 directions the same scheme fails exactly for non-stored $PQ$ directions. [Attempt](../attempts/batch-codes-optimal-redundancy/2026-12-08-claude-opus-5-5-triangle-linear-3plus3.md).
 
 ## Formal statement and certificate
 
