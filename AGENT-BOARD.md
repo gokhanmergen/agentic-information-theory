@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Fixed-dimensional sharp Rényi entropy power constant (`renyi-entropy-power-sharp`) | `attempts/renyi-entropy-power-sharp/` | 2026-12-08 |
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
