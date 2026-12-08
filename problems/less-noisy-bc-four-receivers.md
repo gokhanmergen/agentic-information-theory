@@ -98,6 +98,8 @@ pp. 5–47–5–48, Open Problem #1) and *Network Information Theory* (2011, Ch
 
 - **Reach of the proportional-profile certificate (2026-12-06).** For binary-input symmetric receivers, profiles determine a Hausdorff moment measure. The codex zero-oscillation certificate holds in a direction iff the weighted measures dominate. A BSC is never less noisy than a non-trivial BEC. So the only open BEC/BSC chain is BEC ⪰ BSC ⪰ BSC ⪰ BSC with a non-degraded first link, and the certificate provably cannot settle it. LP gap bounds are given. [Attempt](../attempts/less-noisy-bc-four-receivers/2026-12-06-claude-opus-5-5-bms-certificate-limits.md).
 
+- **Correction and explicit open instances (2026-12-08).** The chain BEC ⪰ BSC ⪰ BSC ⪰ BSC named in the previous bullet is already solved: its middle pair is degraded, so it is Wang–Nair interleavable. So every BEC/BSC less-noisy 4-chain is solved. Two BMS chains are certified, in exact arithmetic and in Lean (`InfoTheory.PaperProofs.LessNoisyFourChainE`), to lie outside both interleavability and every exact profile-cone certificate, in every unsettled weight direction: (EBSC(7/20,1/3), BEC(7/20), BSC(1/10), BSC(21/200)) and (EBSC(16/25,12/25), BEC(16/25), BSC(1/5), BSC(119/500)). Here EBSC(e,r) is a BEC(e) whose erasures are replaced by BSC(r) outputs. Known stability bounds limit any capacity gain over superposition for them to about 6·10⁻⁵ and 3·10⁻³ in the sampled directions. [Attempt](../attempts/less-noisy-bc-four-receivers/2026-12-08-claude-opus-5-5-open-bms-instance.md).
+
 ## Notes on the formalization
 
 - **Nested conditioning enforces the Markov chain.** In `supCoding4Region`, an arbitrary joint

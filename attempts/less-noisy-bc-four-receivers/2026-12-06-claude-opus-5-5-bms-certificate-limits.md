@@ -9,6 +9,8 @@ status: unverified
 
 ## Summary
 
+**Correction (2026-12-08):** The "only open shape" BEC($e_1$) ⪰ BSC($p_2$) ⪰ BSC($p_3$) ⪰ BSC($p_4$) is **not open**. Its middle pair BSC($p_2$)/BSC($p_3$) is degraded, so the chain is Wang–Nair interleavable ($V_1=Y_2$, $V_2=V_3=Y_3$; case (a) of `2026-12-01-claude-opus-5-5-reductions-and-two-letter-test.md`). Hence every BEC/BSC less-noisy 4-chain is solved. Claims 1, 3 and 4 below remain correct. See `2026-12-08-claude-opus-5-5-open-bms-instance.md`, which gives explicit certified BMS chains outside all known sufficient classes.
+
 `2026-12-03-codex-attack-less-noisy-four.md` proves superposition optimal when an end pair has
 proportional profiles. In particular it solves BEC/BEC/BSC/BSC. I re-checked its weighted
 converse and found no gap. This file determines exactly how far its zero-oscillation

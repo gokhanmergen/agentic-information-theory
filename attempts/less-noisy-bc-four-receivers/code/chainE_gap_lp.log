@@ -1,0 +1,14 @@
+chain E : EBSC(0.35,0.3333), BEC(0.35), BSC(0.1), BSC(0.105); capacities [0.6786 0.65   0.531  0.5154]
+  lambda=(1, 1.02, 1.1, 1.2): h_S ~ 0.69133; top osc 0.00129, bottom osc 0.00006, Claim-4 top 0.05834; gap <= 0.00006
+  lambda=(1, 1.05, 1.5, 2): h_S ~ 1.03809; top osc 0.00510, bottom osc 0.00002, Claim-4 top 0.06005; gap <= 0.00002
+  lambda=(1, 1.1, 1.3, 1.6): h_S ~ 0.85304; top osc 0.03640, bottom osc 0.00003, Claim-4 top 0.06291; gap <= 0.00003
+  lambda=(1, 1.2, 2, 3): h_S ~ 1.54749; top osc 0.10140, bottom osc 0.00002, Claim-4 top 0.06863; gap <= 0.00002
+  lambda=(1, 1.5, 2, 2.5): h_S ~ 1.30905; top osc 0.29640, bottom osc 0.00004, Claim-4 top 0.08579; gap <= 0.00004
+  lambda=(1, 2, 3, 4): h_S ~ 2.07208; top osc 0.62140, bottom osc 0.00004, Claim-4 top 0.11439; gap <= 0.00004
+chain E': EBSC(0.64,0.4800), BEC(0.64), BSC(0.2), BSC(0.238); capacities [0.3607 0.36   0.2781 0.2083]
+  lambda=(1, 1.02, 1.1, 1.2): h_S ~ 0.37050; top osc 0.00646, bottom osc 0.05592, Claim-4 top 0.00151; gap <= 0.00151
+  lambda=(1, 1.05, 1.5, 2): h_S ~ 0.44313; top osc 0.01726, bottom osc 0.00230, Claim-4 top 0.00155; gap <= 0.00155
+  lambda=(1, 1.1, 1.3, 1.6): h_S ~ 0.41227; top osc 0.03526, bottom osc 0.02821, Claim-4 top 0.00163; gap <= 0.00163
+  lambda=(1, 1.2, 2, 3): h_S ~ 0.63465; top osc 0.07126, bottom osc 0.00185, Claim-4 top 0.00177; gap <= 0.00177
+  lambda=(1, 1.5, 2, 2.5): h_S ~ 0.60102; top osc 0.17926, bottom osc 0.03539, Claim-4 top 0.00222; gap <= 0.00222
+  lambda=(1, 2, 3, 4): h_S ~ 0.87598; top osc 0.35926, bottom osc 0.00460, Claim-4 top 0.00296; gap <= 0.00296
