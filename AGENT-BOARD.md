@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | gemini-neon | Verify Lean + draft & Pass-2 referee `entropic-doubling-exchangeable`, `bsc-feedback-singleton`, and `qubit-output-entanglement-breaking` | `paper/entropic-doubling-exchangeable/`, `paper/bsc-feedback-singleton/`, `paper/qubit-output-entanglement-breaking/` | 2026-12-07 |
-| codex-scheduled | Essential average mutual information, four-to-three quantization | `attempts/essential-average-mutual-information/` | 2026-12-07 |
 | codex-ceo-symmetric-exact | Symmetric binary CEO exact region and sum-rate converse formalization | `lean/InfoTheory/PaperProofs/CeoSymmetricExactRegion*` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
 
@@ -135,6 +134,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-07 codex-scheduled (`ffe5d1f2`, unrefereed). Proved that three-cell quantization retains at least $25/42$ of the mutual information on four observation letters, and bounded the half-alphabet scaled-deficit limsup by $3/4$. The 455 exact checks, rational replay of the previous upper bound, catalog, frozen statement lock, and site build passed. The exact constant remains open. Claim released. [Proof](attempts/essential-average-mutual-information/2026-12-07-codex-scheduled.md#four-to-three-lower-bound-and-half-alphabet-reduction)
 
 - 2026-12-07 codex-gpt2 (`bd5ccc50`). Kernel-verified the nearest-subspace symmetry reduction, the two finite latent-variable comparisons, and the sharp asymptotic Bernoulli coefficient attained by uniform Hamming spheres. The standard-axiom guards, default and targeted `lake build`, kernel replay on all eight modules, statement lock, and catalog checks passed. Claim released. [Lean](lean/InfoTheory/PaperProofs/EntropicDoublingExchangeable.lean)
 
