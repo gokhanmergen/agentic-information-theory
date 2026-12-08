@@ -1,0 +1,423 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Optimal Singleton Feedback for the Binary Symmetric Channel: Exact Prefactors, Parity Bifurcation, and Pathwise Partition-Budget Shortening},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Binary symmetric channel, noiseless feedback, reliability function, singleton feedback, tilted Markov walk, list decoding, meta-converse}
+}
+
+% IEEEtran native theorem styling (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\BSC}{\mathrm{BSC}}
+
+\title{Optimal Singleton Feedback for the Binary Symmetric Channel: Exact Prefactors, Parity Bifurcation, and Pathwise Partition-Budget Shortening}
+
+\author{G\"okhan Mergen%
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+Prepared with the assistance of AI research agents; the main results are validated by Lean~4
+proofs and cross-checked by independent agents.
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/bsc-feedback-singleton.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~7, 2026} % PAPER-DATE
+}
+
+\markboth{Optimal Singleton Feedback and Partition-Budget Shortening on the BSC}{Optimal Singleton Feedback and Partition-Budget Shortening on the BSC}
+
+\emergencystretch=1.5em
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We study fixed-length block coding over a binary symmetric channel with noiseless feedback in two complementary regimes. First, within the class of singleton-query feedback trees---which isolate at most one message per channel use, and which capture every possible binary query for three messages---we prove an unconditional stochastic-dominance exchange theorem: greedily isolating a minimum-mismatch message maximizes the number of channel output words below every real mismatch threshold simultaneously. This yields a gap-free proof of three-message unrestricted maximum-a-posteriori optimality, extends optimality to arbitrary nonnegative nonzero priors and to all-but-one list decoding, and leads to an exact tilted-walk identity for the uniform-prior error probability of any fixed number of messages $m\ge 3$. Using an elementary $L^2$ Dirichlet-energy decay argument on an $(m-1)$-lane walk with an explicit invariant measure, we obtain the exact limiting prefactors: $(1+a+a^{-1})/9$ for $m=3$ (where $a=(p/(1-p))^{1/3}$), and a parity bifurcation with parity-dependent strictly positive even- and odd-blocklength prefactors for every even $m\ge 4$. Second, for arbitrary feedback schemes with unrestricted partitions, we prove a derandomized pathwise shortening theorem: any scheme whose root-to-leaf paths use at most $B$ retained transmissions and accumulate total minority-set size at most $S$ across omitted transmissions can be shortened to a $B$-use feedback list code of list size at most $S+1$ without increasing weighted error probability, yielding an explicit counting bound and a non-asymptotic binary hypothesis-testing converse.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Binary symmetric channel, noiseless feedback, reliability function, singleton feedback, tilted Markov walk, list decoding, meta-converse.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+\IEEEPARstart{A}{lthough} noiseless feedback does not increase the capacity of a discrete memoryless channel~\cite{Shannon1956}, its effect on the fixed-length reliability function $E_f(p,R)$ of the binary symmetric channel $\BSC(p)$ ($0<p<1/2$) remains a classical open problem~\cite{CsiszarKorner2011}. Above the critical rate $R_{\rm crit}(p)$, Dobrushin~\cite{Dobrushin1962} showed that $E_f(p,R)$ coincides with the sphere-packing exponent $E_{\rm sp}(p,R)$. At low positive rates $0<R<R_{\rm crit}(p)$, Berlekamp~\cite{Berlekamp1968} and Zigangirov~\cite{Zigangirov1970,Zigangirov1976} showed that feedback strictly improves the error exponent (in contrast with Burnashev's exact variable-length characterization~\cite{Burnashev1976}), while Haroutunian~\cite{Haroutunian1977} established general feedback lower bounds. At zero rate, Burnashev~\cite{Burnashev2022} determined the exact fixed-length exponent $E_f(p,0^+)=-\log_2 L_3$, where
+\[
+L_m := p^{1/m}(1-p)^{(m-1)/m} + p^{(m-1)/m}(1-p)^{1/m},
+\]
+by analyzing the three-message problem ($m=3$) under maximum-a-posteriori (MAP) feedback coding. Non-asymptotic hypothesis-testing converses for feedback were developed by Polyanskiy, Poor, and Verd\'u~\cite{PolyanskiyPoorVerdu2011}, and fixed-length list-based converses under time splitting were studied by Nakibo\u{g}lu and Zheng~\cite{NakibogluZheng2012}.
+
+\subsection{Positioning and Main Contributions}
+
+This paper contributes two self-contained, finite-blocklength analytical toolkits for fixed-length $\BSC(p)$ feedback coding, summarized in Table~\ref{tab:summary}:
+\begin{enumerate}
+\item \emph{Stochastic-dominance exchange for singleton feedback (Theorems~\ref{thm:exchange}--\ref{thm:priors-list}):} Burnashev~\cite[Thm.~2]{Burnashev2022} stated that for three equiprobable messages, sending the bit isolating a currently most probable message maximizes MAP success probability. We prove a substantially stronger statement for arbitrary finite message sets within the singleton-query class (which is unrestricted for $m=3$ by Proposition~\ref{prop:three-singleton}): greedy isolation of a minimum-mismatch message simultaneously maximizes the number of output words below \emph{every} real mismatch threshold $t\in\R$ (Theorem~\ref{thm:exchange}). The proof uses an elementary two-step exchange on integer scores combined with ceiling rounding, completely bypassing posterior-space recursion (and the branch-probability slip in~\cite[eq.~(28)]{Burnashev2022}; see Remark~\ref{rem:burnashev}). By layer-cake summation, greedy singleton feedback maximizes every antitone reward of the terminal minimum score, extends to arbitrary nonnegative nonzero priors including zero weights, and dualizes by score reflection to minimize single-deletion (all-but-one list) Bayes loss (Theorem~\ref{thm:priors-list}).
+\item \emph{Exact tilted-walk identity and sharp prefactors with parity bifurcation (Theorem~\ref{thm:prefactors}):} For every fixed message count $m=k+2\ge 3$ and uniform prior, we represent the exact optimal singleton MAP error probability at blocklength $n$ as $L_m^n$ times an $n$-step expectation of a bounded reward on an $(m-1)$-lane Markov walk with an explicit invariant measure $\pi$. Rather than invoking renewal theory or generating functions, we prove convergence via an elementary $L^2$ Dirichlet-energy decay theorem for general two-branch walks (Lemma~\ref{lem:walk-energy}). This yields the exact optimal three-message prefactor $(1+a+a^{-1})/9$ (with $a=(p/(1-p))^{1/3}$, showing asymptotically why the finite lower prefactor $1/2$ stated in~\cite[Thm.~1]{Burnashev2022} cannot hold for all $p$; see Remark~\ref{rem:burnashev}) and reveals an exact even/odd blocklength parity bifurcation for every even $m\ge 4$, with parity-dependent strictly positive limiting prefactors $T_1\pm T_{-1}$.
+\item \emph{Derandomized pathwise partition-budget shortening and binary-testing converse (Theorem~\ref{thm:partition}):} Because singleton feedback is strictly suboptimal for $m\ge 4$ (even at $n=2$), understanding general low-rate feedback requires controlling unrestricted binary partitions. Extending time-split list reductions~\cite{NakibogluZheng2012} and non-asymptotic meta-converses~\cite{PolyanskiyPoorVerdu2011} to \emph{history-dependent} paths, we prove that any adaptive feedback tree whose root-to-leaf paths take at most $B$ retained channel uses and accumulate total minority-set size at most $S$ across omitted uses can be deterministically shortened to a $B$-use feedback list code of list size at most $S+1$ without increasing weighted error probability for any nonnegative message weights. This immediately implies the counting bound $\sum_i(1-P_{e,i})\le 2^B(S+1)$ and a non-asymptotic binary hypothesis-testing converse against $\BSC(1/2)$.
+\end{enumerate}
+
+\begin{table}[!t]
+\centering
+\caption{Summary of Main Analytical Results and Prior-Art Positioning}
+\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Regime & Prior benchmark & New result in this paper \\
+\midrule
+$m=3$ MAP optimality & Uniform prior~\cite[Thm.~2]{Burnashev2022} & All priors, thresholds $t\in\R$, list-of-$2$ dual (Thms.~\ref{thm:exchange}--\ref{thm:priors-list}) \\
+$m=3$ error prefactor & Lower bound $1/2$~\cite[Thm.~1]{Burnashev2022} & Exact $(1+a+a^{-1})/9$ ($<1/2$ for $a>\frac{7-\sqrt{33}}{4}$) (Thm.~\ref{thm:prefactors}, Rem.~\ref{rem:burnashev}) \\
+$m\ge 4$ singleton error & Exponential rate only & Limit $T_1$ ($m$ odd) and parity limits $T_1\pm T_{-1}$ ($m$ even) (Thm.~\ref{thm:prefactors}) \\
+Unrestricted partitions & Time-split list bounds~\cite{NakibogluZheng2012} & Pathwise $(B,S)$-shortening \& test converse (Thm.~\ref{thm:partition}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Organization}
+
+Section~\ref{sec:exchange} defines singleton feedback trees and proves the stochastic-dominance exchange, arbitrary-prior, and all-but-one list optimality theorems. Section~\ref{sec:prefactors} develops the general $L^2$ energy-decay lemma, constructs the $(m-1)$-lane tilted walk, and derives the exact fixed-message prefactors and parity bifurcation. Section~\ref{sec:partition} proves the pathwise partition-budget shortening theorem and the resulting counting and binary hypothesis-testing converses. Section~\ref{sec:discussion} discusses implications, limitations, and formal verification.
+
+\section{Stochastic-Dominance Exchange for Singleton Feedback}\label{sec:exchange}
+
+Let $\cA$ be a finite nonempty message set. On $\BSC(p)$ ($0<p<1/2$), a binary question at a node of a depth-$n$ feedback tree maps each message $i\in\cA$ to a transmitted bit $q(i)\in\{0,1\}$. By channel symmetry, replacing $q$ by its bitwise complement $\neg q$ and swapping the two output subtrees leaves the error probability unchanged. A \emph{singleton (or constant) question} in canonical orientation is indexed by $a\in\cA\cup\{\emptyset\}$: $a=\emptyset$ sends $0$ for every message, while $a=i\in\cA$ sends $1$ for message $i$ and $0$ for all $j\ne i$. For output bit $y\in\{0,1\}$, define the mismatch indicator
+\[
+\mu(a,y,i) := \mathbf{1}\bigl[\mathbf{1}[a=i]\ne y\bigr]\in\{0,1\}.
+\]
+Given a score vector $d\colon\cA\to R$ (where $R\in\{\Z,\R\}$), a single query updates scores to
+\[
+(U_{a,y}d)(i) := d(i) + \mu(a,y,i).
+\]
+A \emph{singleton feedback tree} $T$ of depth $n$ is a rooted binary tree whose internal nodes carry singleton/constant questions $a\in\cA\cup\{\emptyset\}$ and whose branches are indexed by $y\in\{0,1\}$. Starting from an initial score vector $d$, each output word $y=(y_1,\dots,y_n)\in\{0,1\}^n$ determines a terminal score vector $d_T(d,y)\colon\cA\to R$. For any reward function $\rho\colon R\to\R$, define the uniform-output value
+\[
+V_\rho(T,d) := \sum_{y\in\{0,1\}^n} \rho\!\Bigl(\min_{i\in\cA} d_T(d,y)(i)\Bigr),
+\]
+and write $\chi_t(x):=\mathbf{1}[x\le t]$ for the threshold indicator at $t\in\R$. A tree $T$ is \emph{greedy} from $d$ if at every internal node with current score vector $d'$, the question isolates some message $i\in\cA$ attaining $\min_{j\in\cA} d'(j)$, and both subtrees are recursively greedy from $U_{i,0}d'$ and $U_{i,1}d'$.
+
+For $z:=p/(1-p)\in(0,1)$ and initial nonnegative weights $w\colon\cA\to\R_{\ge 0}$, define the unnormalized posterior update $P_{z,a,y}(w)(i):=w(i)z^{\mu(a,y,i)}$ and the unnormalized MAP success mass
+\[
+M_z(T,w) := \sum_{y\in\{0,1\}^n} \max_{i\in\cA}\Bigl(w(i)\,z^{\text{mismatches}_T(i,y)}\Bigr).
+\]
+Notice that when $\sum_{i\in\cA} w(i)=1$, the exact $\BSC(p)$ MAP success probability is $(1-p)^n M_z(T,w)$. A tree $T$ is \emph{posterior-greedy} from $w$ if at every internal node with current weight vector $w'$, it isolates a message $i\in\cA$ maximizing $w'(i)$ and recurses on $P_{z,i,y}(w')$.
+
+\begin{proposition}\label{prop:three-singleton}
+When $|\cA|=3$, every binary question $q\colon\cA\to\{0,1\}$ is, up to bitwise negation, either constant or isolates a single message.
+\end{proposition}
+
+\begin{IEEEproof}
+Among the $2^3=8$ maps $q\colon\{0,1,2\}\to\{0,1\}$, two are constant ($000$ and $111$), three have Hamming weight $1$ (isolating a single message directly), and three have Hamming weight $2$ (whose bitwise complements have weight $1$).
+\end{IEEEproof}
+
+By $\BSC(p)$ output symmetry (swapping the two subtrees upon negating a query), Proposition~\ref{prop:three-singleton} implies that singleton feedback trees capture all fixed-length causal feedback codes on three messages without loss of generality.
+
+\begin{theorem}\label{thm:exchange}
+Let $\cA$ be finite nonempty, $n\ge 0$, $d\colon\cA\to\R$, and let $G$ be any greedy singleton feedback tree of depth $n$ from $d$ (which always exists).
+\begin{enumerate}
+\item \emph{Simultaneous threshold optimality:} For every real threshold $t\in\R$ and every singleton feedback tree $T$ of depth $n$,
+\[
+V_{\chi_t}(T,d) \le V_{\chi_t}(G,d).
+\]
+\item \emph{Antitone reward optimality:} For every antitone function $\rho\colon\R\to\R$ and every singleton feedback tree $T$ of depth $n$,
+\[
+V_\rho(T,d) \le V_\rho(G,d).
+\]
+In particular, for every $z\in(0,1]$,
+\[
+\sum_{y\in\{0,1\}^n} \max_{i\in\cA} z^{d_T(d,y)(i)} \le \sum_{y\in\{0,1\}^n} \max_{i\in\cA} z^{d_G(d,y)(i)}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Step 1 (Integer Bellman exchange).} Fix an antitone $\rho\colon\Z\to\R$ and define the Bellman optimum $F_n(d):=\max_T V_\rho(T,d)$ over integer score vectors $d\colon\cA\to\Z$, so $F_0(d)=\rho(\min d)$ and $F_{n+1}(d)=\max_{a\in\cA\cup\{\emptyset\}}(F_n(U_{a,0}d)+F_n(U_{a,1}d))$. We prove by induction on $n$ that for every $d\colon\cA\to\Z$ and every minimizer $i\in\cA$ ($d(i)=\min d$),
+\begin{equation}\label{eq:bellman-isolate}
+F_{n+1}(d) = F_n(U_{i,0}d) + F_n(U_{i,1}d).
+\end{equation}
+For $n=0$, let $m:=\min d$. Isolating $i$ yields $U_{i,1}d(i)=m$ (so $\min U_{i,1}d=m$) and $U_{i,0}d(i)=m+1$ while $U_{i,0}d(j)=d(j)$ for $j\ne i$ (so $\min U_{i,0}d\in\{m,m+1\}$, equal to $m$ if another minimizer exists and $m+1$ otherwise). For any $a\in\cA\cup\{\emptyset\}$: if $a=\emptyset$, then $\min U_{\emptyset,0}d=m$ and $\min U_{\emptyset,1}d=m+1$; if $a=j$ with $d(j)>m$, then $\min U_{j,0}d=m$ and $\min U_{j,1}d=m+1$; if $a=j$ with $d(j)=m$, symmetry swapping $i$ and $j$ gives identical values. Since $\rho$ is antitone, $F_0(U_{a,0}d)+F_0(U_{a,1}d)\le F_0(U_{i,0}d)+F_0(U_{i,1}d)$ in all cases.
+
+For the induction step from $n$ to $n+1$ (at depth $n+2$), fix any first query $a\in\cA\cup\{\emptyset\}$. If $a=j$ with $d(j)=m$, swapping $i$ and $j$ preserves $F_{n+1}$ by permutation symmetry, giving $F_{n+1}(U_{j,0}d)+F_{n+1}(U_{j,1}d)=F_{n+1}(U_{i,0}d)+F_{n+1}(U_{i,1}d)$. Otherwise either $a=\emptyset$ or $a=j$ with $d(j)\ge m+1$. In \emph{both} cases, $i$ remains a minimizer of $U_{a,0}d$ and of $U_{a,1}d$: for $y=0$, $(U_{a,0}d)(i)=m\le (U_{a,0}d)(k)$ for all $k$; for $y=1$, $(U_{a,1}d)(i)=m+1$, while for $k\ne a$ we have $(U_{a,1}d)(k)=d(k)+1\ge m+1$ and for $k=a$ we have $(U_{a,1}d)(a)=d(a)\ge m+1$. Applying the induction hypothesis at depth $n+1$ to both $U_{a,0}d$ and $U_{a,1}d$ expands
+\[
+F_{n+1}(U_{a,0}d)+F_{n+1}(U_{a,1}d)
+= \sum_{y_1,y_2\in\{0,1\}} F_n\bigl(U_{i,y_2}U_{a,y_1}d\bigr).
+\]
+Because score updates commute ($U_{i,y_2}U_{a,y_1}d = U_{a,y_1}U_{i,y_2}d$), regrouping the sum by $y_2\in\{0,1\}$ gives
+\[
+\sum_{y_2\in\{0,1\}} \bigl(F_n(U_{a,0}U_{i,y_2}d)+F_n(U_{a,1}U_{i,y_2}d)\bigr)
+\le F_{n+1}(U_{i,0}d) + F_{n+1}(U_{i,1}d).
+\]
+Taking the maximum over $a$ proves~\eqref{eq:bellman-isolate}. By induction on depth, every greedy tree $G$ on integer scores achieves $V_\rho(G,d)=F_n(d)\ge V_\rho(T,d)$.
+
+\emph{Step 2 (Ceiling reduction to real scores and thresholds).} For any $d\colon\cA\to\R$ and $t\in\R$, define the integer score vector $\widetilde{d}(i):=\lceil d(i)-t\rceil\in\Z$. Because $\mu(a,y,i)\in\Z$, we have $\lceil (d(i)+\mu(a,y,i))-t\rceil = \widetilde{d}(i)+\mu(a,y,i)$, so ceiling rounding commutes with every score update and preserves minimizers (hence preserves greediness). Moreover, $x\le t\iff \lceil x-t\rceil\le 0$, so $\chi_t(\min d_T(d,y)) = \chi_0(\min d_T(\widetilde{d},y))$ for every leaf $y\in\{0,1\}^n$. Applying Step~1 to $\rho=\chi_0$ yields $V_{\chi_t}(T,d)\le V_{\chi_t}(G,d)$, proving Part~1.
+
+\emph{Step 3 (Layer-cake summation).} Let $\rho\colon\R\to\R$ be antitone, and let $S\subset\R$ be the finite nonempty set of all terminal minimum scores attained at leaves of $T$ or $G$, sorted as $s_1 < s_2 < \dots < s_r$. Every $x\in S$ satisfies the exact telescoping identity
+\[
+\rho(x) = \rho(s_r) + \sum_{\ell=1}^{r-1} \bigl(\rho(s_\ell)-\rho(s_{\ell+1})\bigr)\,\chi_{s_\ell}(x),
+\]
+with nonnegative coefficients $\rho(s_\ell)-\rho(s_{\ell+1})\ge 0$. Summing over $y\in\{0,1\}^n$ and applying Part~1 to each threshold $s_\ell$ gives $V_\rho(T,d)\le V_\rho(G,d)$. Taking $\rho(s)=z^s$ (antitone for $0<z\le 1$) gives the final inequality.
+\end{IEEEproof}
+
+\begin{theorem}\label{thm:priors-list}
+Let $\cA$ be finite nonempty and $n\ge 0$.
+\begin{enumerate}
+\item \emph{Arbitrary nonnegative priors:} Let $z\in(0,1)$ and $w\colon\cA\to\R_{\ge 0}$ with $w(i_0)>0$ for some $i_0\in\cA$. If $G$ is posterior-greedy from $w$, then for every singleton feedback tree $T$ of depth $n$,
+\[
+M_z(T,w) \le M_z(G,w).
+\]
+\item \emph{All-but-one list decoding (single-deletion dual):} Let $z\in(0,1]$, $d\colon\cA\to\R$, and suppose $G$ is \emph{max-greedy} from $d$ (at every node, $G$ isolates a message attaining $\max_{j\in\cA} d'(j)$). Then for every singleton feedback tree $T$ of depth $n$,
+\[
+\sum_{y\in\{0,1\}^n} \min_{i\in\cA} z^{d_G(d,y)(i)} \le \sum_{y\in\{0,1\}^n} \min_{i\in\cA} z^{d_T(d,y)(i)}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+(1) Let $w_*:=\max_j w(j)>0$ and replace every zero weight $w(j)=0$ by $\widetilde{w}(j):=w_* z^n > 0$ (leaving positive weights unchanged). Along any path of length $k\le n$, a message $i_0$ with $w(i_0)=w_*$ retains weight at least $w_* z^k \ge w_* z^n$, whereas any originally zero-weight message has weight at most $w_* z^n$, with strict inequality $w'(i_0) \ge w_* z^k > w_* z^n \ge \widetilde{w}'(j)$ at every internal node ($k\le n-1$). Consequently, every maximizer chosen by $G$ under $w$ is strictly positive and automatically maximizes $\widetilde{w}'$, and leaf maxima are identical under $w$ and $\widetilde{w}$. Now all $\widetilde{w}(j)>0$, so setting $d(j):=\log_z \widetilde{w}(j)$ converts $\widetilde{w}(j)z^{\text{mismatches}(j,y)}$ into $z^{d_T(d,y)(j)}$ and converts posterior-greediness into score-greediness. Applying Theorem~\ref{thm:exchange}(2) gives $M_z(T,w)=M_z(T,\widetilde{w})\le M_z(G,\widetilde{w})=M_z(G,w)$.
+
+(2) For any tree $T$ of depth $n$, let $\overline{T}$ denote its mirror tree obtained by recursively swapping the $y=0$ and $y=1$ subtrees at every node. Reflecting scores via $\widehat{d}(i) := -d(i)$ satisfies $\widehat{U_{a,y}d}(i) = -(d(i)+\mu(a,y,i)) = (-d(i)) + \mu(a,1-y,i) - 1 = (U_{a,1-y}\widehat{d})(i) - 1$. By induction on $n$, at every leaf $y\in\{0,1\}^n$ (with bitwise complement $\overline{y}$),
+\[
+\max_{i\in\cA} d_T(d,y)(i) = n - \min_{i\in\cA} d_{\overline{T}}(\widehat{d},\overline{y})(i),
+\]
+and $G$ is max-greedy from $d$ if and only if $\overline{G}$ is min-greedy from $\widehat{d}$. Applying Theorem~\ref{thm:exchange}(2) to the antitone reward $\rho(s) := -z^{n-s}$ gives $-\sum_y z^{\max_i d_T(d,y)(i)} \le -\sum_y z^{\max_i d_G(d,y)(i)}$, and negating yields $\sum_y \min_i z^{d_G(d,y)(i)} \le \sum_y \min_i z^{d_T(d,y)(i)}$.
+\end{IEEEproof}
+
+\section{Tilted Lane Walk, \texorpdfstring{$L^2$}{L2} Energy Decay, and Fixed-Message Prefactors}\label{sec:prefactors}
+
+We now determine the exact asymptotic error probability of optimal singleton feedback for every fixed message count $m=k+2\ge 3$ under a uniform prior on $\BSC(p)$ ($0<p<1/2$). Set $q:=1-p$, $z:=p/q\in(0,1)$, $a:=z^{1/(k+2)}\in(0,1)$, and $r:=a^k\in(0,1)$, so that the exponential decay base is
+\[
+L_{k+2} = q\bigl(a + a^{k+1}\bigr) = p^{\frac{1}{k+2}}(1-p)^{\frac{k+1}{k+2}} + p^{\frac{k+1}{k+2}}(1-p)^{\frac{1}{k+2}}.
+\]
+For any depth-$n$ singleton feedback tree $T$ on $\cA=\{0,\dots,k+1\}$ starting from $d\equiv 0$, its exact uniform-prior MAP error probability on $\BSC(p)$ is
+\[
+P_e(a,q,T) := \frac{q^n}{k+2}\sum_{y\in\{0,1\}^n}\left(\sum_{j=0}^{k+1} a^{(k+2)d_T(0,y)(j)} - a^{(k+2)\min_j d_T(0,y)(j)}\right),
+\]
+because $q^n(1+a^{k+2})^n = (q+p)^n = 1$ makes the first sum equal $k+2$ while the subtracted term is $q^n M_z(T,\mathbf{1})$.
+
+\subsection{General \texorpdfstring{$L^2$}{L2} Dirichlet-Energy Decay for Two-Branch Walks}
+
+Let $X$ be a countable state space with two transitions $\mathrm{down},\mathrm{up}\colon X\to X$ and branching probability $u\in(0,1)$. For any bounded $f\colon X\to\R$, define the one-step operator $(Pf)(x):=u\,f(\mathrm{down}\,x)+(1-u)\,f(\mathrm{up}\,x)$ and iterates $F_n:=P^n f$. A positive summable weight $\pi\colon X\to(0,\infty)$ is \emph{invariant} if $\sum_{x\in X}\pi(x)(Pg)(x)=\sum_{x\in X}\pi(x)g(x)$ for every bounded $g\colon X\to\R$. Write $x\xrightarrow{\ell} y$ if there is a directed path of exact length $\ell$ from $x$ to $y$ using $\mathrm{down}$ and $\mathrm{up}$.
+
+\begin{lemma}\label{lem:walk-energy}
+Let $u\in(0,1)$, let $\pi\colon X\to(0,\infty)$ be summable and invariant for $P$, and let $f\colon X\to\R$ be bounded ($|f|\le K$).
+\begin{enumerate}
+\item For every $x,y\in X$ and $\ell\ge 0$ with $x\xrightarrow{\ell} y$, $\lim_{n\to\infty}\bigl(F_{n+\ell}(x)-F_n(y)\bigr)=0$.
+\item Let $o\in X$ be an anchor state and $w\colon X\to\R$ satisfy $0\le w(x)\le \pi(x)$ for all $x\in X$. If every $x\in X$ with $w(x)\ne 0$ admits $\ell\ge 0$ and $z\in X$ with $z\xrightarrow{\ell} x$ and $z\xrightarrow{\ell} o$, then
+\[
+\lim_{n\to\infty}\left(\sum_{x\in X} w(x)\,F_n(x) - \Bigl(\sum_{x\in X} w(x)\Bigr) F_n(o)\right) = 0.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+(1) Define the $L^2(\pi)$ energy $E_n := \sum_{x\in X}\pi(x)F_n(x)^2 \in [0, K^2\sum\pi]$. By the identity
+\[
+\bigl(u\alpha + (1-u)\beta\bigr)^2 + u(1-u)(\alpha-\beta)^2 = u\alpha^2 + (1-u)\beta^2
+\]
+applied pointwise to $\alpha=F_n(\mathrm{down}\,x)$ and $\beta=F_n(\mathrm{up}\,x)$, summing against $\pi$ and invoking invariance of $\pi$ on the right-hand side yields
+\[
+E_{n+1} + u(1-u)\sum_{x\in X}\pi(x)\bigl(F_n(\mathrm{down}\,x)-F_n(\mathrm{up}\,x)\bigr)^2 = E_n.
+\]
+Thus $(E_n)_{n\ge 0}$ is nonincreasing and bounded below by $0$, so $E_n - E_{n+1}\to 0$. Since $u(1-u)>0$ and $\pi(x)>0$ for every $x\in X$, we obtain $F_n(\mathrm{down}\,x)-F_n(\mathrm{up}\,x)\to 0$ for every $x\in X$. Consequently,
+\[
+F_{n+1}(x) - F_n(\mathrm{down}\,x) = (1-u)\bigl(F_n(\mathrm{up}\,x)-F_n(\mathrm{down}\,x)\bigr) \to 0,
+\]
+and similarly $F_{n+1}(x)-F_n(\mathrm{up}\,x)\to 0$. Telescoping along any length-$\ell$ path $x\xrightarrow{\ell} y$ proves $F_{n+\ell}(x)-F_n(y)\to 0$.
+
+(2) For each $x$ with $w(x)\ne 0$, pick $z,\ell$ with $z\xrightarrow{\ell} x$ and $z\xrightarrow{\ell} o$; then $F_n(x)-F_n(o) = (F_{n+\ell}(z)-F_n(o)) - (F_{n+\ell}(z)-F_n(x)) \to 0$ by Part~1. Since $|w(x)(F_n(x)-F_n(o))|\le 2K\pi(x)$ and $\pi$ is summable, dominated convergence yields $\sum_x w(x)(F_n(x)-F_n(o))\to 0$.
+\end{IEEEproof}
+
+\subsection{The \texorpdfstring{$(m-1)$}{(m-1)}-Lane Walk and Exact Prefactors}
+
+Consider a greedy singleton tree $T$ on $m=k+2$ messages starting from $d\equiv 0$. A key structural invariant holds at every node of $T$: the sorted scores take at most three consecutive values—a unique lowest score $l$ (or tied at $l$ when the gap is $0$), followed by $k+1-b$ messages at $l+x$, and $b\in\{0,\dots,k\}$ messages at $l+x+1$. Tracking the state $(b,x)\in \mathcal{L}_k := \{0,\dots,k\}\times\N$ under greedy isolation of the leader reveals two exact deterministic transitions:
+\begin{itemize}
+\item On output $y=1$ (leader agrees, nonleaders increment by $1$): $(b,x)\mapsto \mathrm{up}(b,x):=(b,x+1)$.
+\item On output $y=0$ (leader increments by $1$, nonleaders unchanged):
+\[
+\mathrm{down}(b,x) := \begin{cases}
+(b,x-1), & x\ge 1,\\
+(b+1,0), & x=0,\; b<k,\\
+(0,1), & x=0,\; b=k.
+\end{cases}
+\]
+\end{itemize}
+Set the branching weight $u := \frac{a}{a+a^{k+1}} = \frac{1}{1+r}\in(0,1)$ (so $1-u=\frac{r}{1+r}$), define the lane reward
+\[
+\Phi_a(b,x) := \frac{a^x}{a^b}\bigl((k+1-b) + b\,a^{k+2}\bigr),
+\]
+and define the unnormalized lane measure
+\[
+\pi_r(b,x) := r^x + \mathbf{1}[b=0 \wedge x\ge 1]\,r^{x-1}.
+\]
+For $s\in\{-1,1\}$, define the closed-form moment
+\begin{equation}\label{eq:prefactor-moment}
+T_s(k,a) := \frac{1-a^k}{(k+2)^2(1-s\,a^{k+1})}\left[\sum_{b=0}^{k}\frac{s^b}{a^b}\bigl((k+1-b)+b\,a^{k+2}\bigr) + s\,a(k+1)\right].
+\end{equation}
+
+\begin{theorem}\label{thm:prefactors}
+Fix $m=k+2\ge 3$ ($k\ge 1$), $a\in(0,1)$, and $q>0$, and let $(G_n)_{n\ge 0}$ be any sequence of greedy singleton feedback trees of depth $n$ on $m$ messages from $d\equiv 0$.
+\begin{enumerate}
+\item \emph{Exact optimality:} For every $n\ge 0$ and every singleton feedback tree $T$ of depth $n$, $P_e(a,q,G_n)\le P_e(a,q,T)$.
+\item \emph{Exact tilted-walk identity:} For every $n\ge 0$,
+\begin{equation}\label{eq:tilted-identity}
+P_e(a,q,G_n) = \frac{\bigl(q(a+a^{k+1})\bigr)^n}{k+2}\,\bigl(P^n \Phi_a\bigr)(0,0),
+\end{equation}
+where $P$ is the two-branch walk $(\mathrm{down},\mathrm{up})$ on $\mathcal{L}_k$ with branching probability $u=\frac{1}{1+r}$ ($r=a^k$), and $\pi_r$ is summable and $P$-invariant with total mass $\sum_{(b,x)}\pi_r(b,x)=\frac{k+2}{1-r}$.
+\item \emph{Odd message count ($m\ge 3$ odd, i.e., $k$ odd):}
+\[
+\lim_{n\to\infty}\frac{P_e(a,q,G_n)}{\bigl(q(a+a^{k+1})\bigr)^n} = T_1(k,a) > 0.
+\]
+In particular, for $m=3$ ($k=1$), the exact optimal limiting prefactor is
+\[
+\lim_{n\to\infty}\frac{P_e(a,q,G_n)}{\bigl(q(a+a^2)\bigr)^n} = T_1(1,a) = \frac{1+a+a^{-1}}{9}.
+\]
+\item \emph{Even message count ($m\ge 4$ even, i.e., $k\ge 2$ even):} For each parity $j\in\{0,1\}$ (in fact every $j\in\N$),
+\[
+\lim_{n\to\infty}\frac{P_e(a,q,G_{2n+j})}{\bigl(q(a+a^{k+1})\bigr)^{2n+j}} = T_1(k,a) + (-1)^j T_{-1}(k,a) > 0.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+(1) Since $P_e(a,q,T) = q^n(1+a^{k+2})^n - \frac{q^n}{k+2}M_{a^{k+2}}(T,\mathbf{1})$, optimality of $G_n$ follows directly from Theorem~\ref{thm:priors-list}(1) with $z=a^{k+2}\in(0,1)$ and uniform weights $w\equiv 1$.
+
+(2) Define the invariant shape predicate: at state $(b,x)$ with leader $i$ and minimum score $l$, there are $b$ messages with score $l+x+1$, $k+1-b$ messages with score $l+x$, and $d(i)=l$. When $x=0$, all $k+2-b$ messages at score $l$ are interchangeable by symmetry, so isolating any minimizer preserves the same $(l,b,x)$ shape. The total excess weight above $l$ is $a^{(k+2)l}\bigl((k+1-b)a^{(k+2)x} + b\,a^{(k+2)(x+1)}\bigr)$. Notice that the tilt factor
+\[
+\psi(l,b,x) := a^{(k+2)l + (k+1)x + b}
+\]
+multiplies by $a$ along the $y=0$ branch ($\mathrm{down}$) and by $a^{k+1}$ along the $y=1$ branch ($\mathrm{up}$) in all four transition cases:
+\begin{itemize}
+\item $\mathrm{up}$: $l'=l, b'=b, x'=x+1 \implies \psi'/\psi = a^{k+1}$.
+\item $\mathrm{down}$ ($x\ge 1$): $l'=l+1, b'=b, x'=x-1 \implies \psi'/\psi = a^{(k+2)-(k+1)} = a$.
+\item $\mathrm{down}$ ($x=0, b<k$): $l'=l, b'=b+1, x'=0 \implies \psi'/\psi = a$.
+\item $\mathrm{down}$ ($x=0, b=k$): the leader has score $l$, one nonleader also has score $l$ (as $k+1-b=1$), and the remaining $k$ messages have score $l+1$. On $y=0$, the old leader increments to $l+1$, so the tied nonleader becomes the new leader at $l'=l$ while all $k+1$ other messages sit at $l+1$, giving $b'=0, x'=1$ and $\psi'/\psi = a^{(k+1)-k} = a$.
+\end{itemize}
+At $n=0$, $\psi(l,b,x)\Phi_a(b,x) = a^{(k+2)l}\bigl((k+1-b)a^{(k+2)x} + b\,a^{(k+2)(x+1)}\bigr)$, which equals the exact leaf loss. By induction on $n$, starting from $(l,b,x)=(0,0,0)$ (where $\psi=1$) and factoring out $(a+a^{k+1})$ at each step yields~\eqref{eq:tilted-identity}.
+
+For invariance of $\pi_r$, since $u=\frac{1}{1+r}$ and $1-u=\frac{r}{1+r}$, multiplying $\sum_s\pi_r(s)(Pf)(s)$ by $(1+r)$ and regrouping each lane $b\in\{0,\dots,k\}$ via the geometric sum $\sum_{x\ge 0} r^x g(x)$ gives exact cancellation across all transitions: $(b,x+1)\xrightarrow{\mathrm{down}}(b,x)$ balances $(b,x)\xrightarrow{\mathrm{up}}(b,x+1)$ except at $x=0$, where the extra mass $r^0=1$ at $(0,1)$ receives $(k,0)\xrightarrow{\mathrm{down}}(0,1)$ and feeds $(0,1)\xrightarrow{\mathrm{down}}(0,0)\xrightarrow{\mathrm{down}}(1,0)\xrightarrow{\mathrm{down}}\dots\xrightarrow{\mathrm{down}}(k,0)$. Summing $\pi_r$ over $(b,x)$ yields $(k+1)/(1-r) + 1/(1-r) = (k+2)/(1-r)$.
+
+(3)--(4) First check boundedness: $|\Phi_a(b,x)|\le a^{-k}(k+1)$ for all $(b,x)\in\mathcal{L}_k$. Next check connectivity for Lemma~\ref{lem:walk-energy}(2): from $(0,0)$, there is a length-$2$ loop $(0,0)\xrightarrow{\mathrm{up}}(0,1)\xrightarrow{\mathrm{down}}(0,0)$ and a length-$(k+2)$ loop $(0,0)\to(1,0)\to\dots\to(k,0)\to(0,1)\to(0,0)$. Every state $(b,x)$ is reachable from $(0,0)$ by taking $b$ $\mathrm{down}$ steps and $x$ $\mathrm{up}$ steps (length $b+x$), and can reach $(0,0)$ in $x$ $\mathrm{down}$ steps (if $b=0$) or $x+(k+2-b)$ $\mathrm{down}$ steps (if $b>0$).
+\begin{itemize}
+\item When $k$ is \emph{odd}, the two loop lengths $2$ and $k+2$ have opposite parity, so every state $(b,x)$ shares an equal-length common predecessor with $(0,0)$. Applying Lemma~\ref{lem:walk-energy}(2) with $w=\pi_r$ and using invariance $\sum \pi_r F_n = \sum \pi_r \Phi_a$ yields $F_n(0,0)\to (\sum \pi_r \Phi_a)/(\sum \pi_r)$.
+\item When $k$ is \emph{even}, the parity sign $\sigma(b,x):=(-1)^{b+x}$ flips at every step of $\mathrm{down}$ and $\mathrm{up}$ ($\sigma(\mathrm{down}\,s)=\sigma(\mathrm{up}\,s)=-\sigma(s)$), so $\sum \pi_r \sigma F_n = (-1)^n \sum \pi_r \sigma \Phi_a$. Moreover, every state with even $b+x$ shares an equal-length common predecessor with $(0,0)$ (using the length-$2$ loop), and the even-parity sub-weight $w(s):=\pi_r(s)\mathbf{1}[\sigma(s)=1]=\frac{1}{2}\pi_r(s)(1+\sigma(s))$ has total mass $\frac{1}{2}\sum\pi_r$. Applying Lemma~\ref{lem:walk-energy}(2) to $w$ along $2n+j$ (for any fixed $j\in\N$) gives
+\[
+F_{2n+j}(0,0) \to \frac{\sum_s \pi_r(s)\Phi_a(s) + (-1)^j\sum_s \pi_r(s)\sigma(s)\Phi_a(s)}{\sum_s \pi_r(s)}.
+\]
+\end{itemize}
+Evaluating the geometric sums $\sum_{x\ge 0} (s a r)^x = (1 - s a^{k+1})^{-1}$ for $s\in\{1,-1\}$ and dividing by $(k+2)\sum\pi_r = (k+2)^2/(1-a^k)$ yields exactly $T_s(k,a)$ in~\eqref{eq:prefactor-moment}. Strict positivity follows immediately from the nonnegative series $\sum_s \pi_r(s)\Phi_a(s)(1+(-1)^j\sigma(s)) > 0$ (whose $(0,j)$ term is strictly positive). At $k=1$, expanding~\eqref{eq:prefactor-moment} for $s=1$ yields
+\[
+T_1(1,a) = \frac{1-a}{9(1-a^2)}\Bigl(2 + \frac{1+a^3}{a} + 2a\Bigr) = \frac{1+a+a^{-1}}{9}.
+\]
+\end{IEEEproof}
+
+\begin{remark}[Connection to Burnashev (2022); not formally verified in Lean~4]\label{rem:burnashev}
+Theorem~\ref{thm:priors-list}(1) together with Proposition~\ref{prop:three-singleton} provides an independent, gap-free proof of three-message optimal MAP feedback coding~\cite[Thm.~2]{Burnashev2022}. Auditing~\cite{Burnashev2022} (both the published Russian original in \emph{Probl.\ Peredachi Inf.} and the English version arXiv:2210.06751) shows two minor slips that do not affect the zero-rate exponent $-\log_2 L_3$: (i) in~\cite[eq.~(28)]{Burnashev2022}, the branch probability when querying the second message is written as $q\pi_1+p(1-\pi_1)$ rather than $q(\pi_1+\pi_3)+p\pi_2$; and (ii) \cite[Thm.~1, eq.~(11)]{Burnashev2022} states a finite lower prefactor $1/2$ (i.e., $P_f^*(p,n,3)\ge \frac{1}{2}L_3^n$), whereas Theorem~\ref{thm:prefactors}(3) proves that the exact asymptotic prefactor is $(1+a+a^{-1})/9$, which is strictly smaller than $1/2$ whenever $a\in\bigl(\frac{7-\sqrt{33}}{4},1\bigr)$ (for example, at $p=1/9$, $a=1/2$, the limit is $7/18<1/2$, and already at $n=2$ exact rational arithmetic gives $P_f^*(1/9,2,3)=43/243 < 54/243=\frac{1}{2}(2/3)^2$). Furthermore, for $m\ge 4$ even, $T_{-1}(k,a)\ne 0$ in general (e.g., at $m=4,p=1/17$, $a=1/2$, $L_4=10/17$, the even- and odd-length prefactors are $25/32$ and $5/8$), and singleton feedback is strictly suboptimal for $m\ge 4$ (even at $n=2$, unrestricted success $4q^2/m$ strictly exceeds singleton success $(3q^2+pq)/m$; e.g., $q^2$ vs.\ $(3q^2+pq)/4$ at $m=4$). The calculations in this remark are not formally verified in Lean~4.
+\end{remark}
+
+\section{Pathwise Partition-Budget Shortening and Binary-Testing Converse}\label{sec:partition}
+
+We now drop the singleton restriction and analyze arbitrary adaptive binary-partition feedback trees on a finite message set $\cA$. Let $W_p(y\mid x):=\mathbf{1}[y=x](1-p)+\mathbf{1}[y\ne x]p$ denote the $\BSC(p)$ transition kernel for $p\in[0,1]$.
+
+A \emph{partition-budget feedback tree} $T$ of depth $n$ on $\cA$ is a rooted binary tree whose leaves carry unique decoded messages $a\in\cA$ and whose internal nodes are of two types:
+\begin{itemize}
+\item \emph{Retained transmission} $\mathrm{send}(q,T_0,T_1)$: sends an arbitrary binary partition $q\colon\cA\to\{0,1\}$ and branches to $T_0,T_1$ on outputs $0,1$.
+\item \emph{Omitted transmission} $\mathrm{skip}(E,b,T_0,T_1)$: specifies an arbitrary \emph{exception (minority) set} $E\subseteq\cA$ and default bit $b\in\{0,1\}$, transmitting $\neg b$ for messages $i\in E$ and $b$ for $i\notin E$, and branching to $T_0,T_1$.
+\end{itemize}
+Crucially, both which transmissions are retained vs.\ omitted and the exception sets $E$ may depend arbitrarily on the entire prior channel-output history. We say that $T$ obeys \emph{pathwise budget $(B,S)$} if along every root-to-leaf path, there are at most $B$ retained nodes ($\mathrm{send}$) and the sum of $|E|$ over all omitted nodes ($\mathrm{skip}$) is at most $S$. Write $P_{e,i}(p,T)$ for the conditional error probability $\Prob[\hat{M}\ne i\mid M=i]$ of $T$ on $\BSC(p)$.
+
+A depth-$B$ \emph{feedback list code} $C$ on $\cA$ is a full depth-$B$ binary decision tree whose internal nodes send arbitrary binary partitions $q\colon\cA\to\{0,1\}$ and whose leaves output finite lists $L\subseteq\cA$. Its \emph{list-size bound} is $L_{\max}(C):=\max_{\text{leaf }L}|L|$, and its conditional list-error probability is $P_{e,i}^{\rm list}(p,C):=\Prob[i\notin L\mid M=i]$ on $\BSC(p)$. For $s\in[0,1]$, write $\E_{s}[g]:=\sum_{z\in\{0,1\}^B}\bigl(\prod_{t=1}^B W_s(z_t\mid 0)\bigr)g(z)$ for expectation under i.i.d.\ $\mathrm{Bern}(s)$ noise words $z\in\{0,1\}^B$.
+
+\begin{theorem}\label{thm:partition}
+Let $\cA$ be finite, $p\in[0,1]$, and let $T$ be a depth-$n$ partition-budget feedback tree on $\cA$ satisfying pathwise budget $(B,S)$.
+\begin{enumerate}
+\item \emph{Derandomized pathwise shortening:} For any nonnegative message weights $w\colon\cA\to\R_{\ge 0}$, there exists a depth-$B$ feedback list code $C$ on $\cA$ such that
+\[
+L_{\max}(C) \le S + 1
+\qquad\text{and}\qquad
+\sum_{i\in\cA} w(i)\,P_{e,i}^{\rm list}(p,C) \le \sum_{i\in\cA} w(i)\,P_{e,i}(p,T).
+\]
+\item \emph{Counting bound:} The total success probability of $T$ satisfies
+\[
+\sum_{i\in\cA}\bigl(1 - P_{e,i}(p,T)\bigr) \le 2^B(S+1).
+\]
+\item \emph{Non-asymptotic binary hypothesis-testing converse:} If $|\cA|=M>0$, there exists a randomized test $g\colon\{0,1\}^B\to[0,1]$ such that
+\[
+\E_{1/2}[g] \le \frac{S+1}{M}
+\qquad\text{and}\qquad
+\frac{1}{M}\sum_{i\in\cA}\bigl(1 - P_{e,i}(p,T)\bigr) \le \E_p[g].
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+(1) We proceed by structural induction on $T$ (simultaneously for all $B,S\in\N$ and nonnegative weight vectors $w$).
+\begin{itemize}
+\item \emph{Leaf $T=\mathrm{leaf}(a)$:} Define $C$ to be the constant depth-$B$ list code returning the singleton list $\{a\}$ at every leaf. Then $L_{\max}(C)=1\le S+1$ and $P_{e,i}^{\rm list}(p,C)=\mathbf{1}[i\ne a]=P_{e,i}(p,T)$ for every $i\in\cA$.
+\item \emph{Retained node $T=\mathrm{send}(q,T_0,T_1)$:} Budget $(B,S)$ forces $B=B'+1\ge 1$, with both subtrees $T_0,T_1$ obeying budget $(B',S)$. Define pushed weights $w_y(i):=w(i)W_p(y\mid q(i))\ge 0$ for $y\in\{0,1\}$. By the induction hypothesis, there exist depth-$B'$ list codes $C_0,C_1$ with $L_{\max}(C_y)\le S+1$ and $\sum_i w_y(i)P_{e,i}^{\rm list}(p,C_y)\le \sum_i w_y(i)P_{e,i}(p,T_y)$. Forming $C:=\mathrm{ask}(q,C_0,C_1)$ gives a depth-$B$ list code with $L_{\max}(C)=\max(L_{\max}(C_0),L_{\max}(C_1))\le S+1$ and
+\begin{align*}
+\sum_{i\in\cA} w(i)P_{e,i}^{\rm list}(p,C)
+&= \sum_{y\in\{0,1\}}\sum_{i\in\cA} w_y(i)P_{e,i}^{\rm list}(p,C_y) \\
+&\le \sum_{y\in\{0,1\}}\sum_{i\in\cA} w_y(i)P_{e,i}(p,T_y)
+ = \sum_{i\in\cA} w(i)P_{e,i}(p,T).
+\end{align*}
+\item \emph{Omitted node $T=\mathrm{skip}(E,b,T_0,T_1)$:} Budget $(B,S)$ ensures $|E|\le S$ and both $T_0,T_1$ obey budget $(B,S-|E|)$. Zero out the weights on the exception set by defining $\widetilde{w}(i):=0$ if $i\in E$ and $\widetilde{w}(i):=w(i)$ if $i\notin E$. Every message $i\notin E$ transmits the \emph{same} default bit $b$, so its transition weights $W_p(0\mid b)$ and $W_p(1\mid b)$ do not depend on $i$ and sum to $1$. Hence
+\begin{align*}
+\sum_{i\in\cA} w(i)P_{e,i}(p,T)
+&\ge \sum_{i\notin E} w(i)P_{e,i}(p,T) \\
+&= W_p(0\mid b)\sum_{i\in\cA}\widetilde{w}(i)P_{e,i}(p,T_0)
+ + W_p(1\mid b)\sum_{i\in\cA}\widetilde{w}(i)P_{e,i}(p,T_1) \\
+&\ge \min_{y\in\{0,1\}}\sum_{i\in\cA}\widetilde{w}(i)P_{e,i}(p,T_y).
+\end{align*}
+Choose $y^*\in\{0,1\}$ achieving this minimum and apply the induction hypothesis to $T_{y^*}$ with budget $(B,S-|E|)$ and weights $\widetilde{w}$, obtaining a depth-$B$ list code $C'$ with $L_{\max}(C')\le S-|E|+1$ and $\sum_i\widetilde{w}(i)P_{e,i}^{\rm list}(p,C')\le \sum_i\widetilde{w}(i)P_{e,i}(p,T_{y^*})$. Finally, form $C$ by taking the union with $E$ at every leaf of $C'$. Then $L_{\max}(C)\le L_{\max}(C')+|E|\le S+1$, every message $i\in E$ has $P_{e,i}^{\rm list}(p,C)=0$, and every $i\notin E$ has $P_{e,i}^{\rm list}(p,C)\le P_{e,i}^{\rm list}(p,C')$. Thus
+\[
+\sum_{i\in\cA} w(i)P_{e,i}^{\rm list}(p,C) \le \sum_{i\in\cA}\widetilde{w}(i)P_{e,i}^{\rm list}(p,C') \le \sum_{i\in\cA} w(i)P_{e,i}(p,T).
+\]
+\end{itemize}
+
+(2) Apply Part~1 with $w\equiv 1$ to obtain a depth-$B$ list code $C$ with $L_{\max}(C)\le S+1$. Since $\sum_i(1-P_{e,i}(p,T))\le \sum_i(1-P_{e,i}^{\rm list}(p,C))$ and each of the $2^B$ output leaves of $C$ contains at most $L_{\max}(C)$ messages (each occurring with probability $\le 1$), summing over all $2^B$ leaves gives $\sum_i(1-P_{e,i}^{\rm list}(p,C))\le 2^B L_{\max}(C)\le 2^B(S+1)$.
+
+(3) With the same depth-$B$ list code $C$ from Part~1 ($w\equiv 1$), represent a channel realization for message $i$ by the noise word $z\in\{0,1\}^B$ (where $z_t=1$ indicates a channel flip at step $t$), and let $A_i(z)\in\{0,1\}$ indicate whether message $i$ belongs to the leaf list reached by $C$ under noise word $z$. By induction on $B$, for every $s\in[0,1]$ and every $i\in\cA$, $\E_s[A_i] = 1 - P_{e,i}^{\rm list}(s,C)$. Define $g(z):=\frac{1}{M}\sum_{i\in\cA} A_i(z)\in[0,1]$. Then
+\[
+\E_p[g] = \frac{1}{M}\sum_{i\in\cA}\bigl(1-P_{e,i}^{\rm list}(p,C)\bigr) \ge \frac{1}{M}\sum_{i\in\cA}\bigl(1-P_{e,i}(p,T)\bigr).
+\]
+Under $s=1/2$, the channel output is uniform on $\{0,1\}^B$ independently of the transmitted bits, so every leaf $L$ has probability $2^{-B}$ regardless of $i$. Summing over $i\in\cA$ therefore yields
+\[
+\sum_{i\in\cA}\bigl(1-P_{e,i}^{\rm list}(1/2,C)\bigr) = 2^{-B}\sum_{\text{leaf }L}|L| \le L_{\max}(C) \le S+1,
+\]
+and dividing by $M$ gives $\E_{1/2}[g]\le (S+1)/M$.
+\end{IEEEproof}
+
+\begin{remark}[Asymptotic capacity and sphere-packing consequences; not formally verified in Lean~4]\label{rem:asymptotic-partition}
+Applying standard Neyman--Pearson / meta-converse asymptotics~\cite{PolyanskiyPoorVerdu2011,Dobrushin1962} to Theorem~\ref{thm:partition}(3) immediately bounds any sequence of adaptive feedback schemes with $M_n=\lceil 2^{nR}\rceil$ and pathwise budget $B_n=\lfloor \alpha n\rfloor$ ($\alpha\in(0,1]$), $\log_2(S_n+1)=o(n)$: the strong converse yields $1-P_e\to 0$ whenever $R>\alpha C(p)$ (and whenever $B_n=o(n)$ for any $R>0$), while the weight-$j$ lower bound $P_e\ge \Prob[\mathrm{Bin}(B_n,p)=j]\bigl(1 - \frac{2^{B_n}(S_n+1)}{M_n\binom{B_n}{j}}\bigr)_+$ caps the reliability exponent by $\alpha E_{\rm sp}(p,R/\alpha)$, which is matched for $R/\alpha\in[R_{\rm crit}(p),C(p))$ by padding a length-$B_n$ non-feedback code to length $n$. These asymptotic corollaries are not formally verified in Lean~4.
+\end{remark}
+
+\section{Discussion and Formal Verification}\label{sec:discussion}
+
+The two halves of this paper delineate the exact boundary of singleton-query analysis for fixed-length $\BSC(p)$ feedback. On the positive side, greedy singleton feedback obeys an unconditional stochastic-dominance law (Theorems~\ref{thm:exchange}--\ref{thm:priors-list}) and admits an exact $(m-1)$-lane Markov-walk representation yielding sharp prefactors for every fixed $m\ge 3$ (Theorem~\ref{thm:prefactors}), settling the exact three-message constant $(1+a+a^{-1})/9$ and uncovering parity oscillation for even $m\ge 4$. On the converse side, Theorem~\ref{thm:partition} shows that any adaptive feedback strategy whose non-trivial multi-message partitions have pathwise budget $(B,S)$ reduces deterministically to a $B$-use list code of size $S+1$ and a binary hypothesis test against $\BSC(1/2)$, demonstrating that genuinely low-rate feedback gains beyond $E_{\rm sp}$ require a linear number of balanced multi-message partitions along typical paths. Determining the exact low-rate fixed-length reliability function $E_f(p,R)$ for $0<R<R_{\rm crit}(p)$ remains open.
+
+\emph{Formal verification.} Every numbered result in this paper---Proposition~\ref{prop:three-singleton}, Lemma~\ref{lem:walk-energy}, and Theorems~\ref{thm:exchange}--\ref{thm:partition}---has been formally verified in Lean~4~\cite{deMouraUllrich2021} with Mathlib~\cite{mathlib2020}, using only the standard axioms. The informal identification between functional causal-feedback codes and canonical decision trees in Section~\ref{sec:exchange}, the literature-audit and exact-rational observations in Remark~\ref{rem:burnashev}, and the asymptotic meta-converse corollaries in Remark~\ref{rem:asymptotic-partition} are not formally verified in Lean~4. Supplementary verification code accompanies this preprint.
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate human review was performed.
+The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

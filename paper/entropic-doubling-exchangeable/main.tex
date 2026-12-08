@@ -1,0 +1,366 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Symmetry Reduction and the Sharp Asymptotic Entropic Doubling Constant for Exchangeable Binary Laws},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Entropic Ruzsa distance, Polynomial Freiman-Ruzsa theorem, entropic doubling, submodularity, Mrs. Gerber's Lemma, exchangeable distributions, Hamming spheres}
+}
+
+% IEEEtran native theorem styling (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\TC}{\mathrm{TC}}
+\newcommand{\CBern}{C_{\mathrm{Bern}}}
+\newcommand{\cT}{\mathcal{T}}
+
+\title{Symmetry Reduction and the Sharp Asymptotic Entropic Doubling Constant for Exchangeable Binary Laws}
+
+\author{G\"okhan Mergen%
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+Prepared with the assistance of AI research agents; the main results are validated by Lean~4
+proofs and cross-checked by independent agents.
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/entropic-doubling-exchangeable.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~7, 2026} % PAPER-DATE
+}
+
+\markboth{Symmetry Reduction and Sharp Exchangeable Entropic Doubling}{Symmetry Reduction and Sharp Exchangeable Entropic Doubling}
+
+\emergencystretch=1.5em
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+The entropic Polynomial Freiman--Ruzsa theorem bounds the minimum entropic Ruzsa distance $m(X)=\min_{W\le\F_2^n} d[X;U_W]$ from a random vector $X\in\F_2^n$ to a uniform subspace distribution in terms of its entropic doubling $D(X)=H(X+X')-H(X)$, yet the sharp universal constant remains open. We establish two structural theorems for binary laws with symmetry and latent structure. First, we prove that $W\mapsto d[X;U_W]$ is submodular on the subspace lattice of $\F_2^n$, so its minimizers form a sublattice whose smallest and largest elements are invariant under every law-preserving linear automorphism. For $b$-block-exchangeable laws, this confines a global minimizer to $2^b$ intervals with quotients isomorphic to $\F_2^b$; for exchangeable laws, four explicit subspaces suffice: $\{0\}$, the repetition line, the even-weight hyperplane, and $\F_2^n$. Second, combining Mrs.\ Gerber's Lemma with an elementary proof of strict concavity of the diagonal binary sum-entropy map, we prove a general non-asymptotic latent-variable comparison inequality: for any finite latent variable $T$, both $m(X)$ and $D(X)$ track coordinatewise conditional-marginal functionals within $E/2$ and $E$ respectively (where $E=\E[\TC(X\mid T)]+I(X;T)$), yielding $m(X)\le \CBern D(X) + (\CBern+1/2)E$ with $\CBern=(4(h(h^{-1}(1/2)\star h^{-1}(1/2))-1/2))^{-1}$. Conditioning on Hamming weight yields $m(X)\le \CBern D(X) + 3(\CBern+1/2)\log_2(n+1)$ for every exchangeable law, proving the sharp asymptotic ratio $\limsup m(X_n)/D(X_n)\le \CBern$ whenever $\log_2(n+1)=o(D(X_n))$, with attainment by dependent uniform laws on single Hamming spheres.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Entropic Ruzsa distance, Polynomial Freiman--Ruzsa theorem, entropic doubling, submodularity, Mrs.\ Gerber's Lemma, exchangeable distributions, Hamming spheres.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+\IEEEPARstart{A}{central} quantitative problem in entropic additive combinatorics~\cite{Tao2010,MadimanKontoyiannis2018} is to relate the \emph{entropic doubling} of a random vector $X$ on $\F_2^n$,
+\[
+D(X) := d[X;X] = H(X+X') - H(X),
+\]
+where $X'$ is an independent copy of $X$ and entropies are in bits, to its minimum entropic Ruzsa distance to a uniform distribution $U_W$ on a linear subspace $W\le \F_2^n$:
+\[
+m(X) := \min_{W\le \F_2^n} d[X;U_W],
+\qquad\text{where}\qquad
+d[X;Y] := H(X+Y) - \tfrac{1}{2}H(X) - \tfrac{1}{2}H(Y).
+\]
+In their resolution of Marton's conjecture (the Polynomial Freiman--Ruzsa theorem over $\F_2^n$), Gowers, Green, Manners, and Tao~\cite[Thm.~1.8]{GGMT2025} proved the two-variable bound $d[X;U_W]+d[Y;U_W]\le 11\,d[X;Y]$, which yields the diagonal constant $m(X)\le 5.5\,D(X)$. Liao~\cite[Thm.~4]{Liao2024} sharpened the two-variable constant to $10$ (giving $m(X)\le 5\,D(X)$), and a recent unrefereed computer-assisted preprint of Song and Yue~\cite{SongYue2026} reports $m(X)\le \frac{1257363397}{400000000}D(X) < 3.14341\,D(X)$. It remains a prominent open conjecture whether the sharp universal constant over all distributions on $\F_2^n$ is at most $2$ (or even smaller).
+
+A natural testbed for the sharp constant—and for the algorithmic problem of evaluating $m(X)$ over the $2^{\Theta(n^2)}$-element subspace lattice of $\F_2^n$—is the class of \emph{permutation-invariant (exchangeable)} and \emph{block-exchangeable} binary laws, together with general conditionally near-product distributions. Earlier work by Jog and Anantharam~\cite{JogAnantharam2014} established a sharp $n$-bit binary entropy power inequality via Mrs.\ Gerber's Lemma~\cite{WynerZiv1973}, but that inequality permits zero doubling at every integer entropy and therefore does not directly bound $m(X)/D(X)$. Separately, Abbe, Sandon, Shashkov, and Viazovska~\cite{AbbeEtAl2024} used orbit-localization arguments for approximately symmetric subspaces in a Reed--Muller setting, leaving open whether exact $\mathrm{GL}(n,\F_2)$ symmetry of $X$ forces exact symmetry of a minimizing subspace for $m(X)$.
+
+\subsection{Positioning and Main Contributions}
+
+This paper establishes two main structural contributions (Theorems~\ref{thm:submod}--\ref{thm:exchangeable}, summarized quantitatively in Table~\ref{tab:comparison}):
+\begin{enumerate}
+\item \emph{Submodular subspace lattice and exact symmetry reduction (Theorems~\ref{thm:submod} and~\ref{thm:block-sym}):} Using the exact quotient identity $d[X;U_W]=H(q_W X)+\frac{1}{2}\dim W-\frac{1}{2}H(X)$, we prove that $W\mapsto d[X;U_W]$ is submodular on the subspace lattice of $\F_2^n$. Consequently, its minimizers form a nonempty sublattice with unique smallest and largest elements $W_{\min}\le W_{\max}$, both fixed by every $e\in\mathrm{GL}(n,\F_2)$ preserving the law of $X$. For any $b$-block-exchangeable law, every block-invariant subspace lies in one of $2^b$ intervals $[B_J,T_J]$ with $T_J/B_J\cong\F_2^b$ (when all blocks are nonempty); for exchangeable laws ($b=1$), the subspaces $\{0\}$, the repetition line $R_n$, the even-weight hyperplane $P_n$, and $\F_2^n$ always contain a global minimizer.
+\item \emph{Strict diagonal concavity and general latent-variable comparison (Lemma~\ref{lem:bernoulli} and Theorem~\ref{thm:latent}):} Let $F(u,v):=h(h^{-1}(u)\star h^{-1}(v))$ be the one-bit binary sum-entropy map, $g(u):=F(u,u)-u$, and $\CBern:=\frac{1}{4g(1/2)}$ ($\approx 1.17076$; see Remark~\ref{rem:extensions}). We give a self-contained elementary calculus proof (via Cauchy's mean-value theorem in bias coordinates) that $u\mapsto F(u,u)$ is strictly concave on $[0,1]$, yielding the sharp secant bound $2g(1/2)\min(u,1-u)\le g(u)$. Paired with separate convexity of $F$ from Mrs.\ Gerber's Lemma~\cite{WynerZiv1973}, subadditivity of total correlation under XOR, and linear-algebraic information-set extraction, we prove for \emph{any} finite latent variable $T$ jointly distributed with $X\in\F_2^n$ that
+\[
+|m(X)-M_0|\le \frac{E}{2},
+\qquad
+|D(X)-D_0|\le E,
+\qquad
+m(X) \le \CBern\,D(X) + \Bigl(\CBern + \tfrac{1}{2}\Bigr)E,
+\]
+where $E=\E[\TC(X\mid T)]+I(X;T)$ and $M_0,D_0$ are coordinatewise conditional-marginal functionals.
+\item \emph{Sharp asymptotic exchangeable doubling constant and dependent attainment (Theorem~\ref{thm:exchangeable}):} Applying Theorem~\ref{thm:latent} with Hamming weight $T=|X|$ and the binary type-class bound~\cite{CoverThomas2006} gives $E\le 3\log_2(n+1)$ and $m(X)\le \CBern D(X) + 3(\CBern+\frac{1}{2})\log_2(n+1)$ for every exchangeable law on $\F_2^n$ ($n\ge 1$). Hence every sequence $(P_n)$ of exchangeable laws with $\log_2(n+1)=o(D(P_n))$ obeys $\limsup_{n\to\infty} m(P_n)/D(P_n)\le \CBern$. Moreover, this constant is asymptotically sharp and attained not merely by i.i.d.\ Bernoulli vectors, but by genuinely \emph{dependent} uniform distributions on single Hamming spheres $S_{k_n}$ of weight $k_n=\lfloor h^{-1}(1/2)\,n\rfloor$, for which $D(U_{S_{k_n}})/n\to g(1/2)$ and $m(U_{S_{k_n}})/D(U_{S_{k_n}})\to \CBern$.
+\end{enumerate}
+
+\begin{table}[!t]
+\centering
+\caption{Entropic Doubling Ratio $m(X)/D(X)$ on $\F_2^n$: General Bounds vs.\ Exchangeable Sharp Constant}
+\label{tab:comparison}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result & Class of laws on $\F_2^n$ & Ratio bound & Sharpness \\
+\midrule
+Gowers \emph{et al.}~\cite[Thm.~1.8]{GGMT2025} & All laws & $\le 5.5$ & Open \\
+Liao~\cite[Thm.~4]{Liao2024} & All laws & $\le 5$ & Open \\
+Song--Yue~\cite{SongYue2026} (unrefereed) & All laws & $\le 3.14341$ & Open \\
+This paper (Thm.~\ref{thm:latent}) & Latent pair $(X,T)$ & $\le \CBern + (\CBern+\tfrac{1}{2})E/D$ & Exact ($E=o(D)$) \\
+This paper (Thm.~\ref{thm:exchangeable}, Rem.~\ref{rem:extensions}) & Exchangeable, $\log_2(n+1)=o(D)$ & $\limsup \le \CBern\approx 1.17076$ & Sharp (spheres) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} establishes notation and entropy conventions. Section~\ref{sec:symmetry} proves submodularity of $W\mapsto d[X;U_W]$ and the block-exchangeable and exchangeable minimizer reductions. Section~\ref{sec:latent} proves strict concavity of $u\mapsto F(u,u)$ and the general latent-variable comparison theorem. Section~\ref{sec:exchangeable} specializes to Hamming-weight conditioning and proves the sharp asymptotic constant and Hamming-sphere attainment. Section~\ref{sec:discussion} discusses numerical bounds, extensions, open regimes, and formal verification.
+
+\section{Preliminaries and Notation}\label{sec:prelim}
+
+All logarithms are base $2$ ($\log_2$), and all entropies and mutual informations are measured in bits, with $0\log_2 0 := 0$. For $p\in[0,1]$, the binary entropy function is $h(p):=-p\log_2 p-(1-p)\log_2(1-p)$; its inverse on $[0,1/2]$ is $h^{-1}\colon[0,1]\to[0,1/2]$, and binary convolution is $p\star q := p(1-q)+(1-p)q$. Define the one-bit sum-entropy function $F\colon[0,1]^2\to[0,1]$, the Bernoulli doubling gain $g\colon[0,1]\to\R$, and the Bernoulli doubling constant $\CBern$ by
+\[
+F(u,v) := h\bigl(h^{-1}(u)\star h^{-1}(v)\bigr),
+\qquad
+g(u) := F(u,u) - u,
+\qquad
+\CBern := \frac{1}{4\,g(1/2)}.
+\]
+
+For $n\in\N$, let $\F_2^n$ denote the $n$-dimensional vector space over $\F_2$ (with $X\sim P$ a finite-support probability distribution on $\F_2^n$). For a linear subspace $W\le \F_2^n$, write $q_W\colon \F_2^n\to \F_2^n/W$ for the canonical quotient map and $U_W$ for the uniform probability distribution on $W$ (with $H(U_W)=\dim W$). For independent $X\sim P$ and $Y\sim Q$ on $\F_2^n$, we write $P*Q$ for the law of $X+Y$, $d[P;Q]:=H(P*Q)-\frac{1}{2}H(P)-\frac{1}{2}H(Q)$ for the entropic Ruzsa distance, $D(P):=d[P;P]=H(P*P)-H(P)$ for the entropic doubling, and $m(P):=\min_{W\le \F_2^n} d[P;U_W]$ (which exists because $\F_2^n$ has finitely many subspaces). The \emph{total correlation} of $P$ on $\F_2^n$ is
+\[
+\TC(P) := \sum_{i=1}^n H(X_i) - H(X) = D_{\mathrm{KL}}\!\Bigl(P\,\Big\|\,\bigotimes_{i=1}^n P_i\Bigr) \ge 0,
+\]
+where $P_i$ is the $i$th coordinate marginal of $P$.
+
+Given a block assignment $\beta\colon\{1,\dots,n\}\to\{1,\dots,b\}$, we say that $P$ is \emph{block-exchangeable} (with respect to $\beta$) if $P$ is invariant under every coordinate permutation $\pi\in S_n$ satisfying $\beta(\pi(i))=\beta(i)$ for all $i$. When $b=1$, this is ordinary \emph{exchangeability} (invariance under all of $S_n$).
+
+\section{Submodular Subspace Lattice and Symmetry Reduction}\label{sec:symmetry}
+
+We first show that the nearest-subspace distance objective is submodular on the lattice of subspaces of $\F_2^n$, which forces extremal minimizers to inherit every linear symmetry of $P$.
+
+\begin{theorem}\label{thm:submod}
+Let $n\in\N$ and let $P$ be any probability distribution on $\F_2^n$ with $X\sim P$.
+\begin{enumerate}
+\item \emph{Quotient identity:} For every subspace $W\le \F_2^n$,
+\begin{equation}\label{eq:cost-identity}
+d[P;U_W] = H(q_W X) + \frac{\dim W}{2} - \frac{H(X)}{2}.
+\end{equation}
+\item \emph{Submodularity:} For any two subspaces $U,V\le \F_2^n$,
+\begin{align*}
+H(q_{U\cap V} X) + H(q_{U+V} X) &\le H(q_U X) + H(q_V X), \\
+d[P;U_{U\cap V}] + d[P;U_{U+V}] &\le d[P;U_U] + d[P;U_V].
+\end{align*}
+Equivalently, on the dual lattice $(\F_2^n)^*$, the projection entropy $V\mapsto H((\varphi(X))_{\varphi\in V})$ is submodular.
+\item \emph{Extremal minimizers and linear invariance:} The set $\mathcal{M}(P):=\{W\le \F_2^n : d[P;U_W]=m(P)\}$ is a nonempty sublattice of subspaces (closed under $\cap$ and $+$) with a unique smallest element $W_{\min}$ and unique largest element $W_{\max}$ under inclusion. Every linear automorphism $e\in\mathrm{GL}(n,\F_2)$ satisfying $e_* P = P$ preserves $W\mapsto d[P;U_W]$ and fixes both $W_{\min}$ and $W_{\max}$: $e(W_{\min})=W_{\min}$ and $e(W_{\max})=W_{\max}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+(1) Choose a linear complement $C\le \F_2^n$ with $\F_2^n = C\oplus W$, and let $\pi_W\colon \F_2^n\to W$ denote the projection onto $W$ along $C$. The resulting bijection $\phi\colon \F_2^n \xrightarrow{\sim} (\F_2^n/W)\times W$, $\phi(x)=(q_W x,\pi_W x)$, carries $x+w$ ($w\in W$) to $(q_W x,\, \pi_W x + w)$. For independent $X\sim P$ and $Y\sim U_W$, conditional on $X=x$ the second coordinate $\pi_W x + Y$ is still uniform on $W$ and independent of $q_W X$. Hence $\phi_*(P*U_W) = (q_W)_* P \otimes U_W$, so $H(P*U_W) = H(q_W X) + H(U_W) = H(q_W X) + \dim W$. Subtracting $\frac{1}{2}(H(X)+\dim W)$ yields~\eqref{eq:cost-identity}.
+
+(2) Consider the triple of random variables $(A,B,C):=(q_U X, q_V X, q_{U+V} X)$. Because $q_{U+V}$ factors through both $q_U$ and $q_V$, we have $H(A,C)=H(A)=H(q_U X)$ and $H(B,C)=H(B)=H(q_V X)$. Moreover, the map $x\mapsto (q_U x, q_V x)$ has kernel $U\cap V$, so $(A,B,C)$ determines and is determined by $q_{U\cap V} X$, giving $H(A,B,C)=H(q_{U\cap V} X)$. Shannon submodularity $H(A,B,C)+H(C)\le H(A,C)+H(B,C)$ therefore reads $H(q_{U\cap V} X)+H(q_{U+V} X)\le H(q_U X)+H(q_V X)$. Adding Grassmann's identity $\frac{1}{2}\dim(U\cap V)+\frac{1}{2}\dim(U+V)=\frac{1}{2}\dim U+\frac{1}{2}\dim V$ and subtracting $H(X)$ gives submodularity of $W\mapsto d[P;U_W]$. Dualizing via the order-reversing coannihilator bijection $V\mapsto V^\perp$ ($V\le (\F_2^n)^*$) yields submodularity of projection entropy.
+
+(3) If $U,V\in\mathcal{M}(P)$, then $d[P;U_{U\cap V}]\ge m(P)$ and $d[P;U_{U+V}]\ge m(P)$ while their sum is at most $2m(P)$ by Part~2, forcing $U\cap V, U+V\in\mathcal{M}(P)$. Since $\mathcal{M}(P)$ is finite and nonempty, $W_{\min}:=\bigcap_{W\in\mathcal{M}(P)} W$ and $W_{\max}:=\sum_{W\in\mathcal{M}(P)} W$ belong to $\mathcal{M}(P)$ and are its unique least and greatest elements. If $e\in\mathrm{GL}(n,\F_2)$ satisfies $e_* P = P$, then $e$ induces a bijection between $\F_2^n/W$ and $\F_2^n/e(W)$ with $\dim e(W)=\dim W$, so $d[P;U_{e(W)}]=d[e_* P; U_{e(W)}]=d[P;U_W]$. Hence $e$ permutes $\mathcal{M}(P)$ while preserving inclusion, which forces $e(W_{\min})=W_{\min}$ and $e(W_{\max})=W_{\max}$.
+\end{IEEEproof}
+
+For a block assignment $\beta\colon\{1,\dots,n\}\to\{1,\dots,b\}$ and any subset of active blocks $J\subseteq\{1,\dots,b\}$, define the lower and upper block subspaces
+\begin{align*}
+B_J &:= \operatorname{span}_{\F_2}\bigl\{e_i + e_j : \beta(i)=\beta(j)\in J\bigr\}, \\
+T_J &:= \bigl\{x\in\F_2^n : \forall i,j,\; \beta(i)=\beta(j)\notin J \implies x_i = x_j\bigr\}.
+\end{align*}
+Note that $B_J\le T_J$ always. For $b=1$, write $R_n := T_\emptyset = \{x\in\F_2^n : x_1=\dots=x_n\}$ for the repetition line and $P_n := B_{\{1\}} = \{x\in\F_2^n : \sum_{i=1}^n x_i = 0\}$ for the even-weight hyperplane.
+
+\begin{theorem}\label{thm:block-sym}
+Let $n\in\N$ and $\beta\colon\{1,\dots,n\}\to\{1,\dots,b\}$.
+\begin{enumerate}
+\item Every subspace $W\le \F_2^n$ invariant under all block-preserving coordinate permutations satisfies $B_J\le W\le T_J$ for some $J\subseteq\{1,\dots,b\}$. Consequently, for every block-exchangeable distribution $P$ on $\F_2^n$, there exists $J\subseteq\{1,\dots,b\}$ and a global minimizer $W\in\mathcal{M}(P)$ with $B_J\le W\le T_J$.
+\item If $\beta$ is surjective (every block is nonempty), then for every $J\subseteq\{1,\dots,b\}$ there is an $\F_2$-linear isomorphism $T_J/B_J \cong \F_2^b$.
+\item \emph{Exchangeable four-subspace reduction:} For every $n\in\N$ and every exchangeable distribution $P$ on $\F_2^n$, there exists a global minimizer $W\in\mathcal{M}(P)$ belonging to the set $\{\{0\}, R_n, P_n, \F_2^n\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+(1) Let $W\le\F_2^n$ be invariant under all block-preserving permutations, and define $J\subseteq\{1,\dots,b\}$ to be the set of blocks $r$ for which there exist $x\in W$ and indices $i,j$ with $\beta(i)=\beta(j)=r$ and $x_i\ne x_j$. By definition of $J$, every $x\in W$ is constant on each block $r\notin J$, so $W\le T_J$. Conversely, for any $r\in J$ pick $x\in W$ and $i_0,j_0$ in block $r$ with $x_{i_0}\ne x_{j_0}$. Applying the transposition $\tau_{i_0 j_0}$ (which preserves $\beta$) shows $x+\tau_{i_0 j_0}(x) = e_{i_0}+e_{j_0}\in W$. For any two distinct indices $i,j$ in block $r$, applying a block-$r$ permutation sending $\{i_0,j_0\}$ to $\{i,j\}$ to the vector $e_{i_0}+e_{j_0}$ yields $e_i+e_j\in W$ (and $e_i+e_i=0\in W$ trivially); hence $B_J\le W$. Combining this with Theorem~\ref{thm:submod}(3) applied to the least minimizer $W_{\min}\in\mathcal{M}(P)$ gives the second claim.
+
+(2) Assume $\beta$ is surjective, and pick one representative $i_r\in\beta^{-1}(r)$ for each block $r\in\{1,\dots,b\}$. Define the linear map $\sigma\colon T_J\to\F_2^b$ by setting $\sigma(x)_r := \sum_{i\in\beta^{-1}(r)} x_i$ if $r\in J$ (block parity) and $\sigma(x)_r := x_{i_r}$ if $r\notin J$ (constant block value). For each $r\in\{1,\dots,b\}$, the vector equal to $e_{i_r}$ (if $r\in J$) or $\sum_{i\in\beta^{-1}(r)} e_i$ (if $r\notin J$) lies in $T_J$ and maps under $\sigma$ to the $r$th standard basis vector of $\F_2^b$, so $\sigma$ is surjective. Clearly $B_J\le\ker\sigma$. Conversely, if $x\in\ker\sigma$, then $x$ vanishes on every block $r\notin J$, while on each block $r\in J$ we have $\sum_{i\in\beta^{-1}(r)} x_i = 0$ and hence $x|_{\beta^{-1}(r)} = \sum_{i\in\beta^{-1}(r)} x_i(e_i + e_{i_r})\in B_J$. Thus $\ker\sigma = B_J$, and the first isomorphism theorem gives $T_J/B_J\cong\F_2^b$.
+
+(3) For $n=0$, $\F_2^0=\{0\}$ and the claim is trivial. For $n\ge 1$, apply Parts~1 and~2 with $b=1$ (which is surjective). For each $J\subseteq\{1\}$, $\dim(T_J/B_J)=1$, so the only subspaces in $[B_J,T_J]$ are $B_J$ and $T_J$ themselves. For $J=\emptyset$ these are $\{0\}$ and $R_n$; for $J=\{1\}$ they are $P_n$ and $\F_2^n$.
+\end{IEEEproof}
+
+\section{Diagonal Concavity and General Latent-Variable Comparison}\label{sec:latent}
+
+We next analyze the one-bit doubling function $g(u)=F(u,u)-u$ and prove a non-asymptotic comparison theorem linking $(m(X),D(X))$ to coordinatewise conditional-marginal functionals for an arbitrary finite latent variable $T$.
+
+\begin{lemma}\label{lem:bernoulli}
+For $F(u,v)=h(h^{-1}(u)\star h^{-1}(v))$ and $g(u)=F(u,u)-u$ on $[0,1]$:
+\begin{enumerate}
+\item $F(u,v)=F(v,u)$, and for every fixed $v\in[0,1]$, $u\mapsto F(u,v)$ is convex on $[0,1]$.
+\item The diagonal map $u\mapsto F(u,u)$ is strictly concave on $[0,1]$.
+\item $g(1/2)>0$, $\CBern=\frac{1}{4g(1/2)}>0$, and for every $u\in[0,1]$,
+\begin{equation}\label{eq:secant}
+2\,g(1/2)\,\min(u,1-u) \le g(u).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+(1) Symmetry is immediate from $p\star q = q\star p$, and convexity in $u$ for fixed $v$ is Mrs.\ Gerber's Lemma~\cite{WynerZiv1973}.
+
+(2) Parameterize $u\in(0,1)$ by the bias coordinate $r := 1-2h^{-1}(u)\in(0,1)$, so $u=\phi(r):=h\bigl(\frac{1-r}{2}\bigr)$ is strictly decreasing on $[0,1]$ with derivative $\phi'(r)=-\frac{1}{2\ln 2}\ln\frac{1+r}{1-r} < 0$. Because $\frac{1-r}{2}\star\frac{1-r}{2} = \frac{1-r^2}{2}$, we have $F(\phi(r),\phi(r))=\phi(r^2)$. By the chain rule, on $(0,1)$ the derivative of $u\mapsto F(u,u)$ at $u=\phi(r)$ equals
+\[
+\frac{\frac{d}{dr}\phi(r^2)}{\phi'(r)} = 2r\,\frac{\ln\frac{1+r^2}{1-r^2}}{\ln\frac{1+r}{1-r}} =: \psi(r).
+\]
+We show that $\psi$ is strictly increasing on $(0,1)$, which implies that $u\mapsto \frac{d}{du}F(u,u)$ is strictly decreasing on $(0,1)$ and hence (by continuity on $[0,1]$) that $u\mapsto F(u,u)$ is strictly concave on $[0,1]$. Indeed, define $A(r):=\ln\frac{1+r^2}{1-r^2}$ and $B(r):=\ln\frac{1+r}{1-r}$ on $[0,1)$, with $A(0)=B(0)=0$ and $A'(r)/B'(r)=\frac{2r}{1+r^2}$ on $(0,1)$ (which is strictly increasing on $(0,1)$ since $\frac{d}{dr}\frac{2r}{1+r^2}=\frac{2(1-r^2)}{(1+r^2)^2}>0$). For any $0<r_1<r_2<1$, Cauchy's mean-value theorem on $[0,r_1]$ and $[r_1,r_2]$ produces $c_1\in(0,r_1)$ and $c_2\in(r_1,r_2)$ such that
+\[
+\frac{A(r_1)}{B(r_1)} = \frac{A'(c_1)}{B'(c_1)} < \frac{A'(c_2)}{B'(c_2)} = \frac{A(r_2)-A(r_1)}{B(r_2)-B(r_1)}.
+\]
+Since $B(r_1)>0$ and $B(r_2)-B(r_1)>0$, cross-multiplying yields $A(r_1)/B(r_1) < A(r_2)/B(r_2)$. Multiplying by the strictly increasing positive factor $2r$ proves $\psi(r_1)<\psi(r_2)$.
+
+(3) Since $F(0,0)=0$ and $F(1,1)=1$, $g(u)=F(u,u)-u$ is strictly concave on $[0,1]$ with $g(0)=g(1)=0$. Thus $g(1/2) > \frac{1}{2}g(0)+\frac{1}{2}g(1)=0$ and $\CBern>0$. By concavity on $[0,1/2]$, for $u\in[0,1/2]$ we have $g(u)\ge (1-2u)g(0)+2u\,g(1/2)=2g(1/2)u$; similarly, on $[1/2,1]$, $g(u)\ge 2g(1/2)(1-u)$, proving~\eqref{eq:secant}.
+\end{IEEEproof}
+
+Now let $(X,T)$ be any jointly distributed pair on $\F_2^n\times\cT$ with $\cT$ finite, let $w$ be the marginal law of $T$, and let $K_t$ denote the conditional distribution of $X$ given $T=t$ (so $P=\sum_t w(t)K_t$ is the law of $X$). Define the conditional marginal entropies, latent correlation, label information, total latent error, and coordinatewise surrogate functionals:
+\begin{align*}
+s_i &:= H(X_i\mid T) = \E_{T}\bigl[H((K_T)_i)\bigr], &
+\delta &:= \E_{T}\bigl[\TC(K_T)\bigr] = \sum_{i=1}^n s_i - H(X\mid T), \\
+L &:= I(X;T) = H(X) - H(X\mid T), &
+E &:= \delta + L \ge 0, \\
+M_0 &:= \frac{1}{2}\sum_{i=1}^n \min(s_i, 1-s_i), &
+D_0 &:= \sum_{i=1}^n H(X_i+X_i'\mid T,T') - \sum_{i=1}^n s_i,
+\end{align*}
+where $(X',T')$ is an independent copy of $(X,T)$, so $H(X_i+X_i'\mid T,T')=\E_{T,T'}[H((K_T)_i*(K_{T'})_i)]$.
+
+\begin{theorem}\label{thm:latent}
+For every finite latent representation $(X,T)$ on $\F_2^n\times\cT$,
+\begin{equation}\label{eq:latent-sandwich}
+|m(X) - M_0| \le \frac{E}{2},
+\qquad
+|D(X) - D_0| \le E,
+\end{equation}
+and
+\begin{equation}\label{eq:latent-bernoulli}
+M_0 \le \CBern\,D_0,
+\qquad
+m(X) \le \CBern\,D(X) + \Bigl(\CBern + \tfrac{1}{2}\Bigr)E.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Step 1 (Subadditivity of total correlation under XOR).} For any distributions $P,Q$ on $\F_2^n$, applying the KL data-processing inequality to the coordinatewise addition map $(x,y)\mapsto x+y$ against the product marginal law $\bigotimes_i (P_i\otimes Q_i)$ yields
+\[
+\TC(P*Q) = D_{\mathrm{KL}}\!\Bigl(P*Q\,\Big\|\,\bigotimes_{i=1}^n(P_i*Q_i)\Bigr)
+\le D_{\mathrm{KL}}\!\Bigl(P\otimes Q\,\Big\|\,\bigotimes_{i=1}^n(P_i\otimes Q_i)\Bigr) = \TC(P)+\TC(Q).
+\]
+
+\emph{Step 2 (Doubling bound $|D(X)-D_0|\le E$).} Write $\delta_{\mathrm{sum}}:=\E_{T,T'}[\TC(K_T*K_{T'})]\ge 0$ and $L_{\mathrm{sum}}:=I(X+X';T,T')\ge 0$. By Step~1, $\delta_{\mathrm{sum}}\le \E[\TC(K_T)+\TC(K_{T'})]=2\delta$. By data processing for $(X,X')\mapsto X+X'$, $L_{\mathrm{sum}}\le I(X,X';T,T')=2L$. On the other hand, expanding $H(X)=\sum_i s_i - \delta + L$ and $H(X+X')=H(X+X'\mid T,T')+L_{\mathrm{sum}}=\sum_i H(X_i+X_i'\mid T,T')-\delta_{\mathrm{sum}}+L_{\mathrm{sum}}$ gives the exact identity
+\[
+D(X) - D_0 = (\delta - \delta_{\mathrm{sum}}) + (L_{\mathrm{sum}} - L).
+\]
+Since $-\delta \le \delta-\delta_{\mathrm{sum}}\le \delta$ and $-L\le L_{\mathrm{sum}}-L\le L$, we conclude $|D(X)-D_0|\le \delta+L=E$.
+
+\emph{Step 3 (Distance bound $|m(X)-M_0|\le E/2$).} For the \emph{upper bound}, put $J:=\{i\in\{1,\dots,n\}: s_i\le 1/2\}$ and $W:=\{x\in\F_2^n : x|_J = 0\}$, so $\dim W = |J^c|$ and $q_W X$ identifies with $X_J$. By conditioning and subadditivity,
+\[
+H(X_J) = H(X_J\mid T) + I(X_J;T) \le \sum_{i\in J} s_i + L.
+\]
+Using Theorem~\ref{thm:submod}(1) and $H(X)=\sum_{i=1}^n s_i - \delta + L$ gives
+\begin{align*}
+m(X) \le d[X;U_W]
+&= H(X_J) + \frac{|J^c|}{2} - \frac{H(X)}{2} \\
+&\le \sum_{i\in J} s_i + L + \frac{|J^c|}{2} - \frac{1}{2}\Bigl(\sum_{i=1}^n s_i - \delta + L\Bigr)
+= M_0 + \frac{\delta+L}{2} = M_0 + \frac{E}{2}.
+\end{align*}
+
+For the \emph{lower bound}, fix any subspace $W\le\F_2^n$ of dimension $d$. By dual-basis extraction, there exists an \emph{information set} $J\subseteq\{1,\dots,n\}$ with $|J|=d$ such that $x\mapsto x|_J$ is injective on $W$; consequently $x\mapsto (q_W x,\, x|_J)$ is injective on $\F_2^n$. For every $t\in\cT$, injectivity and subadditivity give $H(K_t) \le H(q_W K_t) + H((K_t)|_J) \le H(q_W K_t) + \sum_{i\in J} H((K_t)_i)$. Averaging over $T$ and using $H(q_W X)\ge H(q_W X\mid T)$ yields $H(q_W X)\ge H(X\mid T) - \sum_{i\in J} s_i = \sum_{i\notin J} s_i - \delta$. Substituting this together with $H(X)=\sum_{i=1}^n s_i - \delta + L$ into Theorem~\ref{thm:submod}(1) gives
+\begin{align*}
+d[X;U_W] &\ge \Bigl(\sum_{i\notin J} s_i - \delta\Bigr) + \frac{|J|}{2} - \frac{1}{2}\Bigl(\sum_{i=1}^n s_i - \delta + L\Bigr) \\
+&= \frac{1}{2}\sum_{i\notin J} s_i + \frac{1}{2}\sum_{i\in J}(1-s_i) - \frac{\delta+L}{2}
+\ge M_0 - \frac{E}{2},
+\end{align*}
+because $s_i\ge \min(s_i,1-s_i)$ for $i\notin J$ and $1-s_i\ge \min(s_i,1-s_i)$ for $i\in J$. Taking the minimum over $W\le\F_2^n$ proves $m(X)\ge M_0 - E/2$.
+
+\emph{Step 4 (Bernoulli comparison $M_0\le \CBern D_0$).} For any two independent binary random variables $B_1,B_2\in\F_2$, $H(B_1+B_2)=F(H(B_1),H(B_2))$. Thus for every coordinate $i$, writing $A_i(t):=H((K_t)_i)\in[0,1]$ (so $\E[A_i(T)]=s_i$), applying Jensen's inequality in each argument separately via Lemma~\ref{lem:bernoulli}(1) gives
+\[
+H(X_i+X_i'\mid T,T') = \E_{T,T'}\bigl[F(A_i(T),A_i(T'))\bigr] \ge F\bigl(\E[A_i(T)],\E[A_i(T')]\bigr) = F(s_i,s_i).
+\]
+Summing over $i=1,\dots,n$ and applying Lemma~\ref{lem:bernoulli}(3) yields
+\[
+D_0 \ge \sum_{i=1}^n g(s_i) \ge 2g(1/2)\sum_{i=1}^n \min(s_i,1-s_i) = 4g(1/2)\,M_0 = \frac{M_0}{\CBern}.
+\]
+Hence $M_0\le \CBern D_0$, and substituting $M_0\ge m(X)-E/2$ and $D_0\le D(X)+E$ from~\eqref{eq:latent-sandwich} yields $m(X)\le \CBern D(X) + (\CBern+\frac{1}{2})E$.
+\end{IEEEproof}
+
+\section{Sharp Asymptotic Constant for Exchangeable Laws and Hamming Spheres}\label{sec:exchangeable}
+
+For $k\in\{0,\dots,n\}$, let $S_k:=\{x\in\F_2^n : |x|=k\}$ be the Hamming sphere of weight $k$, and let $U_{S_k}$ denote the uniform distribution on $S_k$. Every exchangeable distribution $P$ on $\F_2^n$ decomposes as the exact Hamming-weight mixture $P = \sum_{k=0}^n \Prob(|X|=k)\,U_{S_k}$.
+
+\begin{theorem}\label{thm:exchangeable}
+\begin{enumerate}
+\item \emph{Single Hamming spheres:} For every $n\ge 1$ and every $k\in\{0,\dots,n\}$, with $a:=h(k/n)$, the uniform law $U_{S_k}$ is exchangeable and satisfies
+\begin{gather*}
+\TC(U_{S_k}) \le 2\log_2(n+1), \\
+\Bigl|m(U_{S_k}) - \frac{n}{2}\min(a,1-a)\Bigr| \le \log_2(n+1),
+\qquad
+\bigl|D(U_{S_k}) - n\,g(a)\bigr| \le 2\log_2(n+1).
+\end{gather*}
+\item \emph{Non-asymptotic exchangeable bound:} For every $n\ge 1$ and every exchangeable distribution $P$ on $\F_2^n$, conditioning on $T=|X|$ gives $E\le 3\log_2(n+1)$ and
+\begin{equation}\label{eq:exch-nonasymp}
+m(P) \le \CBern\,D(P) + 3\Bigl(\CBern + \tfrac{1}{2}\Bigr)\log_2(n+1).
+\end{equation}
+\item \emph{Asymptotic upper bound:} Let $(P_n)_{n\ge 1}$ be any sequence of exchangeable distributions on $\F_2^n$ such that $D(P_n)>0$ for all sufficiently large $n$ and $\lim_{n\to\infty}\frac{\log_2(n+1)}{D(P_n)}=0$. Then
+\[
+\limsup_{n\to\infty}\frac{m(P_n)}{D(P_n)} \le \CBern.
+\]
+\item \emph{Sharpness via dependent Hamming spheres:} Let $k_n := \lfloor h^{-1}(1/2)\,n\rfloor$ and $P_n := U_{S_{k_n}}$ on $\F_2^n$. Then as $n\to\infty$,
+\[
+\frac{D(P_n)}{n} \to g(1/2) > 0,
+\qquad
+\frac{\log_2(n+1)}{D(P_n)} \to 0,
+\qquad
+\frac{m(P_n)}{D(P_n)} \to \CBern.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+(1) Permutation invariance of $|x|$ makes $U_{S_k}$ exchangeable, so every coordinate marginal is $\mathrm{Bern}(k/n)$ with entropy $a=h(k/n)$, and $H(U_{S_k})=\log_2|S_k|$. By the binary type-class cardinality lower bound~\cite[Thm.~11.1.3]{CoverThomas2006}, $|S_k|\ge (n+1)^{-2} 2^{n h(k/n)}$ (for alphabet size $|\F_2|=2$), whence
+\[
+\TC(U_{S_k}) = n h(k/n) - \log_2|S_k| \le 2\log_2(n+1).
+\]
+Applying Theorem~\ref{thm:latent} to $U_{S_k}$ with a trivial one-point latent variable $T$ (so $L=0$, $E=\TC(U_{S_k})\le 2\log_2(n+1)$, $M_0=\frac{n}{2}\min(a,1-a)$, and $D_0=n\,g(a)$) yields both error bounds immediately.
+
+(2) Write an exchangeable law $P$ as the mixture of $K_k = U_{S_k}$ with weight distribution $w$ of $T=|X|\in\{0,\dots,n\}$. By Part~1, $\delta=\E[\TC(U_{S_{|X|}})]\le 2\log_2(n+1)$, while $L=I(X;|X|)\le H(|X|)\le \log_2(n+1)$. Hence $E=\delta+L\le 3\log_2(n+1)$, and substituting into~\eqref{eq:latent-bernoulli} gives~\eqref{eq:exch-nonasymp}.
+
+(3) Dividing~\eqref{eq:exch-nonasymp} by $D(P_n)>0$ gives
+\[
+\frac{m(P_n)}{D(P_n)} \le \CBern + 3\Bigl(\CBern + \tfrac{1}{2}\Bigr)\frac{\log_2(n+1)}{D(P_n)}.
+\]
+Since $\frac{\log_2(n+1)}{D(P_n)}\to 0$, for every $\varepsilon>0$ eventually $m(P_n)/D(P_n)\le \CBern+\varepsilon$.
+
+(4) For $k_n=\lfloor h^{-1}(1/2)\,n\rfloor$, we have $k_n/n\to h^{-1}(1/2)$, so by continuity of $h$ and $g$, $a_n:=h(k_n/n)\to 1/2$, $\frac{1}{2}\min(a_n,1-a_n)\to 1/4$, and $g(a_n)\to g(1/2)>0$. Dividing the two bounds in Part~1 by $n$ and using $\frac{\log_2(n+1)}{n}\to 0$ gives $m(P_n)/n\to 1/4$ and $D(P_n)/n\to g(1/2)>0$. Consequently $\frac{\log_2(n+1)}{D(P_n)} = \frac{\log_2(n+1)}{n}\cdot\frac{n}{D(P_n)}\to 0$ and $\frac{m(P_n)}{D(P_n)}\to \frac{1/4}{g(1/2)}=\CBern$.
+\end{IEEEproof}
+
+\section{Discussion, Extensions, and Formal Verification}\label{sec:discussion}
+
+\begin{remark}[Numerical value, tighter constants, and extensions; not formally verified in Lean~4]\label{rem:extensions}
+The following quantitative observations are not formally verified in Lean~4:
+\begin{enumerate}
+\item \emph{Numerical evaluation:} Solving $h(p)=1/2$ gives $p=h^{-1}(1/2)\approx 0.1100278644$, $p\star p = 2p(1-p)\approx 0.1958434670$, $g(1/2)=h(p\star p)-1/2\approx 0.2135367286 > 1/8$, and
+\[
+\CBern = \frac{1}{4\,g(1/2)} \approx 1.1707587808 < 2.
+\]
+\item \emph{Sharper constant in Theorem~\ref{thm:exchangeable}(1)--(2):} Replacing the general binary type-class bound $|S_k|\ge(n+1)^{-2}2^{nh(k/n)}$ by the binomial-mode inequality $\binom{n}{k}(k/n)^k(1-k/n)^{n-k}\ge(n+1)^{-1}$ improves $\TC(U_{S_k})\le 2\log_2(n+1)$ to $\log_2(n+1)$ and $E\le 3\log_2(n+1)$ to $2\log_2(n+1)$.
+\item \emph{Multi-block exchangeable laws:} For a $b$-block-exchangeable law with block sizes $n_1,\dots,n_b$, applying Theorem~\ref{thm:latent} to the block-weight vector $T=(|X^{(1)}|,\dots,|X^{(b)}|)$ immediately yields $E\le 3\sum_{j=1}^b\log_2(n_j+1)$, extending the $\limsup\le\CBern$ bound whenever $\sum_{j=1}^b\log_2(n_j+1)=o(D(P_n))$.
+\end{enumerate}
+\end{remark}
+
+Two natural questions remain open. First, Theorem~\ref{thm:exchangeable}(3) requires $\log_2(n+1)=o(D(P_n))$; characterizing the sharp constant over exchangeable laws in the small-doubling regime $D(P_n)=O(\log n)$ (where Theorem~\ref{thm:block-sym}(3) still reduces $m(P_n)$ to four explicit subspaces) remains open. Second, while Theorem~\ref{thm:exchangeable}(4) shows that Hamming spheres with $h(k_n/n)\to 1/2$ attain $\CBern$, determining whether $h(|X_n|/n)\to 1/2$ in probability is necessary and sufficient for attainment along arbitrary exchangeable sequences—and whether any non-exchangeable distribution can exceed $\CBern$ asymptotically—are compelling directions for future work.
+
+\emph{Formal verification.} Every numbered result in this paper---Theorems~\ref{thm:submod}--\ref{thm:exchangeable} and Lemma~\ref{lem:bernoulli}---has been formally verified in Lean~4~\cite{deMouraUllrich2021} with Mathlib~\cite{mathlib2020} across eight modules using only the standard axioms. The numerical enclosure of $\CBern$ and the refinements noted in Remark~\ref{rem:extensions} are not formally verified in Lean~4. Supplementary verification code accompanies this preprint.
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate human review was performed.
+The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
