@@ -36,8 +36,9 @@ capacity region $\mathcal{C}_{\mathrm{max}}(W)$ for general two-user discrete me
 multiple-access channels.
 
 **Formal statement (Lean proxy).** Because the directional ray capacities
-$C_{\mathrm{max,ray}}(W, \alpha, \beta)$ uniquely determine the downward-closed region
-$\mathcal{C}_{\mathrm{max}}(W)$ without collapsing under convexification, we ask whether
+$C_{\mathrm{max,ray}}(W, \alpha, \beta)$ uniquely determine the closure of the downward-closed region
+$\mathcal{C}_{\mathrm{max}}(W)$ without collapsing under convexification (the region itself need not be
+closed: see the 2026-12-08 bullet below), we ask whether
 $C_{\mathrm{max,ray}}(W, \alpha, \beta)$ is algorithmically computable from a rational
 description of $W$ and a rational ray $(\alpha, \beta) \in \mathbb{Q}_{\ge 0}^2 \setminus \{(0, 0)\}$:
 does there exist a halting Turing machine that answers every rational threshold query
