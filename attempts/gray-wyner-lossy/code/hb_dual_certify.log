@@ -1,0 +1,6 @@
+grid points 20004; hull vertices G1:15952 G2:8674
+slacks s1 = 4.005e-09, s2 = 8.899e-09; level-2 violation 0.000e+00
+D1=D2=0.05, lam=0, mu1=0.934, mu2=2.6523
+CERTIFIED: R_HB(D,D) >= 0.284846990749
+WZ1(D) = 0.223533749351   WZ2(D) <= 0.265319069230 (explicit test channel)
+certified gap  R_HB - max(WZ1,WZ2) >= 0.019528
