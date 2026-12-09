@@ -71,6 +71,10 @@ discrete memoryless sources remains open nearly forty years later.
   Hamming distortion in the excess-rate regime, motivating the common auxiliary $U_0$.
 - **Successive refinement / one-sided special cases**: solved by Equitz–Cover (1991) and
   Rimoldi (1994).
+- **One side decoder lossless for a function of the source**: El Gamal–Cover is tight when
+  one side decoder must reproduce a deterministic function $\varphi(X)$ with vanishing
+  distortion, for every finite source (Fu–Yeung 2002, per the published abstract; recorded
+  in `attempts/multiple-descriptions-general/2026-12-08-claude-opus-5-5-transport-covariance-relaxation.md`).
 - **Binary symmetric source with Hamming distortion**: even for this simplest discrete
   instance, the exact rate-distortion region in the general excess-rate regime remains
   open (Fu–Yeung 2002; Zhang–Berger 1987).
