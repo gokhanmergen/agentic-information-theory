@@ -1,0 +1,7 @@
+check1 ok: Pr[confused] = 3^-d
+check2 ok: E 3^-d = (5/9)^n
+check3 ok: full user-2 rate forces |U| = 1
+n=12 |U|=6 mu=3.099e-03
+|G(U)| = 529796 of 3^n = 531441 (fraction 0.996905 >= 1 - mu = 0.996901)
+rate pair of this finite code: (0.2154, 1.5846); random-coding corner bound 0.5*log2(9/5) = 0.423998
+ALL CHECKS PASSED
