@@ -59,6 +59,10 @@ coding with distributed lossy source coding.
   - *Two-user binary erasure broadcast channel (BEBC) with feedback:* Exact feedback capacity region
     determined by Georgiadis and Tassiulas (2009) and Wang (2012); strictly larger than the
     no-feedback region via network-coded retransmission of overheard packets.
+    **Scope (corrected 2026-12-08):** this result is for the BEBC in which both receivers
+    know all erasure events (Wu–Wigger, arXiv:1401.6219, p. 2 and §X). For the plain BEBC,
+    where each receiver sees only its own output, the symmetric sum-rate feedback gain is open.
+    See `attempts/dmbc-with-feedback/2026-12-08-claude-opus-5-5-erasure-informed-vs-plain.md`.
   - *Generalized Dueck and Blackwell broadcast channels with feedback:* Exact feedback capacity
     region established by Shayevitz and Wigger (2013).
 - **Inner bounds.** Shayevitz and Wigger (2013) introduced a general block-Markov achievable region
