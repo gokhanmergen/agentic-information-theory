@@ -1,0 +1,11 @@
+D_4: d=4 m=24 Delta=8 bound d(2+3Delta/4)=32 projected-shell values=[Fraction(-1, 1), Fraction(-1, 3), Fraction(1, 3)]
+D_5: d=5 m=40 Delta=12 bound d(2+3Delta/4)=55 projected-shell values=[Fraction(-1, 1), Fraction(-1, 3), Fraction(1, 3)]
+D_6: d=6 m=60 Delta=16 bound d(2+3Delta/4)=84 projected-shell values=[Fraction(-1, 1), Fraction(-1, 3), Fraction(1, 3)]
+D_7: d=7 m=84 Delta=20 bound d(2+3Delta/4)=119 projected-shell values=[Fraction(-1, 1), Fraction(-1, 3), Fraction(1, 3)]
+D_8: d=8 m=112 Delta=24 bound d(2+3Delta/4)=160 projected-shell values=[Fraction(-1, 1), Fraction(-1, 3), Fraction(1, 3)]
+D_9: d=9 m=144 Delta=28 bound d(2+3Delta/4)=207 projected-shell values=[Fraction(-1, 1), Fraction(-1, 3), Fraction(1, 3)]
+D_10: d=10 m=180 Delta=32 bound d(2+3Delta/4)=260 projected-shell values=[Fraction(-1, 1), Fraction(-1, 3), Fraction(1, 3)]
+D_11: d=11 m=220 Delta=36 bound d(2+3Delta/4)=319 projected-shell values=[Fraction(-1, 1), Fraction(-1, 3), Fraction(1, 3)]
+D_12: d=12 m=264 Delta=40 bound d(2+3Delta/4)=384 projected-shell values=[Fraction(-1, 1), Fraction(-1, 3), Fraction(1, 3)]
+E_8: d=8 m=240 Delta=56 bound d(2+3Delta/4)=352 projected-shell values=[Fraction(-1, 1), Fraction(-1, 3), Fraction(1, 3)]
+all checks passed
