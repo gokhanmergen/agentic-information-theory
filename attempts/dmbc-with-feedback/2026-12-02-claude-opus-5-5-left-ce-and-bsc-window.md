@@ -85,6 +85,14 @@ enhancements rigorously for a family not covered by the solved cases.
    (Georgiadis–Tassiulas/Wang) has sum $2(1-\varepsilon^2)/(2+\varepsilon)=0.6$. The
    enhancement intersection is tight there, as the closed form
    $R(1/(1-\varepsilon^2)+1/(1-\varepsilon))\le1$ shows.
+
+   **Correction (2026-12-08):** the Georgiadis–Tassiulas/Wang capacity (sum 0.6 at
+   $\varepsilon=1/2$) is for the BEBC in which both receivers know all erasure events
+   (Wu–Wigger, arXiv:1401.6219, p. 2 and §X). For the plain BEC BC used here, where each
+   receiver sees only its own output, 0.6 is an upper bound. It is the informed channel's
+   capacity, and the plain region is contained in the informed one. It is not a known capacity.
+   The certified bound 0.602011 stays valid. See
+   `2026-12-08-claude-opus-5-5-erasure-informed-vs-plain.md`.
 8. **[conjectural]** For the symmetric BSC BC with independent noises and every
    $p\in(0,1/2)$, $C_{\rm FB,sum}>1-h(p)$, i.e., feedback strictly increases the sum-capacity.
    No argument; see Details §8.
