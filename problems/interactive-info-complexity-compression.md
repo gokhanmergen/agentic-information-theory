@@ -53,6 +53,8 @@ The **single-shot interactive compression** problem asks whether a single execut
 
 - **Round budget for a separation (2026-12-06).** Round-by-round HJMR sampling compresses any $r$-round protocol to $O(I^{\mathrm{ext}}+r\log(I^{\mathrm{ext}}/r+2))$ bits. So a counterexample to linear external compression needs $r=\omega(I^{\mathrm{ext}})$ rounds. [Attempt](../attempts/interactive-info-complexity-compression/2026-12-06-claude-opus-5-5-round-budget.md).
 
+- **Boolean vs. functions (2026-12-08).** A Goldreich–Levin lift $F=\langle g(x,y),a\oplus b\rangle$ turns any $d$-bit-output *function* $g$ into a Boolean function. External information grows by at most $2$ bits, and communication shrinks by at most a factor $O(d^2)$, at success $\Omega(1/d)$. So the frozen Boolean Statement fails if some function (unique answers) with output length $2^{o(I)}$ has an exponential external separation. The obstacle in transferring Ganor–Kol–Raz is non-uniqueness of the answer, not its length. Also, $1/3$-biased $(f,\mu)$ are trivial with zero communication (Lean: `PaperProofs.InteractiveCompressionBiased`). [Attempt](../attempts/interactive-info-complexity-compression/2026-12-08-claude-opus-5-5-boolean-lift.md).
+
 ## Formal statement and certificate
 
 - **Adversarial check (2026-11-27): Statement is faithful and open, for Boolean functions.**
