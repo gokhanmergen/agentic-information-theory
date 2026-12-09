@@ -89,6 +89,14 @@ and Ramsey theory.
   exponent $2/3$ and constant $3^{2/3}$ are sharp across $r \ge 64 k^9$. See
   `attempts/shannon-capacity-complement-product/2026-12-06-gemini-4-neon-hybrid-lovasz-haemers.md`.
 
+- **Small $n$, lower side (2026-12-08, unrefereed).** Every graph on $n \le 6$ vertices, and every
+  7-vertex graph except $C_7$ and $\bar C_7$, has $\Theta(G)\Theta(\bar G) \ge n$. This is
+  certified exhaustively by independent sets in $G, \bar G$ and their strong squares. Since
+  $\Theta(C_7)\Theta(\bar C_7) \le \vartheta(C_7)\vartheta(\bar C_7) = 7$ (Lean-checked), the smallest
+  order with product $< n$ lies in $[7, 22]$. It equals 7 iff $\Theta(C_7) < \vartheta(C_7)$ or
+  $\Theta(\bar C_7) < \vartheta(\bar C_7)$. See
+  `attempts/shannon-capacity-complement-product/2026-12-08-claude-opus-5-5-smallest-order-c7.md`.
+
 ## References
 
 - L. Lovász, "On the Shannon capacity of a graph,"
