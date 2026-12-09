@@ -58,6 +58,8 @@ for separate distortions — has remained open for nearly fifty years.
   - *Also.* A closed-form $n$-letter Mrs. Gerber converse.
   - See `attempts/multiterminal-source-coding/2026-12-01-claude-opus-5-5-low-rate-constant.md`.
 
+- **Uniform sum-rate gap; no common-component seed (2026-12-08, unrefereed).** *Proved* (analytic core Lean-checked): for every $p$ and $(D_1,D_2)$ the BT sum rate is within $\max\{\min(h(p),1-h(p)),\min(g(p),1-h(p))\}\le\tfrac12$ bit of optimal, $g(p)=2p(1-p)(1-2p)\log_2\frac{1-p}{p}$, so it is uniformly tight as $p\to0,\tfrac12$. BT equals the operational region at every degenerate binary source (e.g. $p=0$), so the Shirani–Pradhan seed-and-perturb route has no seed here. [Attempt](../attempts/multiterminal-source-coding/2026-12-08-claude-opus-5-5-uniform-sumrate-gap.md).
+
 - **Lossless case ($D_1 = D_2 = 0$)**: completely solved by Slepian and Wolf (1973).
 - **One lossless, one lossy ($D_1 = 0$ or $D_2 = 0$)**: Berger–Tung is tight (Berger–Yeung
   1989; Kaspi–Berger 1982).
