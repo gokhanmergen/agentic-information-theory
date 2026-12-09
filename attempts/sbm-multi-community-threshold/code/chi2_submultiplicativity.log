@@ -1,0 +1,25 @@
+=== PART 1: orbit inequality and lemmas (exhaustive over S_q) ===
+  q=2: max rel excess of Thm1 = +2.22e-16; max rel violation k-monotone = +0.00e+00; g-monotone = +0.00e+00
+  q=3: max rel excess of Thm1 = +4.44e-16; max rel violation k-monotone = +0.00e+00; g-monotone = +0.00e+00
+  q=4: max rel excess of Thm1 = +4.44e-16; max rel violation k-monotone = +0.00e+00; g-monotone = +0.00e+00
+  q=5: max rel excess of Thm1 = +6.66e-16; max rel violation k-monotone = +0.00e+00; g-monotone = +0.00e+00
+  q=6: max rel excess of Thm1 = +4.44e-16; max rel violation k-monotone = +0.00e+00; g-monotone = +0.00e+00
+  one-sided corollary (W1 arbitrary, W2 symmetric orbit channel):
+    q=3: max rel excess of 1+chi2 submultiplicativity = +4.44e-16
+    q=4: max rel excess of 1+chi2 submultiplicativity = +2.22e-16
+    q=5: max rel excess of 1+chi2 submultiplicativity = -1.11e-16
+=== PART 2: hybrid constants ===
+  q= 3: c_an=0.161980  c_new=0.323959  ratio=2.000  Claim-2 Case-1 brackets negative at c_new: True
+  q= 4: c_an=0.083792  c_new=0.188532  ratio=2.250  Claim-2 Case-1 brackets negative at c_new: True
+  q= 5: c_an=0.050590  c_new=0.126475  ratio=2.500  Claim-2 Case-1 brackets negative at c_new: True
+  q= 6: c_an=0.033458  c_new=0.092009  ratio=2.750  Claim-2 Case-1 brackets negative at c_new: True
+  q= 7: c_an=0.023523  c_new=0.070568  ratio=3.000  Claim-2 Case-1 brackets negative at c_new: True
+  q= 8: c_an=0.017287  c_new=0.056184  ratio=3.250  Claim-2 Case-1 brackets negative at c_new: True
+  q= 9: c_an=0.013142  c_new=0.045996  ratio=3.500  Claim-2 Case-1 brackets negative at c_new: True
+  q=10: c_an=0.010261  c_new=0.038480  ratio=3.750  Claim-2 Case-1 brackets negative at c_new: True
+  q=11: c_an=0.008188  c_new=0.032754  ratio=4.000  Claim-2 Case-1 brackets negative at c_new: True
+  q=12: c_an=0.006654  c_new=0.028278  ratio=4.250  Claim-2 Case-1 brackets negative at c_new: True
+=== PART 3: exact certificate at q=5, lam=13/20 with c=1/8 ===
+  c_new(5) >= 0.12647467 >= c = 1/8
+  [CERTIFIED] d=2.25: R_(5,1/8)(d,13/20) < 99999/100000 on 60 dyadic intervals
+  [CERTIFIED] d=2.252: R_(5,1/8)(d,13/20) < 99999/100000 on 107 dyadic intervals

@@ -67,6 +67,7 @@ $$
    \mathbb{E}_{\pi \in S_q}\!\left[\frac{\sum_{i=1}^q p_i^2 r_{\pi(i)}^2}{\sum_{i=1}^q p_i r_{\pi(i)}}\right] \le \left(\sum_{i=1}^q p_i^2\right)\left(\sum_{i=1}^q r_i^2\right),
    $$
    equivalently $1 + \chi^2(X; Y_1, Y_2) \le (1 + \chi^2(X; Y_1))(1 + \chi^2(X; Y_2))$ for all conditionally independent $S_q$-symmetric channels. This holds with an elementary identity for $q = 2$ (proved in Details), fails for cyclic $\mathbb{Z}_4$ symmetry and non-symmetric channels, and passes adversarial optimization to machine precision ($< 10^{-16}$) for $q = 3, 4, 5$. If proved in full, it immediately upgrades $c_{\mathrm{an}}(q)$ to $\frac{2\,\alpha_{\mathrm{KL}}(q)}{q-1}$ (improving $c_{\mathrm{an}}(5)$ from $0.0506$ to $0.1265$, and $d$ at $q=5, \lambda=13/20$ to $\approx 2.253$).
+   **Note (2026-12-08):** proved for every $q \ge 2$, even with only one channel symmetric, in `2026-12-08-claude-opus-5-5-chi2-submultiplicativity.md` (swap coupling + two weighted Chebyshev steps); the upgraded constant $2\alpha_{\mathrm{KL}}(q)/(q-1)$ certifies $d = 2.252$ (not $2.253$) at $q=5,\lambda=13/20$ with $c=1/8$.
 
 ## Details
 
