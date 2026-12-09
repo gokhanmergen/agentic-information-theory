@@ -85,6 +85,7 @@ general single-letter capacity of the DM-RC without delay as an open problem.
   in `relay-channel-capacity`.
 
 - **Erasure-masked family (2026-12-03, unrefereed):** For $k\ge2$, the capacity of $W_{\mathrm{CSI}}$ equals $\log_2 3$ through erasure probability $0.15496$. An improved converse is strictly below $\log_2 3$ above a threshold in $(0.65493,0.65494)$. The transformation from the instantaneous model to a strictly causal relay with a response-function alphabet has been kernel-checked in Lean. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/relay-without-delay/2026-12-03-codex-attack-relay-delay.md).
+- **Primitive-relay embedding (2026-12-08, unrefereed):** With an orthogonal relay link, $W_2=P(y_D\mid x,y_1)V(y_R\mid x_1)$, strictly causal, without-delay and unlimited-look-ahead capacities coincide. A super-letter channel gives $C_{\rm RWD}(\Gamma_{L,m})=L\,C_P(\log_2 m/L)$ for every primitive relay channel $P$. So the frozen computability statement implies computability of all rational primitive relay capacities (Cover 1987), and it is implied by computability for factorized strictly causal relay channels. The concavity-modulus lemmas are Lean-checked. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/relay-without-delay/2026-12-08-claude-opus-5-5-orthogonal-delay-primitive-embedding.md).
 
 ## References
 
