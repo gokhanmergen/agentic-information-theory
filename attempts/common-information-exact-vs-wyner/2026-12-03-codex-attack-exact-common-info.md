@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-Lei Yu's September 2026 preprint answers the headline finite-alphabet single-letter question. Its transport functional is additive under products, so the Yu–Tan multi-letter theorem gives the exact asymptotic rate at one letter. I checked the argument and give a quantitative grid algorithm, a strict separation from Wyner's rate on positive nonproduct tables, an NP-hardness transfer to the asymptotic quantity, and an alphabet-uniform logarithmic finite-block upper bound. The frozen Lean statement concerns finite-block attainment and has an existing verified disproof.
+Lei Yu's September 2026 preprint answers the headline finite-alphabet single-letter question. Its transport functional is additive under products, so the Yu–Tan multi-letter theorem gives the exact asymptotic rate at one letter. I checked the argument and give a quantitative grid algorithm, a strict separation from Wyner's rate on positive nonproduct tables, a transfer of Bruno–Vaccaro's NP-hardness (arXiv:2610.15402) to the asymptotic quantity, and an alphabet-uniform logarithmic finite-block upper bound. The frozen Lean statement concerns finite-block attainment and has an existing verified disproof.
 
 ## Approach
 
@@ -19,7 +19,7 @@ I compared the frozen finite-block question with the published Yu–Tan variatio
 
 1. **[proved]** For a finite joint law $P$, $G(P)=\Gamma(P)$, with the single-letter formula (1) below, by Yu's Theorems 1–2. A rational-marginal grid and a finite linear program approximate it with the explicit error bound (3). The value is computable even from computable probability entries, without a known support list.
 2. **[proved]** Every positive nonproduct finite-alphabet joint law has $G(P)>C_W(P)$. More generally, if some positive-mass edge is in no maximal support rectangle on which $P$ restricts to a product law, the rates differ by at least the positive quantity (4). This covers arbitrary asymmetry.
-3. **[proved]** The threshold problem for $G(P)$ on rational input is NP-hard. Unless $\mathrm P=\mathrm{NP}$, no polynomial-time algorithm approximates $G(P)$ in bits within $1/(8N^2)$ on uniform-support tables with $N$ positive entries, or within $1/(16L^2)$ even on strictly positive tables with $L$ entries.
+3. **[proved]** (Corollary of Bruno–Vaccaro, arXiv:2610.15402, Theorems 1 and 3; the reductions are theirs.) The threshold problem for $G(P)$ on rational input is NP-hard. Unless $\mathrm P=\mathrm{NP}$, no polynomial-time algorithm approximates $G(P)$ in bits within $1/(8N^2)$ on uniform-support tables with $N$ positive entries, or within $1/(16L^2)$ even on strictly positive tables with $L$ entries.
 4. **[proved]** For every finite source and integers $1\le k\le n$, $G_1(P^{\otimes n})\ge G_1(P^{\otimes k})+(n-k) C_W(P)$. Thus, whenever $G=C_W$, finite-block attainment is equivalent to one-letter attainment. For the uniform off-diagonal law on $q\times q$ letters with $q\ge4$, $G=\log_2(q(q-1)/\lfloor q^2/4\rfloor)$ and no finite block attains it. At $q=4$ the total excess is at least $1/3$ bit for every blocklength.
 5. **[proved]** Every source on fixed finite alphabets satisfies $0\le G_1(P^{\otimes n})-nG(P)\le O_{m,l}(\log_2(n+1))$, uniformly over its probabilities and support. This removes the product-restriction hypothesis in the earlier conditional-type covering bound.
 
