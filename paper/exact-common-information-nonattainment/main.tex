@@ -37,7 +37,7 @@
 \author{G\"okhan Mergen%
 \thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
 The research, drafting and checking were carried out by AI agents under human direction; the main
-results are validated by Lean~4 proofs and cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/exact-common-information-nonattainment.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~7, 2026} % PAPER-DATE
+results are validated by Lean~4 proofs and cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/exact-common-information-nonattainment.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~10, 2026} % PAPER-DATE
 }
 
 \markboth{Finite-Blocklength Non-Attainment of Exact Common Information}{Finite-Blocklength Non-Attainment of Exact Common Information}
@@ -104,13 +104,16 @@ generalized erasure sources, and obtained further conditions for this equality
 in~\cite{VK2018}. Li and El~Gamal studied exact distributed simulation of
 continuous variables~\cite{LEG2017} and one-shot exact simulation via the strong functional
 representation lemma~\cite{LEG2018}. A recent preprint of Yu~\cite{Yu2026} announces a
-single-letter characterization of $G$ for all finite-alphabet sources.
+single-letter characterization of $G$ for all finite-alphabet sources. On the computational
+side, Bruno and Vaccaro~\cite{BV2026} proved that $C_W$ and the one-shot quantity $G_1$
+(called the common entropy there) are NP-hard to compute, and hard to approximate within
+explicit additive errors.
 
 The definition~\eqref{eq:exact-ci} raises a question distinct from single-letter
 computability: \emph{is the infimum attained at some finite blocklength $n$?} If it were, the
 multiletter infimum would be a minimum, so $G$ would be computable by a finite-dimensional
 optimization, namely the one-shot problem~\eqref{eq:one-shot} for the block at that
-blocklength~$n$. To our knowledge this question has not been addressed in the literature. The
+blocklength~$n$. That problem is already NP-hard in general at $n=1$~\cite{BV2026}. To our knowledge this question has not been addressed in the literature. The
 answer is negative, and the failure is robust: the total excess $G_1(X^n;Y^n)-n\,G(X;Y)$ does
 not vanish, but stays above a fixed positive constant at every blocklength.
 

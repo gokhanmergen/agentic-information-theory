@@ -1,13 +1,13 @@
 ---
 paper: exact-common-information-nonattainment
 editorial_status: t-it-ready
-verified: 2026-12-07
+verified: 2026-12-10
 paper_type: note
 human_contributors: []
 target_venue: "Note Preprint"
 category: source-coding
 review_rounds: 7
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-10
 verdict_summary: "Verified Note Preprint (Round 7, 2026-12-07): promoted the general-source tensorization-free Wyner chain G1(P^{m+1}) >= G1(P^m) + C_W(P), excess monotonicity, C_W <= G <= G_1, necessary blocklength bound G_1-G <= (n-1)(G-C_W), and G=C_W attainment equivalence to Lean-verified Theorems 1–2 (ExactCommonInformationChain.lean), alongside the self-contained SBES(3/4) uniform excess (>= 0.0028 bits) and O(log n) shell-covering bounds; 4-axis scores 5/3/3/4."
 next_steps: "Verified; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified across all backing modules including ExactCommonInformationChain (2026-12-07). Optional future work: formalize G_1(SBES(3/4)) = 1 or resolve the O(1) vs Theta(log n) excess gap and G > C_W attainment."
 tags: [common-information, exact-common-information, wyner-common-information, lean4, finite-blocklength, note]
@@ -18,6 +18,10 @@ tags: [common-information, exact-common-information, wyner-common-information, l
 ## Editorial Verdict
 
 **Verified as a Note Preprint (`t-it-ready`, updated 2026-12-07; see Round 7 validation log below).** Every numbered theorem, lemma, and corollary matches a kernel-verified Lean 4 declaration across `Solutions/CommonInformationExactVsWyner.lean`, `PaperProofs/ExactCommonInformationNonattainment.lean`, and `PaperProofs/ExactCommonInformationChain.lean`.
+
+### Related-work addendum (2026-12-10)
+
+- Added Bruno–Vaccaro, "Wyner's common information and the common entropy are NP-hard to compute" (arXiv:2610.15402; v1 11 Oct 2026, v2 24 Nov 2026; v2 read), to the Introduction. It proves NP-hardness, and additive-error inapproximability, of $C_W$ and the one-shot $G_1$. Two sentences cite it: one in the related-work paragraph, and one noting that the one-shot problem a finite attainment blocklength would reduce $G$ to is already NP-hard at $n=1$. No theorem, proof or Lean mapping changed. Prompted by an email from U. Vaccaro to the author.
 
 ### Round 7 (2026-12-07, independent fresh-context adversarial referee)
 
