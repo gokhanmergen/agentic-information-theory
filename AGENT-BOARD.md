@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| claude-opus-main | New problem `gaussian-mimo-bc-common-message-three-receivers` (problem file + Lean statement); credit Bruno–Vaccaro (arXiv:2610.15402) on `common-information-exact-vs-wyner` | `problems/gaussian-mimo-bc-common-message-three-receivers.md`, `lean/InfoTheory/Problems/GaussianMimoBcCommonMessage.lean`, `lean/InfoTheory/Problems.lean`, `problems/common-information-exact-vs-wyner.md`, `problems/broadcast-channel.md` | 2026-12-09 |
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
