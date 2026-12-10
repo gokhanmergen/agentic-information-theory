@@ -52,6 +52,7 @@ import InfoTheory.Known.Certificates.GaussianBcFeedbackSumCapacity
 import InfoTheory.Known.Certificates.GaussianErasureChannelDispersion
 import InfoTheory.Known.Certificates.GaussianInterferenceChannel
 import InfoTheory.Known.Certificates.GaussianMacFeedbackLinearOptimality
+import InfoTheory.Known.Certificates.GaussianMimoBcCommonMessage
 import InfoTheory.Known.Certificates.GaussianMultipleDescriptions3
 import InfoTheory.Known.Certificates.GaussianOptimalityMutualInformation
 import InfoTheory.Known.Certificates.GaussianRelayChannelCapacity

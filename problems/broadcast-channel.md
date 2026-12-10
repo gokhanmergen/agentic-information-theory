@@ -37,8 +37,9 @@ fifty years.
   El Gamal).
 - Solved when one message is required by both receivers in various senses (degraded
   message sets, Körner–Marton 1977).
-- The Gaussian MIMO broadcast channel is solved: dirty-paper coding is optimal
-  (Weingarten–Steinberg–Shamai 2006).
+- The Gaussian MIMO broadcast channel with private messages is solved: dirty-paper coding is
+  optimal (Weingarten–Steinberg–Shamai 2006). With a common message it is solved for two receivers
+  (Geng–Nair 2014) and open for three or more (see `gaussian-mimo-bc-common-message-three-receivers`).
 - Best general inner bound: Marton (1979). The Nair–El Gamal (2007) "UV outer bound"
   was long the best outer bound; Gohari–Nair (2022) strictly improved it via the
   auxiliary-receiver approach, on the erasure Blackwell and product channels. Later

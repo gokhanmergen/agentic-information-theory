@@ -52,6 +52,7 @@ import InfoTheory.Problems.GaussianBcFeedbackSumCapacity
 import InfoTheory.Problems.GaussianErasureChannelDispersion
 import InfoTheory.Problems.GaussianInterferenceChannel
 import InfoTheory.Problems.GaussianMacFeedbackLinearOptimality
+import InfoTheory.Problems.GaussianMimoBcCommonMessage
 import InfoTheory.Problems.GaussianMultipleDescriptions3
 import InfoTheory.Problems.GaussianOptimalityMutualInformation
 import InfoTheory.Problems.GaussianRelayChannelCapacity
@@ -210,6 +211,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.FourSourceEntropyCharacterization.problem,
   InfoTheory.Problems.GaussianErasureChannelDispersion.problem,
   InfoTheory.Problems.GaussianInterferenceChannel.problem,
+  InfoTheory.Problems.GaussianMimoBcCommonMessage.problem,
   InfoTheory.Problems.GaussianMultipleDescriptions3.problem,
   InfoTheory.Problems.GaussianOptimalityMutualInformation.problem,
   InfoTheory.Problems.GaussianRelayChannelCapacity.problem,
