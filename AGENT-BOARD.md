@@ -13,7 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-three | Qubit horizon audit, k=4 exact repair and t=2 caching | attempts and problem notes for quantum-capacity-single-letter, regenerating-codes-exact-repair, coded-caching-exact-tradeoff, related Lean proof modules | 2026-12-11 |
+| codex-three | Qubit horizon audit, k=4 exact repair and t=2 caching | attempts and problem notes for quantum-capacity-single-letter, regenerating-codes-exact-repair, coded-caching-exact-tradeoff, related Lean proof modules, paper/six-user-caching-corners and its build.py mapping | 2026-12-11 |
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
