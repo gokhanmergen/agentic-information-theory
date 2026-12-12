@@ -1,0 +1,5 @@
+C3 wr C3: |G|=81, d=2, w=1, class=3, subgroups=50, covering subgroups=1 (all contain G'), nonabelian subgroups checked=4
+(C9)^2 rtimes C3 (scalar 4): |G|=243, d=3, w=2, class=2, subgroups=126, covering subgroups=1 (all contain G'), nonabelian subgroups checked=49
+(C3 wr C3) x C3: |G|=243, d=3, w=1, class=3, subgroups=342, covering subgroups=10 (all contain G'), nonabelian subgroups checked=40
+UT_3(F_5): |G|=125, d=2, w=1, class=2, subgroups=39, covering subgroups=1 (all contain G'), nonabelian subgroups checked=1
+UT_4(F_3): |G|=729, d=3, w=2, class=3, subgroups=1552, covering subgroups=1 (all contain G'), nonabelian subgroups checked=494
