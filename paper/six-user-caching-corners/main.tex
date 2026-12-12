@@ -1,0 +1,191 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Exact Rates for Six-User Coded Caching at One-Third Library Memory},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Coded caching, entropy inequalities, peak rate, symmetry}
+}
+
+% IEEEtran's native theorem styling: italic head, colon, roman body (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{example}{Example}
+
+\title{Exact Rates for Six-User Coded Caching at One-Third Library Memory}
+
+\author{G\"okhan Mergen%
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+AI research agents contributed to the work. The proofs were checked in Lean~4.
+This preprint is independent of the IEEE and is neither affiliated with nor endorsed by the IEEE.
+The companion page is \url{https://www.gokhanmergen.com/agentic-information-theory/papers/six-user-caching-corners.html}.
+Source and verification artifacts are available at \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape Draft of December~11, 2026} % PAPER-DATE
+}
+
+\markboth{Six-User Coded Caching}{Six-User Coded Caching}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Six users each store one third of a file library before revealing their requests. Can coded placement reduce the worst-case broadcast below four thirds of a file? We prove that the answer is negative for libraries of six, eight, and nine files in the centralized zero-error model. For each library size we give a supporting line for the rate-memory tradeoff that meets the Maddah-Ali--Niesen construction at the stated memory. The converses allow arbitrary deterministic placement and delivery. Their proofs use joint entropies of caches and broadcasts for demands with repeated requests. For eight files, two users ask for the same file in both demands, and a third user joins them in the second demand. For nine files an additional demand covers the last file while preserving the repeated pair. Symmetrization allows a broadcast to be exchanged with another of the same request multiplicities in individual entropy terms. Exact rational sums of conditional mutual informations then certify all three bounds.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Coded caching, entropy inequalities, peak rate, symmetry.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{t} one-third library memory, the scheme of Maddah-Ali and Niesen~\cite{MaddahAliNiesen14} serves six users with twenty transmissions of one fifteenth of a file each. Each transmission helps three users. The converse question is whether mixing files in the caches can reduce the total load. A converse must allow this mixing even though the scheme attaining the bound stores individual file bits.
+
+We answer the question for three library sizes. Table~\ref{tab:rates} compares the peak-rate lower bounds with the two general converses of Yu, Maddah-Ali, and Avestimehr~\cite{YMA19}. We evaluate their Theorem~2 at the endpoints of the linear pieces in its continuous parameter for each integer $s$ and their Theorem~4 at each admissible integer $n$. The entries are maxima within the respective theorems. For six files, Brembilla \emph{et al.}~\cite[Fig.~4]{Brembilla26} study this point under linear placement and delivery using common information. Our converse uses only Shannon inequalities and the functional constraints of the caching problem.
+
+\begin{table}[!t]
+\centering
+\caption{Peak rate in file units at $M=N/3$ for six users.}
+\label{tab:rates}
+\begin{tabular}{ccccc}
+\toprule
+Files $N$ & Memory $M$ & \cite[Th.~2]{YMA19} & \cite[Th.~4]{YMA19} & Exact rate\\
+\midrule
+6 & 2 & 1 & $11/10$ & $4/3$\\
+8 & $8/3$ & 1 & $7/6$ & $4/3$\\
+9 & 3 & 1 & $11/10$ & $4/3$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We use the symmetry method of Tian~\cite{Tian18}. The choice of demands is central. It allows different users to decode the same file from a common broadcast, while changing the files that they recover from other broadcasts. We give the operational result in Section~\ref{sec:result}, explain the demand choice in Section~\ref{sec:choice}, and prove the supporting lines in Section~\ref{sec:proof}.
+
+\section{Model and Result}\label{sec:result}
+Write $[m]=\{1,\ldots,m\}$. A library comprises $N$ independent uniform $F$-bit files $W_i$, with $F$ a positive integer. Before any requests, user $j\in[6]$ receives a cache $Z_j$ computed from the library. For each demand $d\in[N]^6$ the server broadcasts a function $X_d$ of the library. User $j$ must recover $W_{d_j}$ from $(d,Z_j,X_d)$ for every library realization. All functions are deterministic. Logarithms are to base two.
+
+A pair $(M,R)\in[0,\infty)^2$ is achievable if for each $\epsilon>0$ some such code has cache and broadcast alphabet sizes at most $2^{F(M+\epsilon)}$ and $2^{F(R+\epsilon)}$, respectively, uniformly in users and demands. Denote the infimum of achievable rates at memory $M$ by $R_N^*(M)$.
+
+\begin{theorem}\label{thm:bound}
+For six users, every achievable pair satisfies the applicable inequality below.
+\begin{align}
+12R+9M &\ge 34 &&(N=6), \label{eq:six}\\
+9045R+6483M &\ge 29348 &&(N=8),\label{eq:eight}\\
+24906R+13353M &\ge 73267 &&(N=9).\label{eq:nine}
+\end{align}
+\end{theorem}
+
+\begin{corollary}\label{cor:rate}
+For $N\in\{6,8,9\}$, $R_N^*(N/3)=4/3$.
+\end{corollary}
+\begin{IEEEproof}
+Substitution in Theorem~\ref{thm:bound} gives the lower bound for every achievable rate, hence for its infimum. For completeness, use the construction in~\cite{MaddahAliNiesen14} with $F=15$. Index the bits of each file by unordered pairs of users. Cache at user $j$ all bits indexed by pairs containing $j$. This takes $5N$ bits. For each triple $T$ transmit
+\[
+ \bigoplus_{j\in T} W_{d_j,T\setminus\{j\}},
+\]
+where the second subscript denotes a bit index. Each user in $T$ knows both other summands. Every missing bit of a requested file is recovered from the unique triple comprising its index and the requesting user. This works for repeated demands as well. The twenty bits transmitted give the required rate.
+\end{IEEEproof}
+
+\section{Choosing Demands}\label{sec:choice}
+Write a demand as its six consecutive file indices. Table~\ref{tab:demands} lists the broadcasts whose entropies occur explicitly. They are evaluated on the same library with the same caches. They describe alternative requests, so each broadcast separately incurs a rate constraint.
+
+\begin{table}[!t]
+\centering
+\caption{Demand sets and exact sums in the converse. The normalized bound is $R+aM\ge b$. The count $L$ is the number of conditional mutual informations.}
+\label{tab:demands}
+\begin{tabular}{ccccc}
+\toprule
+$N$ & Demand set $\mathcal D$ & $L$ & $a$ & $b$\\
+\midrule
+6 & $112345,111326$ & 245 & $3/4$ & $17/6$\\
+8 & $112345,111678$ & 252 & $2161/3015$ & $29348/9045$\\
+9 & $112345,111678,116789$ & 463 & $4451/8302$ & $73267/24906$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first demand uses five files. A second demand with a triple and three singletons can introduce three more files while retaining file 1. For eight files the choice $111678$ makes user 3 switch from file 2 to file 1. The pair of broadcasts and $Z_3$ thus determine both $W_2$ and $W_1$. With $Z_1$ or $Z_2$ the two broadcasts instead yield repeated access to $W_1$. Meanwhile users 4 through 6 each recover two distinct files, and these six file indices are all different. The six-file choice changes this last pattern to cover a smaller library.
+
+For nine files we add $116789$. This demand keeps the repeated pair, and the four remaining users request files 6 through 9 in order. Its broadcast has the same entropy as that of $112345$ after averaging over relabelings. The additional broadcast still matters in joint entropies. For instance, the two demands $111678$ and $116789$ allow user 4 to recover both $W_6$ and $W_7$.
+
+\section{Proof of Theorem~\ref{thm:bound}}\label{sec:proof}
+\begin{IEEEproof}
+Fix a code, and write $m,r$ for the largest cache and broadcast log-alphabet sizes divided by $F$. Consider the random variables for \emph{all} demands. Let $G$ consist of all pairs of permutations $(\pi,\sigma)$ of files and users. They send $W_i$ to $W_{\pi(i)}$, $Z_j$ to $Z_{\sigma(j)}$, and $X_d$ to $X_{d'}$, where $d'_{\sigma(j)}=\pi(d_j)$. For any set $S$ of variable labels use the averaged entropy
+\[
+ h(S)=\frac{1}{F|G|}\sum_{g\in G} H(gS).
+\]
+This function is invariant under $G$ and submodular. It satisfies $h(Z_j)\le m$, $h(X_d)\le r$, and $h(W_A)=|A|$ for the set $W_A$ of files indexed by $A$. Write $h(U,V)$ for the value on a union.
+
+Restrict attention now to the files, the six caches, and the broadcasts in a row of Table~\ref{tab:demands}. Call this set $V$. We use two rules to identify entropy terms.
+\begin{enumerate}
+\item If $Z_j,X_d\in S$, insert $W_{d_j}$. If all files are present, insert all of $V$. Write $C(S)$ for the resulting set after all insertions. Each added variable is determined by the previous ones, also after any relabeling. Thus $h(C(S))=h(S)$.
+\item Identify two closed sets if some $g\in G$ maps one onto the other. The map need only carry the broadcasts in the first set into the selected list. It may take other selected broadcasts outside the list, since averaging preceded restriction.
+\end{enumerate}
+
+For a row $(i,j,S)$ with $i,j$ distinct labels outside $S$, write
+\[
+ D(i,j,S)=h(S,i)+h(S,j)-h(S)-h(S,i,j).
+\]
+Each $D$ is a nonnegative average of normalized conditional mutual informations. The supplementary coefficient lists give the following finite identities, one per row of Table~\ref{tab:demands}, with nonnegative weights $w_\ell,p_d$ and $\sum_d p_d=1$:
+\begin{equation}\label{eq:identity}
+ \sum_{\ell=1}^{L}w_\ell D(i_\ell,j_\ell,S_\ell)
+ =a h(Z_1)+\sum_{d\in\mathcal D}p_d h(X_d)-b .
+\end{equation}
+The appendix specifies the exact arithmetic to check the identities. In the nine-file row $p_{116789}=0$. Only the singleton term has disappeared there, since its coefficient can be assigned to $112345$ by symmetry.
+
+Equation~\eqref{eq:identity} yields $r+am\ge b$. For an achievable pair, this implies $R+aM\ge b-(1+a)\epsilon$ for every positive $\epsilon$. Taking the limit and clearing the indicated denominators gives~\eqref{eq:six}--\eqref{eq:nine}.
+\end{IEEEproof}
+
+\section{Conclusion}
+The three converses use the same repeated pair of users and very few distinct demands. Whether one can choose demands and weights by a general rule for larger libraries remains open. The bounds determine the optimum at one-third memory for the stated library sizes. They leave the tradeoff at other memory values undetermined in general.
+
+\appendices
+\section{Checking the Coefficients}
+The supplementary data for each $N$ give triples $(i,j,S)$ with weights $w$, one cache weight $a$, broadcast weights $p_d$ (zero if absent), and file-set weights $u_A$. All are rational. The following procedure checks~\eqref{eq:identity} without a numerical optimizer.
+
+Use an initially zero array $B$ indexed by equivalence classes. In an update $B[S]\gets B[S]+v$, use as index the least sorted image of $C(S)$ contained in $V$ over all relabelings, in any fixed ordering of labels. This exists by the identity permutation. A common index guarantees equality of $h$ by the two rules above. For each triple add $w$ at $S\cup\{i\}$ and $S\cup\{j\}$, and subtract $w$ at $S$ and $S\cup\{i,j\}$. Then subtract $a$ at $\{Z_1\}$ and $p_d$ at each $\{X_d\}$. Finally add $u_A$ at $W_A$ for each file-set entry. Table~\ref{tab:check} gives the resulting checks with exact fractions. The empty index can be discarded since its entropy is zero. Substituting $h(W_A)=|A|$ proves the identities.
+
+\begin{table}[!t]
+\centering
+\caption{Rational arithmetic checks. The last column counts nonzero entries outside the empty class.}
+\label{tab:check}
+\begin{tabular}{ccccc}
+\toprule
+$N$ & Negative $w,p_d$ & $\sum_d p_d$ & $\sum_A u_A |A|$ & Nonzero entries\\
+\midrule
+6 & 0 & 1 & $17/6$ & 0\\
+8 & 0 & 1 & $29348/9045$ & 0\\
+9 & 0 & 1 & $73267/24906$ & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, the first eight-file row has $i=W_6$, $j=X_{111678}$,
+\[
+ S=\{W_7,W_8,Z_1,Z_3,Z_4,Z_5,Z_6,X_{112345}\},
+ \qquad w=\frac{63510972197}{5643645622920}.
+\]
+Decoding inserts files 1 through 5 into $S$. Adding either $i$ or $j$ then gives all files, the latter via user 4. Thus this row contributes $w$ to the full class and $-w$ to the class of $S$.
+
+A separate Lean~4 verification checks the entropy identities, their application to arbitrary zero-error codes, and the matching construction. The companion page links to the coefficient lists and verification code.
+
+\section*{Acknowledgment}
+AI agents carried out this work under human direction. Separate implementations checked the certificates by exact arithmetic and by Lean~4 proofs. Independent manuscript review is pending. No separate human review was performed.
+The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his
+employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those
+of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
