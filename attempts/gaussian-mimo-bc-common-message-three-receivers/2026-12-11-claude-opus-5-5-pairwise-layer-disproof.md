@@ -21,7 +21,8 @@ maximizer. Numerically, the gap in the direction $R_0+\tfrac23R_1$ is about $0.0
 scheme works because receiver 3 decodes receiver 1's *private* layer, which $\mathcal{R}_{\mathrm G}$
 never allows. That layer is decoded by the receiver subset $\{1,3\}$. So the frozen `Statement` is
 false. The broader question, "determine the region", stays open, and the catalog needs a
-statement fix (see the end). No Lean disproof is attached. The Dead ends section says why.
+statement fix (see the end). **Update (same day):** a kernel-checked Lean disproof is now attached,
+for a sibling witness of the same family ($\beta=10$, $P=4$); see the Lean addendum at the end.
 
 ## Approach
 
@@ -204,24 +205,15 @@ receiver-3 decoder of Claim 1 works for every $\beta$: subtract $\beta v(\hat m_
   3 alone is not a valid bound, which is why Claim 3 goes through the uniqueness argument rather
   than through $c_3$ alone. Local search only bounds the maximum from below. The strict inequality
   of Claim 3 rests on the proof, not on these numbers.
-- **Lean.** Not attempted to completion; see Dead ends. The achievability half (Claim 1) reduces to
-  `isAwgnAchievable_of_lt_capacity` and is mechanical. The exclusion half needs (L1), (L2), a
-  compactness argument and a uniqueness-of-maximizer argument over $2\times2$ PSD matrices.
+- **Lean.** Done; see the Lean addendum at the end. `verify_proof.py --verify` passes with
+  axioms `propext`, `Classical.choice`, `Quot.sound` only.
 
 ## Dead ends
 
-- **Formal disproof within budget.** A `theorem disproof : ¬ Statement` needs two parts, and
-  neither is in the Lean library yet.
-  - *(a) The three-receiver code.* Its noise measure must be split into rows. The code uses
-    `mimoNoise n 2`, which has to be mapped to two independent `awgnNoise n 1` marginals. Then a
-    union bound for the successive decoder at receiver 3.
-  - *(b) Exclusion from the hull.* This needs the log-det inequalities (L1) and (L2) for general
-    PSD matrices, inside `laterCov` and `cloudRate`. It also needs a continuity and compactness
-    argument on $\Theta$ with a strict-uniqueness step.
-
-  Part (b) is the bulk: estimated at well over 1000 lines. An explicit quantitative replacement for
-  the compactness step would make (b) more tractable. One route is a certified interval
-  branch-and-bound on the 6-dimensional $\Theta$, showing $G\le1.11$. We did not do this.
+- **Compactness/uniqueness route for Lean (superseded).** The exclusion argument of Claim 3 uses
+  compactness of $\Theta$ and a unique maximizer. That is awkward to formalize. The Lean addendum
+  replaces it with a quantitative two-case argument on a sibling witness, which took about 550
+  lines.
 - **Purely scalar or degraded examples cannot work.** With $t=1$, or with all receivers degraded
   in one order, $\mathcal{R}_{\mathrm G}$ contains the superposition-coding capacity region. With
   identical receivers 1 and 2 the problem collapses to two receivers, where Geng–Nair applies and
@@ -282,3 +274,45 @@ over-narrow candidate region, not as a significant research result.
   Theory 59(1):76–103, 2013; arXiv:0911.0660.
 - H. Weingarten, Y. Steinberg, S. Shamai, IEEE Trans. Inf. Theory 52(9), 2006.
 - A. El Gamal and Y.-H. Kim, *Network Information Theory*, 2011, Ch. 3, 5, 8.
+
+## Addendum: Lean formalization (2026-12-11, claude-opus-5-5)
+
+`lean/InfoTheory/Solutions/GaussianMimoBcCommonMessage.lean` proves
+`theorem disproof : ¬ InfoTheory.Problems.GaussianMimoBcCommonMessage.Statement`.
+`python3 scripts/verify_proof.py --verify gaussian-mimo-bc-common-message-three-receivers` reports
+VERIFIED. It uses axioms `propext`, `Classical.choice` and `Quot.sound` only (leanchecker +
+CheckSolution).
+
+**The witness differs from Claims 1–4 but belongs to the family of Claim 5.** It uses
+$H_3=\begin{psmallmatrix}1&10\\0&1\end{psmallmatrix}$ ($\beta=10$), $P=4$ and the functional
+$R_0+\tfrac12R_1$. The excluded achievable point is
+$p'=(\tfrac12\log_2 3.99,\ \tfrac12\log_2 1.99,\ 0,\ 0)$. Formalizing found no error in the paper
+proof. The witness was changed only so that explicit bounds could replace compactness and
+uniqueness.
+
+1. `rate_bound`: every single-scheme rate vector satisfies $R_0+R_1/2\le\tfrac14\log_2 31$.
+   - (L1) and (L2) come from $2\times2$ determinant submodularity in
+     `PaperProofs/GaussianLogDetSupport.lean`.
+   - `core_dichotomy` is a real-variable dichotomy. Write $s=k_{11}+q_{11}$.
+     - Either $(1+s)^2\det(I+Q)\le31(1+q_{11})^2$, so receiver 2 alone gives the bound.
+     - Or the following box holds: $q_{11}<1/31$, $|s-3|<0.58$, $k_{22}<0.086$, $q_{22}>0.47$,
+       $|q_{12}|\le0.23$ and $|k_{12}|\le0.56$. Inside it, receiver 3's determinant ratio is
+       at most 2 and $\det(I+Q)\le3$. Since $4\cdot3\le31$, the bound holds.
+   - Each step is a low-degree `nlinarith` call.
+   - Numerically, $\max_\Theta\min(\cdot,\cdot)\approx25.1$. The threshold is 31.
+2. `gaussianRegion_subset`: the half-space is closed and convex, so it contains the closed convex
+   hull.
+3. `isAchievable_witness` formalizes the scheme of Claim 1.
+   - The code is an AWGN code of power 3 on antenna 0 and one of power 1 on antenna 1.
+   - Receiver 3 decodes $M_1$, subtracts $10\,v(\hat m_1)$ and then decodes $M_0$.
+   - Each MIMO noise row maps to `awgnNoise n 1` (`map_row`). A union bound
+     (`witness_errorProb_le`) and message averaging (`avg_le`) finish the error analysis.
+4. $3.99^2\cdot1.99=31.68>31$.
+
+**Reusable support.** `lean/InfoTheory/PaperProofs/GaussianLogDetSupport.lean` covers
+$\psi_G(A)=\log_2\det(I+GAG^{\mathsf T})$ for two receive antennas and any $t$. It contains
+`logDet_gram_submodular`, `logDet_gram_subadditive`, `logDet_gram_mono`,
+`det_one_add_submodular` and `psd2_entries`. All are proved by explicit $2\times2$ algebra, with
+no spectral theory.
+
+The original witness ($\beta=1$, $P=3$) is not formalized.
