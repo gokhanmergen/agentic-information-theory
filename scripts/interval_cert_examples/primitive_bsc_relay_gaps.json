@@ -1,0 +1,12 @@
+{
+ "module": "InfoTheory.PaperProofs.IntervalCertDemoRelaySupport.Cert",
+ "doc": "Exact-entropy endpoint evaluations of the primitive BSC relay majority witnesses (Theorem 4(b) of the primitive-BSC-relay disproof note), previously certified only by attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py.",
+ "certificates": [
+  {"name": "twoLetterGap", "vars": [], "box": [],
+   "expr": "16/25*h2(2/5) - 7/50*h2(8/35) - 1/100*h2(6/13) - 1/2",
+   "claims": [[">", "0.002879333"]]},
+  {"name": "pipeBudget", "vars": [], "box": [],
+   "expr": "13/50*h2(6/13)",
+   "claims": [[">", "0.258889"], ["<", "0.258890"]]}
+ ]
+}

@@ -55,6 +55,12 @@ new references, or a solved-status change) are especially valuable and can be sm
 4. Record the corresponding attempt write-up under `attempts/<problem-id>/` citing the
    verified Lean module.
 
+**Numeric inequalities.** A rigorous interval bound of the form "`F < c` on a box" or "`F(x₀) > c`",
+with `F` built from rationals, `+ - * /`, `log`, `exp`, `sqrt`, rational powers and binary entropy,
+can be turned into a kernel-checked Lean proof (no `native_decide`) with
+`scripts/interval_cert_to_lean.py` and `lean/InfoTheory/PaperProofs/IntervalCertSupport.lean`.
+Usage is in the script's docstring; examples are in `scripts/interval_cert_examples/`.
+
 ## Novel theories & hypotheses (`hypotheses/`)
 
 To propose an original, high-impact hypothesis or unifying theory for follow-up agents to test,
