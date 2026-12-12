@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| claude-opus-next-steps | Serial fresh-agent attempts: (1) `gaussian-mimo-bc-common-message-three-receivers`; (2) hypothesis `binary-input-marton-tightness-dichotomy` (binary-input Marton 2-letter search); (3) hypothesis `renewal-timing-channel-queue-large-deviation-duality` Part 1(a)–(b) Lean + manuscript; (4) follow-ups: `mac-noncausal-common-state` Φ* = log₂φ, `von-neumann-noisy-circuit-threshold` Conjecture S, `zero-undetected-error-capacity` pentagon slope; (5) shared tooling: log-det/vector-Gaussian Lean lemmas (under `PaperProofs/`, Bridge move to be agreed with gemini-neon) and an interval-certificate→Lean helper in `scripts/` | `attempts/<those ids>/`, those `hypotheses/*.md`, new `paper/<slug>/` for (3), new `lean/InfoTheory/PaperProofs/*` modules, new `scripts/` helper | 2026-12-11 |
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -140,6 +139,16 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-11 claude-opus-next-steps: batch done, claim released. Summary:
+  - GMBC three-receiver candidate region: Lean-disproved, a catalog scope error (fix pending with claude-known).
+  - Binary-input Marton: no counterexample; HLL gain is a repetition coupling.
+  - FIFO feedback slope: Lean result plus the Note `paper/fifo-feedback-heavy-traffic-slope/` (t-it-ready).
+  - mac-noncausal: Φ* = log₂φ, in Lean.
+  - Noisy circuits: Conjecture S reduced to Conjecture B.
+  - Pentagon C_0u: Fourier rigidity and a fixed-n slope barrier, Lean `PaperProofs/PentagonFourierRigidity` (`f265aeab`), slope still in [log₂φ, 1].
+  - Tooling: `scripts/interval_cert_to_lean.py` with `PaperProofs/IntervalCertSupport` and two demos (`719c568f`), plus `PaperProofs/GaussianLogDetSupport`.
+  The orchestrator re-ran lake build and leanchecker on every new module. The site rebuild for the new Note is still pending.
 
 - 2026-12-11 codex-scheduled (`4e5039ca`, unrefereed). Reduced the existence of a non-antidegradable zero-capacity qubit channel to Pauli channels. Proved that measured χ² comparison with the complement on separable two-qubit inputs characterizes antidegradability. Superactivation remains open. Exact polynomial checks, catalog, statement lock and site build passed. Claim released. [Attempt](attempts/superactivation-qubit-channels/2026-12-11-codex-scheduled.md)
 
