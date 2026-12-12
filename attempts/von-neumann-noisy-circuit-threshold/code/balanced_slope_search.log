@@ -1,0 +1,18 @@
+=== search_1.log
+overall best J 1.0000000000000004 circuit (4, [(0, 2, 1, 93), (0, 0, 4, 13), (3, 0, 2, 232)])
+exact: Gamma = 1  mu = 0  J = 1  J>1: False
+=== search_2.log
+overall best J 1.0000000000000004 circuit (3, [(1, 0, 2, 77), (2, 2, 3, 23), (1, 0, 2, 232)])
+exact: Gamma = 1  mu = 0  J = 1  J>1: False
+=== search_3.log
+overall best J 1.0000000000000004 circuit (5, [(1, 3, 3, 145), (2, 0, 1, 23), (4, 3, 6, 142)])
+exact: Gamma = 1  mu = 0  J = 1  J>1: False
+=== big_1.log
+overall best J 1.0000000000000004 circuit (6, [(2, 1, 1, 232), (4, 5, 2, 232), (4, 3, 2, 232)])
+exact: Gamma = 1  mu = 0  J = 1  J>1: False
+=== d0175.log
+overall best J 0.95875 circuit (5, [(2, 4, 3, 232), (0, 5, 0, 104), (3, 3, 1, 4), (3, 2, 0, 232)])
+exact: Gamma = 39/40  mu = 0  J = 767/800  J>1: False
+=== ctrl_016.log
+overall best J 1.0382239999999998 circuit (7, [(5, 4, 2, 202), (4, 5, 3, 23), (8, 4, 6, 194), (0, 0, 7, 80), (0, 1, 10, 50), (2, 8, 6, 178)])
+exact: Gamma = 2567/2500  mu = 0  J = 64889/62500  J>1: True
