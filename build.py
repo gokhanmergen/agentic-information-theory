@@ -621,6 +621,7 @@ PAPER_PROBLEMS = {
     "ceo-symmetric-exact-region": ["ceo-problem-general"],
     "chong-motani-relay-suboptimality": ["relay-channel", "relay-without-delay"],
     "coded-caching-analytic-t1": ["coded-caching-exact-tradeoff"],
+    "six-user-caching-corners": ["coded-caching-exact-tradeoff"],
     "compound-wiretap-single-letter-disproof": ["wiretap-channel-compound-secrecy"],
     "correlated-quantum-metrology": ["quantum-capacity-two-pauli", "quantum-entropy-power-sharp", "sic-povm-zauner"],
     "cost-free-coset-3dmbc": ["broadcast-channel-three-receivers"],
