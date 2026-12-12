@@ -1,0 +1,9 @@
+# The Heavy-Traffic Feedback Capacity of a Queue Exceeds the Exponential Server's by a Relative-Entropy Margin
+
+**Plain-language summary:** Information can be sent through a queue by choosing when packets enter it. Random service times blur those choices. When the sender sees every departure (full feedback) and the queue is almost always busy, so that the output rate is close to the service rate, the capacity shrinks to zero in proportion to the remaining idle time. The constant of proportionality measures how informative a short idle period is. It was known that exponential (memoryless) service is the worst case for a given mean service time. This note proves a quantitative version: the constant exceeds the exponential server's by at least the relative entropy between the actual service-time distribution and the exponential distribution with the same mean. The bound holds for every service time with a continuous, everywhere positive density, finite mean and finite differential entropy, without any condition on its tails. So the exponential server is the unique worst case in heavy traffic. The proof averages the effect of an idle period over an exponentially distributed idle length. A classical fact, that the survival function evaluated at the service time is uniformly distributed, then makes the terms cancel. The core inequalities are formally verified in Lean 4. Whether feedback strictly increases capacity for such servers remains open, and the note states the bound that a no-feedback analysis would have to undercut.
+
+The [manuscript](main.pdf) and its [review ledger](REVIEW.md) give the result, proof scope and verification details. `code/slope_examples.py` reproduces the floating-point illustration in Table II. Compile the paper from this directory with the following command.
+
+```sh
+tectonic -X compile main.tex
+```
