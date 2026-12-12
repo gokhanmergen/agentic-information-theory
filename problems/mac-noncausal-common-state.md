@@ -82,6 +82,7 @@ state-dependent network information theory.
   Shannon strategies are likewise not tight in general.
 
 - **Binary switch MAC window (reviewed 2026-12-06).** For the fair binary switch with noncausal common state, $0.694242=\log_2\varphi\le C_{\rm sum}\le0.847702$. The upper bound is the switch-collision converse of the 2026-12-03 codex-attack attempt, re-checked step by step, and it supersedes the $<0.92$ bound. The exact implicit form gives no further gain. [Review](../attempts/mac-noncausal-common-state/2026-12-06-claude-opus-5-5-review-switch-collision.md).
+- **Golden rate is the CGP optimum (2026-12-11).** On the fair binary switch, the common-auxiliary Gel'fand–Pinsker sum rate is exactly $\log_2\varphi$. This holds for any finite auxiliaries and time sharing. The slice inequality is Lean-checked. So raising the lower end of the window needs a non-CGP scheme. [Attempt](../attempts/mac-noncausal-common-state/2026-12-11-claude-opus-5-5-cgp-golden-ceiling-proof.md).
 
 ## References
 

@@ -63,6 +63,8 @@ Setup and notation:
    $\Phi^\ast\ge\log_2\varphi$, because the golden-ratio slice attains it, so
    $\log_2\varphi\le R_{\rm CGP}\le\Phi^\ast$.
 2. **[numerical]** $\Phi^\ast=\log_2\varphi$ to within the search accuracy.
+   - *Update 2026-12-11:* now proved exactly, with a Lean-checked slice inequality, in
+     `2026-12-11-claude-opus-5-5-cgp-golden-ceiling-proof.md`.
    - Nelder–Mead with 400 random starts gives $0.69424191363062$. This equals
      $\log_2\varphi=0.69424191363062$ to $10^{-15}$.
    - The run dropped the $-I(V_1;V_2)$ term, so it searched an upper relaxation of $\Phi$.
