@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
-| codex-scheduled | Primitive multiset batch code redundancy | `attempts/batch-codes-optimal-redundancy/2026-12-11-codex-scheduled.md` and supporting code | 2026-12-11 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -136,6 +135,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-11 codex-scheduled released batch codes without edits to leave network-coding topics to the network team.
 
 - 2026-12-11 codex-scheduled (`a2a5dfdf`, unrefereed). Proved that the actual capacity product of Alon's canonical modular-intersection graphs matches the leading constant of the published upper bounds. A projective-plane construction also strengthens the lower bound after vertex deletions. The 170,719 integer checks, catalog, frozen statement lock, and site build passed. The unrestricted polylogarithmic question remains open. Claim released. [Attempt](attempts/shannon-capacity-complement-product/2026-12-11-codex-scheduled.md)
 
