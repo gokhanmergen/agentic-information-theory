@@ -1,0 +1,582 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={The Heavy-Traffic Feedback Capacity of a Queue Exceeds the Exponential Server's by a Relative-Entropy Margin},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Timing channels, queues, feedback capacity, capacity per unit cost, heavy traffic, relative entropy, exponential distribution}
+}
+
+% IEEEtran's native theorem styling: italic head, colon, roman body (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Fbar}{\bar F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{The Heavy-Traffic Feedback Capacity of a Queue Exceeds the Exponential Server's by a Relative-Entropy Margin}
+
+\author{G\"okhan Mergen%
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+Prepared with the assistance of AI research agents; the main results are validated by Lean~4
+proofs and cross-checked by independent agents.
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/fifo-feedback-heavy-traffic-slope.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape Draft of December~11, 2026} % PAPER-DATE
+}
+
+\markboth{Heavy-Traffic Feedback Capacity of Queues}{Heavy-Traffic Feedback Capacity of Queues}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We study the capacity of a single-server first-in-first-out queue used as a
+timing channel with departure feedback, as the output rate approaches the
+service rate. In this heavy-traffic limit the feedback capacity vanishes
+linearly in the gap between the two rates, with a slope given by a
+capacity per unit cost: the largest relative entropy between a delayed
+copy of the service law and the service law itself, per unit of delay.
+The exponential law is classically the worst-case service law of a given
+mean, which yields normalized slope at least one, with equality for
+exponential service. We prove that the normalized slope is at least one
+plus the relative entropy of the service law with respect to the
+exponential law of the same mean. The bound holds for every service time
+with a continuous, everywhere positive density of finite mean and finite
+differential entropy, with no condition on its tails. Hence the
+exponential server uniquely minimizes the heavy-traffic feedback slope in
+this class. The proof averages the shift
+divergence over an exponentially distributed delay, applies the Gibbs
+inequality at each age, and uses that the survival function evaluated at
+the service time is uniform. The averaged inequality, the slope bound, its
+strict form and the exponential equality case are formally verified in
+Lean 4. We also describe the exact loss in the Gibbs step and give an
+example in which neither small-delay nor large-delay asymptotics of the
+shift divergence exceed the exponential value.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Timing channels, queues, feedback capacity, capacity per unit cost, heavy traffic, relative entropy, exponential distribution.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\IEEEPARstart{A}{nantharam} and Verd\'u~\cite{AnantharamVerdu96} introduced
+the single-server first-in-first-out (FIFO) queue as a channel that conveys
+information through packet arrival epochs. Service times are independent
+and identically distributed with mean \(1/\mu\), and a code operates at
+output rate \(\lambda<\mu\). For exponential service they found the
+capacity \(\lambda\log(\mu/\lambda)\) nats per unit time and showed that
+instantaneous departure feedback does not increase it. With full feedback
+and a general service law, the channel becomes the memoryless additive
+channel \(Y=W+S\) with a nonnegative idling time \(W\), and the capacity is
+\begin{equation}\label{eq:CF}
+ \begin{gathered}
+ C_{\mathrm F}(\lambda)=\lambda\,\Phi\!\Bigl(\frac1\lambda-\frac1\mu\Bigr),\\
+ \Phi(m)=\sup\bigl\{I(W;W+S):\ W\ge0,\ \E W\le m,\ W\text{ independent of }S\bigr\}
+ \end{gathered}
+\end{equation}
+\cite[Thm.~8, eq.~(3.4)]{AnantharamVerdu96}. Without feedback,
+\(C_{\mathrm F}(\lambda)\) is an upper bound on the
+capacity~\cite[Thm.~2]{AnantharamVerdu96}. Whether feedback strictly increases capacity for
+every nonexponential service law is a long-standing question. It is
+settled for bounded service times~\cite{SahasranandTchamkerten24}, and
+sufficient conditions are known~\cite{AptelTchamkerten20}; it is open for
+general service laws with unbounded support.
+
+The exponential law is the worst-case service law. For every nonnegative
+service time of mean \(1/\mu\),
+\cite[Thm.~3(c),(d)]{AnantharamVerdu96} give
+\begin{equation}\label{eq:sandwich}
+ \log(1+\mu m)\ \le\ \Phi(m)\ \le\ \log(1+\mu m)+D(P_S\|\mathrm{Exp}(\mu)),
+\end{equation}
+and the analogous lower bound \(C(\lambda)\ge\lambda\log(\mu/\lambda)\)
+holds without feedback~\cite[Thm.~7]{AnantharamVerdu96}. See
+also~\cite{Verdu96} for the saddle-point property behind these bounds,
+and~\cite{SundaresanVerdu00} for achievability of the exponential-server
+capacity on any server with the exponential-server decoder. At a fixed rate,
+\eqref{eq:sandwich} brackets the feedback capacity within an additive
+\(\lambda D(P_S\|\mathrm{Exp}(\mu))\).
+
+This note concerns heavy traffic, \(\lambda\uparrow\mu\), where the
+idling budget \(m=1/\lambda-1/\mu\) tends to zero and every capacity
+vanishes. The natural figure of merit is the normalized slope
+\begin{equation}\label{eq:slope-def}
+ \sigma_{\mathrm F}(f)=\lim_{\lambda\uparrow\mu}\frac{C_{\mathrm F}(\lambda)}{\mu-\lambda}
+ =\frac{\Phi'(0^+)}{\mu},
+\end{equation}
+which equals \(1\) for exponential service. The capacity-per-unit-cost
+formula of Verd\'u~\cite{Verdu90} identifies \(\Phi'(0^+)\) with
+\(\kappa(f)=\sup_{w>0}D_w/w\), where \(D_w\) is the relative entropy
+between the service law delayed by \(w\) and the service law itself
+(Section~\ref{sec:model}). The prior state of knowledge is
+summarized in Table~\ref{tab:prior}.
+
+\begin{table}[!t]
+\caption{Heavy-traffic slope of the full-feedback capacity, \(\sigma_{\mathrm F}=\lim_{\lambda\uparrow\mu}C_{\mathrm F}(\lambda)/(\mu-\lambda)\), for a service density \(f\) of mean \(1/\mu\); \(D=D(f\|q_\mu)\) is the relative entropy with respect to the exponential density \(q_\mu\) of the same mean}
+\label{tab:prior}
+\centering
+\begin{tabular}{lll}
+\toprule
+Source & Statement & Consequence for \(\sigma_{\mathrm F}\)\\
+\midrule
+\cite[Thm.~3(c)]{AnantharamVerdu96} & \(\Phi(m)\ge\log(1+\mu m)\) & \(\sigma_{\mathrm F}\ge1\)\\
+\cite[Thm.~3(d)]{AnantharamVerdu96} & \(\Phi(m)\le\log(1+\mu m)+D\) & none (the bound tends to \(D\) as \(m\downarrow0\))\\
+\cite{Verdu90} & \(\Phi'(0^+)=\sup_{w>0}D_w/w\) & exact but implicit\\
+This note, Theorem~\ref{thm:slope} & \(K\ge\mu(1+D)\) for every \(K\) with \(D_w\le Kw\) & \(\sigma_{\mathrm F}\ge1+D\), and \(\sigma_{\mathrm F}>1\) unless \(f=q_\mu\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{The barrier.} The lower bound in~\eqref{eq:sandwich} evaluates the
+mutual information at the input that is optimal for exponential service.
+By~\cite[Thm.~3(d)]{AnantharamVerdu96}, the resulting excess over
+\(\log(1+\mu m)\) is a difference of two relative entropies to exponential
+references, and the argument discards it as nonnegative. That excess is
+of first order in \(m\), so discarding it loses precisely the
+first-order information that a slope bound needs. Verd\'u's formula is exact but is a supremum over delays, and its
+natural endpoint asymptotics do not settle strictness. For smooth densities,
+\(D_w/w\) tends to \(f(0^+)\) as \(w\downarrow0\). For regular tails it
+tends to the exponential decay rate of \(f\) as \(w\to\infty\). Both can
+be at most \(\mu\) for a nonexponential law, for instance for
+\(0.8\,\mathrm{Exp}(1)+0.2\,\mathrm{Gamma}(10,10)\) (Section~\ref{sec:discussion}).
+
+\emph{The new ingredient.} We average \(D_w\) over an exponentially
+distributed delay \(W\sim\mathrm{Exp}(\mu)\). After conditioning on the
+service time \(S=t\), the remaining expectation is a relative entropy
+between the law of \(t+W\) and the law of the service time given \(S>t\).
+The Gibbs inequality bounds it by \(\mu t+\log\Fbar(t)\), where \(\Fbar\)
+is the survival function. The two terms cancel on average, because
+\(\mu\E S=1\) and \(\E\log\Fbar(S)=-1\), the latter since \(\Fbar(S)\) is
+uniform on \((0,1)\).
+
+\subsection{Main Contributions}
+For every service density that is continuous and positive on
+\((0,\infty)\) with mean \(1/\mu\) and finite differential entropy:
+\begin{enumerate}
+\item \(\E_{W\sim\mathrm{Exp}(\mu)}D_W\ge1+D(f\|q_\mu)\)
+  (Theorem~\ref{thm:avg}).
+\item \(\kappa(f)\ge\mu\bigl(1+D(f\|q_\mu)\bigr)\), hence
+  \(\kappa(f)>\mu\) unless \(f\) is exponential, with \(\kappa(q_\mu)=\mu\)
+  (Theorem~\ref{thm:slope}). Combined with~\eqref{eq:CF} and Verd\'u's
+  formula, \(\sigma_{\mathrm F}(f)\ge1+D(f\|q_\mu)\), and
+  \[
+   C_{\mathrm F}(\lambda)-\lambda\log\frac\mu\lambda\ \ge\ (\mu-\lambda)\bigl(D(f\|q_\mu)+o(1)\bigr)\qquad(\lambda\uparrow\mu).
+  \]
+\end{enumerate}
+No tail, monotonicity or log-concavity condition is imposed. The bound is
+attained by the exponential law. It is not tight for the other laws we
+evaluated (Table~\ref{tab:examples}), and the exact loss is identified in
+Remark~\ref{rem:decomp}.
+
+\emph{Scope.} The result concerns the capacity with feedback. It does not by
+itself show that feedback increases capacity. It quantifies how far above
+the exponential baseline a heavy-traffic slope without feedback must fall
+short in order to exhibit a feedback gain.
+
+\subsection{Organization}
+Section~\ref{sec:model} fixes notation and recalls the per-unit-cost
+characterization of the slope. Section~\ref{sec:results} states and proves
+the main results. Section~\ref{sec:discussion} discusses sharpness,
+examples and open questions. Appendix~\ref{app:verdu} gives a
+self-contained derivation of the slope formula for this channel.
+
+\section{Preliminaries and Notation}\label{sec:model}
+
+All logarithms are natural. A \emph{service density} with rate \(\mu>0\)
+is a function \(f:\R\to\R\) such that
+\begin{enumerate}
+\item \(f(x)=0\) for \(x\le0\), and \(f\) is positive and continuous on \((0,\infty)\);
+\item \(f\) is integrable with \(\int f=1\);
+\item \(x\mapsto xf(x)\) is integrable with \(\int xf(x)\,dx=1/\mu\);
+\item \(x\mapsto f(x)\log f(x)\) is integrable.
+\end{enumerate}
+We write \(S\) for a random variable with density \(f\), and
+\(q_\mu(x)=\mu e^{-\mu x}\) for \(x>0\). Set
+\[
+ \Fbar(t)=\int_t^\infty f(y)\,dy,\qquad
+ D(f\|q_\mu)=\int_0^\infty f(t)\log\frac{f(t)}{q_\mu(t)}\,dt.
+\]
+The integrand of \(D(f\|q_\mu)\) equals \(f\log f-f\log\mu+\mu tf\). It is
+therefore integrable, and \(D(f\|q_\mu)\) is finite. For \(w>0\), the
+\emph{shift divergence} is
+\[
+ D_w=\int_0^\infty f(t)\log\frac{f(t)}{f(t+w)}\,dt\in[0,\infty].
+\]
+It is the relative entropy of the law of \(S+w\) with respect to the law of
+\(S\); substitute \(t=y-w\) in the density ratio \(f(y-w)/f(y)\), \(y>w\).
+The inequality \(a\log(a/b)\ge a-b\) bounds the negative part of the
+integrand by \(f(t+w)\). Hence \(D_w<\infty\) if and only if the integrand
+is integrable.
+
+\begin{definition}\label{def:majorant}
+A real number \(K\) is a \emph{slope majorant} of \(f\) if, for every
+\(w>0\), \(D_w\) is finite and \(D_w\le Kw\). The \emph{shift slope} of
+\(f\) is
+\[
+ \kappa(f)=\sup_{w>0}\frac{D_w}{w}\in[0,\infty].
+\]
+\end{definition}
+
+If \(\kappa(f)<\infty\), then \(\kappa(f)\) is the least slope majorant.
+If \(\kappa(f)=\infty\), there is none.
+
+\emph{Heavy-traffic slope.} The function \(\Phi\) in~\eqref{eq:CF} is
+nondecreasing and concave~\cite[eq.~(2.7)]{AnantharamVerdu96}, with
+\(\Phi(0)=0\). Hence \(\Phi(m)/m\) is
+nonincreasing, and \(\Phi'(0^+)=\lim_{m\downarrow0}\Phi(m)/m\) exists in
+\([\mu,\infty]\) by~\eqref{eq:sandwich}. With \(m=1/\lambda-1/\mu=(\mu-\lambda)/(\lambda\mu)\),
+\[
+ \frac{C_{\mathrm F}(\lambda)}{\mu-\lambda}=\frac{\Phi(m)}{\mu m}
+ \ \longrightarrow\ \frac{\Phi'(0^+)}{\mu}\qquad(\lambda\uparrow\mu),
+\]
+which is~\eqref{eq:slope-def}. The channel \(w\mapsto w+S\) with cost
+\(b(w)=w\) has the free input symbol \(w=0\). Verd\'u's formula for the
+capacity per unit cost with a free symbol~\cite{Verdu90} therefore gives
+\begin{equation}\label{eq:verdu}
+ \Phi'(0^+)=\sup_{\beta>0}\frac{\Phi(\beta)}{\beta}=\sup_{w>0}\frac{D(P_{w+S}\|P_S)}{w}=\kappa(f).
+\end{equation}
+Appendix~\ref{app:verdu} gives a short self-contained derivation for this
+channel. For exponential service, \(\Phi(m)=\log(1+\mu m)\)
+\cite[Thm.~3(a),(b)]{AnantharamVerdu96}, so \(\Phi'(0^+)=\mu\).
+
+\section{Main Results}\label{sec:results}
+
+\subsection{Two Lemmas}
+
+\begin{lemma}[survival identity]\label{lem:survival}
+For every service density \(f\), the function \(t\mapsto f(t)\log\Fbar(t)\)
+is integrable on \((0,\infty)\), and
+\[
+ \int_0^\infty f(t)\log\Fbar(t)\,dt=-1.
+\]
+\end{lemma}
+
+\begin{IEEEproof}
+The function \(\Fbar\) is positive, because
+\(\Fbar(t)\ge\int_t^{t+1}f>0\). It is differentiable on \((0,\infty)\)
+with \(\Fbar'=-f\), by continuity of \(f\). Moreover
+\(\Fbar(0^+)=1\) and \(\Fbar(t)\to0\) as \(t\to\infty\). Put
+\(H=\Fbar\log\Fbar-\Fbar\). Then \(H'=-f\log\Fbar\ge0\) on
+\((0,\infty)\), \(H(0^+)=-1\), and \(H(t)\to0\) as \(t\to\infty\). The
+fundamental theorem of calculus for a nonnegative derivative on an
+infinite interval gives integrability of \(-f\log\Fbar\) and
+\(\int_0^\infty(-f\log\Fbar)=0-(-1)=1\).
+\end{IEEEproof}
+
+Probabilistically, \(\Fbar(S)\) is uniform on \((0,1)\) and
+\(\E\log U=-1\) for uniform \(U\).
+
+\begin{lemma}[Gibbs inequality, strict form]\label{lem:gibbs}
+For every service density \(f\) with rate \(\mu\),
+\(D(f\|q_\mu)\ge0\). If \(f(x)\ne q_\mu(x)\) for some \(x>0\), then
+\(D(f\|q_\mu)>0\).
+\end{lemma}
+
+\begin{IEEEproof}
+Let \(\psi=f\log(f/q_\mu)-f+q_\mu\) on \((0,\infty)\). Then \(\psi\ge0\)
+pointwise and \(\int_0^\infty\psi=D(f\|q_\mu)\), since
+\(\int f=\int q_\mu=1\). If \(f(x)\ne q_\mu(x)\), strict concavity of
+the logarithm gives \(\psi(x)>0\). Since \(\psi\) is continuous on
+\((0,\infty)\), it is positive on a nonempty open interval, and hence
+\(\int\psi>0\).
+\end{IEEEproof}
+
+\subsection{The Averaged Shift Divergence}
+
+\begin{theorem}\label{thm:avg}
+Let \(f\) be a service density with rate \(\mu\), and suppose that \(f\)
+has a slope majorant \(K\). Then \(w\mapsto q_\mu(w)D_w\) is integrable
+on \((0,\infty)\), and
+\[
+ \int_0^\infty q_\mu(w)\,D_w\,dw\ \ge\ 1+D(f\|q_\mu).
+\]
+\end{theorem}
+
+\emph{Proof idea.} For \(t,w>0\), a direct computation with
+\(\log q_\mu(x)=\log\mu-\mu x\) gives
+\begin{equation}\label{eq:identity}
+ f(t)\log\frac{f(t+w)}{q_\mu(t+w)}
+ =f(t)\log\frac{f(t)}{q_\mu(t)}+\mu wf(t)-f(t)\log\frac{f(t)}{f(t+w)}.
+\end{equation}
+Integrating in \(t\) gives
+\(D_w=D(f\|q_\mu)+\mu w-\E\log(f/q_\mu)(S+w)\). Averaging over
+\(W\sim\mathrm{Exp}(\mu)\) independent of \(S\), and using \(\E W=1/\mu\),
+\[
+ \E D_W=1+D(f\|q_\mu)-\E\log\frac{f}{q_\mu}(S+W).
+\]
+It remains to show that the last expectation is nonpositive. Given
+\(S=t\), the variable \(t+W\) has density \(\rho_t(y)=q_\mu(y)e^{\mu t}\)
+on \(y>t\). The service time conditioned on exceeding \(t\) has density
+\(\phi_t(y)=f(y)/\Fbar(t)\) there. Since
+\(f/q_\mu=(\phi_t/\rho_t)\,e^{\mu t}\Fbar(t)\) on \((t,\infty)\), the
+Gibbs inequality \(\E_{\rho_t}\log(\phi_t/\rho_t)\le0\) yields
+\(\E[\log(f/q_\mu)(t+W)]\le\mu t+\log\Fbar(t)\). Averaging over \(S\),
+the right side becomes \(\mu\E S+\E\log\Fbar(S)=1-1=0\) by
+Lemma~\ref{lem:survival}. The formal proof below avoids conditional
+relative entropies, which may be infinite. It uses the pointwise form of
+the Gibbs inequality and an explicit integrability bound.
+
+\begin{IEEEproof}
+Let \(\nu\) be Lebesgue measure on \((0,\infty)\). Set
+\(a(t)=f(t)\log(f(t)/q_\mu(t))\) and
+\(\varphi_w(t)=f(t)\log(f(t)/f(t+w))\), and define on
+\((0,\infty)^2\)
+\[
+ G(w,t)=q_\mu(w)\,f(t)\log\frac{f(t+w)}{q_\mu(t+w)}
+ =q_\mu(w)\bigl(a(t)+\mu wf(t)-\varphi_w(t)\bigr),
+\]
+where the equality is~\eqref{eq:identity}.
+
+\emph{Integrability.} Since \(\varphi_w\ge f(t)-f(t+w)\ge-f(t+w)\), we have
+\(|\varphi_w|\le\varphi_w+2f(\cdot+w)\). Hence
+\(\int|\varphi_w|\,d\nu\le D_w+2\Fbar(w)\le Kw+2\), and
+\[
+ \int|G(w,t)|\,\nu(dt)\le q_\mu(w)\bigl(\|a\|_1+2+(\mu+K)w\bigr).
+\]
+The right side is integrable in \(w\), because \(q_\mu\) has a finite
+mean. By the Tonelli criterion, \(G\in L^1(\nu\otimes\nu)\).
+
+\emph{Integrating in \(t\) first.} By~\eqref{eq:identity},
+\(\int G(w,t)\,\nu(dt)=q_\mu(w)\bigl(D(f\|q_\mu)+\mu w-D_w\bigr)\). The functions
+\(q_\mu\) and \(wq_\mu(w)\) are integrable, with integrals \(1\) and
+\(1/\mu\). Hence \(q_\mu D_w\) is integrable, and
+\begin{equation}\label{eq:tfirst}
+ \iint G=D(f\|q_\mu)+1-\int_0^\infty q_\mu(w)D_w\,dw.
+\end{equation}
+
+\emph{Integrating in \(w\) first.} Fix \(t>0\), and put
+\(c=e^{\mu t}\Fbar(t)>0\) and \(r(w)=f(t+w)/q_\mu(t+w)>0\). The inequality
+\(\log r\le\log c+r/c-1\) holds for all positive \(r\) and \(c\).
+Multiply it by \(q_\mu(w)f(t)\ge0\) and use
+\(q_\mu(w)=q_\mu(t+w)e^{\mu t}\), so that
+\(q_\mu(w)r(w)/c=f(t+w)/\Fbar(t)\):
+\[
+ G(w,t)\le f(t)\Bigl[(\log c-1)\,q_\mu(w)+\frac{f(t+w)}{\Fbar(t)}\Bigr].
+\]
+Since \(\int_0^\infty f(t+w)\,dw=\Fbar(t)\), integrating in \(w\) gives
+\(\int G(w,t)\,\nu(dw)\le f(t)\log c=f(t)\bigl(\mu t+\log\Fbar(t)\bigr)\).
+Integrating in \(t\) and applying \(\int tf=1/\mu\) and
+Lemma~\ref{lem:survival} yields \(\iint G\le1-1=0\).
+
+Fubini's theorem equates the two iterated integrals. Hence
+\(D(f\|q_\mu)+1-\int q_\mu D_w\le0\) by~\eqref{eq:tfirst}.
+\end{IEEEproof}
+
+\subsection{Slope Rigidity}
+
+\begin{theorem}\label{thm:slope}
+Let \(f\) be a service density with rate \(\mu\).
+\begin{enumerate}
+\item[(a)] Every slope majorant \(K\) of \(f\) satisfies
+  \(K\ge\mu\bigl(1+D(f\|q_\mu)\bigr)\).
+\item[(b)] If \(f(x)\ne q_\mu(x)\) for some \(x>0\), every slope majorant
+  \(K\) of \(f\) satisfies \(K>\mu\).
+\item[(c)] For the exponential density, \(D_w=\mu w\) for every \(w>0\) and
+  \(D(q_\mu\|q_\mu)=0\). In particular, \(\mu\) is a slope majorant of
+  \(q_\mu\), and~(a) holds with equality.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+(a) By Theorem~\ref{thm:avg},
+\(1+D(f\|q_\mu)\le\int q_\mu(w)D_w\,dw\le K\int wq_\mu(w)\,dw=K/\mu\).
+(b) follows from~(a) and Lemma~\ref{lem:gibbs}.
+(c) For every \(t\), \(\log(q_\mu(t)/q_\mu(t+w))=\mu w\).
+\end{IEEEproof}
+
+Since \(\kappa(f)\), when finite, is the least slope majorant,
+Theorem~\ref{thm:slope} reads
+\[
+ \kappa(f)\ \ge\ \mu\bigl(1+D(f\|q_\mu)\bigr),\qquad
+ \kappa(f)>\mu\ \text{ unless }f=q_\mu\text{ on }(0,\infty),\qquad
+ \kappa(q_\mu)=\mu,
+\]
+where the cases with \(\kappa(f)=\infty\) are trivial.
+
+\begin{remark}[operational form; combines Theorem~\ref{thm:slope} with cited results and is not formally verified]\label{rem:operational}
+By~\eqref{eq:slope-def} and~\eqref{eq:verdu}, the full-feedback
+capacity of the FIFO queue with service density \(f\) satisfies
+\[
+ \lim_{\lambda\uparrow\mu}\frac{C_{\mathrm F}(\lambda)}{\mu-\lambda}
+ =\frac{\kappa(f)}{\mu}\ \ge\ 1+D(f\|q_\mu),
+\]
+with equality throughout for exponential service. Since
+\(\lambda\log(\mu/\lambda)=(\mu-\lambda)(1+o(1))\), the excess of the
+feedback capacity over the exponential server's satisfies
+\(C_{\mathrm F}(\lambda)-\lambda\log(\mu/\lambda)\ge(\mu-\lambda)\bigl(D(f\|q_\mu)+o(1)\bigr)\)
+as \(\lambda\uparrow\mu\). For a nonexponential \(f\) this excess is
+positive for all \(\lambda\) close enough to \(\mu\), whereas the classical
+comparison~\eqref{eq:sandwich} gives only nonnegativity.
+\end{remark}
+
+\begin{remark}[exact loss; not formally verified]\label{rem:decomp}
+For \(t>0\), let \(R_t\) be the residual service law at age \(t\), with
+density \(u\mapsto f(t+u)/\Fbar(t)\) on \(u>0\). The only inequality in
+the proof idea of Theorem~\ref{thm:avg} is the Gibbs step at each \(t\),
+and its gap is
+\(D(\rho_t\|\phi_t)=D(q_\mu\|R_t)\) after the substitution \(y=t+u\).
+Under the hypothesis of Theorem~\ref{thm:avg}, the same Fubini argument
+therefore gives the identity
+\[
+ \E_{W\sim\mathrm{Exp}(\mu)}D_W=1+D(f\|q_\mu)+\E_S\,D(q_\mu\|R_S),
+\]
+and the sharper bound
+\(\kappa(f)\ge\mu\bigl(1+D(f\|q_\mu)+\E_S D(q_\mu\|R_S)\bigr)\).
+The margin above \(\mu\) splits into a marginal term, the distance of the
+service law from the exponential law, and an aging term, the distance of
+the residual service law from memorylessness. Both vanish only for
+exponential service.
+\end{remark}
+
+\begin{remark}[reading through the worst-case input; heuristic]\label{rem:input}
+The input that achieves~\eqref{eq:sandwich} for exponential
+service~\cite[Thm.~3]{AnantharamVerdu96} at budget \(m\) is \(0\) with
+probability \(1/(1+\mu m)\). Otherwise it is exponential with mean
+\(m+1/\mu\). As \(m\downarrow0\) it is a small mixture weight
+\(\varepsilon\approx\mu m\) on a law close to \(\mathrm{Exp}(\mu)\). The
+derivative of mutual information in the mixture weight at
+\(\varepsilon=0\) is the average of \(D(P_{w+S}\|P_S)\) over the added
+component. So, heuristically, that input attains slope
+\(\mu\,\E_{W\sim\mathrm{Exp}(\mu)}D_W\) on a general server. The lower
+bound in~\eqref{eq:sandwich} certifies only \(\mu\) for it, whereas
+Theorem~\ref{thm:avg} certifies \(\mu(1+D(f\|q_\mu))\). By the identity
+of~\cite[Thm.~3(d)]{AnantharamVerdu96}, the same heuristic expresses
+Theorem~\ref{thm:avg} as a first-order contraction: convolving both
+\(S\) and its exponential counterpart with this input multiplies
+\(D(f\|q_\mu)\) by at most \(1-\mu m+o(m)\).
+\end{remark}
+
+\section{Discussion}\label{sec:discussion}
+
+\emph{Sharpness and examples.} By Theorem~\ref{thm:slope}(c) the bound is
+attained by the exponential law. For any other law the aging term of
+Remark~\ref{rem:decomp} is positive, so by that remark (which is not
+formally verified) the bound is strict. Table~\ref{tab:examples} compares it with the shift slope for four
+nonexponential laws of mean one. For \(\mathrm{Gamma}(2,2)\), with density
+\(4te^{-2t}\), both quantities are explicit:
+\(D_w=2w-\E\log(1+w/S)\), so \(\kappa=2\), approached as \(w\to\infty\)
+and not attained. Also \(D(f\|q_1)=\log2-\gamma\approx0.1159\), with
+\(\gamma\) the Euler--Mascheroni constant. The bound is far from tight
+here. The supremum in \(\kappa\) is driven by the tail, whereas the
+average in Theorem~\ref{thm:avg} weights all delays.
+
+The mixture \(0.8\,\mathrm{Exp}(1)+0.2\,\mathrm{Gamma}(10,10)\) shows why a
+uniform argument is needed. Its density at the origin is \(0.8<1\). Its
+tail decays at the exponential rate \(1=\mu\). So neither the small-delay
+limit \(f(0^+)\) nor the large-delay rate exceeds the exponential value.
+Theorem~\ref{thm:slope} nevertheless gives \(\kappa\ge1.027\) (floating point).
+
+\begin{table}[!t]
+\caption{Floating-point illustration for service laws of mean one (\(\mu=1\)); trapezoidal quadrature, shift grid in \([0.01,60]\); values rounded to four decimals}
+\label{tab:examples}
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Service law & \(f(0^+)\) & \(\mu(1+D(f\|q_\mu))\) & \(\mu\,\E_{W}D_W\) & \(\kappa(f)\)\\
+\midrule
+\(\mathrm{Exp}(1)\) & \(1\) & \(1\) & \(1\) & \(1\) (exact)\\
+\(\mathrm{Gamma}(2,2)\) & \(0\) & \(1.1159\) & \(1.2275\) & \(2\) (exact)\\
+\(\tfrac12\mathrm{Exp}(0.75)+\tfrac12\mathrm{Exp}(1.5)\) & \(1.125\) & \(1.0051\) & \(1.0140\) & \(1.1244\) (grid)\\
+\(0.8\,\mathrm{Exp}(1)+0.2\,\mathrm{Gamma}(10,10)\) & \(0.8\) & \(1.0277\) & \(1.0475\) & \(1.1308\) (grid)\\
+log-normal, \(\sigma=0.5\) & \(0\) & \(1.3992\) & \(1.6697\) & \(1.8585\) (grid)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The table entries are floating-point evaluations for illustration only, and
+they are not used in any proof. A grid value of \(\kappa\) is a maximum over
+finitely many delays and is therefore an estimate of the supremum from below. The
+column \(\mu\,\E_W D_W\) agrees with the identity of
+Remark~\ref{rem:decomp} to within the quadrature error.
+
+\emph{What remains open.} For the exponential law, where
+\(D(f\|q_\mu)=0\), Theorem~\ref{thm:slope}(a) holds with equality, and by
+Remark~\ref{rem:decomp} only there. We do not know the
+best constant \(c\) in the inequality
+\(\kappa(f)\ge\mu\bigl(1+c\,D(f\|q_\mu)\bigr)\) over nonexponential
+laws, nor whether
+the aging term of Remark~\ref{rem:decomp} admits a bound in terms of
+\(D(f\|q_\mu)\) alone. More importantly, the heavy-traffic slope of the
+capacity without feedback is unknown for every nonexponential service law
+with unbounded support. As \(\lambda\uparrow\mu\), the ratio
+\(C(\lambda)/(\mu-\lambda)\) has limit superior at most
+\(\kappa(f)/\mu\), because \(C\le C_{\mathrm F}\), and limit inferior
+at least one by Theorem~7 of~\cite{AnantharamVerdu96}. If, for some service law,
+the limit superior is strictly smaller than \(\kappa(f)/\mu\), then
+feedback strictly increases the capacity for that law at all rates close
+to \(\mu\). By Theorem~\ref{thm:slope}, the slope that a no-feedback
+scheme would have to fall short of is at least \(1+D(f\|q_\mu)\).
+
+\emph{Related channels.} Bouette \emph{et al.}~\cite{BouetteEtAl26} show
+that geometric noise is the worst case for the capacity per unit cost of
+additive-noise channels on the positive integers. There the cost is the
+input value and no free input symbol exists. That result is a discrete
+analogue of the fixed-mean worst-case property of the exponential law. The
+present note instead concerns the slope at a free symbol, where the worst
+case is attained with a quantitative relative-entropy margin.
+
+\emph{Formal verification.} Lemmas~\ref{lem:survival}
+and~\ref{lem:gibbs} and Theorems~\ref{thm:avg} and~\ref{thm:slope} have
+been checked in Lean~4 with Mathlib for the class of service densities and
+the notion of slope majorant defined in Section~\ref{sec:model}. Only the
+standard axioms of the Lean kernel are used. The identification
+\eqref{eq:verdu} of the slope with \(\kappa(f)\), the feedback capacity
+formula~\eqref{eq:CF} and Remarks~\ref{rem:operational}--\ref{rem:input}
+rest on cited results or on arguments given here, and are not formally
+verified. The supplementary verification code also contains the script
+that produces Table~\ref{tab:examples}.
+
+\appendices
+
+\section{The Slope Formula for the Additive Idling Channel}\label{app:verdu}
+
+For completeness, we derive~\eqref{eq:verdu} from first principles. This
+argument is not formally verified. Write \(K_w\) for the law of \(w+S\),
+so that \(D(K_w\|K_0)=D_w\). Concavity of \(\Phi\) and \(\Phi(0)=0\) give
+\(\Phi'(0^+)=\sup_{\beta>0}\Phi(\beta)/\beta\).
+
+\emph{Upper bound.} Let \(W\ge0\) be independent of \(S\) with
+\(\E W\le\beta\), and let \(P\) be the law of \(W+S\). If
+\(\kappa(f)<\infty\), then \(\E D(K_W\|K_0)\le\kappa(f)\beta<\infty\).
+The decomposition
+\(I(W;W+S)=\E D(K_W\|K_0)-D(P\|K_0)\) then gives
+\(I(W;W+S)\le\kappa(f)\beta\). Hence \(\Phi(\beta)/\beta\le\kappa(f)\). If
+\(\kappa(f)=\infty\), there is nothing to prove.
+
+\emph{Lower bound.} Fix \(w>0\) and let \(W_\varepsilon\) equal \(w\) with
+probability \(\varepsilon\) and \(0\) otherwise. Its output law is
+\(P_\varepsilon=(1-\varepsilon)K_0+\varepsilon K_w\). Then
+\(I(W_\varepsilon;W_\varepsilon+S)\ge\varepsilon D(K_w\|P_\varepsilon)\)
+and \(\E W_\varepsilon=\varepsilon w\). As \(\varepsilon\downarrow0\),
+\(P_\varepsilon\to K_0\) in total variation, and lower semicontinuity of
+relative entropy gives
+\(\liminf_{\varepsilon\downarrow0}D(K_w\|P_\varepsilon)\ge D_w\). Therefore
+\(\Phi'(0^+)\ge\liminf_{\varepsilon\downarrow0}\Phi(\varepsilon w)/(\varepsilon w)\ge D_w/w\)
+for every \(w>0\), including the case \(D_w=\infty\).
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main
+results were validated by machine-checked Lean~4 proofs and were
+cross-checked by independent AI referee agents; no separate human review
+was performed.
+The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

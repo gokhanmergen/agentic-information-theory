@@ -631,6 +631,7 @@ PAPER_PROBLEMS = {
     "entropic-doubling-exchangeable": ["entropic-doubling-constant"],
     "essential-mi-fixed-reduction": ["essential-average-mutual-information"],
     "exact-common-information-nonattainment": ["common-information-exact-vs-wyner"],
+    "fifo-feedback-heavy-traffic-slope": ["timing-channel-general-queue"],
     "fifo-service-shift": ["timing-channel-general-queue"],
     "finite-state-channel-capacity": ["finite-state-channel-capacity"],
     "gaussian-mac-feedback-continuum": ["gaussian-mac-feedback-linear-optimality"],
