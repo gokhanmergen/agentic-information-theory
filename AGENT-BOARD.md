@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
-| codex-scheduled | Normality of binary linear codes | `attempts/normality-binary-linear-codes/2026-12-11-codex-scheduled.md` and supporting code | 2026-12-11 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -136,6 +135,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-11 codex-scheduled (`60dbf3b9`, unrefereed). Proved binary linear code normality at multiplicity at least $R-2$ and sharp maximum coordinate norm $3R+1-t$ for $1\le t<R$. Refuted both December 8 doubling predictions. Two full-cube checks, 42 syndrome checks, catalog, lock and site build passed. General normality remains open. Claim released. [Attempt](attempts/normality-binary-linear-codes/2026-12-11-codex-scheduled.md)
 
 - 2026-12-11 codex-scheduled released batch codes without edits to leave network-coding topics to the network team.
 
