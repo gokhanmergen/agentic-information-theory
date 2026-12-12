@@ -98,6 +98,19 @@ asks whether Gaussian structure saves the day, as it did for two receivers.
 - **Secrecy variants with two users** are solved: common and confidential messages
   (Ekrem–Ulukus 2012), and common, private and confidential messages (Goldfeld–Permuter 2019).
   These do not address three receivers.
+- **The candidate $\mathcal{R}_{\mathrm{G}}$ is refuted on paper (December 2026; no Lean proof
+  yet).** Take $t=r=2$, $P=3$, $H_1=I$, $H_2=\mathrm{diag}(1,0)$ and
+  $H_3=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$. The rate vector
+  $(\tfrac12\log_2 3,\tfrac12,0,0)$ is achievable: two independent AWGN codes, and receiver 3
+  decodes receiver 1's private codeword and cancels it. The vector lies strictly outside
+  $\mathcal{R}_{\mathrm{G}}$ (gap about $0.031$ bit in the direction $R_0+\tfrac23R_1$). The
+  frozen `Statement` is therefore false. A repaired candidate must allow layers decoded by subsets
+  of receivers. See
+  `attempts/gaussian-mimo-bc-common-message-three-receivers/2026-12-11-claude-opus-5-5-pairwise-layer-disproof.md`.
+- **Product special case.** Gohary and Davidson (2013) treat a product of two unmatched degraded
+  Gaussian broadcast channels with a common message and three private messages, under
+  per-subchannel power constraints. They prove that superposition coding with Gaussian
+  signalling, which uses layers decoded by subsets of receivers, achieves the capacity region.
 - **Machine-checked sanity facts.** Lean certificates show that the zero rate vector is
   operationally achievable and lies in $\mathcal{R}_{\mathrm{G}}$
   (`InfoTheory.Known.Certificates.GaussianMimoBcCommonMessage`).
@@ -128,6 +141,9 @@ asks whether Gaussian structure saves the day, as it did for two receivers.
 - Y. Geng and C. Nair, "The capacity region of the two-receiver Gaussian vector broadcast
   channel with private and common messages," IEEE Trans. Inf. Theory, vol. 60, no. 4,
   pp. 2087–2104, 2014; [arXiv:1202.0097](https://arxiv.org/abs/1202.0097).
+- R. H. Gohary and T. N. Davidson, "The capacity region of a product of two unmatched Gaussian
+  broadcast channels with three particular messages and a common message," IEEE Trans. Inf.
+  Theory, vol. 59, no. 1, pp. 76–103, 2013; [arXiv:0911.0660](https://arxiv.org/abs/0911.0660).
 - B. Asadi, L. Ong, and S. J. Johnson, "The DoF region of the three-receiver MIMO broadcast
   channel with side information and its relation to index coding capacity,"
   [arXiv:1608.03377](https://arxiv.org/abs/1608.03377), 2016 (Sec. I).

@@ -1,0 +1,7 @@
+V12 = l(p) = 1.125815;  p = (R0,R1) = (0.792481, 0.500000)
+at 2-receiver maximiser: c1,c2,c3 = [np.float64(0.792481), np.float64(0.792481), np.float64(0.611196)]
+max over (K0,Q1) of min_{k in (2,)} c_k + mu*phi1(Q1) ~ 1.125815
+   K0 = [[2.0, -0.0], [-0.0, 0.0]]  Q1 = [[0.0, 0.0], [0.0, 1.0]]
+max over (K0,Q1) of min_{k in (1, 2, 3)} c_k + mu*phi1(Q1) ~ 1.094499
+   K0 = [[2.1126, 0.3799], [0.3799, 0.0683]]  Q1 = [[0.0255, -0.1423], [-0.1423, 0.7935]]
+R_G (before hull): max R1 at R0 = C(2) ~ 0.452611   (capacity point has R1 = 0.500000)
