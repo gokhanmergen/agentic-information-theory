@@ -1,0 +1,6 @@
+completed trials: 317 (indices 0..316; missing: [])
+families: {'hll_restrict': 45, 'zbe': 45, 'dirichlet': 46, 'skew': 46, 'near_det': 45, 'bsc_bec_z': 45, 'hll_mix': 45}
+sum-rate points: 159; weighted: 158; tied: 61
+max(|Y|,|Z|) >= 3: 306; both >= 3: 275; any 4-output receiver: 103
+max(B2 found - 2 B1) = +5.329e-15 nats; #(> 1e-9) = 0; #reached 2B1 (> -1e-9) = 297; min = -4.211e-06
+correlated-input local maxima (I(X1;X2) > 0.05): 184 trials; best -2.793e-06; median -4.637e-02

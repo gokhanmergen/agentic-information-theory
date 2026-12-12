@@ -1,0 +1,16 @@
+2*G19 = -2.129426818885548 nats
+witness component q=0 wc=0: G2 - 2G19 = -2.1816e-06 nats  I(X1;X2)=0.0199  I(U;V)=0.0088
+witness component q=0 wc=1: G2 - 2G19 = +6.7156e-05 nats  I(X1;X2)=0.8394  I(U;V)=0.0134
+witness component q=1 wc=0: G2 - 2G19 = -2.5282e-06 nats  I(X1;X2)=0.0195  I(U;V)=0.0088
+witness component q=1 wc=1: G2 - 2G19 = +5.5882e-05 nats  I(X1;X2)=0.8406  I(U;V)=0.0135
+rep 0: blind detector run (256+128+128 starts x 3000 iters): best G2-2G19 = +5.6743e-06 nats; starts ending with gain > 1e-7: 1/512; at best: I(X1;X2)=0.7507, P(X1=X2)=0.9802  [11s]
+rep 1: blind detector run (256+128+128 starts x 3000 iters): best G2-2G19 = +8.7222e-05 nats; starts ending with gain > 1e-7: 7/512; at best: I(X1;X2)=0.8404, P(X1=X2)=1.0000  [23s]
+rep 2: blind detector run (256+128+128 starts x 3000 iters): best G2-2G19 = +4.5775e-05 nats; starts ending with gain > 1e-7: 7/512; at best: I(X1;X2)=0.7186, P(X1=X2)=0.9725  [34s]
+rep 3: blind detector run (256+128+128 starts x 3000 iters): best G2-2G19 = +8.7224e-05 nats; starts ending with gain > 1e-7: 5/512; at best: I(X1;X2)=0.8404, P(X1=X2)=1.0000  [47s]
+rep 4: blind detector run (256+128+128 starts x 3000 iters): best G2-2G19 = +8.7224e-05 nats; starts ending with gain > 1e-7: 7/512; at best: I(X1;X2)=0.8404, P(X1=X2)=1.0000  [62s]
+rep 5: blind detector run (256+128+128 starts x 3000 iters): best G2-2G19 = +8.7223e-05 nats; starts ending with gain > 1e-7: 3/512; at best: I(X1;X2)=0.8404, P(X1=X2)=1.0000  [76s]
+rep 6: blind detector run (256+128+128 starts x 3000 iters): best G2-2G19 = +4.7849e-05 nats; starts ending with gain > 1e-7: 6/512; at best: I(X1;X2)=0.5366, P(X1=X2)=0.9113  [88s]
+rep 7: blind detector run (256+128+128 starts x 3000 iters): best G2-2G19 = +4.4722e-05 nats; starts ending with gain > 1e-7: 2/512; at best: I(X1;X2)=0.6242, P(X1=X2)=0.9384  [99s]
+rep 8: blind detector run (256+128+128 starts x 3000 iters): best G2-2G19 = +8.7224e-05 nats; starts ending with gain > 1e-7: 9/512; at best: I(X1;X2)=0.8404, P(X1=X2)=1.0000  [110s]
+rep 9: blind detector run (256+128+128 starts x 3000 iters): best G2-2G19 = +7.0155e-05 nats; starts ending with gain > 1e-7: 3/512; at best: I(X1;X2)=0.7688, P(X1=X2)=0.9839  [120s]
+DETECTION: 10/10 independent detector runs find the HLL two-letter dual gain

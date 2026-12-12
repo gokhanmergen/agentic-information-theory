@@ -1,0 +1,2 @@
+sum     : 210 trials; max (R - 2 B1) = +4.441e-16 nats; #(> 1e-9) = 0; median -7.855e-13
+weighted: 210 trials; max (R - 2 B1) = +1.776e-15 nats; #(> 1e-9) = 0; median -8.882e-16

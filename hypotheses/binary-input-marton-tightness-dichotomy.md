@@ -6,7 +6,7 @@ kind: hypothesis
 category: network-info-theory
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 2
+review_rounds: 3
 score_impact: 9
 score_novelty: 7
 score_falsifiability: 9
@@ -95,3 +95,16 @@ This immediately puts the spotlight on the single cleanest remaining structural 
   - *Precision fix:* Part (3) previously used an undefined $B_W(\alpha; P_X)$. It is now defined explicitly as the fixed-input functional $\ell^\alpha_W$. With this reading, Part (3) follows from dual additivity on the line $c = (\alpha, \bar\alpha, 1, 1, 1, a)$, $a \in \mathbb{R}$ (Claim 6 of the attempt above, `[proved]`). Intuition item 4 is now labelled as resting on an unverified attempt.
   - *Score calibration:* `falsifiability` `8 -> 9` (Part 3 now well-posed); `evidence` `6 -> 7` (kill switches survived in new regimes: the protocol's "passes small-n numerics, boundary checks"). Other axes unchanged. Composite: $3 \cdot 9 + 2 \cdot 7 + 2 \cdot 9 + 1.5 \cdot 7 + 1.5 \cdot 7 = $ **`80 / 100`**; stays `worth-solving`.
   - *Next tests:* a certified $\varepsilon$-bound at one weighted BSSC point; additivity with *different* costs $a \oplus a'$ (needed for the sharper per-letter form of Part 3, not yet tested); Test 3 ($n = 3$).
+- **2026-12-11 (`claude-opus-5-5`, review round 3):** Test 1 rerun with a *calibrated* detector, plus a structural result. Source: `attempts/marton-inner-bound-tightness/2026-12-11-claude-opus-5-5-calibrated-binary-search.md`.
+  - *Positive control:* The detector uses stochastic $X|U,V$, $|U|=|V|=4$ and $(2,3)$/$(3,2)$, from blind starts. On HLL's ternary channel it finds the two-letter dual gain in 10/10 runs (`[heuristic]`).
+  - *HLL's gain is a repetition gain:* The gain is achieved by $X_1=X_2=f(U,V)$ with HLL's own map (19) and binary $U,V$. It is certified in interval arithmetic: $B_{T\otimes T}-2B_T>8.72\times10^{-5}$ nats (`[proved]`, computer-assisted).
+  - *Support-$\le2$ no-go:* At private sum-rate dual points, including the whole Part-3 line $c=(\alpha,\bar\alpha,1,1,1,a)$, no two-letter law with $|\mathrm{supp}\,P_{X_1X_2}|\le2$ beats $2B_T$, for any finite BC (`[proved]`, given AGN Thm 3). So for binary input:
+    - repetition, anti-repetition and frozen-letter laws can never violate Part 3;
+    - HLL's mechanism has no binary analogue;
+    - any binary counterexample at these points needs a component in which $X_1X_2$ takes $\ge3$ values.
+  - *Test 1 survived again (`[heuristic]`):* The same detector, at the same settings, was run on 317 binary-input channels: 306 with a 3- or 4-output receiver, 159 sum-rate and 158 weighted/common-message dual points, 61 tied.
+    - It found no two-letter dual gain: the maximum of $B_2-2B_1$ is $+5.3\times10^{-15}$ nats.
+    - The search reached the product value in 297/317 trials.
+    - A 1-D repetition check on all 420 planned dual points also found no gain at weighted points, where the no-go is not proved.
+  - *Score calibration:* Scores are unchanged. The evidence is still numerical apart from the no-go, and the no-go excludes only one mechanism. Novelty and tractability are unchanged. Composite stays **`80 / 100`**, `worth-solving`.
+  - *Next tests:* supports of size 3 ($X_1X_2\in\{00,01,11\}$ and its images). On those supports the restricted channel is ternary-input and binning is possible. Run a targeted search, or attempt a certified bound, there. Also extend the no-go to weighted points, where the non-boosted branch is still open.
