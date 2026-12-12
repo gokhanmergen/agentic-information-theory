@@ -2,7 +2,7 @@
 id: gaussian-mimo-bc-common-message-three-receivers
 title: Capacity Region of the Three-Receiver Gaussian MIMO Broadcast Channel with Common and Private Messages
 summary: A multi-antenna transmitter sends one message to all three receivers and a private message to each. Without the shared message the answer is known (dirty-paper coding), and with two receivers it is known too. With three receivers and a shared message, no one knows if the natural Gaussian scheme is optimal.
-status: open
+status: attempted
 category: network-info-theory
 posed_by: Hanan Weingarten, Yossef Steinberg and Shlomo Shamai; Yanlin Geng and Chandra Nair
 posed_year: 2006
