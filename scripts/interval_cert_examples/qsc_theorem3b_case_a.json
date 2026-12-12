@@ -1,0 +1,15 @@
+{
+ "module": "InfoTheory.PaperProofs.IntervalCertDemoQscSupport.Cert",
+ "doc": "Theorem 3(b), Case A (m = 3, lam = -1/2, p = 29/20, q = 161/50) of the two-valued QSC hypercontractivity note: R_{k/3}(t) < U = 1.007253 on [0, 1] for k = 1, 2 (eq. (Rw) with the affine maps written in dependency-free form), and Phi(f*) > U at the rational witness f* = (2155/10000, 5354/10000, 1). Not built in the repo (about 3200 cells, too slow for a demo; see IntervalCertDemoQsc.lean). Previously certified only by attempts/hypercontractivity-ribbon-discrete/code/certify_thm3b_interval.py.",
+ "certificates": [
+  {"name": "rOneThird", "vars": ["t"], "box": [["0", "1"]],
+   "expr": "(1/3 + 2/3*(1/2*t + 1/2)**(161/50))**(50/161) / (1/3*t**(29/20) + 2/3)**(20/29)",
+   "claims": [["<", "1.007253"]], "max_depth": 30},
+  {"name": "rTwoThirds", "vars": ["t"], "box": [["0", "1"]],
+   "expr": "(2/3*(1/2*t + 1/2)**(161/50) + 1/3*t**(161/50))**(50/161) / (2/3*t**(29/20) + 1/3)**(20/29)",
+   "claims": [["<", "1.007253"]], "max_depth": 30},
+  {"name": "phiWitness", "vars": [], "box": [],
+   "expr": "(1/3*(0.7677**(161/50) + 0.60775**(161/50) + 0.37545**(161/50)))**(50/161) / (1/3*(0.2155**(29/20) + 0.5354**(29/20) + 1))**(20/29)",
+   "claims": [[">", "1.007253"]]}
+ ]
+}
