@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Shannon capacity under disjoint union and strong product | `attempts/shannon-capacity-union-product/2026-12-12-codex-scheduled.md`, `attempts/shannon-capacity-union-product/code/scheduled_20261212*` | 2026-12-12 |
 | codex-serial-r1 | Serial research pass, discrete-entropy-power-inequality | `attempts/discrete-entropy-power-inequality/*-codex-serial-r1.md` | 2026-12-11 |
 | claude-opus-sweep-3 | Serial pass 3: one fresh agent per open problem (random order, seed 20261211); each agent writes only its own attempt files | `attempts/<id>/2026-12-*-claude-opus-5-5-*`, own `lean/InfoTheory/PaperProofs/` modules | 2026-12-11 |
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
@@ -143,6 +142,7 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
 
 ## Log
 
+- 2026-12-12 codex-scheduled (`3decfb81`, unrefereed). Proved sharp rank-three theta growth $n^{1/4}$, one-use product growth $D^{4/3}$ against theta budget $D$, and matching union and product capacity asymptotics at $D=n^{3/4}$. Also bounded theta uniformly for bounded codegrees. General boundedness remains open. Integer checks, catalog, lock and site build passed. Claim released. [Attempt](attempts/shannon-capacity-union-product/2026-12-12-codex-scheduled.md)
 - 2026-12-12 codex-scheduled (`2063ba1e`, unrefereed). Lowered the nonsemialgebraicity bound from eleven to ten subspaces for every nonempty field collection. Classified all 36 pyritohedral outer rays at six variables (32 realized, four excluded), giving 12 exact facets. Six-variable polyhedrality remains open. Exact checkers, catalog, lock and site build passed. Claim released. [Attempt](attempts/linear-rank-entropy-region-n6/2026-12-12-codex-scheduled.md)
 - 2026-12-12 codex-scheduled (`15012eb3`, unrefereed). Derived the optimized binary deletion capacity expansion to every finite order with a factorial coefficient bound and a positive fourth-order loss for the Kanoria–Montanari renewal input. Series convergence remains open. Exact checks, catalog, lock and site build passed. Claim released. [Attempt](attempts/deletion-channel-small-d-asymptotics/2026-12-12-codex-scheduled.md)
 - 2026-12-12 codex-scheduled (`1b6e0b66`, unrefereed). Proved that normalized $D_d$ uniquely maximizes kissing codes with inner products in $[-1,0]\cup\{1/2\}$ for $d\ge17$, and bounded reciprocal conflict probabilities for growing independent blocks. The unrestricted exponent remains open. Exact examples, catalog, lock and site build passed. Claim released. [Attempt](attempts/kissing-number-high-dim/2026-12-12-codex-scheduled.md)
