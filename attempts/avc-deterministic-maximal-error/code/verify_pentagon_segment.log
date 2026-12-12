@@ -1,0 +1,30 @@
+Part 1: F on quadric = (b0 - 1)**2*(b0**2 - 6*b0*b1 + 2*b0 - 2*b1 + 1)**2
+  second factor on curve: 0
+  quadric on curve: 0
+  b0+b2<=1 <=>  (r - 1)**2/(2*(r + 1)) >=0 ;  1/2-b1 = -r*(r - 1)/(2*(3*r + 1))
+
+Part 2: r, max|u_x.u_{x+2}|, max|(c.u_x)^2-beta_x|, sum beta_x beta_3x, theta(beta)
+  r=0.05 orth_err=5.6e-17 beta_err=5.6e-17 code=1.000000000000000 theta=1.000000000
+  r=0.15 orth_err=5.6e-17 beta_err=0.0e+00 code=1.000000000000000 theta=1.000000000
+  r=0.25 orth_err=1.7e-16 beta_err=5.6e-17 code=1.000000000000000 theta=1.000000000
+  r=0.35 orth_err=1.7e-16 beta_err=5.6e-17 code=1.000000000000000 theta=1.000000000
+  r=0.45 orth_err=1.1e-16 beta_err=5.6e-17 code=1.000000000000000 theta=1.000000001
+  r=0.55 orth_err=5.6e-17 beta_err=5.6e-17 code=1.000000000000000 theta=0.999999999
+  r=0.65 orth_err=1.1e-16 beta_err=1.1e-16 code=1.000000000000000 theta=1.000000000
+  r=0.75 orth_err=1.1e-16 beta_err=1.1e-16 code=1.000000000000000 theta=1.000000000
+  r=0.85 orth_err=3.9e-16 beta_err=1.1e-16 code=1.000000000000000 theta=1.000000003
+  r=0.95 orth_err=1.4e-16 beta_err=6.9e-18 code=1.000000000000000 theta=1.000000000
+  worst error over 99 grid points: 2.3175905639050143e-15
+
+Part 3: integer blow-ups H=C5[K_w-bar]
+  w=[6 8 9 9 8] |V(H)|=40 alpha(H)=17 lifted code=324 sqrt=18.000000 theta=18.000000 pentagon-code independent=True
+  w=[30 27 25 25 27] |V(H)|=134 alpha(H)=55 lifted code=3600 sqrt=60.000000 theta=60.000000 pentagon-code independent=True
+  w=[84 64 49 49 64] |V(H)|=310 alpha(H)=133 lifted code=19600 sqrt=140.000000 theta=140.000000 pentagon-code independent=True
+
+Part 4: P, lower bound 0.5 H(1-4m,m,m,m,m), Marton lambda(P), on-segment check
+  P=[0.4  0.15 0.15 0.15 0.15] LB=1.085475 lambda=1.085475 0.5H(P)=1.085475
+  P=[0.1   0.225 0.225 0.225 0.225] LB=0.885475 lambda=1.134498 0.5H(P)=1.134498
+  P=[0.1869 0.2405 0.1306 0.3236 0.1184] LB=0.972413 lambda=1.136870 0.5H(P)=1.110691
+  P=[0.2101 0.0625 0.1424 0.22   0.365 ] LB=0.655970 lambda=1.027012 0.5H(P)=1.067375
+  P=[0.2025 0.1498 0.3359 0.143  0.1689] LB=1.064412 lambda=1.132996 0.5H(P)=1.120029
+  P=[0.1177 0.1931 0.2346 0.1462 0.3084] LB=0.969406 lambda=1.140439 0.5H(P)=1.120557
