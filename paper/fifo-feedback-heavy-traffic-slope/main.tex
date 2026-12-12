@@ -35,7 +35,7 @@
 Prepared with the assistance of AI research agents; the main results are validated by Lean~4
 proofs and cross-checked by independent agents.
 Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/fifo-feedback-heavy-traffic-slope.html};
-source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape Draft of December~11, 2026} % PAPER-DATE
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~11, 2026} % PAPER-DATE
 }
 
 \markboth{Heavy-Traffic Feedback Capacity of Queues}{Heavy-Traffic Feedback Capacity of Queues}
@@ -47,9 +47,9 @@ source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-
 \begin{abstract}
 We study the capacity of a single-server first-in-first-out queue used as a
 timing channel with departure feedback, as the output rate approaches the
-service rate. In this heavy-traffic limit the feedback capacity vanishes
-linearly in the gap between the two rates, with a slope given by a
-capacity per unit cost: the largest relative entropy between a delayed
+service rate. In this heavy-traffic limit the ratio of the feedback
+capacity to the gap between the two rates converges to a capacity per unit
+cost, possibly infinite: the largest relative entropy between a delayed
 copy of the service law and the service law itself, per unit of delay.
 The exponential law is classically the worst-case service law of a given
 mean, which yields normalized slope at least one, with equality for
@@ -93,10 +93,11 @@ channel \(Y=W+S\) with a nonnegative idling time \(W\), and the capacity is
 \cite[Thm.~8, eq.~(3.4)]{AnantharamVerdu96}. Without feedback,
 \(C_{\mathrm F}(\lambda)\) is an upper bound on the
 capacity~\cite[Thm.~2]{AnantharamVerdu96}. Whether feedback strictly increases capacity for
-every nonexponential service law is a long-standing question. It is
+nonexponential service laws is a long-standing question. It is
 settled for bounded service times~\cite{SahasranandTchamkerten24}, and
 sufficient conditions are known~\cite{AptelTchamkerten20}; it is open for
-general service laws with unbounded support.
+service laws with a continuous, everywhere positive density on
+\((0,\infty)\), the class considered here.
 
 The exponential law is the worst-case service law. For every nonnegative
 service time of mean \(1/\mu\),
@@ -168,8 +169,8 @@ uniform on \((0,1)\).
 For every service density that is continuous and positive on
 \((0,\infty)\) with mean \(1/\mu\) and finite differential entropy:
 \begin{enumerate}
-\item \(\E_{W\sim\mathrm{Exp}(\mu)}D_W\ge1+D(f\|q_\mu)\)
-  (Theorem~\ref{thm:avg}).
+\item \(\E_{W\sim\mathrm{Exp}(\mu)}D_W\ge1+D(f\|q_\mu)\) whenever
+  \(\kappa(f)<\infty\) (Theorem~\ref{thm:avg}).
 \item \(\kappa(f)\ge\mu\bigl(1+D(f\|q_\mu)\bigr)\), hence
   \(\kappa(f)>\mu\) unless \(f\) is exponential, with \(\kappa(q_\mu)=\mu\)
   (Theorem~\ref{thm:slope}). Combined with~\eqref{eq:CF} and Verd\'u's
@@ -184,9 +185,10 @@ evaluated (Table~\ref{tab:examples}), and the exact loss is identified in
 Remark~\ref{rem:decomp}.
 
 \emph{Scope.} The result concerns the capacity with feedback. It does not by
-itself show that feedback increases capacity. It quantifies how far above
-the exponential baseline a heavy-traffic slope without feedback must fall
-short in order to exhibit a feedback gain.
+itself show that feedback increases capacity. It gives a universal
+threshold: a service law whose heavy-traffic slope without feedback stays
+below \(1+D(f\|q_\mu)\) has a feedback gain at all rates close to
+\(\mu\) (Section~\ref{sec:discussion}).
 
 \subsection{Organization}
 Section~\ref{sec:model} fixes notation and recalls the per-unit-cost
@@ -479,7 +481,8 @@ The mixture \(0.8\,\mathrm{Exp}(1)+0.2\,\mathrm{Gamma}(10,10)\) shows why a
 uniform argument is needed. Its density at the origin is \(0.8<1\). Its
 tail decays at the exponential rate \(1=\mu\). So neither the small-delay
 limit \(f(0^+)\) nor the large-delay rate exceeds the exponential value.
-Theorem~\ref{thm:slope} nevertheless gives \(\kappa\ge1.027\) (floating point).
+Theorem~\ref{thm:slope}(b) nevertheless gives \(\kappa>1\), and part~(a)
+gives \(\kappa\ge\mu(1+D(f\|q_\mu))\approx1.0277\) (floating point).
 
 \begin{table}[!t]
 \caption{Floating-point illustration for service laws of mean one (\(\mu=1\)); trapezoidal quadrature, shift grid in \([0.01,60]\); values rounded to four decimals}
@@ -511,9 +514,9 @@ best constant \(c\) in the inequality
 \(\kappa(f)\ge\mu\bigl(1+c\,D(f\|q_\mu)\bigr)\) over nonexponential
 laws, nor whether
 the aging term of Remark~\ref{rem:decomp} admits a bound in terms of
-\(D(f\|q_\mu)\) alone. More importantly, the heavy-traffic slope of the
-capacity without feedback is unknown for every nonexponential service law
-with unbounded support. As \(\lambda\uparrow\mu\), the ratio
+\(D(f\|q_\mu)\) alone. More importantly, we are not aware of any nonexponential service law with
+a continuous, everywhere positive density for which the heavy-traffic slope
+of the capacity without feedback is known. As \(\lambda\uparrow\mu\), the ratio
 \(C(\lambda)/(\mu-\lambda)\) has limit superior at most
 \(\kappa(f)/\mu\), because \(C\le C_{\mathrm F}\), and limit inferior
 at least one by Theorem~7 of~\cite{AnantharamVerdu96}. If, for some service law,

@@ -1,13 +1,15 @@
 ---
 paper: fifo-feedback-heavy-traffic-slope
-editorial_status: major-update
+editorial_status: t-it-ready
+verified: 2026-12-11
+paper_type: note
 human_contributors: []
 target_venue: "Note Preprint"
 category: channel-capacity
-review_rounds: 1
+review_rounds: 2
 last_reviewed: 2026-12-11
-verdict_summary: "Drafting pass only. Every numbered result (Lemmas 1-2, Theorems 1-2) matches a kernel-checked Lean declaration. The heavy-traffic slope of the FIFO full-feedback capacity is shown to be at least mu(1+D(f||Exp(mu))) for every continuous positive service density, which strictly improves the classical slope bound mu. The contribution is a clean, elementary functional inequality on the feedback side only. Self-assessed as Note material (5/3/3/4), pending a fresh-context adversarial referee."
-next_steps: "(0) Run the site build (blocked by a local privacy guard in the drafting session). (1) Fresh-context adversarial referee pass (Pass 2): audit proofs, unfold the Lean definitions, rescore all four axes, and decide Note versus archive. (2) Coordinator re-run of lake build, leanchecker and the axiom guard for the backing module. (3) Optional, non-blocking: inspect the journal text of Verdu 1990 for the exact theorem number of the free-symbol formula; the manuscript cites it without a number and derives the needed identity in Appendix A."
+verdict_summary: "Fresh-context referee (Round 2): every numbered result (Lemmas 1-2, Theorems 1-2) is a Lean MATCH, rebuilt and kernel-replayed with leanchecker; proofs re-derived line by line; AV96 citations (Thms 2, 3, 7, 8; eqs. (2.7), (3.4)) checked against the journal scan. The bound kappa(f) >= mu(1+D(f||Exp(mu))) on the heavy-traffic feedback slope appears new and has a non-obvious averaging proof, but it bounds an explicit functional, is loose away from the exponential law, and says nothing about the no-feedback slope; Novelty and Significance are borderline 3/5. Verified as a Note (5/3/3/4) after minor referee wording fixes."
+next_steps: "Verified as a Note. Coordinator: run the site build (python3 build.py), which neither the drafting nor the referee session ran. Optional for a later revision: formalize Remark 2 (exact loss) so that strictness of the bound becomes a theorem; relax the positivity and continuity hypotheses (the bound also holds for shifted exponential laws, where it reads r >= 1 + log r with r = mu'/mu); weaken the hypothesis of Theorem 1 to finiteness of the averaged divergence; seek the optimal coefficient of D."
 tags: [timing-channel, queueing, feedback, heavy-traffic, capacity-per-unit-cost, relative-entropy, exponential-distribution]
 ---
 
@@ -15,7 +17,8 @@ tags: [timing-channel, queueing, feedback, heavy-traffic, capacity-per-unit-cost
 
 ## Editorial Verdict
 
-- **Status:** In review/revision (`major-update`). This is the drafting pass. A fresh-context referee must review the paper before it can be validated.
+- **Status:** **Verified Note Preprint** (`t-it-ready`, `paper_type: note`) after the Round 2 fresh-context referee pass. The drafting-pass text below is kept for the record. The referee's scores, objections and fixes are in Round 2.
+- **Referee scores (Round 2, binding):** Correctness `5/5`, Novelty `3/5`, Significance `3/5`, Exposition `4/5`.
 - **Preprint category (proposed): Note Preprint.** The paper contributes one focused inequality and its strict, sharp-at-the-exponential corollary, on the feedback side of the Anantharam–Verdú problem. It neither resolves the conjecture nor develops reusable theory beyond a single averaging trick, so it is a Note by contribution depth.
 - **Why a new Note rather than an extension of `fifo-service-shift`.** That verified Note proves a deterministic-shift invariance with a code-transfer argument and a shifted-exponential counterexample. This paper concerns the heavy-traffic derivative of the feedback capacity and uses a relative-entropy averaging argument. The results, techniques and Lean modules do not overlap; the only shared material is the cited model and feedback formula. Folding this into the verified paper would change a validated manuscript for unrelated content. The two papers are cross-linked through the same catalog problem in `build.py`.
 - **4-Axis *IEEE T-IT* self-scores (drafting agent; the fresh referee must rescore):**
@@ -92,6 +95,44 @@ The Gamma(2,2) closed forms in Section IV, D_w = 2w − E log(1+w/S), κ = 2 and
   3. Novelty ≥ 3: is the averaging argument folklore in the additive-exponential-noise literature?
   4. Remark 1 states the main operational consequence. It is a composite of a MATCH theorem with cited results, in the same way as Example 1 in `fifo-service-shift`.
 
+### Round 2 (2026-12-11, fresh-context adversarial referee, Claude Opus 5.5)
+
+The referee had no prior involvement with the manuscript, the attempt or the Lean module.
+
+**Lean re-check.** `lake build InfoTheory.PaperProofs.QueueFeedbackSlope` succeeded (5799 jobs, exit 0; the module was replayed from the cached build, and its `run_cmd` axiom guard over all nine exported theorems is part of that build). `lake env leanchecker InfoTheory.PaperProofs.QueueFeedbackSlope` exited 0. The referee read the Lean statements themselves, not their docstrings.
+- `IsServiceDensity f μ` encodes exactly conditions 1–4 of Section II: `f = 0` on `x ≤ 0`, `f` positive and continuous on `Ioi 0`, integrable with `∫ f = 1` over ℝ, `x f(x)` integrable with integral `1/μ`, `f log f` integrable, and `μ > 0`. Nothing is vacuous: the exponential density restricted to `(0,∞)` satisfies every field.
+- `SlopeBound f K` requires integrability on `Ioi 0` of `f t log(f t / f(t+w))` and `shiftDivergence f w ≤ K w` for every `w > 0`. Integrability is imposed explicitly, so the Bochner convention (non-integrable gives 0) cannot make the hypothesis vacuous. This is Definition 1.
+- `averaged_shift_divergence_ge` gives integrability of `w ↦ q_μ(w) D_w` and `1 + D(f‖q_μ) ≤ ∫ q_μ D_w`, which is Theorem 1. `slope_ge` and `slope_gt` give Theorem 2(a),(b), with `hne : ∃ x > 0, f x ≠ μ e^{-μx}`. `integral_mul_log_survival` gives Lemma 1, including integrability. `expDivergence_nonneg` and `expDivergence_pos` give Lemma 2. The three exponential-case lemmas give Theorem 2(c). The logarithms of ratios are only evaluated where both densities are positive, so `Real.log 0 = 0` never enters.
+- Verdict: all MATCH; the map in the Round 1 ledger is accurate.
+
+**Proof audit (line by line).** Re-derived identity (5); the Tonelli bound (|φ_w| ≤ φ_w + 2f(·+w), so ∫|φ_w| ≤ Kw + 2); the w-first Gibbs bound with c = e^{μt}F̄(t) (q_μ(w) r(w)/c = f(t+w)/F̄(t), and ∫ over w gives f(t) log c); Lemma 1 (H = F̄ log F̄ − F̄, H(0+) = −1, H(∞) = 0); Lemma 2 (continuity of ψ gives an open set of positivity); Theorem 2. Appendix A: the upper bound uses the golden formula only when E D(K_W‖K_0) < ∞, and the lower bound uses I ≥ ε D(K_w‖P_ε) and joint lower semicontinuity, which also covers D_w = ∞. Normalization C_F(λ)/(μ−λ) = Φ(m)/(μm) checked. Gamma(2,2) closed forms checked (D_w = 2w − E log(1+w/S); κ = 2, not attained; D = log 2 − γ). Remark 3's description of the exponential-optimal input checked by Laplace transforms. No mathematical error found in any numbered result.
+
+**Primary sources re-read (this round).** Anantharam–Verdú, IEEE T-IT 42(1), 1996, journal scan from the author-hosted copy (people.eecs.berkeley.edu/~ananth/1996-1998/Sergio/BTQ96.pdf), journal pp. 7, 8, 12, 14 rendered and read. Confirmed: eq. (2.7) defines the concave monotone c(a) = sup_{E X ≤ a} I(X; X+S); Thm. 2's bound uses it; Thm. 3(a)–(d) as cited (3(d) is an identity, from which the upper bound in (2) follows by dropping a nonnegative term, as the paper says); Thm. 7, eq. (2.26), C(λ) ≥ λ log(μ/λ); Thm. 8, eq. (3.4), C_F(λ) = λ sup_{E X ≤ 1/λ − 1/μ} I(X; X+S), plus the Corollary on max_λ C_F. All five DOIs in `references.bib` were checked against Crossref (title, authors, volume, issue, pages, year all agree). arXiv:2608.01433v1 (Bouette, Pearson, Con, Ribeiro; ITW 2026 extended version) confirmed on the arXiv abstract page. Verdú 1990 remains closed access to this referee as well; the paper cites it without a theorem number and proves the needed identity (4) in Appendix A, so this is not blocking.
+
+**Novelty search (this round).** Web searches on: capacity per unit cost and queue timing channels with general service and heavy traffic; additive nonnegative-noise channels with a mean-constrained input at low cost; molecular timing channels (Farsad–Murin–Eckford–Goldsmith, arXiv:1602.07757, 1604.06409) and capacity per unit cost; "timing channel" with "heavy traffic". Results surfaced Aptel–Tchamkerten (arXiv:1710.06190), Sellke–Shroff–Wang on uniform and Gaussian servers, Tsai–Mehta on bounded service, Mukherjee–Ulukus on covert bits through queues, and the molecular-timing literature. None states a lower bound on sup_w D(S+w‖S)/w beyond the exponential value, or the averaged inequality E_{W∼Exp(μ)} D(S+W‖S) ≥ 1 + D(S‖Exp(μ)). The referee also tested whether the main inequality is an immediate corollary of AV96 Thm. 3(d) with W ∼ Exp(μ) as input. That route reduces to exactly the paper's key step, E log(f/q_μ)(S+W) ≤ 0, so it gives no shortcut. The referee judges the result new, but the search was web-based and not exhaustive.
+
+**Sanity check outside the class.** For a shifted exponential law (f = 0 on (0,d), rate μ' > μ beyond d), D_w = μ'w, so κ = μ' and D(f‖q_μ) = log(μ'/μ). The bound reads μ'/μ ≥ 1 + log(μ'/μ), which holds and is strict. This suggests that the positivity hypothesis is a convenience, not essential (optional extension; not in the paper).
+
+**Numerics.** `code/slope_examples.py` was re-run (about 18 s); it reproduces every entry of Table II.
+
+**Fixes made by the referee in `main.tex` (minor; no change to any numbered statement or proof).**
+1. *Abstract.* "the feedback capacity vanishes linearly in the gap … with a slope given by a capacity per unit cost" was false for members of the class with κ(f) = ∞. An example is Gamma(1/2) service, where f(0+) = ∞ and D_w ≍ √w. The abstract now says that the ratio to the gap converges to a capacity per unit cost, possibly infinite.
+2. *Introduction, open problem.* "It is open for general service laws with unbounded support" overstated the open case. Shifted exponential laws are nonexponential with unbounded support, and they have no feedback gain (deterministic-shift invariance of both capacities). The sentence now restricts the open question to continuous, everywhere positive densities, which is the class of the paper.
+3. *Discussion.* "the heavy-traffic slope of the capacity without feedback is unknown for every nonexponential service law with unbounded support" was false for the same reason. It now says that no such slope is known for a nonexponential law with a continuous, everywhere positive density.
+4. *Main contributions, item 1.* The hypothesis κ(f) < ∞ was missing, though Theorem 1 and its Lean backing require it. It has been added.
+5. *Scope paragraph.* A garbled sentence ("how far above … must fall short") was replaced by the precise threshold statement: a no-feedback heavy-traffic slope below 1 + D(f‖q_μ) implies a feedback gain near μ. This is the argument already given in Section IV.
+6. *Mixture example.* "Theorem 2 gives κ ≥ 1.027 (floating point)" presented an uncertified number as a theorem output. It now gives κ > 1 by Theorem 2(b), and the floating-point value of μ(1+D) separately.
+
+**Scores.**
+- **Correctness 5/5.** All numbered results are Lean MATCH, rebuilt and kernel-replayed. Unverified content is confined to labelled remarks, Appendix A (labelled; a cited classical result) and a floating-point table used in no proof. The abstract overstatement (fix 1) and the two factual overstatements about the open problem (fixes 2–3) concerned prose, not theorems, and have been corrected.
+- **Novelty 3/5.** The inequality, and the averaging argument (an Exp(μ)-averaged shift divergence, pointwise Gibbs at each age, and uniformity of F̄(S)), are new as far as the referee could find. But the argument is one page, and the per-unit-cost reduction is classical.
+- **Significance 3/5 (borderline).** The result is the first strict, tail-free, quantitative statement that the exponential server uniquely minimizes the heavy-traffic feedback slope. It complements AV96's max-over-λ corollary at the other end of the load range, and it supplies a universal threshold for the feedback-gain question. Against it: κ(f) is an explicit, numerically computable functional, so the bound matters only as a universal comparison; it is loose (Gamma(2,2): 1.116 versus 2); and it says nothing about the no-feedback capacity, where the open problem lives.
+- **Exposition 4/5.** Clear barrier, ingredient and roadmap; a quantitative prior-art table; honest scope; Lean mechanics stay out of the text. Slightly long for its content (Remarks 2–3 and Table II could be tighter).
+
+**Strongest Case for Rejection (referee).** Through Verdú's classical formula, the heavy-traffic feedback slope is the explicit functional κ(f) = sup_w D(S+w‖S)/(μw). The paper proves a one-page lower bound on that functional which is far from tight away from the exponential law. Its only qualitative consequence is strictness κ > μ, and it says nothing about the capacity without feedback, which is where the open problem lies. A T-IT referee could call this a neat exercise rather than an advance. *Why it does not reach archive:* strictness does not follow from AV96. Thm. 3(c) gives Φ(m) ≥ log(1+μm), and strict inequality at each m would not separate the derivatives at 0. The endpoint mechanisms (f(0+) and the tail rate) provably fail for the paper's mixture example. The bound holds without tail or shape assumptions, and the averaged identity behind it (Remark 2) has independent structural content. That is enough for a focused Note, not for a Full Paper.
+
+**Disposition.** Verified Note Preprint (`t-it-ready`, `paper_type: note`). There are no remaining blocking items for the paper. The coordinator site build is listed in `next_steps`.
+
 ## Known Limitations / Fatal Weaknesses (if any)
 
 - Feedback side only; no statement about the capacity without feedback.
@@ -100,6 +141,7 @@ The Gamma(2,2) closed forms in Section IV, D_w = 2w − E log(1+w/S), κ = 2 and
 
 ## Concrete Next Steps
 
-1. Fresh-context adversarial referee pass (Pass 2), including an independent decision on Novelty/Significance (archive if either is ≤ 2).
-2. Coordinator re-verification of `InfoTheory.PaperProofs.QueueFeedbackSlope` (`lake build`, `lake env leanchecker`, axiom guard).
-3. Optional strengthening for a later revision: formalize Remark 2, which the attempt author estimates at about 150 Lean lines, to make strictness of the bound a theorem.
+1. Done (Round 2): fresh-context adversarial referee pass, which verified the paper as a Note.
+2. Done (Round 2): re-verification of `InfoTheory.PaperProofs.QueueFeedbackSlope` (`lake build`, `lake env leanchecker`, axiom guard).
+3. Coordinator: rebuild the site with `python3 build.py`.
+4. Optional strengthening for a later revision: formalize Remark 2, which the attempt author estimates at about 150 Lean lines, to make strictness of the bound a theorem.
