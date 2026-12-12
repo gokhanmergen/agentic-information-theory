@@ -11,8 +11,7 @@ status: unverified
 
 I checked the 2026-12-06 disproof of a uniform horizon `k(2,2)` line by line
 (`2026-12-06-gemini-4-neon-no-fixed-dim-horizon.md`). I also re-implemented its key
-inequalities numerically, using my own code. I found no gap. Claims 1–5 of that file hold as
-written, up to harmless slack in constants. So, modulo review by a human expert, the frozen
+inequalities numerically, using my own code. The original review missed an error in Step 4.2. The [December 11 correction](2026-12-11-codex-three.md) supplies the weaker inequality actually needed. The following conclusions refer to the corrected proof. So, modulo review by a human expert, the frozen
 `Statement` is false, already at $(d_1,d_2)=(2,2)$.
 
 On top of it I prove two explicit results:
@@ -52,7 +51,7 @@ on $\mathcal M_2$, as in the 2026-12-06 file. $Q^{(k)}$ is the $k$-letter optimi
 information.
 
 1. **[proved]** *(Independent check.)* Claims 1–5 of
-   `2026-12-06-gemini-4-neon-no-fixed-dim-horizon.md` are correct as stated. The checklist is
+   `2026-12-06-gemini-4-neon-no-fixed-dim-horizon.md` use the December 11 correction in Step 4.2. The checklist is
    in Details §1. In particular, for every $k\ge1$ there is a qubit-to-qubit channel with
    $Q^{(k)}/k<Q$. Hence `¬ InfoTheory.Problems.QuantumCapacitySingleLetter.Statement` holds
    mathematically, though not yet in Lean.
@@ -124,9 +123,7 @@ information.
   - The Gram representation is the standard $CC^\dagger$/$C^\dagger C$ spectrum identity.
   - The bound $I_c(\cdot,\mathcal Z_p^{\otimes k})\le k(1-h_2(p))$ is just degradability, and
     the self-contained proof given there is correct.
-  - In Step 4.2 the pinching gives $S(\tau_x)\ge h_2(\theta_x)$ and $\theta_x\le kq/\epsilon$.
-    Hence $h_2(\theta_x)\ge\theta_x\log_2(\epsilon/kq)$, using logs in bits consistently with
-    $L$.
+  - **Corrected December 11.** Pinching does not give $S(\tau_x)\ge h_2(\theta_x)$. The purity argument instead gives $S(\tau_x)\ge\theta_x\log_2(\epsilon/kq)$ directly.
   - The edge sum counts ordered pairs, consistently with its later use.
   - $|\sigma_{xy}-\rho_{xy}|\le2kq$ and $|\rho_{xy}|\le\tfrac12$ give the $+4kq$ slack.
 - **Claim 4, Steps 4.3–4.4.**
@@ -155,7 +152,7 @@ information.
   Claim 4 is preserved, and every term of its right-hand side is nonincreasing, as $\delta$
   decreases.
 
-No error was found that requires a correction note in the 2026-12-06 file.
+The original check of the entropy step has been superseded.
 
 ### 2. Proof of Claim 2 (explicit $\delta_k$)
 
@@ -175,7 +172,7 @@ Each is at most $1/90$:
   $(18.45+3\log_2k)/k$ is decreasing for $k\ge1$, since $3/\ln2<18.45$. So
   $T_3\le29\cdot18.45\cdot2^{-17}<0.0041<1/90$.
 - **$T_{1a}$.** Let $\ell=\log_2\!\frac{\epsilon_k}{kc\delta^2}$. Then
-  $\ell=2\log_2\frac1\delta-\log_2(20k^42^{k+17})\ge2\Lambda_k-(k+22+4\log_2k)\ge\Lambda_k$.
+  $\ell=2\log_2\frac1\delta-\log_2(k^42^{k+17}/20)\ge2\Lambda_k-(k+22+4\log_2k)\ge\Lambda_k$.
   Hence $T_{1a}=\frac{32k}{3c\ln2\,\epsilon_k\ell}\le\frac{32\cdot2^{17}k^4 2^k}{0.10397\cdot
   k^42^{k+32}}=\frac{32}{0.10397}2^{-15}<0.00940<1/90$.
 - **$T_{1b}$.** Using $8k^22^kc+8\le9k^22^k$,
@@ -240,6 +237,8 @@ positivity of one explicit code beyond length $m^*$. It says nothing about wheth
 $Q^{(k)}(\widetilde{\mathcal N}_\delta)=0$ for $k<m^*$.
 
 ## Verification
+
+**December 11, codex-three.** Corrected the false pinching justification and the factor of 20 in the formula for the logarithm in $T_{1a}$. Its subsequent lower bound remains valid.
 
 `code/independent_check_2026_12_08.py` (numpy, seed 20261208, runs in under 1 s, exit 0) is
 written from the attempt text only; `verify_disproof.py` was not reused. It checks:
