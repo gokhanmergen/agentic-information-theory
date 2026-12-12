@@ -425,10 +425,206 @@ theorem two_le_NA {A : Finset (Fin n → ZMod 5)} (hA : IsMaxIndep A) {y : Fin n
 
 end Rigidity
 
+/-! ### Claim 1: the Fourier characterization -/
+
+section Fourier
+
+open Complex
+
+variable {n : ℕ}
+
+/-- The standard character `t ↦ ω^t`, `ω = e^{2πi/5}`. -/
+noncomputable abbrev ψ : AddChar (ZMod 5) ℂ := ZMod.stdAddChar
+
+/-- The pairing `k · x = ∑ᵢ kᵢ xᵢ` on `(ℤ/5)^n`. -/
+def dot (k x : Fin n → ZMod 5) : ZMod 5 := ∑ i, k i * x i
+
+/-- Fourier coefficient `\hat{1_A}(k) = ∑_{a ∈ A} ω^{k·a}`. -/
+noncomputable def fhat (A : Finset (Fin n → ZMod 5)) (k : Fin n → ZMod 5) : ℂ :=
+  ∑ a ∈ A, ψ (dot k a)
+
+lemma fhat_eq_exp (A : Finset (Fin n → ZMod 5)) (k : Fin n → ZMod 5) :
+    fhat A k = ∑ a ∈ A, Complex.exp (2 * π * I * ((dot k a).val : ℂ) / 5) := by
+  unfold fhat
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [ZMod.stdAddChar_apply, ZMod.toCircle_apply]
+  norm_num
+
+lemma ψ_sum {ι : Type*} (s : Finset ι) (f : ι → ZMod 5) :
+    ψ (∑ i ∈ s, f i) = ∏ i ∈ s, ψ (f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert j s hj ih =>
+    rw [Finset.sum_insert hj, Finset.prod_insert hj, AddChar.map_add_eq_mul, ih]
+
+lemma dot_comm (k x : Fin n → ZMod 5) : dot k x = dot x k := by
+  unfold dot; exact Finset.sum_congr rfl fun i _ => mul_comm _ _
+
+lemma dot_zero_left (x : Fin n → ZMod 5) : dot 0 x = 0 := by simp [dot]
+
+/-- Orthogonality of characters on `(ℤ/5)^n`. -/
+lemma char_sum (z : Fin n → ZMod 5) :
+    ∑ k : Fin n → ZMod 5, ψ (dot k z) = if z = 0 then (5 : ℂ) ^ n else 0 := by
+  have hprim := ZMod.isPrimitive_stdAddChar 5
+  simp_rw [dot, ψ_sum]
+  rw [← Fintype.prod_sum (fun i t => ψ (t * z i))]
+  simp_rw [AddChar.sum_mulShift _ hprim, ZMod.card]
+  split_ifs with hz
+  · simp [hz]
+  · obtain ⟨i, hi⟩ := Function.ne_iff.mp hz
+    simp only [Pi.zero_apply] at hi
+    exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi])
+
+/-- The eigenvalue of the umbrella circulant at frequency `c`. -/
+noncomputable def lamC (c : ZMod 5) : ℂ := 1 + (μ : ℂ) * (ψ c + ψ (-c))
+
+lemma shift_sum (b c : ZMod 5) :
+    ∑ t : ZMod 5, (M (b - t) : ℂ) * ψ (c * t) = ψ (c * b) * lamC c := by
+  have h : ∑ t : ZMod 5, (M (b - t) : ℂ) * ψ (c * t) =
+      ∑ u : ZMod 5, (M u : ℂ) * ψ (c * (b - u)) :=
+    (Fintype.sum_equiv (Equiv.subLeft b) _ _ (fun u => by simp [Equiv.subLeft])).symm
+  have h4 : c * (b - 4) = c * b + c := by
+    have key : ∀ b c : ZMod 5, c * (b - 4) = c * b + c := by decide
+    exact key b c
+  rw [h]
+  have hu : (Finset.univ : Finset (ZMod 5)) = {0, 1, 2, 3, 4} := by decide
+  have h1 : c * (b - 1) = c * b + -c := by ring
+  rw [hu]
+  simp (config := {decide := true}) only [Finset.sum_insert, Finset.mem_insert,
+    Finset.mem_singleton, Finset.sum_singleton, not_false_eq_true, M]
+  rw [h4, h1, AddChar.map_add_eq_mul, AddChar.map_add_eq_mul, lamC]
+  simp (config := {decide := true})
+  ring
+
+lemma ψ_add_neg (c : ZMod 5) : ψ c + ψ (-c) = ((2 * Real.cos (θ c) : ℝ) : ℂ) := by
+  rw [AddChar.map_neg_eq_inv, ZMod.stdAddChar_apply, ZMod.toCircle_apply, ← Complex.exp_neg]
+  push_cast
+  rw [Complex.two_cos]
+  simp only [θ]
+  push_cast
+  ring_nf
+
+lemma lamC_eq (c : ZMod 5) : lamC c = ((1 + 2 * μ * Real.cos (θ c) : ℝ) : ℂ) := by
+  rw [lamC, ψ_add_neg]; push_cast; ring
+
+lemma lamC_zero : lamC 0 = (√5 : ℂ) := by
+  rw [lamC_eq, cos_theta]; simp [μ]; ring
+
+lemma lamC_ne_zero {c : ZMod 5} (hc : c = 0 ∨ c = 1 ∨ c = -1) : lamC c ≠ 0 := by
+  rw [lamC_eq, Complex.ofReal_ne_zero, cos_theta]
+  have h5 := sqrt5_sq
+  have hμ := μ_pos
+  rcases hc with rfl | rfl | h
+  · simp; unfold μ; linarith [sqrt5_pos]
+  · have hp : 0 < μ * (√5 - 1) := mul_pos hμ (by linarith [two_lt_sqrt5])
+    simp (config := {decide := true}); intro h; nlinarith
+  · have : c = 4 := by rw [h]; decide
+    subst this
+    have hp : 0 < μ * (√5 - 1) := mul_pos hμ (by linarith [two_lt_sqrt5])
+    simp (config := {decide := true}); intro h; nlinarith
+
+lemma lamC_eq_zero {c : ZMod 5} (hc : ¬ (c = 0 ∨ c = 1 ∨ c = -1)) : lamC c = 0 := by
+  rw [lamC_eq, Complex.ofReal_eq_zero, cos_theta]
+  have h5 := sqrt5_sq
+  rcases zmod5_cases c with rfl | rfl | rfl | rfl | rfl
+  · exact absurd (Or.inl rfl) hc
+  · exact absurd (Or.inr (Or.inl rfl)) hc
+  · simp (config := {decide := true}); unfold μ; nlinarith
+  · simp (config := {decide := true}); unfold μ; nlinarith
+  · exact absurd (Or.inr (Or.inr (by decide))) hc
+
+/-- Fourier transform of `y ↦ K(a,y)`. -/
+lemma K_transform (a k : Fin n → ZMod 5) :
+    ∑ y, (K a y : ℂ) * ψ (dot k y) = ψ (dot k a) * ∏ i, lamC (k i) := by
+  unfold K dot
+  simp_rw [Complex.ofReal_prod, ψ_sum, ← Finset.prod_mul_distrib]
+  rw [← Fintype.prod_sum (fun i t => (M (a i - t) : ℂ) * ψ (k i * t))]
+  simp_rw [shift_sum]
+
+/-- Fourier transform of `s_A(y) = ∑_{a ∈ A} K(a,y)`: `\hat s(k) = λ(k) \hat{1_A}(k)`. -/
+lemma s_transform (A : Finset (Fin n → ZMod 5)) (k : Fin n → ZMod 5) :
+    ∑ y, ((∑ a ∈ A, K a y : ℝ) : ℂ) * ψ (dot k y) = fhat A k * ∏ i, lamC (k i) := by
+  simp_rw [Complex.ofReal_sum, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  simp_rw [K_transform, fhat, Finset.sum_mul]
+
+/-- `k ∈ {-1,0,1}^n`. -/
+def IsLow (k : Fin n → ZMod 5) : Prop := ∀ i, k i = 0 ∨ k i = 1 ∨ k i = -1
+
+/-- **Theorem A / Claim 1 (Fourier characterization).** A set `A ⊆ (ℤ/5)^n` is an independent
+set of `C₅^{⊠n}` of size `5^{n/2}` iff `|A| = 5^{n/2}` and the Fourier coefficients
+`∑_{a ∈ A} ω^{k·a}` vanish at every nonzero `k ∈ {-1,0,1}^n`. -/
+theorem isMaxIndep_iff_fourier (A : Finset (Fin n → ZMod 5)) :
+    IsMaxIndep A ↔
+      (A.card : ℝ) = √5 ^ n ∧ ∀ k : Fin n → ZMod 5, k ≠ 0 → IsLow k → fhat A k = 0 := by
+  constructor
+  · intro hA
+    refine ⟨hA.2, fun k hk hlow => ?_⟩
+    have h := s_transform A k
+    simp_rw [sum_K_eq_one hA, Complex.ofReal_one, one_mul] at h
+    simp_rw [dot_comm k] at h
+    rw [char_sum, ite_eq_right_iff.mpr (fun h => absurd h hk)] at h
+    have hl : ∏ i, lamC (k i) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => lamC_ne_zero (hlow i)
+    exact (mul_eq_zero.mp h.symm).resolve_right hl
+  · rintro ⟨hcard, hf⟩
+    apply isMaxIndep_of_sum_K
+    -- g = s - 1 has vanishing Fourier transform
+    set g : (Fin n → ZMod 5) → ℂ := fun y => ((∑ a ∈ A, K a y : ℝ) : ℂ) - 1 with hg
+    have hT : ∀ k, ∑ y, g y * ψ (dot k y) = 0 := by
+      intro k
+      simp_rw [hg, sub_mul, one_mul, Finset.sum_sub_distrib, s_transform]
+      simp_rw [dot_comm k]
+      rw [char_sum]
+      split_ifs with hk
+      · subst hk
+        have h0 : fhat A 0 = A.card := by simp [fhat, dot_zero_left]
+        rw [h0]
+        simp_rw [Pi.zero_apply, lamC_zero, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+        have : ((A.card : ℝ) : ℂ) = ((√5 ^ n : ℝ) : ℂ) := by rw [hcard]
+        push_cast at this
+        rw [this, ← mul_pow]
+        have h5 : (√5 : ℂ) * √5 = 5 := by
+          rw [← Complex.ofReal_mul, ← sq, sqrt5_sq]; norm_num
+        rw [h5, sub_self]
+      · rw [sub_zero]
+        by_cases hlow : IsLow k
+        · rw [hf k hk hlow, zero_mul]
+        · unfold IsLow at hlow
+          push Not at hlow
+          obtain ⟨i, hi⟩ := hlow
+          rw [Finset.prod_eq_zero (Finset.mem_univ i) (lamC_eq_zero (by tauto)), mul_zero]
+    -- Fourier inversion
+    intro x
+    have hinv : ∑ k : Fin n → ZMod 5, ψ (dot k (-x)) * ∑ y, g y * ψ (dot k y) =
+        (5 : ℂ) ^ n * g x := by
+      simp_rw [Finset.mul_sum]
+      rw [Finset.sum_comm]
+      have : ∀ y, ∑ k : Fin n → ZMod 5, ψ (dot k (-x)) * (g y * ψ (dot k y)) =
+          g y * if y - x = 0 then (5 : ℂ) ^ n else 0 := by
+        intro y
+        rw [← char_sum, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun k _ => ?_
+        rw [mul_left_comm, ← AddChar.map_add_eq_mul]
+        congr 2
+        simp only [dot, Pi.neg_apply, Pi.sub_apply, ← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun i _ => by ring
+      simp_rw [this, mul_ite, mul_zero, sub_eq_zero]
+      rw [Finset.sum_ite_eq' Finset.univ x]; simp [mul_comm]
+    simp_rw [hT, mul_zero, Finset.sum_const_zero] at hinv
+    have hgx : g x = 0 :=
+      (mul_eq_zero.mp hinv.symm).resolve_left (pow_ne_zero _ (by norm_num))
+    simp only [hg, sub_eq_zero] at hgx
+    exact_mod_cast hgx
+
+end Fourier
+
+
 run_cmd do
   for result in #[``gram, ``kernel_gram, ``quad_form_split, ``card_le_of_isIndep,
       ``sum_K_eq_one, ``rigidity_identity, ``isMaxIndep_of_sum_K, ``isMaxIndep_iff_identity,
-      ``even_of_isMaxIndep, ``two_le_NA] do
+      ``even_of_isMaxIndep, ``two_le_NA, ``fhat_eq_exp, ``char_sum, ``s_transform,
+      ``isMaxIndep_iff_fourier] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax =>
       !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
