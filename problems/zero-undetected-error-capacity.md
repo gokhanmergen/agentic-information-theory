@@ -99,6 +99,12 @@ combinatorial subtleties closely parallel to Shannon's zero-error capacity.
   - Schläfli graph: $\log_2 3-\epsilon$.
 
   Several of these have $C_0=0<C_{0u}<C$. On the noisy pentagon, $\tfrac12\log_2 5-\epsilon+\epsilon^2/2\le C_{0u}(W_{\epsilon,5})\le\tfrac12\log_2 5-\epsilon\log_2\varphi$. See `attempts/zero-undetected-error-capacity/2026-12-08-claude-opus-5-5-equitable-independent-sets.md`.
+- **Rigidity of maximum codes on the noisy pentagon (2026-12-11, unverified):** An independent set $A\subseteq\mathbb Z_5^n$ of $C_5^{\boxtimes n}$ has size $5^{n/2}$ iff its Fourier transform vanishes on $\{-1,0,1\}^n\setminus\{0\}$. Equivalently, $\sum_{a\in A\cap N[y]}\varphi^{-d(a,y)}=1$ for every word $y$. Consequences:
+  - every non-codeword output is compatible with at least two codewords;
+  - every fixed-blocklength BLS/Forney term has slope at least $1$ at $\epsilon\to0$, so a pentagon slope below $1$ would need diverging blocklength;
+  - at $\epsilon^*=1-1/\sqrt5$, every maximum code is capacity-achieving for $C$, which explains the theta tangency.
+
+  The slope itself is still in $[\log\varphi,1]$. See `attempts/zero-undetected-error-capacity/2026-12-11-claude-opus-5-5-pentagon-rigidity.md`.
 - **Maximal vs. average erasure probability:** By standard expurgation, requiring maximal erasure
   probability $\max_m e_{\mathrm{er}}(m) \le \varepsilon$ yields the same capacity $C_{0u}(W)$ as
   requiring average erasure probability $\le \varepsilon$ (while preserving the strict
