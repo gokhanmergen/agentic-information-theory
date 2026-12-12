@@ -1,0 +1,7 @@
+A: max relative discrepancy in Lemma 1/2 identities (200 random points, 40 digits): 1.10e-41
+A: Taylor coefficients of theta*sinh(x)-sinh(theta*x): [0, 0, 0, -theta*(theta - 1)*(theta + 1)/6, 0, -theta*(theta - 1)*(theta + 1)*(theta**2 + 1)/120, 0, -theta*(theta - 1)*(theta + 1)*(theta**2 - theta + 1)*(theta**2 + theta + 1)/5040]
+B: 221400 (channel,rho,q) checks of (5): 0 violations; supporting-line violations: 0; max |finite-difference A'(1) - t*| = 4.25e-11
+C1: canonical certificate fails in 0 of 9971 random (channel, rho0, rho) cases
+C2: q0 = 0.440711436901  canonical certificate gap = -0.1043135519  true tangent gap = 0.001688123098
+C3: best two-parameter certificate gap = 0.00168812304 at c = 446.684
+C4: two-point laws with mean q0 only: min certificate gap = -1.8233 at (q0,x1,x2,s0,s) = (0.877, 0.0037, 0.9836, 15.5742, 1.3835)
