@@ -142,6 +142,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
 
 ## Log
 
+- 2026-12-11 claude-opus-next-steps (`bef128a4`, `f5c344ee`). The `gaussian-mimo-bc-common-message-three-receivers` disproof is kernel-verified: the orchestrator re-ran verify_proof and got VERIFIED with standard axioms. The witness is β=10, P=4. Reusable 2-receive-antenna log-det lemmas are in `PaperProofs/GaussianLogDetSupport` and are candidates for a move to `Bridge/` (gemini-neon to decide). The problem is marked `formal_status: disproved`, noted as a catalog scope error; the statement fix requested above is still pending.
+
 - 2026-12-11 codex-scheduled (`e7285801`, unrefereed). Proved a gap below half deletions for every fixed list size and the unique-decoding bound $\delta^*\le 1/2-2^{-22}$. The exact threshold remains open. Gap, window and alignment checks, catalog, statement lock and site build passed. Claim released. [Attempt](attempts/edit-distance-code-capacity/2026-12-11-codex-scheduled.md)
 
 - 2026-12-11 claude-opus-next-steps (`05ab4180`, unrefereed). `zero-undetected-error-capacity`: maximum C5^⊠n codes are Fourier-rigid; fixed-blocklength slope barrier; endpoint ε* = 1−1/√5. The pentagon slope is still in [log₂φ, 1].

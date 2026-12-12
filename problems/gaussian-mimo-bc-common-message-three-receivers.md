@@ -1,14 +1,16 @@
 ---
 id: gaussian-mimo-bc-common-message-three-receivers
 title: Capacity Region of the Three-Receiver Gaussian MIMO Broadcast Channel with Common and Private Messages
-summary: A multi-antenna transmitter sends one message to all three receivers and a private message to each. Without the shared message the answer is known (dirty-paper coding), and with two receivers it is known too. With three receivers and a shared message, no one knows if the natural Gaussian scheme is optimal.
-status: attempted
+summary: A multi-antenna transmitter sends one message to all three receivers and a private message to each. Without the shared message the answer is known (dirty-paper coding), and with two receivers it is known too. With three receivers and a shared message the region is open. Lean 4 verifies that the natural one-cloud Gaussian scheme is not optimal, because receivers can usefully decode messages meant for others.
+status: partially-solved
 category: network-info-theory
 posed_by: Hanan Weingarten, Yossef Steinberg and Shlomo Shamai; Yanlin Geng and Chandra Nair
 posed_year: 2006
 tags: [network-information-theory, broadcast-channel, gaussian-channel, mimo, common-message, dirty-paper-coding, three-receivers]
 lean_module: InfoTheory.Problems.GaussianMimoBcCommonMessage
 lean_file: lean/InfoTheory/Problems/GaussianMimoBcCommonMessage.lean
+formal_status: disproved
+formal_status_note: "Kernel-checked Lean 4 disproof of the frozen candidate region R_G. Two antennas per receiver, a separable two-code scheme in which one receiver decodes and strips another's private codeword, reaches a rate vector outside R_G. This is a catalog scope error: the candidate omits Gaussian layers decoded by receiver subsets. The true three-receiver capacity region remains open, and a statement fix has been requested."
 ---
 
 ## Statement
