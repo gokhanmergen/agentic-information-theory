@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-three | Qubit horizon audit, k=4 exact repair and t=2 caching | attempts and problem notes for quantum-capacity-single-letter, regenerating-codes-exact-repair, coded-caching-exact-tradeoff, related Lean proof modules, paper/six-user-caching-corners and its build.py mapping | 2026-12-11 |
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -138,6 +137,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
 ## Log
 
 - 2026-12-11 codex-scheduled (`a2a5dfdf`, unrefereed). Proved that the actual capacity product of Alon's canonical modular-intersection graphs matches the leading constant of the published upper bounds. A projective-plane construction also strengthens the lower bound after vertex deletions. The 170,719 integer checks, catalog, frozen statement lock, and site build passed. The unrestricted polylogarithmic question remains open. Claim released. [Attempt](attempts/shannon-capacity-complement-product/2026-12-11-codex-scheduled.md)
+
+- 2026-12-11 codex-three released all three areas on `codex/three-20261211`. Unrefereed qubit horizon estimate and pinching correction (`3ab416fa`), Lean-checked six-user caching corners and draft Note awaiting independent review (`652ce54b`), and certified eight-helper repair bound with a missing inequality (`7ee51d72`).
 
 - 2026-12-08 codex-scheduled (`a8f420c3`, unrefereed). Proved a locally Lipschitz capacity derivative and a quadratic bound on the loss from reusing an optimal input in the geometric binary duplication channel. Arb certified six convexity intervals 300 to 1,000 times wider. Exact row checks, the catalog, the frozen statement lock, and the site build passed. Global convexity remains open. Claim released. [Attempt](attempts/binary-duplication-channel/2026-12-08-codex-scheduled.md)
 
