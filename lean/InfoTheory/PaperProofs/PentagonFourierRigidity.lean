@@ -4,7 +4,33 @@ import Mathlib
 /-!
 # Rigidity of maximum independent sets of the strong powers of the pentagon
 
-Test chunk.
+Formalizes the claims of
+`attempts/zero-undetected-error-capacity/2026-12-11-claude-opus-5-5-pentagon-rigidity.md`
+about the graph `C₅^{⊠n} = strongPower (cycleGraph 5) n` (Core definitions) and the noisy
+pentagon `W_{ε,5}` (`W(x|x) = 1-ε`, `W(x±1|x) = ε/2`).
+
+Method: the umbrella circulant `M` (`M 0 = 1`, `M ±1 = μ = 1/φ`, `M ±2 = 0`) is written as an
+explicit real Gram matrix of three-dimensional umbrella vectors (`gram`), so the product kernel
+`K(a,b) = ∏ M(aᵢ - bᵢ)` is a sum of rank-one squares (`kernel_gram`, `quad_form_split`).
+
+* `card_le_of_isIndep` — Lovász: `|A| ≤ 5^{n/2}` for independent `A`.
+* `sum_K_eq_one`, `rigidity_identity` — **Claim 2**: for a maximum independent set `A`
+  (`IsMaxIndep A`: independent, `|A| = √5^n`), `∑_{a ∈ A ∩ N[y]} φ^{-d(a,y)} = 1` for all `y`.
+* `isMaxIndep_iff_identity` — the identity characterizes maximum independent sets.
+* `isMaxIndep_iff_fourier` — **Claim 1 / Theorem A**: `A` is a maximum independent set iff
+  `|A| = 5^{n/2}` and `∑_{a ∈ A} ω^{k·a} = 0` for all nonzero `k ∈ {-1,0,1}^n`.
+* `even_of_isMaxIndep` — such sets exist only for even `n`.
+* `two_le_NA` — **Claim 2(a)**: every `y ∉ A` is compatible with at least two codewords.
+* `forney_le_of_isMaxIndep` — **Claim 3**: `F_n(A,ε) ≤ (n/2) log 5 - (1 - (1-ε)^n)`.
+* `sumInv_le`, `forney_zero_le`, `forney_zero_lt` — **Claim 4**:
+  `F_n(A,0) ≤ log ∑_{a ∈ A} 1/N_A(a) ≤ (n/2) log 5`, strict unless `A` is maximum
+  (a weighted Lovász bound replaces the Caro–Wei step of the paper proof).
+* `slope_barrier` — **Claim 5**: for each `n ≥ 1`, eventually as `ε → 0⁺`, every code
+  satisfies `F_n(A,ε)/n ≤ ½ log 5 - ε + ((n-1)/2) ε²`.
+* `output_uniform_εstar`, `posterior_εstar` — **Claim 6** (first two items): at
+  `ε* = 1 - 1/√5` the output law of a maximum code is uniform and the posterior is `φ^{-d}`.
+
+`F_n(A,ε)` is `forney ε A`: Forney's bound at the uniform law on `A`, logs base 2.
 -/
 
 open scoped BigOperators
@@ -16,6 +42,9 @@ open InfoTheory
 
 /-- `μ = 1/φ = (√5 - 1)/2`. -/
 noncomputable def μ : ℝ := (√5 - 1) / 2
+
+lemma μ_eq_inv_goldenRatio : μ = Real.goldenRatio⁻¹ := by
+  rw [Real.inv_goldenRatio, Real.goldenConj, μ]; ring
 
 /-- The pentagon graph `C₅` and its `n`-th strong power. -/
 abbrev G (n : ℕ) : SimpleGraph (Fin n → ZMod 5) := strongPower (cycleGraph 5) n
@@ -620,11 +649,393 @@ theorem isMaxIndep_iff_fourier (A : Finset (Fin n → ZMod 5)) :
 end Fourier
 
 
+/-! ### Claims 3–5: Forney values of codes for the noisy pentagon -/
+
+section Forney
+
+variable {n : ℕ}
+
+/-- The noisy pentagon `W_{ε,5}`: `W(x|x) = 1-ε`, `W(x±1|x) = ε/2`, as a function of `y - x`. -/
+noncomputable def chan (ε : ℝ) (d : ZMod 5) : ℝ :=
+  if d = 0 then 1 - ε else if d = 1 ∨ d = -1 then ε / 2 else 0
+
+/-- The memoryless extension `W^n(y|x)`. -/
+noncomputable def Wn (ε : ℝ) (x y : Fin n → ZMod 5) : ℝ := ∏ i, chan ε (y i - x i)
+
+/-- Forney's lower bound at the uniform law on `A`:
+`F_n(A,ε) = log|A| - E log N_A(Y)` (logs base 2), with `X` uniform on `A` and `Y ~ W^n(·|X)`. -/
+noncomputable def forney (ε : ℝ) (A : Finset (Fin n → ZMod 5)) : ℝ :=
+  Real.logb 2 A.card - (∑ x ∈ A, ∑ y, Wn ε x y * Real.logb 2 (NA A y)) / A.card
+
+lemma chan_nonneg {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) (d : ZMod 5) : 0 ≤ chan ε d := by
+  unfold chan; split_ifs <;> linarith
+
+lemma chan_sum (ε : ℝ) (c : ZMod 5) : ∑ t : ZMod 5, chan ε (t - c) = 1 := by
+  have h : ∑ t : ZMod 5, chan ε (t - c) = ∑ t : ZMod 5, chan ε t :=
+    Fintype.sum_equiv (Equiv.subRight c) _ _ (fun _ => rfl)
+  rw [h]
+  have : (Finset.univ : Finset (ZMod 5)) = {0, 1, 2, 3, 4} := by decide
+  rw [this]
+  simp (config := {decide := true}) [chan]
+
+lemma Wn_nonneg {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) (x y : Fin n → ZMod 5) : 0 ≤ Wn ε x y :=
+  Finset.prod_nonneg fun _ _ => chan_nonneg h0 h1 _
+
+lemma Wn_sum (ε : ℝ) (x : Fin n → ZMod 5) : ∑ y, Wn ε x y = 1 := by
+  unfold Wn
+  rw [← Fintype.prod_sum (fun i t => chan ε (t - x i))]
+  simp [chan_sum]
+
+lemma Wn_self (ε : ℝ) (x : Fin n → ZMod 5) : Wn ε x x = (1 - ε) ^ n := by
+  simp [Wn, chan]
+
+lemma compat_symm (y a : Fin n → ZMod 5) : Compat y a ↔ Compat a y := by
+  unfold Compat
+  constructor
+  · rintro (h | h)
+    · exact Or.inl h.symm
+    · exact Or.inr h.symm
+  · rintro (h | h)
+    · exact Or.inl h.symm
+    · exact Or.inr h.symm
+
+lemma compat_of_Wn_ne_zero {ε : ℝ} {x y : Fin n → ZMod 5} (h : Wn ε x y ≠ 0) : Compat y x := by
+  rw [compat_iff]
+  intro i
+  have hi : chan ε (y i - x i) ≠ 0 := fun h0 => h (Finset.prod_eq_zero (Finset.mem_univ i) h0)
+  unfold chan at hi
+  have key : ∀ d : ZMod 5, (d = 0 ∨ d = 1 ∨ d = -1) → (-d = 0 ∨ -d = 1 ∨ -d = -1) := by decide
+  rw [show x i - y i = -(y i - x i) by ring]
+  apply key
+  by_contra hd
+  push Not at hd
+  have hd2 : ¬ (y i - x i = 1 ∨ y i - x i = -1) := by tauto
+  exact hi (by simp only [hd.1, hd2, ↓reduceIte])
+
+lemma NA_pos {A : Finset (Fin n → ZMod 5)} {x : Fin n → ZMod 5} (hx : x ∈ A) {y}
+    (h : Compat y x) : 1 ≤ NA A y :=
+  Finset.card_pos.mpr ⟨x, Finset.mem_filter.mpr ⟨hx, h⟩⟩
+
+lemma logb_sqrt5_pow : Real.logb 2 (√5 ^ n) = n / 2 * Real.logb 2 5 := by
+  rw [Real.logb_pow]
+  have : Real.logb 2 (√5 ^ 2) = Real.logb 2 5 := by rw [sqrt5_sq]
+  rw [Real.logb_pow] at this
+  push_cast at this
+  rw [← this]; ring
+
+/-- **Claim 3 (Forney ceiling for maximum codes).** For a maximum independent set `A` of
+`C₅^{⊠n}` and `0 ≤ ε ≤ 1`, `F_n(A,ε) ≤ (n/2) log 5 - (1 - (1-ε)^n)`. -/
+theorem forney_le_of_isMaxIndep {A : Finset (Fin n → ZMod 5)} (hA : IsMaxIndep A) {ε : ℝ}
+    (h0 : 0 ≤ ε) (h1 : ε ≤ 1) :
+    forney ε A ≤ n / 2 * Real.logb 2 5 - (1 - (1 - ε) ^ n) := by
+  have hcpos : (0 : ℝ) < A.card := by rw [hA.2]; exact pow_pos sqrt5_pos n
+  have hrow : ∀ x ∈ A, 1 - (1 - ε) ^ n ≤ ∑ y, Wn ε x y * Real.logb 2 (NA A y) := by
+    intro x hx
+    have hpt : ∀ y, Wn ε x y * (if y = x then 0 else 1) ≤ Wn ε x y * Real.logb 2 (NA A y) := by
+      intro y
+      by_cases hW : Wn ε x y = 0
+      · simp [hW]
+      have hc := compat_of_Wn_ne_zero hW
+      split_ifs with hyx
+      · rw [mul_zero]
+        exact mul_nonneg (Wn_nonneg h0 h1 x y)
+          (Real.logb_nonneg (by norm_num) (by exact_mod_cast NA_pos hx hc))
+      · have hyA : y ∉ A := by
+          intro hyA
+          rcases hc with h | h
+          · exact hyx h.symm
+          · exact hA.1 x hx y hyA h
+        have h2 : (2 : ℝ) ≤ NA A y := by exact_mod_cast two_le_NA hA hyA
+        rw [mul_one]
+        refine le_mul_of_one_le_right (Wn_nonneg h0 h1 x y) ?_
+        rw [Real.le_logb_iff_rpow_le (by norm_num) (by linarith)]
+        simpa using h2
+    calc 1 - (1 - ε) ^ n = ∑ y, Wn ε x y * (if y = x then 0 else 1) := by
+          simp_rw [mul_ite, mul_zero, mul_one]
+          rw [Finset.sum_ite, Finset.sum_const_zero, zero_add, Finset.filter_ne',
+            Finset.sum_erase_eq_sub (Finset.mem_univ x), Wn_sum, Wn_self]
+      _ ≤ _ := Finset.sum_le_sum fun y _ => hpt y
+  have hsum : (A.card : ℝ) * (1 - (1 - ε) ^ n) ≤
+      ∑ x ∈ A, ∑ y, Wn ε x y * Real.logb 2 (NA A y) := by
+    rw [← nsmul_eq_mul]
+    exact Finset.card_nsmul_le_sum _ _ _ hrow
+  unfold forney
+  rw [hA.2, logb_sqrt5_pow]
+  rw [hA.2] at hsum hcpos
+  have : 1 - (1 - ε) ^ n ≤ (∑ x ∈ A, ∑ y, Wn ε x y * Real.logb 2 (NA A y)) / √5 ^ n := by
+    rw [le_div_iff₀ hcpos]; linarith
+  linarith
+
+/-! #### Claim 4: closure at `ε = 0` -/
+
+lemma Wn_zero (x y : Fin n → ZMod 5) : Wn 0 x y = if y = x then 1 else 0 := by
+  split_ifs with h
+  · subst h; simp [Wn, chan]
+  · obtain ⟨i, hi⟩ := Function.ne_iff.mp h
+    exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [chan, sub_ne_zero.mpr hi])
+
+lemma forney_zero (A : Finset (Fin n → ZMod 5)) :
+    forney 0 A = Real.logb 2 A.card - (∑ x ∈ A, Real.logb 2 (NA A x)) / A.card := by
+  unfold forney
+  congr 2
+  refine Finset.sum_congr rfl fun x _ => ?_
+  simp [Wn_zero]
+
+/-- Weighted Lovász bound: `∑_{a ∈ A} 1/N_A(a) ≤ 5^{n/2}` for every `A`, strictly when `A`
+is not independent. -/
+lemma sumInv_le (A : Finset (Fin n → ZMod 5)) :
+    ∑ a ∈ A, (1 / (NA A a : ℝ)) ≤ √5 ^ n ∧
+      (¬ IsIndepSet (G n) A → ∑ a ∈ A, (1 / (NA A a : ℝ)) < √5 ^ n) := by
+  set p : (Fin n → ZMod 5) → ℝ := fun a => 1 / (NA A a : ℝ) with hp
+  set S := ∑ a ∈ A, p a with hS
+  have hNpos : ∀ a ∈ A, (1 : ℝ) ≤ NA A a := fun a ha => by
+    exact_mod_cast NA_pos ha (Or.inl rfl)
+  have hp_pos : ∀ a ∈ A, 0 < p a := fun a ha => by
+    simp only [hp]; exact one_div_pos.mpr (by linarith [hNpos a ha])
+  have hpN : ∀ a ∈ A, p a * NA A a = 1 := fun a ha => by
+    simp only [hp]; field_simp [show (NA A a : ℝ) ≠ 0 by linarith [hNpos a ha]]
+  -- pointwise bound
+  have hpt : ∀ a ∈ A, ∀ b ∈ A, p a * p b * K a b ≤
+      (if Compat a b then (p a ^ 2 + p b ^ 2) / 2 else 0) := by
+    intro a ha b hb
+    split_ifs with hc
+    · have hK := K_le_one a b
+      have := mul_pos (hp_pos a ha) (hp_pos b hb)
+      nlinarith [sq_nonneg (p a - p b), K_nonneg a b]
+    · rw [K_comm, K_eq_zero_of_not_compat hc, mul_zero]
+  have hsplit : ∑ a ∈ A, ∑ b ∈ A, (if Compat a b then (p a ^ 2 + p b ^ 2) / 2 else 0) = S := by
+    have e1 : ∀ a ∈ A, ∑ b ∈ A, (if Compat a b then p a ^ 2 else 0) = p a := fun a ha => by
+      rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, ← NA, sq, ← mul_assoc,
+        mul_comm (NA A a : ℝ) (p a), hpN a ha, one_mul]
+    have e2 : ∀ b ∈ A, ∑ a ∈ A, (if Compat a b then p b ^ 2 else 0) = p b := fun b hb => by
+      simp_rw [compat_symm _ b]
+      rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, ← NA, sq, ← mul_assoc,
+        mul_comm (NA A b : ℝ) (p b), hpN b hb, one_mul]
+    have : ∀ a b, (if Compat a b then (p a ^ 2 + p b ^ 2) / 2 else 0) =
+        ((if Compat a b then p a ^ 2 else 0) + (if Compat a b then p b ^ 2 else 0)) / 2 := by
+      intro a b; split_ifs <;> ring
+    simp_rw [this, ← Finset.sum_div, Finset.sum_add_distrib]
+    rw [Finset.sum_congr rfl e1, Finset.sum_comm, Finset.sum_congr rfl e2]
+    ring
+  have hQ := quad_form_split A p
+  have hrest : 0 ≤ ∑ σ ∈ Finset.univ.erase (fun _ => (0 : Fin 3)),
+      (∑ a ∈ A, p a * F σ a) ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hc := c_pow_mul (n := n)
+  have hcpos : 0 < (√5 / 5) ^ n := pow_pos (by positivity) n
+  have h5pos : 0 < √5 ^ n := pow_pos sqrt5_pos n
+  have hS0 : 0 ≤ S := Finset.sum_nonneg fun a ha => (hp_pos a ha).le
+  -- from `S^2 c^n ≤ Q ≤ S` (or `< S`) conclude
+  have conclude : ∀ (Q : ℝ), Q = S ^ 2 * (√5 / 5) ^ n + (∑ σ ∈ Finset.univ.erase
+      (fun _ => (0 : Fin 3)), (∑ a ∈ A, p a * F σ a) ^ 2) →
+      (Q ≤ S → S ≤ √5 ^ n) ∧ (Q < S → S < √5 ^ n) := by
+    intro Q hQ'
+    constructor
+    · intro hle
+      rcases hS0.eq_or_lt with h0 | h0
+      · rw [← h0]; exact h5pos.le
+      · have : S * (√5 / 5) ^ n ≤ 1 := by nlinarith
+        nlinarith
+    · intro hlt
+      have hSpos : 0 < S := by nlinarith
+      have : S * (√5 / 5) ^ n < 1 := by nlinarith
+      nlinarith
+  have hle : ∑ a ∈ A, ∑ b ∈ A, p a * p b * K a b ≤ S := by
+    rw [← hsplit]
+    exact Finset.sum_le_sum fun a ha => Finset.sum_le_sum fun b hb => hpt a ha b hb
+  refine ⟨(conclude _ hQ).1 hle, fun hnot => (conclude _ hQ).2 ?_⟩
+  -- strictness: an adjacent pair inside `A`
+  unfold IsIndepSet at hnot
+  push Not at hnot
+  obtain ⟨a, ha, b, hb, hab⟩ := hnot
+  rw [← hsplit]
+  refine Finset.sum_lt_sum (fun a ha => Finset.sum_le_sum fun b hb => hpt a ha b hb)
+    ⟨a, ha, Finset.sum_lt_sum (fun b hb => hpt a ha b hb) ⟨b, hb, ?_⟩⟩
+  have hcab : Compat a b := Or.inr hab.symm
+  simp only [hcab, ↓reduceIte]
+  have hK := K_le_μ hab.ne
+  have hpp := mul_pos (hp_pos a ha) (hp_pos b hb)
+  nlinarith [sq_nonneg (p a - p b), μ_lt_one, K_nonneg a b]
+
+/-- **Claim 4 (closure).** `F_n(A,0) ≤ (n/2) log 5` for every nonempty `A`, with strict
+inequality unless `A` is a maximum independent set. -/
+theorem forney_zero_le (A : Finset (Fin n → ZMod 5)) (hne : A.Nonempty) :
+    forney 0 A ≤ Real.logb 2 (∑ a ∈ A, (1 / (NA A a : ℝ))) := by
+  rw [forney_zero]
+  have hcard : (0 : ℝ) < A.card := by exact_mod_cast hne.card_pos
+  have hNpos : ∀ a ∈ A, (0 : ℝ) < NA A a := fun a ha => by
+    exact_mod_cast NA_pos ha (Or.inl rfl)
+  set S := ∑ a ∈ A, (1 / (NA A a : ℝ)) with hS
+  have hSpos : 0 < S := Finset.sum_pos (fun a ha => one_div_pos.mpr (hNpos a ha)) hne
+  -- `∑_a log(|A| / (N_a S)) ≤ ∑_a (|A|/(N_a S) - 1) = 0`
+  have key : ∑ a ∈ A, Real.log (A.card / (NA A a * S)) ≤ 0 := by
+    calc ∑ a ∈ A, Real.log (A.card / (NA A a * S))
+        ≤ ∑ a ∈ A, (A.card / (NA A a * S) - 1) :=
+          Finset.sum_le_sum fun a ha => Real.log_le_sub_one_of_pos
+            (div_pos hcard (mul_pos (hNpos a ha) hSpos))
+      _ = 0 := by
+          rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul, mul_one]
+          have : ∑ a ∈ A, (A.card : ℝ) / (NA A a * S) = A.card / S * S := by
+            rw [hS, Finset.mul_sum]
+            refine Finset.sum_congr rfl fun a ha => ?_
+            field_simp [(hNpos a ha).ne', hSpos.ne']
+          rw [this, div_mul_cancel₀ _ hSpos.ne', sub_self]
+  have hexp : ∑ a ∈ A, Real.log (A.card / (NA A a * S)) =
+      A.card * Real.log A.card - ∑ a ∈ A, Real.log (NA A a) - A.card * Real.log S := by
+    rw [← nsmul_eq_mul, ← nsmul_eq_mul, ← Finset.sum_const, ← Finset.sum_const,
+      ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun a ha => ?_
+    rw [Real.log_div hcard.ne' (mul_pos (hNpos a ha) hSpos).ne',
+      Real.log_mul (hNpos a ha).ne' hSpos.ne']
+    ring
+  have hmain : Real.log A.card - (∑ a ∈ A, Real.log (NA A a)) / A.card ≤ Real.log S := by
+    have h2 : Real.log A.card - Real.log S ≤ (∑ a ∈ A, Real.log (NA A a)) / A.card := by
+      rw [le_div_iff₀ hcard]; nlinarith [key, hexp]
+    linarith
+  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have e : Real.logb 2 A.card - (∑ a ∈ A, Real.logb 2 (NA A a)) / A.card =
+      (Real.log A.card - (∑ a ∈ A, Real.log (NA A a)) / A.card) / Real.log 2 := by
+    simp only [Real.logb, ← Finset.sum_div]
+    ring
+  rw [e, Real.logb]
+  exact div_le_div_of_nonneg_right hmain hl2.le
+
+theorem forney_zero_lt {A : Finset (Fin n → ZMod 5)} (hne : A.Nonempty ∨ 0 < n)
+    (hA : ¬ IsMaxIndep A) : forney 0 A < n / 2 * Real.logb 2 5 := by
+  have hl5 : 0 < Real.logb 2 5 := Real.logb_pos (by norm_num) (by norm_num)
+  rcases A.eq_empty_or_nonempty with rfl | hne'
+  · have hn : 0 < n := by simpa using hne
+    simp [forney]
+    positivity
+  have hS : ∑ a ∈ A, (1 / (NA A a : ℝ)) < √5 ^ n := by
+    by_cases hind : IsIndepSet (G n) A
+    · have hN1 : ∀ a ∈ A, NA A a = 1 := by
+        intro a ha
+        rw [NA, Finset.card_eq_one]
+        refine ⟨a, Finset.eq_singleton_iff_unique_mem.mpr ⟨Finset.mem_filter.mpr ⟨ha, Or.inl rfl⟩,
+          fun b hb => ?_⟩⟩
+        obtain ⟨hbA, hc⟩ := Finset.mem_filter.mp hb
+        rcases hc with h | h
+        · exact h
+        · exact absurd h (hind b hbA a ha)
+      rw [Finset.sum_congr rfl fun a ha => by rw [hN1 a ha]]
+      simp only [Nat.cast_one, div_one, Finset.sum_const, nsmul_eq_mul, mul_one]
+      exact lt_of_le_of_ne (card_le_of_isIndep hind) (fun h => hA ⟨hind, h⟩)
+    · exact (sumInv_le A).2 hind
+  have hSpos : 0 < ∑ a ∈ A, (1 / (NA A a : ℝ)) :=
+    Finset.sum_pos (fun a ha => one_div_pos.mpr (by exact_mod_cast NA_pos ha (Or.inl rfl))) hne'
+  calc forney 0 A ≤ Real.logb 2 (∑ a ∈ A, (1 / (NA A a : ℝ))) := forney_zero_le A hne'
+    _ < Real.logb 2 (√5 ^ n) := Real.logb_lt_logb (by norm_num) hSpos hS
+    _ = _ := logb_sqrt5_pow
+
+/-! #### Claim 5: the fixed-blocklength slope barrier -/
+
+lemma continuous_chan (d : ZMod 5) : Continuous fun ε => chan ε d := by
+  unfold chan; split_ifs <;> fun_prop
+
+lemma continuous_forney (A : Finset (Fin n → ZMod 5)) : Continuous fun ε => forney ε A := by
+  unfold forney Wn
+  refine continuous_const.sub (Continuous.div_const ?_ _)
+  refine continuous_finsetSum _ fun x _ => continuous_finsetSum _ fun y _ => ?_
+  exact (continuous_finsetProd _ fun i _ => continuous_chan _).mul continuous_const
+
+lemma one_sub_pow_le {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) (n : ℕ) :
+    (1 - ε) ^ n ≤ 1 - n * ε + (n * (n - 1) / 2) * ε ^ 2 := by
+  induction n with
+  | zero => simp
+  | succ m ih =>
+    rw [pow_succ]
+    have hq : 0 ≤ 1 - ε := by linarith
+    have hm : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+    calc (1 - ε) ^ m * (1 - ε) ≤ (1 - m * ε + (m * (m - 1) / 2) * ε ^ 2) * (1 - ε) :=
+          mul_le_mul_of_nonneg_right ih hq
+      _ ≤ _ := by
+          push_cast
+          have : 0 ≤ (m * (m - 1) / 2) * ε ^ 3 := by
+            rcases Nat.eq_zero_or_pos m with rfl | hm1
+            · simp
+            · have : (1 : ℝ) ≤ m := by exact_mod_cast hm1
+              positivity
+          nlinarith
+
+/-- **Claim 5 (fixed-blocklength slope barrier).** For every blocklength `n ≥ 1`, for all
+sufficiently small `ε > 0`, every code `A ⊆ (ℤ/5)^n` (used with the uniform law) satisfies
+`F_n(A,ε)/n ≤ ½ log 5 - ε + K_n ε²` with `K_n = (n-1)/2`.  The threshold on `ε` is not
+explicit: it comes from the gap `n·½log 5 - F_n(A,0) > 0` of the finitely many non-maximum
+codes (Claim 4) and continuity. -/
+theorem slope_barrier (hn : 0 < n) :
+    ∀ᶠ ε in nhdsWithin (0 : ℝ) (Set.Ioi 0), ∀ A : Finset (Fin n → ZMod 5),
+      forney ε A / n ≤ Real.logb 2 5 / 2 - ε + ((n - 1) / 2) * ε ^ 2 := by
+  rw [Filter.eventually_all]
+  intro A
+  have hnR : (0 : ℝ) < n := by exact_mod_cast hn
+  have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  by_cases hA : IsMaxIndep A
+  · filter_upwards [Ioc_mem_nhdsGT (zero_lt_one' ℝ)] with ε hε
+    have h := forney_le_of_isMaxIndep hA hε.1.le hε.2
+    have hb := one_sub_pow_le hε.1.le hε.2 n
+    rw [div_le_iff₀ hnR]
+    nlinarith
+  · have h0 := forney_zero_lt (Or.inr hn) hA
+    have hcont : Continuous fun ε => forney ε A / n + ε :=
+      ((continuous_forney A).div_const _).add continuous_id
+    have hlt : forney 0 A / n + 0 < Real.logb 2 5 / 2 := by
+      rw [add_zero, div_lt_iff₀ hnR]; linarith
+    have hev : ∀ᶠ ε in nhds (0 : ℝ), forney ε A / n + ε < Real.logb 2 5 / 2 :=
+      (hcont.tendsto 0).eventually (gt_mem_nhds hlt)
+    filter_upwards [nhdsWithin_le_nhds hev] with ε hε
+    have : 0 ≤ ((n : ℝ) - 1) / 2 * ε ^ 2 := by
+      apply mul_nonneg _ (sq_nonneg _); linarith
+    linarith
+
+end Forney
+
+
+/-! ### Claim 6 (first two items): the endpoint `ε* = 1 - 1/√5` -/
+
+section Endpoint
+
+variable {n : ℕ}
+
+/-- The endpoint `ε* = 1 - 1/√5` of the theta converse. -/
+noncomputable def εstar : ℝ := 1 - 1 / √5
+
+lemma chan_εstar (d : ZMod 5) : chan εstar d = (1 / √5) * M d := by
+  have h5 := sqrt5_sq
+  have hne : √5 ≠ 0 := sqrt5_pos.ne'
+  unfold chan M εstar μ
+  split_ifs <;> field_simp <;> nlinarith
+
+lemma Wn_εstar (a y : Fin n → ZMod 5) : Wn εstar a y = (1 / √5) ^ n * K a y := by
+  unfold Wn
+  simp_rw [chan_εstar]
+  rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin, K_comm]
+  rfl
+
+/-- At `ε*`, a maximum code induces the exactly uniform output law. -/
+theorem output_uniform_εstar {A : Finset (Fin n → ZMod 5)} (hA : IsMaxIndep A)
+    (y : Fin n → ZMod 5) : (∑ a ∈ A, Wn εstar a y) / A.card = 1 / 5 ^ n := by
+  simp_rw [Wn_εstar]
+  rw [← Finset.mul_sum, sum_K_eq_one hA, hA.2, mul_one, div_pow, one_pow, div_div, ← mul_pow,
+    ← sq, sqrt5_sq]
+
+/-- At `ε*`, the posterior of a maximum code is `P(a | y) = φ^{-d(a,y)}` on `A ∩ N[y]`. -/
+theorem posterior_εstar {A : Finset (Fin n → ZMod 5)} (hA : IsMaxIndep A)
+    {a y : Fin n → ZMod 5} (hc : Compat y a) :
+    Wn εstar a y / ∑ b ∈ A, Wn εstar b y = μ ^ hammingDist a y := by
+  simp_rw [Wn_εstar]
+  rw [← Finset.mul_sum, sum_K_eq_one hA, mul_one, mul_div_cancel_left₀ _
+    (pow_ne_zero _ (one_div_pos.mpr sqrt5_pos).ne'), K_eq_pow hc]
+
+end Endpoint
+
+
 run_cmd do
   for result in #[``gram, ``kernel_gram, ``quad_form_split, ``card_le_of_isIndep,
       ``sum_K_eq_one, ``rigidity_identity, ``isMaxIndep_of_sum_K, ``isMaxIndep_iff_identity,
       ``even_of_isMaxIndep, ``two_le_NA, ``fhat_eq_exp, ``char_sum, ``s_transform,
-      ``isMaxIndep_iff_fourier] do
+      ``isMaxIndep_iff_fourier, ``μ_eq_inv_goldenRatio, ``forney_le_of_isMaxIndep, ``sumInv_le,
+      ``forney_zero_le, ``forney_zero_lt, ``slope_barrier, ``output_uniform_εstar,
+      ``posterior_εstar] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax =>
       !#[``propext, ``Classical.choice, ``Quot.sound].contains ax

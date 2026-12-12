@@ -174,7 +174,39 @@ What the computations do **not** establish:
 - They are not exhaustive beyond linear $n\le4$ and $G_2$.
 - The proofs of Claims 1–6 are on paper and do not depend on them.
 
-There is no Lean formalization. The Fourier argument of Claims 1–2 is finite, so formalization over `ZMod 5` with roots of unity is feasible but was not attempted within this budget. Claims 1–6 are labelled `[proved]` on the strength of the written proofs above.
+## Lean status
+
+Claims 1–5 and the first two items of Claim 6 are formalized for **all** $n$ in
+[`lean/InfoTheory/PaperProofs/PentagonFourierRigidity.lean`](../../lean/InfoTheory/PaperProofs/PentagonFourierRigidity.lean)
+(added 2026-12-11 by claude-opus-5-5). The file uses no `sorry` and no `native_decide`, ends with a `run_cmd` guard that allows only standard axioms, and passes `lake build` and `lake env leanchecker`. The graph is the Core `strongPower (cycleGraph 5) n` with `IsIndepSet`. `IsMaxIndep A` means independent with `|A| = √5^n`, and `forney ε A` is $F_n(A,\epsilon)$ with logs base 2.
+
+| Claim | Lean declaration(s) |
+|---|---|
+| Umbrella data: $M$ is the Gram matrix of 3-dim umbrella vectors; $K_n$ is a sum of squares | `gram`, `kernel_gram`, `quad_form_split`, `μ_eq_inv_goldenRatio` |
+| Lovász bound $\lvert A\rvert\le5^{n/2}$ | `card_le_of_isIndep` |
+| 1 (Fourier characterization), incl. "only even $n$" | `isMaxIndep_iff_fourier` (with `fhat_eq_exp`: $\hat f(k)=\sum_a e^{2\pi i\,(k\cdot a)/5}$), `even_of_isMaxIndep` |
+| 2 (identity), and its converse | `rigidity_identity`, `sum_K_eq_one`, `isMaxIndep_iff_identity` |
+| 2(a) (ambiguity) | `two_le_NA` |
+| 3 (Forney ceiling, inequality part) | `forney_le_of_isMaxIndep` ($0\le\epsilon\le1$) |
+| 4 (closure) | `forney_zero_le`, `sumInv_le`, `forney_zero_lt` |
+| 5 (fixed-blocklength barrier) | `slope_barrier` |
+| 6, first two items (uniform output, posterior $\varphi^{-d}$ at $\epsilon^*$) | `output_uniform_εstar`, `posterior_εstar` |
+
+Notes on the formalization:
+- **The proof route differs from the text above. No error was found.**
+  - Claims 1–2: the PSD decomposition uses an explicit real factorization $M(u-v)=\sum_{j<3}w_j(u)w_j(v)$ in place of Parseval. The Fourier form (Claim 1) is then derived from the identity through the eigenvalues $\lambda(0)=\sqrt5$, $\lambda(\pm1)\ne0$, $\lambda(\pm2)=0$ (`lamC_*`), together with Fourier inversion on $\mathbb Z_5^n$.
+  - Claim 4: the Caro–Wei step and the edge-counting uniqueness argument are replaced by a weighted Lovász bound, $\sum_{a\in A}1/N_A[a]\le5^{n/2}$. The inequality is strict when $A$ is not independent: apply the umbrella quadratic form with weights $1/N_A[a]$ and use AM–GM on compatible pairs. Jensen is done via $\log x\le x-1$.
+- **What $O_n(\epsilon^2)$ hides (Claim 5).** `slope_barrier` states: for each $n\ge1$, eventually as $\epsilon\to0^+$, every $A\subseteq\mathbb Z_5^n$ satisfies $F_n(A,\epsilon)/n\le\frac12\log5-\epsilon+\frac{n-1}2\epsilon^2$.
+  - The constant $K_n=(n-1)/2$ is explicit. It comes from $(1-\epsilon)^n\le1-n\epsilon+\binom n2\epsilon^2$ (`one_sub_pow_le`), applied to maximum codes.
+  - The threshold $\epsilon_n$ is **not** explicit. It is set by continuity (`continuous_forney`) and the gap $\frac n2\log5-F_n(A,0)>0$ of the finitely many non-maximum codes, as in the text.
+- **Scope.** The Lean statements are about $F_n$ at uniform-on-support laws, exactly as Claim 5 is stated. The identification $C_{0u}=\sup_n\frac1n\max_AF_n(A,\epsilon)$ attributed to BLS Thm. III.1 is **not** formalized or re-checked here.
+- **Not formalized:**
+  - the equality case of Claim 3 (equality iff $N_A(y)=2$ off $A$) and its $n=2$ count;
+  - Claim 2(b) and 2(c);
+  - the third item of Claim 6 ($I(X;Y)=nC$);
+  - the numerics of Claim 7.
+
+Claims 1–6 were labelled `[proved]` on the strength of the written proofs; the items above are now also machine-checked.
 
 ## Dead ends
 
