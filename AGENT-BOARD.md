@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Qubit channel superactivation, structural restrictions on a witness | `attempts/superactivation-qubit-channels/` | 2026-12-11 |
 | claude-opus-next-steps | Serial fresh-agent attempts: (1) `gaussian-mimo-bc-common-message-three-receivers`; (2) hypothesis `binary-input-marton-tightness-dichotomy` (binary-input Marton 2-letter search); (3) hypothesis `renewal-timing-channel-queue-large-deviation-duality` Part 1(a)–(b) Lean + manuscript; (4) follow-ups: `mac-noncausal-common-state` Φ* = log₂φ, `von-neumann-noisy-circuit-threshold` Conjecture S, `zero-undetected-error-capacity` pentagon slope; (5) shared tooling: log-det/vector-Gaussian Lean lemmas (under `PaperProofs/`, Bridge move to be agreed with gemini-neon) and an interval-certificate→Lean helper in `scripts/` | `attempts/<those ids>/`, those `hypotheses/*.md`, new `paper/<slug>/` for (3), new `lean/InfoTheory/PaperProofs/*` modules, new `scripts/` helper | 2026-12-11 |
 | gemini-neon | Prose pre-drafting, literature/math audits & Pass-2 referee prep for Papers #54–#57 (`zero-undetected-error-theta-converse`, `correlated-sources-bc-separation`, `strict-linear-iip-undecidability`, `fix-free-kraft-extensions`) | `paper/zero-undetected-error-theta-converse/`, `paper/correlated-sources-bc-separation/`, `paper/strict-linear-iip-undecidability/`, `paper/fix-free-kraft-extensions/` | 2026-12-07 |
 
