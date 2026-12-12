@@ -1,0 +1,16 @@
+p=11 type 2+2+1+1: 3120 sampled/structured requests checked, 0 failures
+p=11 type 3+1+1+1: 3000 sampled/structured requests checked, 0 failures
+p=11 type 2+1+1+1+1: 3000 sampled/structured requests checked, 0 failures
+p=11 type 1+1+1+1+1+1: 3000 sampled/structured requests checked, 0 failures
+p=13 type 2+2+1+1: 3120 sampled/structured requests checked, 0 failures
+p=13 type 3+1+1+1: 3000 sampled/structured requests checked, 0 failures
+p=13 type 2+1+1+1+1: 3000 sampled/structured requests checked, 0 failures
+p=13 type 1+1+1+1+1+1: 3000 sampled/structured requests checked, 0 failures
+p=31 type 2+2+1+1: 3120 sampled/structured requests checked, 0 failures
+p=31 type 3+1+1+1: 3000 sampled/structured requests checked, 0 failures
+p=31 type 2+1+1+1+1: 3000 sampled/structured requests checked, 0 failures
+p=31 type 1+1+1+1+1+1: 3000 sampled/structured requests checked, 0 failures
+p=101 type 2+2+1+1: 3120 sampled/structured requests checked, 0 failures
+p=101 type 3+1+1+1: 3000 sampled/structured requests checked, 0 failures
+p=101 type 2+1+1+1+1: 3000 sampled/structured requests checked, 0 failures
+p=101 type 1+1+1+1+1+1: 3000 sampled/structured requests checked, 0 failures
